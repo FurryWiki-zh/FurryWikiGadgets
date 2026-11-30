@@ -18,39 +18,40 @@
 |-
 !style="border-style: none solid solid solid;"|{{0}}
 !width=150px|内容模型
-!命名空间
-|-
-!rowspan=4|插入Wikitext
-|rowspan=2|JS、 JSON、 CSS
-|User、MediaWiki
-|内嵌至[[MediaWiki:Clearyourcache]]
-|-
-|其他命名空间
-|rowspan=2|[[AJAX]]：当前版本内容提交[[Special:ApiHelp/parse|API:parse]]
-|-
-|[[Help:模板样式|模板样式]]、 纯文本及其他
-|任何
-|-
-|rowspan=2|[[Lua]]
-|rowspan=2|Module
-|rowspan=2|内嵌至[[MediaWiki:Scribunto-doc-page-does-not-exist]]
-|-
-!rowspan=2|预览功能
-|-
-|rowspan=2|JS、 JSON、 CSS、 [[Help:模板样式|模板样式]]、 纯文本及其他
-|rowspan=2|任何
-|rowspan=2|[[AJAX]]：编辑框内容提交[[Special:ApiHelp/parse|API:parse]]
-|-
-!rowspan=2|已删内容预览
-|-
-|[[Lua]]
-|Module
-|[[AJAX]]：使用模板沙盒参数解析Lua
-|-
-!查看差异或历史版本<br/>（含修订版本删除）
-|colspan=2|任何符合\_addText模式的页面
-|[[AJAX]]：历史版本提交[[Special:ApiHelp/parse|API:parse]]
-|}
+
+| !命名空间                                     |
+| --------------------------------------------- |
+| !rowspan=4                                    | 插入Wikitext                                          |
+| rowspan=2                                     | JS、 JSON、 CSS                                       |
+| User、MediaWiki                               |
+| 内嵌至[[MediaWiki:Clearyourcache]]            |
+| -                                             |
+| 其他命名空间                                  |
+| rowspan=2                                     | [[AJAX]]：当前版本内容提交[[Special:ApiHelp/parse     | API:parse]]               |
+| -                                             |
+| [[Help:模板样式                               | 模板样式]]、 纯文本及其他                             |
+| 任何                                          |
+| -                                             |
+| rowspan=2                                     | [[Lua]]                                               |
+| rowspan=2                                     | Module                                                |
+| rowspan=2                                     | 内嵌至[[MediaWiki:Scribunto-doc-page-does-not-exist]] |
+| -                                             |
+| !rowspan=2                                    | 预览功能                                              |
+| -                                             |
+| rowspan=2                                     | JS、 JSON、 CSS、 [[Help:模板样式                     | 模板样式]]、 纯文本及其他 |
+| rowspan=2                                     | 任何                                                  |
+| rowspan=2                                     | [[AJAX]]：编辑框内容提交[[Special:ApiHelp/parse       | API:parse]]               |
+| -                                             |
+| !rowspan=2                                    | 已删内容预览                                          |
+| -                                             |
+| [[Lua]]                                       |
+| Module                                        |
+| [[AJAX]]：使用模板沙盒参数解析Lua             |
+| -                                             |
+| !查看差异或历史版本<br/>（含修订版本删除）    |
+| colspan=2                                     | 任何符合\_addText模式的页面                           |
+| [[AJAX]]：历史版本提交[[Special:ApiHelp/parse | API:parse]]                                           |
+| }                                             |
 {{Anchor|特殊页面放置方法}}
 {{Special wikitext/放置方法}}
 ;{{tl|Special wikitext}}模板的功能：
@@ -62,14 +63,15 @@
 {| class=wikitable
 !功能
 !你所输入的
-!你所看到的
-|-
-!嵌入包含特殊页面中的<code>\_addText</code>
-|<div class="mw-highlight mw-highlight-lang-moin mw-content-ltr mw-highlight-lines" dir="ltr">
-{{#tag:span||class=linenos|data-line=1}}</span>{{((}}[[Template:Special wikitext|Special wikitext]]
-{{#tag:span||class=linenos|data-line=2}}{{0| }}{{Background color|#edf6fd|2={{!}}preview=preview}}
-{{#tag:span||class=linenos|data-line=3}}{{0| }}{{Background color|#ffdfc4|2={{!}}[[Template:Special wikitext/testcase.js|Special wikitext/testcase.js]]}}
-{{#tag:span||class=linenos|data-line=4}}{{))}}
+
+| !你所看到的                                                                                   |
+| --------------------------------------------------------------------------------------------- |
+| !嵌入包含特殊页面中的<code>\_addText</code>                                                   |
+| <div class="mw-highlight mw-highlight-lang-moin mw-content-ltr mw-highlight-lines" dir="ltr"> |
+| {{#tag:span                                                                                   |     | class=linenos | data-line=1}}</span>{{((}}[[Template:Special wikitext | Special wikitext]]    |
+| {{#tag:span                                                                                   |     | class=linenos | data-line=2}}{{0                                      |  }}{{Background color | #edf6fd | 2={{!}}preview=preview}}                       |
+| {{#tag:span                                                                                   |     | class=linenos | data-line=3}}{{0                                      |  }}{{Background color | #ffdfc4 | 2={{!}}[[Template:Special wikitext/testcase.js | Special wikitext/testcase.js]]}} |
+| {{#tag:span                                                                                   |     | class=linenos | data-line=4}}{{))}}                                   |
 
 </div>
 |{{Special wikitext|preview=preview|Special wikitext/testcase.js}}
@@ -134,29 +136,31 @@
 {| class=wikitable
 !模式名称
 !代码
-!功能
-|-
-!完整模式
-||preview=<code>wiki</code>、<code>wikitext</code>
-|同时展示<code>\_addText</code>与特殊页面源代码
-|-
-!代码模式
-||preview=<code>code</code>
-|仅展示特殊页面源代码
-|-
-!预览模式
-||preview=<code>preview</code>
-|仅展示<code>\_addText</code>
-|-
-!小工具预览模式
-||preview=<code>js</code>、<code>ajax</code>
-|展示特殊页面源代码，并向小工具请求发送预览。
-|-
-!默认模式
-||''(未输入)''
-|同完整模式，可当作特殊页面的嵌入包含。
-|}
-;模板功能与参数总表：
+
+| !功能                                          |
+| ---------------------------------------------- |
+| !完整模式                                      |
+|                                                | preview=<code>wiki</code>、<code>wikitext</code> |
+| 同时展示<code>\_addText</code>与特殊页面源代码 |
+| -                                              |
+| !代码模式                                      |
+|                                                | preview=<code>code</code>                        |
+| 仅展示特殊页面源代码                           |
+| -                                              |
+| !预览模式                                      |
+|                                                | preview=<code>preview</code>                     |
+| 仅展示<code>\_addText</code>                   |
+| -                                              |
+| !小工具预览模式                                |
+|                                                | preview=<code>js</code>、<code>ajax</code>       |
+| 展示特殊页面源代码，并向小工具请求发送预览。   |
+| -                                              |
+| !默认模式                                      |
+|                                                | ''(未输入)''                                     |
+| 同完整模式，可当作特殊页面的嵌入包含。         |
+| }                                              |
+| ;模板功能与参数总表：                          |
+
 <templatedata>
 {
 "params": {
