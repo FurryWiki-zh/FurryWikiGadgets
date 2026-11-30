@@ -1,5 +1,4 @@
 import * as OPTIONS from '../../options.json';
-import React from 'ext.gadget.JSX';
 import {portletId} from '../initGlobalMethods';
 
 const generatePortletLink = (hash: string): JQuery | undefined => {
@@ -17,19 +16,22 @@ const generatePortletLink = (hash: string): JQuery | undefined => {
 	// * see constant.ts
 	// * for more information
 	const $portletLink: JQuery = $(portletLink).addClass(OPTIONS.portletClass);
-	$portletLink
-		.find('a')
-		.empty()
-		.append(
-			<div>
-				<span className={[`${OPTIONS.portletClass}__label`, `${OPTIONS.portletClass}__label-hans`]}>
-					{'汉'}
-				</span>
-				<span className={[`${OPTIONS.portletClass}__label`, `${OPTIONS.portletClass}__label-hant`]}>
-					{'漢'}
-				</span>
-			</div>
-		);
+	const link = $portletLink.find('a').empty()[0];
+	if (!link) {
+		return;
+	}
+	const label = document.createElement('div');
+	const labels: [string, string][] = [
+		['hans', '汉'],
+		['hant', '漢'],
+	];
+	for (const [variant, text] of labels) {
+		const span = document.createElement('span');
+		span.classList.add(`${OPTIONS.portletClass}__label`, `${OPTIONS.portletClass}__label-${variant}`);
+		span.textContent = text;
+		label.append(span);
+	}
+	link.append(label);
 
 	return $portletLink;
 };

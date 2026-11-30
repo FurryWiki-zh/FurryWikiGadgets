@@ -1,5 +1,5 @@
-import React from 'ext.gadget.JSX';
 import {getMessage} from './i18n';
+import {tippy} from 'ext.gadget.Tippy';
 import {uniqueArray} from 'ext.gadget.Util';
 
 const {wgAction, wgNamespaceNumber, wgPageName, wgScript, wgUserName} = mw.config.get();
@@ -182,7 +182,7 @@ const titleCleanUp = ($body: JQuery<HTMLBodyElement>): void => {
 	$firstHeading.text(replaceTitle(pageTitle));
 };
 
-const unihanPopup = async ($body: JQuery<HTMLBodyElement>): Promise<void> => {
+const unihanPopup = ($body: JQuery<HTMLBodyElement>): void => {
 	/**
 	 * Display title=(.*) of <span class="inline-unihan"> after them.
 	 * (beta test)
@@ -192,8 +192,6 @@ const unihanPopup = async ($body: JQuery<HTMLBodyElement>): Promise<void> => {
 		return;
 	}
 
-	await mw.loader.using('oojs-ui-core');
-
 	for (const element of $body.find('attr, .inline-unihan')) {
 		const $element: JQuery = $(element);
 
@@ -202,18 +200,19 @@ const unihanPopup = async ($body: JQuery<HTMLBodyElement>): Promise<void> => {
 			continue;
 		}
 
-		const popup: OO.ui.PopupWidget = new OO.ui.PopupWidget({
-			$content: $(<p>{title}</p>) as JQuery,
-			label: getMessage('Note'),
-			anchor: true,
-			head: true,
-			padded: true,
-		});
+		const content = document.createElement('div');
+		const label = document.createElement('strong');
+		label.textContent = getMessage('Note');
+		const text = document.createElement('p');
+		text.textContent = title;
+		content.append(label, text);
 
-		$body.append(popup.$element);
-
-		$element.on('click', (): void => {
-			popup.toggle();
+		tippy(element, {
+			arrow: true,
+			content,
+			interactive: true,
+			placement: 'bottom',
+			trigger: 'click',
 		});
 	}
 };

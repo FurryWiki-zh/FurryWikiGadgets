@@ -1,46 +1,36 @@
 import {type ClientLoginParams, api} from './api';
-import React from 'ext.gadget.JSX';
 import {checkValid} from './util/checkValid';
+import {clearWindows} from './dialogManager';
 import {generateElements} from './util/generateElements';
 import {getMessage} from './i18n';
 import {oouiPrompt} from './util/oouiPrompt';
 import {queryLoginToken} from './util/queryLoginToken';
 import {redirectOriginLoginPage} from './util/redirectOriginLoginPage';
-import {removeWindowResizeHandler} from './util/removeWindowResizeHandler';
 import {showError} from './util/showError';
 import {toastify} from 'ext.gadget.Toastify';
-import {windowManager} from './initWindowManager';
 
 const ajaxLogin = (toastifyInstance: ToastifyInstance, isAgreeTos: boolean = false): void => {
-	const {
-		$agreeTos,
-		$forgotPassword,
-		$inputBox,
-		$qqLoginSection,
-		$rememberMe,
-		$tosLabel,
-		agreeTosCheckbox,
-		keepLoginCheckbox,
-		messageDialog,
-		nameInput,
-		pwdInput,
-	} = generateElements(isAgreeTos);
-
-	// Check whether QQConnect is available (its AppId is public in extension.json)
-	const hasQqConnect: boolean = Boolean(mw.config.get('wgQQConnectAppId'));
-
-	// Intercept QQ login click: require ToS agreement before redirecting
-	$qqLoginSection.find('a').on('click', (event: JQuery.ClickEvent): void => {
-		if (!agreeTosCheckbox.isSelected()) {
-			event.preventDefault();
-			toastifyInstance = toastify(
-				{
-					text: getMessage('AgreedOrNot'),
-					duration: -1,
-				},
-				'info'
-			);
-		}
+	const {state} = generateElements(isAgreeTos, {
+		onSubmit: (): void => {
+			void check();
+		},
+		onCancel: (): void => {
+			toastifyInstance.hideToast();
+			clearWindows();
+		},
+		// Intercept QQ login click: require ToS agreement before redirecting
+		onQqClick: (event: MouseEvent): void => {
+			if (!state.agreeTos) {
+				event.preventDefault();
+				toastifyInstance = toastify(
+					{
+						text: getMessage('AgreedOrNot'),
+						duration: -1,
+					},
+					'info'
+				);
+			}
+		},
 	});
 
 	let loginToken: string = '';
@@ -56,14 +46,14 @@ const ajaxLogin = (toastifyInstance: ToastifyInstance, isAgreeTos: boolean = fal
 				formatversion: '2',
 				logintoken: loginToken,
 				loginreturnurl: location.href,
-				username: nameInput.getValue(),
-				password: pwdInput.getValue(),
+				username: state.username,
+				password: state.password,
 			};
-			if (keepLoginCheckbox.isSelected()) {
+			if (state.keepLogin) {
 				params.rememberMe = true;
 			}
 			if (loginContinue || retypePassword) {
-				await windowManager.clearWindows();
+				clearWindows();
 				delete params.loginreturnurl;
 				delete params.username;
 				delete params.password;
@@ -80,7 +70,7 @@ const ajaxLogin = (toastifyInstance: ToastifyInstance, isAgreeTos: boolean = fal
 						},
 						'info'
 					);
-					void windowManager.clearWindows();
+					clearWindows();
 
 					return;
 				} else if (value === '') {
@@ -193,7 +183,7 @@ const ajaxLogin = (toastifyInstance: ToastifyInstance, isAgreeTos: boolean = fal
 							},
 							'warning'
 						);
-						await windowManager.clearWindows();
+						clearWindows();
 						ajaxLogin(toastifyInstance);
 						break;
 					default:
@@ -219,7 +209,7 @@ const ajaxLogin = (toastifyInstance: ToastifyInstance, isAgreeTos: boolean = fal
 			isValid,
 			isAgreeTos: lastIsAgreeTos,
 			toastifyInstance: lastToastifyInstance,
-		} = await checkValid([agreeTosCheckbox, nameInput, pwdInput], toastifyInstance);
+		} = await checkValid(state, toastifyInstance);
 
 		toastifyInstance = lastToastifyInstance;
 
@@ -229,50 +219,6 @@ const ajaxLogin = (toastifyInstance: ToastifyInstance, isAgreeTos: boolean = fal
 			ajaxLogin(toastifyInstance, lastIsAgreeTos);
 		}
 	};
-
-	pwdInput.on('enter', (): void => {
-		void check();
-	});
-	messageDialog.getActionProcess = (action): OO.ui.Process =>
-		new OO.ui.Process((): void => {
-			if (action === 'login') {
-				void check();
-			} else {
-				toastifyInstance.hideToast();
-				void windowManager.clearWindows();
-			}
-		});
-
-	windowManager.addWindows([messageDialog]);
-	void windowManager.openWindow(messageDialog, {
-		actions: [
-			{
-				action: 'login',
-				flags: ['primary', 'progressive'],
-				label: $(<b>{getMessage('Login')}</b>),
-			},
-			{
-				action: 'cancel',
-				flags: ['safe', 'close'],
-				label: $(<b>{getMessage('Cancel')}</b>),
-			},
-		],
-		message: $(
-			<div className="oo-ui-window-foot">
-				{[
-					$inputBox,
-					$forgotPassword,
-					$rememberMe,
-					$agreeTos,
-					$tosLabel,
-					...(hasQqConnect ? [$qqLoginSection] : []),
-				]}
-			</div>
-		),
-		title: $(<b className="oo-ui-window-head">{getMessage('Login')}</b>),
-		size: 'small',
-	});
-	removeWindowResizeHandler();
 };
 
 export {ajaxLogin};

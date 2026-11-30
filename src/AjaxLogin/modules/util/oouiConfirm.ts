@@ -1,15 +1,48 @@
-import {windowManager} from '../initWindowManager';
+import {type App as VueApp, createApp} from 'vue';
+import {registerCloser, unregisterCloser} from '../dialogManager';
+import ConfirmDialog from '../ConfirmDialog.vue';
 
-const oouiConfirm = async (options: OO.ui.MessageDialog.SetupDataMap): Promise<boolean> => {
-	const messageDialog: OO.ui.MessageDialog = new OO.ui.MessageDialog();
-	windowManager.addWindows([messageDialog]);
+interface OouiConfirmOptions {
+	message: string;
+	acceptLabel: string;
+	cancelLabel: string;
+}
 
-	const instance: OO.ui.WindowInstance = windowManager.openWindow(messageDialog, options);
+const oouiConfirm = (options: OouiConfirmOptions): Promise<boolean> =>
+	new Promise((resolve) => {
+		const root = document.createElement('div');
+		document.body.append(root);
 
-	const data: void = await instance.closed;
-	const _data = data as {action: string} | void;
+		let app: VueApp<Element> | null = null;
+		let settled = false;
+		const settle = (value: boolean): void => {
+			if (settled) {
+				return;
+			}
+			settled = true;
+			unregisterCloser(close);
+			app?.unmount();
+			root.remove();
+			resolve(value);
+		};
 
-	return !!(_data?.action === 'accept');
-};
+		const close = (): void => {
+			settle(false);
+		};
+		registerCloser(close);
 
-export {oouiConfirm};
+		app = createApp(ConfirmDialog, {
+			message: options.message,
+			acceptLabel: options.acceptLabel,
+			cancelLabel: options.cancelLabel,
+			onAccept: (): void => {
+				settle(true);
+			},
+			onCancel: (): void => {
+				settle(false);
+			},
+		});
+		app.mount(root);
+	});
+
+export {type OouiConfirmOptions, oouiConfirm};

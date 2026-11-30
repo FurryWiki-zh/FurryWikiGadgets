@@ -2,6 +2,6 @@
 	"enable": false,
 	"description": "<sup><abbr title=\"默认为所有用户启用\">D</abbr></sup><span id=\"Gadget-VerifyToEdit\"></span> 提示“确认邮箱以贡献”",
 	"default": false,
-	"dependencies": ["ext.gadget.i18n", "ext.gadget.Util", "mediawiki.util", "oojs-ui-windows"],
+	"dependencies": ["@wikimedia/codex", "ext.gadget.i18n", "ext.gadget.Util", "mediawiki.util", "vue"],
 	"hidden": true
 }

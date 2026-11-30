@@ -13,7 +13,6 @@ type GetWpTextbox1Content = import('./wpTextbox1Content').GetWpTextbox1Content;
 type InitMwApi = import('./initMwApi').InitMwApi;
 type IsValidKey = import('./isValidKey').IsValidKey;
 type ClassMwUri = import('./mwUri').ClassMwUri;
-type OouiConfirmWithStyle = import('./oouiConfirmWithStyle').OouiConfirmWithStyle;
 type QueryGlobalUserGroups = import('./queryGlobalUserGroups').QueryGlobalUserGroups;
 type QueryUserGroups = import('./queryUserGroups').QueryUserGroups;
 type ScrollTop = import('./scrollTop').ScrollTop;
@@ -37,7 +36,6 @@ declare module 'ext.gadget.Util' {
 	export const initMwApi: InitMwApi;
 	export const isValidKey: IsValidKey;
 	export const MwUri: ClassMwUri;
-	export const oouiConfirmWithStyle: OouiConfirmWithStyle;
 	export const queryGlobalUserGroups: QueryGlobalUserGroups;
 	export const queryUserGroups: QueryUserGroups;
 	export const scrollTop: ScrollTop;

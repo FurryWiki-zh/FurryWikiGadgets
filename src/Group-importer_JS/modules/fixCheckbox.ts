@@ -1,3 +1,5 @@
+import {oouiConfirmWithStyle} from 'ext.gadget.UtilDialog';
+
 const fixCheckbox = () => {
 	const {wgCanonicalSpecialPageName, wgWikiID} = mw.config.get();
 
@@ -32,26 +34,22 @@ const fixCheckbox = () => {
 		form.addEventListener('submit', (event: SubmitEvent): void => {
 			event.preventDefault();
 			void (async () => {
-				if (!interwikiHistory || !interwikiHistory.checked) {
-					return;
-				}
-				const confirmed = await OO.ui.confirm('您是否要导入此页面的所有版本？');
-				if (!confirmed) {
-					interwikiHistory.checked = false;
-				}
-			})()
-				.then(async () => {
-					if (!interwikiTemplates || !interwikiTemplates.checked) {
-						return;
+				if (interwikiHistory?.checked) {
+					const confirmed = await oouiConfirmWithStyle('您是否要导入此页面的所有版本？');
+					if (!confirmed) {
+						interwikiHistory.checked = false;
 					}
-					const confirmed = await OO.ui.confirm('您是否要导入此页面所包含的所有模板和其他页面？');
+				}
+
+				if (interwikiTemplates?.checked) {
+					const confirmed = await oouiConfirmWithStyle('您是否要导入此页面所包含的所有模板和其他页面？');
 					if (!confirmed) {
 						interwikiTemplates.checked = false;
 					}
-				})
-				.then(() => {
-					form.submit();
-				});
+				}
+
+				form.submit();
+			})();
 		});
 	}
 };

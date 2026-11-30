@@ -2,6 +2,26 @@ import {localize} from 'ext.gadget.i18n';
 
 const getI18nMessages = () => {
 	return {
+		Close: localize({
+			en: 'Close',
+			'zh-hans': '关闭',
+			'zh-hant': '關閉',
+		}),
+		Copy: localize({
+			en: 'Copy',
+			'zh-hans': '复制',
+			'zh-hant': '復製',
+		}),
+		Copied: localize({
+			en: 'Copied',
+			'zh-hans': '已复制',
+			'zh-hant': '已拷貝',
+		}),
+		Failed: localize({
+			en: 'Copy failed',
+			'zh-hans': '复制失败',
+			'zh-hant': '拷貝失敗',
+		}),
 		'Network error': localize({
 			en: 'Network error',
 			ja: 'ネットワークエラー',
