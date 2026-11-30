@@ -1,0 +1,96 @@
+/**
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * _addText: '{{Gadget Header|license=GPL-3.0-or-later}}'
+ *
+ * @source {@link https://github.com/FurryWiki-zh/FurryWikiGadgets}
+ * @author 安忆 <i@anyi.in>
+ * @license GPL-3.0-or-later {@link https://furrywiki.org.cn/wiki/Help:GPL-3.0}
+ */
+
+/**
+ * Copyright (C)  安忆
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* sfc-style:E:\ghRepo\FurryWiki\FurryWikiGadgets\src\AjaxLogin\modules\LoginDialog.vue?type=style&index=0 */
+.gadget-ajax-login__inputs[data-v-446174ba] {
+  display: block;
+  padding: 6px 0;
+}
+.gadget-ajax-login__inputs .cdx-text-input[data-v-446174ba] {
+  margin-bottom: 6px;
+}
+.gadget-ajax-login__forgot[data-v-446174ba] {
+  float: right;
+  font-size: 90%;
+}
+.gadget-ajax-login__remember[data-v-446174ba] {
+  margin-top: 6px;
+  font-size: 90%;
+}
+.gadget-ajax-login__help[data-v-446174ba] {
+  color: #72777d;
+  font-size: 90%;
+}
+.gadget-ajax-login__tos[data-v-446174ba] {
+  font-size: 90%;
+}
+.gadget-ajax-login__tos-label[data-v-446174ba] {
+  font-size: 90%;
+  text-align: justify;
+}
+.gadget-ajax-login__qq[data-v-446174ba] {
+  display: block;
+  text-align: center;
+}
+.gadget-ajax-login__qq-or[data-v-446174ba] {
+  color: #72777d;
+  display: block;
+  margin: 4px 0;
+}
+.gadget-ajax-login__qq-button[data-v-446174ba] {
+  background-color: #12b7f5;
+  border: 1px solid #12b7f5;
+  border-radius: 2px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-weight: bold;
+  font-size: 1em;
+  line-height: 1.42857143;
+  -webkit-text-decoration: none;
+  -webkit-text-decoration: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* </nowiki> */
+
+/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsic2ZjLXN0eWxlOkU6XFxnaFJlcG9cXEZ1cnJ5V2lraVxcRnVycnlXaWtpR2FkZ2V0c1xcc3JjXFxBamF4TG9naW5cXG1vZHVsZXNcXExvZ2luRGlhbG9nLnZ1ZT90eXBlPXN0eWxlJmluZGV4PTAiXSwKICAic291cmNlc0NvbnRlbnQiOiBbIi5nYWRnZXQtYWpheC1sb2dpbl9faW5wdXRzW2RhdGEtdi00NDYxNzRiYV0ge1xuICBkaXNwbGF5OiBibG9jaztcbiAgcGFkZGluZzogNnB4IDA7XG59XG4uZ2FkZ2V0LWFqYXgtbG9naW5fX2lucHV0cyAuY2R4LXRleHQtaW5wdXRbZGF0YS12LTQ0NjE3NGJhXSB7XG4gIG1hcmdpbi1ib3R0b206IDZweDtcbn1cbi5nYWRnZXQtYWpheC1sb2dpbl9fZm9yZ290W2RhdGEtdi00NDYxNzRiYV0ge1xuICBmbG9hdDogcmlnaHQ7XG4gIGZvbnQtc2l6ZTogOTAlO1xufVxuLmdhZGdldC1hamF4LWxvZ2luX19yZW1lbWJlcltkYXRhLXYtNDQ2MTc0YmFdIHtcbiAgbWFyZ2luLXRvcDogNnB4O1xuICBmb250LXNpemU6IDkwJTtcbn1cbi5nYWRnZXQtYWpheC1sb2dpbl9faGVscFtkYXRhLXYtNDQ2MTc0YmFdIHtcbiAgY29sb3I6ICM3Mjc3N2Q7XG4gIGZvbnQtc2l6ZTogOTAlO1xufVxuLmdhZGdldC1hamF4LWxvZ2luX190b3NbZGF0YS12LTQ0NjE3NGJhXSB7XG4gIGZvbnQtc2l6ZTogOTAlO1xufVxuLmdhZGdldC1hamF4LWxvZ2luX190b3MtbGFiZWxbZGF0YS12LTQ0NjE3NGJhXSB7XG4gIGZvbnQtc2l6ZTogOTAlO1xuICB0ZXh0LWFsaWduOiBqdXN0aWZ5O1xufVxuLmdhZGdldC1hamF4LWxvZ2luX19xcVtkYXRhLXYtNDQ2MTc0YmFdIHtcbiAgZGlzcGxheTogYmxvY2s7XG4gIHRleHQtYWxpZ246IGNlbnRlcjtcbn1cbi5nYWRnZXQtYWpheC1sb2dpbl9fcXEtb3JbZGF0YS12LTQ0NjE3NGJhXSB7XG4gIGNvbG9yOiAjNzI3NzdkO1xuICBkaXNwbGF5OiBibG9jaztcbiAgbWFyZ2luOiA0cHggMDtcbn1cbi5nYWRnZXQtYWpheC1sb2dpbl9fcXEtYnV0dG9uW2RhdGEtdi00NDYxNzRiYV0ge1xuICBiYWNrZ3JvdW5kLWNvbG9yOiAjMTJiN2Y1O1xuICBib3JkZXI6IDFweCBzb2xpZCAjMTJiN2Y1O1xuICBib3JkZXItcmFkaXVzOiAycHg7XG4gIGNvbG9yOiAjZmZmO1xuICBjdXJzb3I6IHBvaW50ZXI7XG4gIGRpc3BsYXk6IGlubGluZS1mbGV4O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBnYXA6IDZweDtcbiAgcGFkZGluZzogNXB4IDEycHg7XG4gIGZvbnQtd2VpZ2h0OiBib2xkO1xuICBmb250LXNpemU6IDFlbTtcbiAgbGluZS1oZWlnaHQ6IDEuNDI4NTcxNDM7XG4gIC13ZWJraXQtdGV4dC1kZWNvcmF0aW9uOiBub25lO1xuICAtd2Via2l0LXRleHQtZGVjb3JhdGlvbjogbm9uZTtcbiAgdGV4dC1kZWNvcmF0aW9uOiBub25lO1xuICB3aGl0ZS1zcGFjZTogbm93cmFwO1xufVxuIl0sCiAgIm1hcHBpbmdzIjogIjs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBQUEsQ0FBQyx5QkFBeUIsQ0FBQztBQUN6QixXQUFTO0FBQ1QsV0FBUyxJQUFJO0FBQ2Y7QUFDQSxDQUpDLDBCQUkwQixDQUFDLGNBQWMsQ0FBQztBQUN6QyxpQkFBZTtBQUNqQjtBQUNBLENBQUMseUJBQXlCLENBQUM7QUFDekIsU0FBTztBQUNQLGFBQVc7QUFDYjtBQUNBLENBQUMsMkJBQTJCLENBQUM7QUFDM0IsY0FBWTtBQUNaLGFBQVc7QUFDYjtBQUNBLENBQUMsdUJBQXVCLENBQUM7QUFDdkIsU0FBTztBQUNQLGFBQVc7QUFDYjtBQUNBLENBQUMsc0JBQXNCLENBQUM7QUFDdEIsYUFBVztBQUNiO0FBQ0EsQ0FBQyw0QkFBNEIsQ0FBQztBQUM1QixhQUFXO0FBQ1gsY0FBWTtBQUNkO0FBQ0EsQ0FBQyxxQkFBcUIsQ0FBQztBQUNyQixXQUFTO0FBQ1QsY0FBWTtBQUNkO0FBQ0EsQ0FBQyx3QkFBd0IsQ0FBQztBQUN4QixTQUFPO0FBQ1AsV0FBUztBQUNULFVBQVEsSUFBSTtBQUNkO0FBQ0EsQ0FBQyw0QkFBNEIsQ0FBQztBQUM1QixvQkFBa0I7QUFDbEIsVUFBUSxJQUFJLE1BQU07QUFDbEIsaUJBQWU7QUFDZixTQUFPO0FBQ1AsVUFBUTtBQUNSLFdBQVM7QUFDVCxlQUFhO0FBQ2IsT0FBSztBQUNMLFdBQVMsSUFBSTtBQUNiLGVBQWE7QUFDYixhQUFXO0FBQ1gsZUFBYTtBQUNiLDJCQUF5QjtBQUN6QiwyQkFBeUI7QUFDekIsbUJBQWlCO0FBQ2pCLGVBQWE7QUFDZjsiLAogICJuYW1lcyI6IFtdCn0K */
