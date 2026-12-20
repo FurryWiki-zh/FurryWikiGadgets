@@ -3,6 +3,7 @@
 /*! Twinkle.js - twinklexfd.js */
 import {createApp, h} from 'vue';
 import TwXfdDialog from './ui/TwXfdDialog.vue';
+import {UTC8_OFFSET_MINUTES} from './utc8';
 
 (function twinklexfd() {
 	/**
@@ -540,10 +541,14 @@ import TwXfdDialog from './ui/TwXfdDialog.vue';
 		}
 		let target_page;
 		const date = new Morebits.date(); // XXX: avoid use of client clock, still used by TfD, FfD and CfD
+		// XFD record pages follow the Beijing calendar day. Between 00:00 and
+		// 08:00 Beijing time the UTC date is still the previous day, so formatting
+		// in UTC+8 keeps those nominations on the upcoming local day's page.
+		const logDate = date.format('YYYY/MM/DD', UTC8_OFFSET_MINUTES);
 		switch (params.category) {
 			case 'afd':
 				// AFD
-				params.logpage = `福瑞百科_talk:存废讨论/记录/${date.format('YYYY/MM/DD', 'utc')}`;
+				params.logpage = `福瑞百科_talk:存废讨论/记录/${logDate}`;
 				params.lognomination =
 					Twinkle.getPref('logXfdNominations') &&
 					!Twinkle.getPref('noLogOnXfdNomination').includes(params.xfdcat);
@@ -569,7 +574,7 @@ import TwXfdDialog from './ui/TwXfdDialog.vue';
 				break;
 			case 'ffd': {
 				// FFD
-				params.logpage = `福瑞百科_talk:存废讨论/记录/${date.format('YYYY/MM/DD', 'utc')}`;
+				params.logpage = `福瑞百科_talk:存废讨论/记录/${logDate}`;
 				params.lognomination =
 					Twinkle.getPref('logXfdNominations') && !Twinkle.getPref('noLogOnXfdNomination').includes('ffd');
 				Morebits.wiki.addCheckpoint();

@@ -62,12 +62,16 @@ const refToolbarConfig = () => {
 				autofillid: 'url',
 			},
 			{
+				field: 'publisher',
+				autofillprop: 'publisher',
+			},
+			{
 				field: 'website',
 				autofillprop: 'journal',
 			},
 			{
-				field: 'publisher',
-				autofillprop: 'publisher',
+				field: 'date',
+				autofillprop: 'date',
 			},
 			{
 				field: 'accessdate',
@@ -75,6 +79,9 @@ const refToolbarConfig = () => {
 			{
 				field: 'ref',
 				tooltip: 'cite-ref-tooltip',
+			},
+			{
+				field: 'via',
 			},
 		],
 		[
@@ -95,6 +102,9 @@ const refToolbarConfig = () => {
 				autofillprop: 'first-incr',
 				increment_group: 'author',
 				increment_button: true,
+			},
+			{
+				field: 'editor',
 			},
 			{
 				field: 'location',
@@ -121,10 +131,6 @@ const refToolbarConfig = () => {
 				autofillprop: 'doi',
 			},
 			{
-				field: 'date',
-				autofillprop: 'date',
-			},
-			{
 				field: 'quote',
 			},
 		]
@@ -148,15 +154,9 @@ const refToolbarConfig = () => {
 				autofillid: 'url',
 			},
 			{
-				field: 'accessdate',
-			},
-			{
 				field: 'work',
 				tooltip: 'cite-work-tooltip',
 				autofillprop: 'journal',
-			},
-			{
-				field: 'agency',
 			},
 			{
 				field: 'issue',
@@ -166,12 +166,21 @@ const refToolbarConfig = () => {
 				autofillprop: 'publisher',
 			},
 			{
+				field: 'agency',
+			},
+			{
 				field: 'date',
 				autofillprop: 'date',
 			},
 			{
+				field: 'accessdate',
+			},
+			{
 				field: 'ref',
 				tooltip: 'cite-ref-tooltip',
+			},
+			{
+				field: 'via',
 			},
 		],
 		[
@@ -192,6 +201,9 @@ const refToolbarConfig = () => {
 				autofillprop: 'first-incr',
 				increment_group: 'author',
 				increment_button: true,
+			},
+			{
+				field: 'editor',
 			},
 			{
 				field: 'location',
@@ -244,8 +256,8 @@ const refToolbarConfig = () => {
 				autofillprop: 'title',
 			},
 			{
-				field: 'date',
-				autofillprop: 'year',
+				field: 'url',
+				autofillid: 'url',
 			},
 			{
 				field: 'publisher',
@@ -254,10 +266,6 @@ const refToolbarConfig = () => {
 			{
 				field: 'location',
 				autofillprop: 'location',
-			},
-			{
-				field: 'isbn',
-				/* "autofillid":"isbn", */ autofillprop: 'isbn',
 			},
 			{
 				field: 'page',
@@ -273,15 +281,22 @@ const refToolbarConfig = () => {
 				autofillprop: 'edition',
 			},
 			{
-				field: 'url',
-				autofillid: 'url',
+				field: 'date',
+				autofillprop: 'year',
 			},
 			{
 				field: 'accessdate',
 			},
 			{
+				field: 'isbn',
+				/* "autofillid":"isbn", */ autofillprop: 'isbn',
+			},
+			{
 				field: 'ref',
 				tooltip: 'cite-ref-tooltip',
+			},
+			{
+				field: 'via',
 			},
 		],
 		[
@@ -348,6 +363,9 @@ const refToolbarConfig = () => {
 				autofillprop: 'coauthors',
 			},
 			{
+				field: 'editor',
+			},
+			{
 				field: 'title',
 				autofillprop: 'title',
 			},
@@ -395,6 +413,9 @@ const refToolbarConfig = () => {
 			{
 				field: 'ref',
 				tooltip: 'cite-ref-tooltip',
+			},
+			{
+				field: 'via',
 			},
 		],
 		[
@@ -551,6 +572,9 @@ const refToolbarConfig = () => {
 				field: 'accessdate',
 				tooltip: 'cite-accessdate-tooltip',
 			},
+			{
+				field: 'via',
+			},
 		],
 		[
 			// Expanded fields
@@ -640,6 +664,9 @@ const refToolbarConfig = () => {
 			},
 			{
 				field: 'url',
+			},
+			{
+				field: 'via',
 			},
 		],
 		[

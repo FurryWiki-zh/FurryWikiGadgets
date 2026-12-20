@@ -1,5 +1,4 @@
 import {type App as VueApp, createApp} from 'vue';
-import {Clipboard} from 'ext.gadget.Clipboard';
 import ShortURLDialog from './ShortURLDialog.vue';
 import {addEventListenerWithRemover} from 'ext.gadget.Util';
 import {copyText} from './copyText';
@@ -15,7 +14,6 @@ interface CopyItem {
 const {skin, wgUserName} = mw.config.get();
 const domains = getShortDomains();
 
-let clipboardInstance: ClipboardJS | undefined;
 let headerLinkEventListener: ReturnType<typeof addEventListenerWithRemover> = {
 	remove: (): void => {},
 };
@@ -129,24 +127,9 @@ const addLink = (link: string, permaLink: string): void => {
 
 	const fullLink: string = wgUserName ? `https://${domains[0]}${link}` : `https://${location.host}${permaLink}`;
 
-	const notifyElement = document.createElement('span');
-	notifyElement.append(getMessage('URL copied to clipboard'), document.createElement('br'));
-	const notifyLink = document.createElement('a');
-	notifyLink.href = '#';
-	notifyLink.textContent = fullLink;
-	notifyLink.addEventListener('click', (event: MouseEvent): void => {
-		event.preventDefault();
-		event.stopPropagation();
-	});
-	notifyElement.append(notifyLink);
-
 	const headerLinkClickListener = (event: MouseEvent): void => {
 		event.preventDefault();
-
-		void mw.notify(notifyElement, {
-			tag: 'shortURL',
-			type: 'info',
-		});
+		void copyText(fullLink);
 	};
 
 	headerLinkEventListener.remove();
@@ -154,11 +137,6 @@ const addLink = (link: string, permaLink: string): void => {
 		target: headerLink,
 		type: 'click',
 		listener: headerLinkClickListener,
-	});
-
-	clipboardInstance?.destroy();
-	clipboardInstance = new Clipboard(headerLink, {
-		text: (): string => fullLink,
 	});
 };
 

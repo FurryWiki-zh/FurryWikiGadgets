@@ -1,4 +1,3 @@
-import * as OPTIONS from '~/AjaxLogin/options.json';
 import {type App as VueApp, createApp} from 'vue';
 import LoginDialog from './LoginDialog.vue';
 import {getMessage} from './i18n';
@@ -28,12 +27,7 @@ const openDialog = (): void => {
 	};
 
 	const login = (): void => {
-		const $element: JQuery = $(OPTIONS.loginElementSelector);
-		if ($element.length && mw.config.get(OPTIONS.configKey) === true) {
-			$element.trigger('click');
-		} else {
-			location.href = loginURL;
-		}
+		location.href = loginURL;
 	};
 
 	app = createApp(LoginDialog, {

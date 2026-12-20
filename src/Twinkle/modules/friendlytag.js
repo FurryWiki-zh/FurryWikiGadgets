@@ -250,37 +250,63 @@ import TwTagDialog from './ui/TwTagDialog.vue';
 				// Look for existing maintenance tags in the lead section and put them in array
 				// All tags are HTML table elements that are direct children of .mw-parser-output,
 				// except when they are within {{multiple issues}}
-				$body
-					.find('.mw-parser-output')
-					.children()
-					.each((_i, e) => {
-						// break out on encountering the first heading, which means we are no
-						// longer in the lead section
-						if (e.tagName === 'H2') {
-							return false;
+				// Parsoid wraps content blocks in <section data-mw-section-id> and headings in
+				// .mw-heading; walk those wrappers in place so the original `> ...` semantics
+				// are preserved without cloning the article DOM.
+				const collectTag = (element) => {
+					// The ability to remove tags depends on the template's {{ambox}} |name=
+					// parameter bearing the template's correct name (preferably) or a name that at
+					// least redirects to the actual name
+					// All tags have their first class name as "box-" + template name
+					const boxClass = element.classList[0];
+					if (boxClass && element.className.indexOf('box-') === 0) {
+						if (boxClass === 'box-问题条目') {
+							$(element)
+								.find('.ambox')
+								.each((_index, ambox) => {
+									const amboxClass = ambox.classList[0];
+									if (amboxClass && amboxClass.indexOf('box-') === 0) {
+										const boxTag = amboxClass.slice('box-'.length).replace(/_/g, ' ');
+										Twinkle.tag.alreadyPresentTags[Twinkle.tag.alreadyPresentTags.length] = boxTag;
+									}
+								});
+							return;
 						}
-						// The ability to remove tags depends on the template's {{ambox}} |name=
-						// parameter bearing the template's correct name (preferably) or a name that at
-						// least redirects to the actual name
-						// All tags have their first class name as "box-" + template name
-						if (e.className.indexOf('box-') === 0) {
-							if (e.classList[0] === 'box-问题条目') {
-								$(e)
-									.find('.ambox')
-									.each((_index, element) => {
-										if (element.classList[0].indexOf('box-') === 0) {
-											const boxTag = element.classList[0].slice('box-'.length).replace(/_/g, ' ');
-											Twinkle.tag.alreadyPresentTags[Twinkle.tag.alreadyPresentTags.length] =
-												boxTag;
-										}
-									});
-								return true; // continue
-							}
 
-							const tag = e.classList[0].slice('box-'.length).replace(/_/g, ' ');
-							Twinkle.tag.alreadyPresentTags[Twinkle.tag.alreadyPresentTags.length] = tag;
+						Twinkle.tag.alreadyPresentTags[Twinkle.tag.alreadyPresentTags.length] = boxClass
+							.slice('box-'.length)
+							.replace(/_/g, ' ');
+					}
+				};
+
+				const isH2Boundary = (element) =>
+					element.tagName === 'H2' ||
+					element.classList.contains('mw-heading2') ||
+					(element.classList.contains('mw-heading') && element.querySelector(':scope > h2') !== null);
+
+				const visit = (parent) => {
+					for (let child = parent.firstElementChild; child; child = child.nextElementSibling) {
+						if (isH2Boundary(child)) {
+							return true;
 						}
-					});
+						if (child.tagName === 'SECTION' && child.hasAttribute('data-mw-section-id')) {
+							if (visit(child)) {
+								return true;
+							}
+							continue;
+						}
+						// A plain <section> emitted by a template is a normal lead child in
+						// MW 1.43; do not descend into it.
+						collectTag(child);
+					}
+					return false;
+				};
+
+				for (const root of $body.find('.mw-parser-output').toArray()) {
+					if (visit(root)) {
+						break;
+					}
+				}
 				// {{Uncategorized}} and {{Improve categories}} are usually placed at the end
 				if ($body.find('.box-Uncategorized').length) {
 					Twinkle.tag.alreadyPresentTags[Twinkle.tag.alreadyPresentTags.length] = 'Uncategorized';

@@ -3,7 +3,11 @@ import {getPermissions} from './modules/getPermissions';
 
 (function markRightsUserPage(): void {
 	const {wgAction, wgNamespaceNumber, wgPageName, wgRelevantUserName} = mw.config.get();
-	if (!wgRelevantUserName || !(wgNamespaceNumber === OPTIONS.userNameSpaceNumber) || !(wgAction === 'view')) {
+	if (
+		!wgRelevantUserName ||
+		![OPTIONS.userNameSpaceNumber, OPTIONS.userTalkNameSpaceNumber].includes(wgNamespaceNumber) ||
+		!(wgAction === 'view')
+	) {
 		return;
 	}
 
@@ -11,7 +15,7 @@ import {getPermissions} from './modules/getPermissions';
 		return;
 	}
 
-	const relevantUserPageName: string = new mw.Title(wgRelevantUserName, OPTIONS.userNameSpaceNumber).toText();
+	const relevantUserPageName: string = new mw.Title(wgRelevantUserName, wgNamespaceNumber).toText();
 	const pageName: string = new mw.Title(wgPageName).toText();
 	if (pageName !== relevantUserPageName) {
 		return;

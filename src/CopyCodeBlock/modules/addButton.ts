@@ -1,6 +1,5 @@
 import {button, codeBlock} from './CopyCodeBlock.module.less';
 import App from '../App.vue';
-import {addCopyListener} from './addCopyListener';
 import {createApp} from 'vue';
 import {getMessage} from './i18n';
 import {tippy} from 'ext.gadget.Tippy';
@@ -20,7 +19,9 @@ const addButton = ($pres: JQuery<HTMLPreElement>): void => {
 		wrapper.className = button as string;
 		pre.append(wrapper);
 
-		const app = createApp(App);
+		const app = createApp(App, {
+			text: pre.textContent ?? '',
+		});
 		app.mount(wrapper);
 
 		tippy(wrapper, {
@@ -29,8 +30,6 @@ const addButton = ($pres: JQuery<HTMLPreElement>): void => {
 			placement: 'bottom',
 		});
 	}
-
-	addCopyListener($pres);
 };
 
 export {addButton};

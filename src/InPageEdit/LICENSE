@@ -5,3 +5,12 @@
  * @source {@link https://github.com/FurryWiki-zh/FurryWikiGadgets/tree/master/src/InPageEdit}
  * @license CC-BY-SA-4.0 {@link https://furrywiki.org.cn/wiki/H:CC-BY-SA-4.0}
  */
+
+/**
+ * SPDX-License-Identifier: MIT
+ *
+ * @name InPageEdit NEXT
+ * @source {@link https://git.qiuwen.net.cn/InterfaceAdmin/inpageedit-next/src/branch/master}
+ * @author 机智的小鱼君 Dragon-Fish <dragon-fish@qq.com>
+ * @license MIT {@link https://git.qiuwen.net.cn/InterfaceAdmin/inpageedit-next/src/branch/master/LICENSE}
+ */

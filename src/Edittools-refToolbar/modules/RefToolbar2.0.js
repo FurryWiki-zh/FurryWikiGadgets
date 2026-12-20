@@ -221,7 +221,7 @@ const refToolbar2 = ($body) => {
 	// REF FUNCTIONS
 	// Actually assemble a ref from user input
 	CiteTB.getRef = (inneronly, forinsert) => {
-		let i, j, g, group;
+		let group;
 		const template = CiteTB.getOpenTemplate();
 		const {templatename} = template;
 		let res = '';
@@ -245,44 +245,29 @@ const refToolbar2 = ($body) => {
 			res += '>';
 		}
 		let content = `{{${templatename}`;
-		for (g in template.incrementables) {
-			if (Object.hasOwn(template.incrementables, g)) {
-				group = template.incrementables[g];
-				for (i = 1; i <= group.val; i++) {
-					for (j = 0; j < group.fields.length; j++) {
-						const fieldname = group.fields[j].field;
-						const fieldid = fieldname.replace('<N>', i.toString());
-						const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldid}`).val();
-						if (field) {
-							content += ` |${fieldid}=`;
-							content += String(field).trim();
-						}
-					}
-				}
-			}
-		}
-		for (i = 0; i < template.basic.length; i++) {
-			if (template.basic[i].increment_group) {
-				continue;
-			}
-			const fieldname = template.basic[i].field;
-			const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldname}`).val();
-			if (field) {
-				content += ` |${fieldname}=`;
-				content += String(field).trim();
-			}
-		}
-		if ($body.find('#cite-form-status').val() !== 'closed') {
-			for (i = 0; i < template.extra.length; i++) {
-				if (template.extra[i].increment_group) {
-					continue;
-				}
-				const fieldname = template.extra[i].field;
-				const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldname}`).val();
+		// 严格按 RefToolbarConfig 中字段的先后顺序输出参数，
+		// 增量字段（如 author<N>）在其定义位置按 1..N 就地展开
+		const appendField = (fieldobj) => {
+			const fieldname = fieldobj.field;
+			const incrementable = fieldobj.increment_group
+				? template.incrementables[fieldobj.increment_group]
+				: undefined;
+			const count = incrementable ? incrementable.val : 1;
+			for (let i = 1; i <= count; i++) {
+				const fieldid = fieldname.replace('<N>', i.toString());
+				const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldid}`).val();
 				if (field) {
-					content += ` |${fieldname}=`;
+					content += ` |${fieldid}=`;
 					content += String(field).trim();
 				}
+			}
+		};
+		for (const fieldobj of template.basic) {
+			appendField(fieldobj);
+		}
+		if ($body.find('#cite-form-status').val() !== 'closed') {
+			for (const fieldobj of template.extra) {
+				appendField(fieldobj);
 			}
 		}
 		content += '}}';
@@ -374,8 +359,12 @@ const refToolbar2 = ($body) => {
 			formatversion: '2',
 		};
 		api.get(postdata).then(({parse}) => {
-			const html = parse.text;
-			callback(html);
+			// 剥离 Parsoid 的 <section> 包装后再交给回调插入预览
+			const $container = $('<div>').html(parse.text);
+			for (const section of $container[0].querySelectorAll('section')) {
+				section.replaceWith(...section.childNodes);
+			}
+			callback($container.html());
 		});
 	};
 

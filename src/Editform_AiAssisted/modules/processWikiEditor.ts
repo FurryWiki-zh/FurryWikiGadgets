@@ -39,9 +39,9 @@ const processWikiEditor = ({$body, $editForm}: {$body: JQuery<HTMLBodyElement>; 
 		);
 	};
 
-	if (!$body.find(`#${OPTIONS.inputId}`).length) {
+	if (!$body.find('#mw-editpage-efaa').length) {
 		const root = document.createElement('div');
-		root.id = OPTIONS.inputId;
+		root.id = 'mw-editpage-efaa';
 		$target.append(root);
 		createApp(AssistedCheckbox, {
 			label: getMessage('AiAssisted'),

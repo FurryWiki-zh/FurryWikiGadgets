@@ -2,6 +2,7 @@ import * as OPTIONS from '../options.json';
 import {noChanges, publishChanges, submitAll, warning} from '../TranslateVariants.module.less';
 import React from 'ext.gadget.JSX';
 import {api} from './api';
+import {getLegacyParserParams} from 'ext.gadget.Util';
 
 type Langs = 'zh' | 'zh-hans' | 'zh-cn' | 'zh-my' | 'zh-sg' | 'zh-hant' | 'zh-hk' | 'zh-mo' | 'zh-tw';
 const langs: Langs[] = ['zh', 'zh-hans', 'zh-cn', 'zh-my', 'zh-sg', 'zh-hant', 'zh-hk', 'zh-mo', 'zh-tw'];
@@ -85,11 +86,16 @@ const translateVariants = (wgPageName: string): void => {
 		const targetTitle: string = lang === 'zh' ? basePageName : `${basePageName}/${lang}`;
 
 		let newPageContent: string = '';
+		// `uselang` only localises interface messages; `variant` selects the
+		// content conversion. `zh` is the no-conversion variant and is valid.
+		const parseParams: ApiParseParams = {
+			...getLegacyParserParams(),
+			action: 'parse',
+			uselang: lang,
+			variant: lang,
+		};
 		void api
-			.parse(`{{NoteTA|G1=IT|G2=MediaWiki}}<div id="${OPTIONS.contentID}">${pageContent}</div>`, {
-				action: 'parse',
-				uselang: lang,
-			})
+			.parse(`{{NoteTA|G1=IT|G2=MediaWiki}}<div id="${OPTIONS.contentID}">${pageContent}</div>`, parseParams)
 			.then(
 				(content: string) => {
 					newPageContent = $(<div innerHTML={content} />)
@@ -260,6 +266,7 @@ const translateVariants = (wgPageName: string): void => {
 		titles: wgPageName,
 		curtimestamp: true,
 		rvprop: ['content', 'timestamp'],
+		rvslots: 'main',
 	} as const satisfies ApiQueryRevisionsParams;
 
 	void api
@@ -278,9 +285,10 @@ const translateVariants = (wgPageName: string): void => {
 				return $.Deferred().reject('nocreate-missing');
 			}
 
-			const [{content}] = page.revisions;
+			// `formatversion=2` nests the revision content under `slots.main`
+			const [{slots}] = page.revisions;
 
-			return content as string;
+			return slots.main.content as string;
 		})
 		.then((content: string): string => {
 			let pageContent: string = content;

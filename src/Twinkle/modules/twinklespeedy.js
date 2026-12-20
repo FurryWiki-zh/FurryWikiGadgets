@@ -61,12 +61,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					deleteSysopDefaultToDelete: Twinkle.getPref('deleteSysopDefaultToDelete'),
 					deleteTalkPageOnDelete: Twinkle.getPref('deleteTalkPageOnDelete'),
 					deleteRedirectsOnDelete: Twinkle.getPref('deleteRedirectsOnDelete'),
-					hasCSDReason: Twinkle.speedy.hasCSD
-						? decodeURIComponent(document.querySelector('#delete-reason')?.textContent ?? '').replace(
-								/\+/g,
-								' '
-							)
-						: '',
+					hasCSDReason: Twinkle.speedy.hasCSD ? getExistingDeletionReason() : '',
 					enlargeG7: Twinkle.getPref('enlargeG7Input'),
 					priorCountText: dialogData.priorCountText,
 					priorCountColor: dialogData.priorCountColor,
@@ -95,6 +90,16 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 	Twinkle.speedy.closeDialog = () => {};
 	// Used throughout
 	Twinkle.speedy.hasCSD = !!document.querySelector('#delete-reason');
+	// #delete-reason holds a {{urlencode:…}}d explanation; decode it defensively so
+	// a literal "%" in an unusual template cannot abort opening the dialog.
+	const getExistingDeletionReason = () => {
+		const text = document.querySelector('#delete-reason')?.textContent ?? '';
+		try {
+			return decodeURIComponent(text).replace(/\+/g, ' ');
+		} catch {
+			return text.replace(/\+/g, ' ');
+		}
+	};
 	Twinkle.speedy.callback.priorDeletionCount = (dialogData) => {
 		const query = {
 			action: 'query',
@@ -246,7 +251,6 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					size: 60,
 				},
 			],
-			hideSubgroupWhenMultiple: true,
 		},
 		{
 			label: 'G5：因技术原因删除页面',
@@ -388,11 +392,43 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 		o2: 'o2',
 		o3: 'o3',
 	};
+	// Free-text rationales (the custom one, and the G5/G6 "reason" fields) are
+	// embedded into the deletion template call.  A bare "|" would start another
+	// parameter and a bare "=" would turn the argument into a named one; either
+	// leaves {{{1|}}} empty, so the template renders no #delete-reason and the
+	// deletion is aborted for "having no reason".  Escape both as magic words,
+	// which expand back to the literal characters when the template is parsed
+	// (e.g. a pre-filled "[[FWIKI:CSD#G5|G5]]: …" stays intact).
+	const rationaleNorms = new Set(['db', 'g5', 'g6']);
+	const escapeRationale = (rationale) => rationale.replace(/\|/g, '{{!}}').replace(/[=]/g, '{{=}}');
+	const appendParameters = (code, parameters, escapeRationales) => {
+		for (const key in parameters) {
+			if (typeof parameters[key] !== 'string') {
+				continue;
+			}
+			code += `|${escapeRationales && key === '1' ? escapeRationale(parameters[key]) : parameters[key]}`;
+		}
+		return code;
+	};
+	// The custom rationales the user entered verbatim; every other parameter is
+	// generated from a CSD code and therefore never user-supplied free text
+	const getCustomRationales = (params) => {
+		const rationales = [];
+		for (const [index, norm] of params.normalizeds.entries()) {
+			if (norm !== 'db') {
+				continue;
+			}
+			const rationale = params.templateParams?.[index]?.['1'];
+			if (typeof rationale === 'string' && rationale.trim()) {
+				rationales.push(rationale.trim());
+			}
+		}
+		return rationales;
+	};
 	Twinkle.speedy.callbacks = {
 		getTemplateCodeAndParams: (params) => {
 			let code;
 			let parameters;
-			let i;
 			if (params.normalizeds.length > 1) {
 				code = '{{delete';
 				params.utparams = {};
@@ -401,11 +437,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 						code += `|${norm.toUpperCase()}`;
 					}
 					parameters = params.templateParams[index] || [];
-					for (const i_ in parameters) {
-						if (typeof parameters[i_] === 'string') {
-							code += `|${parameters[i_]}`;
-						}
-					}
+					code = appendParameters(code, parameters, rationaleNorms.has(norm));
 					params.utparams = {
 						...params.utparams,
 						...Twinkle.speedy.getUserTalkParameters(norm, parameters),
@@ -418,11 +450,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				if (params.values[0] !== 'reason') {
 					code += `|${params.values[0]}`;
 				}
-				for (i in parameters) {
-					if (typeof parameters[i] === 'string') {
-						code += `|${parameters[i]}`;
-					}
-				}
+				code = appendParameters(code, parameters, rationaleNorms.has(params.normalizeds[0] ?? ''));
 				code += '}}';
 				params.utparams = Twinkle.speedy.getUserTalkParameters(params.normalizeds[0], parameters);
 			}
@@ -442,12 +470,22 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				window.wgULS('解析删除模板', '解析刪除模板'),
 				query,
 				(apiObj) => {
-					const reason = decodeURIComponent(
-						$(apiObj.getXML().querySelector('text').childNodes[0].nodeValue)
-							.find('#delete-reason')
-							.text()
-							.replace(/\+/g, ' ')
-					);
+					const raw = apiObj.getXML().querySelector('text')?.childNodes[0]?.nodeValue ?? '';
+					// The template may place #delete-reason directly at the root of the
+					// parsed output (e.g. CSD G8/RM), where find() would miss it
+					const encodedReason = $(raw)
+						.find('#delete-reason')
+						.addBack('#delete-reason')
+						.first()
+						.text()
+						.replace(/\+/g, ' ');
+					let reason = '';
+					try {
+						reason = decodeURIComponent(encodedReason);
+					} catch {
+						// Not URL-encoded (or contains a literal "%"): use it as-is
+						reason = encodedReason;
+					}
 					if (reason) {
 						statusIndicator.info('完成');
 					} else {
@@ -468,16 +506,26 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				} else {
 					const [code] = Twinkle.speedy.callbacks.getTemplateCodeAndParams(params);
 					Twinkle.speedy.callbacks.parseWikitext(mw.config.get('wgPageName'), code, (deleteReason) => {
+						let reason = deleteReason;
+						if (!reason) {
+							// The parsed template can come back without a #delete-reason
+							// (e.g. if the rationale contains wikitext that breaks the
+							// template call). Never drop a rationale the user did enter.
+							const rationales = getCustomRationales(params);
+							if (rationales.length > 0) {
+								reason = rationales.join('；');
+							}
+						}
 						if (params.promptForSummary) {
-							deleteReason = prompt(
+							reason = prompt(
 								window.wgULS(
 									'输入删除理由，或单击确定以接受自动生成的：',
 									'輸入刪除理由，或點擊確定以接受自動生成的：'
 								),
-								deleteReason
+								reason ?? ''
 							);
 						}
-						Twinkle.speedy.callbacks.sysop.deletePage(deleteReason, params);
+						Twinkle.speedy.callbacks.sysop.deletePage(reason, params);
 					});
 				}
 			},
@@ -983,19 +1031,21 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 			const currentParams = [];
 			let redimage;
 			switch (value) {
-				case 'reason':
-					if (subgroups.reason_1 !== undefined) {
-						const dbrationale = subgroups.reason_1;
-						if (!dbrationale || !dbrationale.trim()) {
-							void mw.notify(window.wgULS('自定义理由：请指定理由。', '自訂理由：請指定理由。'), {
-								type: 'warn',
-								tag: 'twinklespeedy',
-							});
-							return null;
-						}
-						currentParams['1'] = dbrationale;
+				case 'reason': {
+					// The subgroup input only exists after the criterion has been
+					// expanded; treat a missing field like an empty one instead of
+					// silently building a {{delete}} call that carries no reason
+					const dbrationale = subgroups.reason_1 ?? '';
+					if (!dbrationale.trim()) {
+						void mw.notify(window.wgULS('自定义理由：请指定理由。', '自訂理由：請指定理由。'), {
+							type: 'warn',
+							tag: 'twinklespeedy',
+						});
+						return null;
 					}
+					currentParams['1'] = dbrationale;
 					break;
+				}
 				case 'a2':
 					if (subgroups.a2_pagename !== undefined) {
 						const otherpage = subgroups.a2_pagename;
