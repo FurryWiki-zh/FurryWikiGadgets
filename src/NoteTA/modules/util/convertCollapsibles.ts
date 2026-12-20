@@ -1,16 +1,5 @@
 import {getMessage} from '../i18n';
-
-/**
- * Remove the `<section>` wrapper tags that the Parsoid parser puts around content blocks of parsed
- * wikitext, so that downstream child-structure selectors behave as with legacy parser output.
- *
- * @param root container holding the parsed HTML; may be detached
- */
-const unwrapSections = (root: ParentNode): void => {
-	for (const section of root.querySelectorAll('section')) {
-		section.replaceWith(...section.childNodes);
-	}
-};
+import {unwrapSections} from 'ext.gadget.Util';
 
 const HEADING_SELECTOR = ':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6';
 

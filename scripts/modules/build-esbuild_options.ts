@@ -1,4 +1,4 @@
-import {type BuildOptions, type Plugin} from 'esbuild';
+import {type BuildOptions} from 'esbuild';
 // @ts-expect-error TS7016
 import LessPluginNpmImport from 'less-plugin-npm-import';
 // @ts-expect-error TS7016
@@ -43,12 +43,13 @@ const esbuildOptions = {
 	},
 	format: 'cjs',
 	legalComments: 'inline',
+	// minify: true,
 	plugins: [
 		esbuildPluginVue({
 			enableDevTools: false,
 			postcss: postcssConfig,
 			preprocessorOptions: lessOptions,
-		}) as unknown as Plugin,
+		}),
 		esbuildPluginCssModules({
 			targets,
 			filter: /\.module\.(?:css|less)$/i,

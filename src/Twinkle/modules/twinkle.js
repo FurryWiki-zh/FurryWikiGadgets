@@ -1,5 +1,6 @@
 // @ts-nocheck
 import {api} from './api';
+import {uls} from './ui/useUls';
 /*! Twinkle.js - twinkle.js */
 (function twinkle() {
 	const $body = $('body');
@@ -207,8 +208,8 @@ import {api} from './api';
 		markTalkbackAsMinor: true,
 		insertTalkbackSignature: true,
 		// always sign talkback templates
-		talkbackHeading: window.wgULS('回复通告', '回覆通告'),
-		mailHeading: window.wgULS('您有新邮件！', '您有新郵件！'),
+		talkbackHeading: uls('回复通告', '回覆通告'),
+		mailHeading: uls('您有新邮件！', '您有新郵件！'),
 	};
 	// now some skin dependent config.
 	switch (mw.config.get('skin')) {
@@ -475,7 +476,7 @@ import {api} from './api';
 					try {
 						window.eval(content);
 					} catch {
-						void mw.notify(window.wgULS('未能加载您的Twinkle参数设置', '未能載入您的Twinkle偏好設定'), {
+						void mw.notify(uls('未能加载您的Twinkle参数设置', '未能載入您的Twinkle偏好設定'), {
 							type: 'error',
 							tag: 'twinkle',
 						});
@@ -484,7 +485,7 @@ import {api} from './api';
 			}
 		})
 		.fail(() => {
-			void mw.notify(window.wgULS('未能加载您的Twinkle参数设置', '未能載入您的Twinkle偏好設定'), {
+			void mw.notify(uls('未能加载您的Twinkle参数设置', '未能載入您的Twinkle偏好設定'), {
 				type: 'error',
 				tag: 'twinkle',
 			});

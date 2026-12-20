@@ -2,6 +2,7 @@
 // @ts-nocheck
 import {createApp, h, reactive} from 'vue';
 import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
+import {uls} from './ui/useUls';
 
 /*! Twinkle.js - twinklespeedy.js */
 (function twinklespeedy() {
@@ -25,9 +26,9 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 		}
 		Twinkle.addPortletLink(
 			Twinkle.speedy.callback,
-			window.wgULS('速删', '速刪'),
+			uls('速删', '速刪'),
 			'tw-csd',
-			Morebits.userIsSysop ? window.wgULS('快速删除', '快速刪除') : window.wgULS('请求快速删除', '請求快速刪除')
+			Morebits.userIsSysop ? uls('快速删除', '快速刪除') : uls('请求快速删除', '請求快速刪除')
 		);
 	};
 	// This function is run when the CSD tab/header link is clicked
@@ -115,13 +116,13 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 			// A little bit goes a long way
 		};
 
-		new Morebits.wiki.api(window.wgULS('检查之前的删除', '檢查之前的刪除'), query, (apiobj) => {
+		new Morebits.wiki.api(uls('检查之前的删除', '檢查之前的刪除'), query, (apiobj) => {
 			const response = apiobj.getResponse();
 			const delCount = response.query.logevents.length;
 			if (delCount) {
-				let message = window.wgULS('被删除', '被刪除');
+				let message = uls('被删除', '被刪除');
 				if (response.continue) {
-					message += window.wgULS('超过', '超過');
+					message += uls('超过', '超過');
 				}
 				message += `${delCount}次`;
 				// 3+ seems problematic
@@ -465,9 +466,9 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				contentmodel: 'wikitext',
 				title,
 			};
-			const statusIndicator = new Morebits.status(window.wgULS('构造删除理由', '構造刪除理由'));
+			const statusIndicator = new Morebits.status(uls('构造删除理由', '構造刪除理由'));
 			const api = new Morebits.wiki.api(
-				window.wgULS('解析删除模板', '解析刪除模板'),
+				uls('解析删除模板', '解析刪除模板'),
 				query,
 				(apiObj) => {
 					const raw = apiObj.getXML().querySelector('text')?.childNodes[0]?.nodeValue ?? '';
@@ -489,7 +490,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					if (reason) {
 						statusIndicator.info('完成');
 					} else {
-						statusIndicator.warn(window.wgULS('未能从删除模板生成删除理由', '未能從刪除模板生成刪除理由'));
+						statusIndicator.warn(uls('未能从删除模板生成删除理由', '未能從刪除模板生成刪除理由'));
 					}
 					callback(reason);
 				},
@@ -501,7 +502,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 			main: (params) => {
 				let reason;
 				if (!params.normalizeds.length && params.normalizeds[0] === 'db') {
-					reason = prompt(window.wgULS('输入删除理由：', '輸入刪除理由：'), '');
+					reason = prompt(uls('输入删除理由：', '輸入刪除理由：'), '');
 					Twinkle.speedy.callbacks.sysop.deletePage(reason, params);
 				} else {
 					const [code] = Twinkle.speedy.callbacks.getTemplateCodeAndParams(params);
@@ -518,7 +519,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 						}
 						if (params.promptForSummary) {
 							reason = prompt(
-								window.wgULS(
+								uls(
 									'输入删除理由，或单击确定以接受自动生成的：',
 									'輸入刪除理由，或點擊確定以接受自動生成的：'
 								),
@@ -530,19 +531,16 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				}
 			},
 			deletePage: (reason, params) => {
-				const thispage = new Morebits.wiki.page(
-					mw.config.get('wgPageName'),
-					window.wgULS('删除页面', '刪除頁面')
-				);
+				const thispage = new Morebits.wiki.page(mw.config.get('wgPageName'), uls('删除页面', '刪除頁面'));
 				if (reason === null) {
 					return Morebits.status.error(
-						window.wgULS('询问理由', '詢問理由'),
-						window.wgULS('用户取消操作。', '使用者取消操作。')
+						uls('询问理由', '詢問理由'),
+						uls('用户取消操作。', '使用者取消操作。')
 					);
 				} else if (!reason || !reason.trim()) {
 					return Morebits.status.error(
-						window.wgULS('询问理由', '詢問理由'),
-						window.wgULS('你不给我理由…我就…不管了…', '你不給我理由…我就…不管了…')
+						uls('询问理由', '詢問理由'),
+						uls('你不给我理由…我就…不管了…', '你不給我理由…我就…不管了…')
 					);
 				}
 				const deleteMain = () => {
@@ -577,7 +575,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 						`${
 							mw.config.get('wgFormattedNamespaces')[mw.config.get('wgNamespaceNumber') + 1]
 						}:${mw.config.get('wgTitle')}`,
-						window.wgULS('删除讨论页', '刪除討論頁')
+						uls('删除讨论页', '刪除討論頁')
 					);
 					talkpage.setEditSummary(
 						`[[FWIKI:CSD#G9|G9]]: 孤立页面：已删除页面“${Morebits.pageNameNorm}”的讨论页`
@@ -604,10 +602,10 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					};
 
 					const wikiApi = new Morebits.wiki.api(
-						window.wgULS('获取重定向列表…', '取得重新導向列表…'),
+						uls('获取重定向列表…', '取得重新導向列表…'),
 						query,
 						Twinkle.speedy.callbacks.sysop.deleteRedirectsMain,
-						new Morebits.status(window.wgULS('删除重定向', '刪除重新導向'))
+						new Morebits.status(uls('删除重定向', '刪除重新導向'))
 					);
 					wikiApi.params = params;
 					wikiApi.post();
@@ -618,7 +616,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				if (params.normalized === 'g7') {
 					$link = $('<a>')
 						.attr('href', '#')
-						.text(window.wgULS('单击这里施行保护', '點擊這裡施行保護'))
+						.text(uls('单击这里施行保护', '點擊這裡施行保護'))
 						.css({
 							'font-size': '125%',
 							'font-weight': 'bold',
@@ -634,14 +632,14 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 							'font-size': '125%',
 							'font-weight': 'bold',
 						})
-						.text(window.wgULS('白纸保护该页', '白紙保護該頁'));
+						.text(uls('白纸保护该页', '白紙保護該頁'));
 					Morebits.status.info($bigtext[0], $link[0]);
 				}
 				// promote Unlink tool
 				if (mw.config.get('wgNamespaceNumber') === 6) {
 					$link = $('<a>')
 						.attr('href', '#')
-						.text(window.wgULS('单击这里前往取消链入工具', '點擊這裡前往取消連入工具'))
+						.text(uls('单击这里前往取消链入工具', '點擊這裡前往取消連入工具'))
 						.css({
 							'font-weight': 'bold',
 						})
@@ -649,19 +647,19 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 							Morebits.wiki.actionCompleted.redirect = null;
 							Twinkle.speedy.closeDialog();
 							Twinkle.unlink.callback(
-								`${window.wgULS('取消对已删除文件 ', '取消對已刪除檔案 ') + Morebits.pageNameNorm} 的使用`
+								`${uls('取消对已删除文件 ', '取消對已刪除檔案 ') + Morebits.pageNameNorm} 的使用`
 							);
 						});
 					$bigtext = $('<span>')
 						.css({
 							'font-weight': 'bold',
 						})
-						.text(window.wgULS('取消对已删除文件的使用', '取消對已刪除檔案的使用'));
+						.text(uls('取消对已删除文件的使用', '取消對已刪除檔案的使用'));
 					Morebits.status.info($bigtext[0], $link[0]);
 				} else {
 					$link = $('<a>')
 						.attr('href', '#')
-						.text(window.wgULS('单击这里前往取消链入工具', '點擊這裡前往取消連入工具'))
+						.text(uls('单击这里前往取消链入工具', '點擊這裡前往取消連入工具'))
 						.css({
 							'font-weight': 'bold',
 						})
@@ -669,19 +667,19 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 							Morebits.wiki.actionCompleted.redirect = null;
 							Twinkle.speedy.closeDialog();
 							Twinkle.unlink.callback(
-								window.wgULS('取消对已删除页面 ', '取消對已刪除頁面 ') +
+								uls('取消对已删除页面 ', '取消對已刪除頁面 ') +
 									Morebits.pageNameNorm +
-									window.wgULS(' 的链接', ' 的連結')
+									uls(' 的链接', ' 的連結')
 							);
 						});
-					$bigtext = $('<span>').text(window.wgULS('取消对已删除页面的链接', '取消對已刪除頁面的連結')).css({
+					$bigtext = $('<span>').text(uls('取消对已删除页面的链接', '取消對已刪除頁面的連結')).css({
 						'font-weight': 'bold',
 					});
 					Morebits.status.info($bigtext[0], $link[0]);
 				}
 				$link = $('<a>')
 					.attr('href', mw.util.getUrl('Special:RandomInCategory/快速删除候选'))
-					.text(window.wgULS('单击前往下一个快速删除候选', '點擊前往下一個快速刪除候選'));
+					.text(uls('单击前往下一个快速删除候选', '點擊前往下一個快速刪除候選'));
 				Morebits.status.info('工具', $link[0]);
 			},
 			openUserTalkPage: (pageobj) => {
@@ -709,21 +707,19 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 							'font-size': '125%',
 							'font-weight': 'bold',
 						})
-						.text(window.wgULS('点此打开User talk:', '點此打開User talk:') + user);
+						.text(uls('点此打开User talk:', '點此打開User talk:') + user);
 					const $bigtext = $('<span>')
 						.css({
 							'font-size': '125%',
 							'font-weight': 'bold',
 						})
-						.text(window.wgULS('通知页面创建者', '通知頁面建立者'));
+						.text(uls('通知页面创建者', '通知頁面建立者'));
 					Morebits.status.info($bigtext[0], $link[0]);
 				} else {
 					// open the initial contributor's talk page
 					const statusIndicator = new Morebits.status(
-						window.wgULS('打开用户', '打開使用者') +
-							user +
-							window.wgULS('的讨论页编辑窗口', '的討論頁編輯視窗'),
-						window.wgULS('打开中…', '打開中…')
+						uls('打开用户', '打開使用者') + user + uls('的讨论页编辑窗口', '的討論頁編輯視窗'),
+						uls('打开中…', '打開中…')
 					);
 					switch (Twinkle.getPref('userTalkPageMode')) {
 						case 'tab':
@@ -758,7 +754,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				const total = $snapshot.length;
 				const statusIndicator = apiobj.statelem;
 				if (!total) {
-					statusIndicator.info(window.wgULS('未发现重定向', '未發現重新導向'));
+					statusIndicator.info(uls('未发现重定向', '未發現重新導向'));
 					return;
 				}
 				statusIndicator.status('0%');
@@ -775,10 +771,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				Morebits.wiki.addCheckpoint();
 				$snapshot.each((_key, value) => {
 					const title = $(value).attr('title');
-					const page = new Morebits.wiki.page(
-						title,
-						`${window.wgULS('删除重定向 "', '刪除重新導向 "') + title}"`
-					);
+					const page = new Morebits.wiki.page(title, `${uls('删除重定向 "', '刪除重新導向 "') + title}"`);
 					page.setEditSummary(`[[FWIKI:CSD#G9|G9]]: 孤立页面：重定向到已删除页面“${Morebits.pageNameNorm}”`);
 					page.setChangeTags(Twinkle.changeTags);
 					page.deletePage(onsuccess);
@@ -789,12 +782,12 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 			main: (pageobj) => {
 				const statelem = pageobj.getStatusElement();
 				if (!pageobj.exists()) {
-					statelem.error(window.wgULS('页面不存在，可能已被删除', '頁面不存在，可能已被刪除'));
+					statelem.error(uls('页面不存在，可能已被删除', '頁面不存在，可能已被刪除'));
 					return;
 				}
 				let text = pageobj.getPageText();
 				const params = pageobj.getCallbackParameters();
-				statelem.status(window.wgULS('检查页面已有标记…', '檢查頁面已有標記…'));
+				statelem.status(uls('检查页面已有标记…', '檢查頁面已有標記…'));
 				// check for existing deletion tags
 				const textNoSd = text.replace(
 					/\{\{\s*(db(-\w*)?|d|delete|deletebecause|speedy|csd|速刪|速删|快删|快刪)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/gi,
@@ -803,13 +796,13 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				if (
 					text !== textNoSd &&
 					!confirm(
-						window.wgULS(
+						uls(
 							'在页面上找到快速删除模板，要移除并加入新的吗？',
 							'在頁面上找到快速刪除模板，要移除並加入新的嗎？'
 						)
 					)
 				) {
-					statelem.error(window.wgULS('快速删除模板已被置于页面中。', '快速刪除模板已被置於頁面中。'));
+					statelem.error(uls('快速删除模板已被置于页面中。', '快速刪除模板已被置於頁面中。'));
 					return;
 				}
 				text = textNoSd;
@@ -817,28 +810,28 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				if (
 					copyvio &&
 					!confirm(
-						window.wgULS(
+						uls(
 							'著作权验证模板已被置于页面中，您是否仍想加入一个快速删除模板？',
 							'著作權驗證模板已被置於頁面中，您是否仍想加入一個快速刪除模板？'
 						)
 					)
 				) {
-					statelem.error(window.wgULS('页面中已有著作权验证模板。', '頁面中已有著作權驗證模板。'));
+					statelem.error(uls('页面中已有著作权验证模板。', '頁面中已有著作權驗證模板。'));
 					return;
 				}
 				const xfd = /(?:\{\{([rsaiftcmv]fd|md1|proposed deletion)[^{}]*?\}\})/i.exec(text);
 				if (
 					xfd &&
 					!confirm(
-						window.wgULS('删除相关模板{{', '刪除相關模板{{') +
+						uls('删除相关模板{{', '刪除相關模板{{') +
 							xfd[1] +
-							window.wgULS(
+							uls(
 								'}}已被置于页面中，您是否仍想加入一个快速删除模板？',
 								'}}已被置於頁面中，您是否仍想加入一個快速刪除模板？'
 							)
 					)
 				) {
-					statelem.error(window.wgULS('页面已被提交至存废讨论。', '頁面已被提交至存廢討論。'));
+					statelem.error(uls('页面已被提交至存废讨论。', '頁面已被提交至存廢討論。'));
 					return;
 				}
 				// given the params, builds the template and also adds the user talk page parameters to the params that were passed in
@@ -875,7 +868,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				// Generate edit summary for edit
 				let editsummary;
 				if (params.normalizeds.length > 1) {
-					editsummary = window.wgULS('请求快速删除（', '請求快速刪除（');
+					editsummary = uls('请求快速删除（', '請求快速刪除（');
 					for (const norm of params.normalizeds) {
 						if (norm !== 'db') {
 							editsummary += `[[FWIKI:CSD#${norm.toUpperCase()}|CSD ${norm.toUpperCase()}]]、`;
@@ -885,10 +878,10 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					editsummary += '）';
 				} else if (params.normalizeds[0] === 'db') {
 					editsummary =
-						window.wgULS('请求[[FWIKI:CSD|快速删除]]：', '請求[[FWIKI:CSD|快速刪除]]：') +
+						uls('请求[[FWIKI:CSD|快速删除]]：', '請求[[FWIKI:CSD|快速刪除]]：') +
 						params.templateParams[0]['1'];
 				} else {
-					editsummary = `${window.wgULS(
+					editsummary = `${uls(
 						'请求快速删除',
 						'請求快速刪除'
 					)}（[[FWIKI:CSD#${params.normalizeds[0].toUpperCase()}|CSD ${params.normalizeds[0].toUpperCase()}]]）`;
@@ -919,7 +912,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 						// disallow warning yourself
 						if (initialContrib === mw.config.get('wgUserName')) {
 							Morebits.status.warn(
-								`您（${initialContrib}${window.wgULS('）创建了该页，跳过通知', '）建立了該頁，跳過通知')}`
+								`您（${initialContrib}${uls('）创建了该页，跳过通知', '）建立了該頁，跳過通知')}`
 							);
 							initialContrib = null;
 							// don't notify users when their user talk page is nominated
@@ -928,7 +921,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 							mw.config.get('wgNamespaceNumber') === 3
 						) {
 							Morebits.status.warn(
-								window.wgULS(
+								uls(
 									'通知页面创建者：用户创建了自己的讨论页',
 									'通知頁面建立者：使用者建立了自己的討論頁'
 								)
@@ -937,17 +930,14 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 							// quick hack to prevent excessive unwanted notifications. Should actually be configurable on recipient page...
 						} else if (initialContrib === 'A2093064-bot' && params.normalizeds[0] === 'g15') {
 							Morebits.status.warn(
-								window.wgULS(
-									'通知页面创建者：由机器人创建，跳过通知',
-									'通知頁面建立者：由機器人建立，跳過通知'
-								)
+								uls('通知页面创建者：由机器人创建，跳过通知', '通知頁面建立者：由機器人建立，跳過通知')
 							);
 							initialContrib = null;
 						} else {
 							const talkPageName = `User talk:${initialContrib}`;
 							const usertalkpage = new Morebits.wiki.page(
 								talkPageName,
-								`${window.wgULS('通知页面创建者（', '通知頁面建立者（') + initialContrib}）`
+								`${uls('通知页面创建者（', '通知頁面建立者（') + initialContrib}）`
 							);
 							let notifytext;
 							notifytext = '\n{{'.concat('subst:', `db-notice|target=${Morebits.pageNameNorm}`);
@@ -1008,7 +998,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					appendText += `[[FWIKI:CSD#${params.normalizeds[0].toUpperCase()}|CSD ${params.normalizeds[0].toUpperCase()}]]`;
 				}
 				if (params.requestsalt) {
-					appendText += window.wgULS('；请求白纸保护', '；請求白紙保護');
+					appendText += uls('；请求白纸保护', '；請求白紙保護');
 				}
 				if (initialContrib) {
 					appendText += `；通知{{user|${initialContrib}}}`;
@@ -1017,9 +1007,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 				usl.changeTags = Twinkle.changeTags;
 				usl.log(
 					appendText,
-					window.wgULS('记录对[[', '記錄對[[') +
-						Morebits.pageNameNorm +
-						window.wgULS(']]的快速删除提名', ']]的快速刪除提名')
+					uls('记录对[[', '記錄對[[') + Morebits.pageNameNorm + uls(']]的快速删除提名', ']]的快速刪除提名')
 				);
 			},
 		},
@@ -1037,7 +1025,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					// silently building a {{delete}} call that carries no reason
 					const dbrationale = subgroups.reason_1 ?? '';
 					if (!dbrationale.trim()) {
-						void mw.notify(window.wgULS('自定义理由：请指定理由。', '自訂理由：請指定理由。'), {
+						void mw.notify(uls('自定义理由：请指定理由。', '自訂理由：請指定理由。'), {
 							type: 'warn',
 							tag: 'twinklespeedy',
 						});
@@ -1050,13 +1038,10 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					if (subgroups.a2_pagename !== undefined) {
 						const otherpage = subgroups.a2_pagename;
 						if (!otherpage || !otherpage.trim()) {
-							void mw.notify(
-								window.wgULS('CSD A2：请提供现有条目的名称。', 'CSD A2：請提供現有條目的名稱。'),
-								{
-									type: 'warn',
-									tag: 'twinklespeedy',
-								}
-							);
+							void mw.notify(uls('CSD A2：请提供现有条目的名称。', 'CSD A2：請提供現有條目的名稱。'), {
+								type: 'warn',
+								tag: 'twinklespeedy',
+							});
 							return null;
 						}
 						currentParams.pagename = otherpage;
@@ -1066,7 +1051,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					if (subgroups.g4_pagename !== undefined) {
 						const pagename = subgroups.g4_pagename;
 						if (!pagename || !pagename.trim()) {
-							void mw.notify(window.wgULS('CSD G4：请提供页面名称。', 'CSD G4：請提供頁面名稱。'), {
+							void mw.notify(uls('CSD G4：请提供页面名称。', 'CSD G4：請提供頁面名稱。'), {
 								type: 'warn',
 								tag: 'twinklespeedy',
 							});
@@ -1087,13 +1072,10 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					if (subgroups.f2_filename !== undefined) {
 						redimage = subgroups.f2_filename;
 						if (!redimage || !redimage.trim()) {
-							void mw.notify(
-								window.wgULS('CSD F2：请提供另一文件的名称。', 'CSD F2：請提供另一檔案的名稱。'),
-								{
-									type: 'warn',
-									tag: 'twinklespeedy',
-								}
-							);
+							void mw.notify(uls('CSD F2：请提供另一文件的名称。', 'CSD F2：請提供另一檔案的名稱。'), {
+								type: 'warn',
+								tag: 'twinklespeedy',
+							});
 							return null;
 						}
 						currentParams.filename = redimage.replace(
@@ -1106,7 +1088,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					if (subgroups.r1_type !== undefined) {
 						const redirtype = subgroups.r1_type;
 						if (!redirtype || !redirtype.trim()) {
-							void mw.notify(window.wgULS('CSD R1：请选择适用类型。', 'CSD R1：請選擇適用類別。'), {
+							void mw.notify(uls('CSD R1：请选择适用类型。', 'CSD R1：請選擇適用類別。'), {
 								type: 'warn',
 								tag: 'twinklespeedy',
 							});
@@ -1119,7 +1101,7 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 					if (subgroups.r2_type !== undefined) {
 						const redirtype = subgroups.r2_type;
 						if (!redirtype || !redirtype.trim()) {
-							void mw.notify(window.wgULS('CSD R2：请选择适用类型。', 'CSD R2：請選擇適用類別。'), {
+							void mw.notify(uls('CSD R2：请选择适用类型。', 'CSD R2：請選擇適用類別。'), {
 								type: 'warn',
 								tag: 'twinklespeedy',
 							});
@@ -1195,8 +1177,8 @@ import TwSpeedyDialog from './ui/TwSpeedyDialog.vue';
 			}
 			Morebits.status.init(statusContainer);
 			Morebits.wiki.actionCompleted.redirect = mw.config.get('wgPageName');
-			Morebits.wiki.actionCompleted.notice = window.wgULS('标记完成', '標記完成');
-			const wikiPage = new Morebits.wiki.page(mw.config.get('wgPageName'), window.wgULS('标记页面', '標記頁面'));
+			Morebits.wiki.actionCompleted.notice = uls('标记完成', '標記完成');
+			const wikiPage = new Morebits.wiki.page(mw.config.get('wgPageName'), uls('标记页面', '標記頁面'));
 			wikiPage.setCallbackParameters(userParams);
 			wikiPage.load(Twinkle.speedy.callbacks.user.main);
 			return;

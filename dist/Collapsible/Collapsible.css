@@ -27,14 +27,6 @@
   user-select: none;
   font-weight: normal;
 }
-.Collapsible-module__toggler_kvMGjG__4100 a {
-  cursor: pointer;
-  color: var(--color-link, #0645ad);
-}
-.Collapsible-module__toggler_kvMGjG__4100 a:hover,
-.Collapsible-module__toggler_kvMGjG__4100 a:focus {
-  text-decoration: underline;
-}
 .mw-content-ltr .Collapsible-module__toggler_kvMGjG__4100 {
   float: right;
   text-align: right;

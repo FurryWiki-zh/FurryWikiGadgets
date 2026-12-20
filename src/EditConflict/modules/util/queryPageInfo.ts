@@ -2,12 +2,12 @@ import {api} from '../api';
 
 interface PageInfo {
 	query?: {
-		pages: Array<{
+		pages: {
 			missing?: boolean;
-			revisions: Array<{
+			revisions: {
 				revid: number;
-			}>;
-		}>;
+			}[];
+		}[];
 	};
 }
 
@@ -24,7 +24,7 @@ const queryPageInfo = async (title: string): Promise<PageInfo> => {
 		return await api.get({
 			...params,
 			titles: title,
-		});
+		} as typeof params);
 	} catch (error: unknown) {
 		console.error('[EditConflict] Ajax error:', error);
 		return {};

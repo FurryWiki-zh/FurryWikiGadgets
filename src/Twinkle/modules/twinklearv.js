@@ -4,6 +4,7 @@
 /*! Twinkle.js - twinklearv.js */
 import {createApp, h, reactive} from 'vue';
 import TwArvDialog from './ui/TwArvDialog.vue';
+import {uls} from './ui/useUls';
 
 (function twinklearv() {
 	/**
@@ -18,20 +19,20 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 		}
 		const isIP = mw.util.isIPAddress(username);
 		const title = isIP
-			? window.wgULS('报告IP给管理员', '報告IP給管理員')
-			: window.wgULS('报告用户给管理人员', '報告使用者給管理人員');
+			? uls('报告IP给管理员', '報告IP給管理員')
+			: uls('报告用户给管理人员', '報告使用者給管理人員');
 		Twinkle.addPortletLink(
 			() => {
 				Twinkle.arv.callback(username, isIP);
 			},
-			window.wgULS('告状', '告狀'),
+			uls('告状', '告狀'),
 			'tw-arv',
 			title
 		);
 	};
 	Twinkle.arv.callback = (uid, isIP) => {
 		if (uid === mw.config.get('wgUserName')) {
-			void mw.notify(window.wgULS('你不想报告你自己，对吧？', '你不想報告你自己，對吧？'), {
+			void mw.notify(uls('你不想报告你自己，对吧？', '你不想報告你自己，對吧？'), {
 				type: 'warn',
 				tag: 'twinklearv',
 			});
@@ -50,11 +51,11 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 					uid,
 					isIP,
 					blockNotice,
-					title: window.wgULS('报告用户给管理人员', '報告使用者給管理人員'),
+					title: uls('报告用户给管理人员', '報告使用者給管理人員'),
 					footerLinks: [
-						{text: window.wgULS('告状设置', '告狀設定'), href: mw.util.getUrl('H:TW/PREF#arv')},
-						{text: window.wgULS('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW#arv')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('告状设置', '告狀設定'), href: mw.util.getUrl('H:TW/PREF#arv')},
+						{text: uls('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW#arv')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer, restore) => {
 						Twinkle.arv.callback.evaluate(params, statusContainer, restore);
@@ -108,16 +109,16 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 		} else {
 			query.bkusers = uid;
 		}
-		new Morebits.wiki.api(window.wgULS('检查用户的封禁状态', '檢查使用者的封鎖狀態'), query, (apiobj) => {
+		new Morebits.wiki.api(uls('检查用户的封禁状态', '檢查使用者的封鎖狀態'), query, (apiobj) => {
 			const blocklist = apiobj.getResponse().query.blocks;
 			if (blocklist.length) {
 				const [block] = blocklist;
 				let message =
-					(isIP ? window.wgULS('此IP地址', '此IP位址') : window.wgULS('此账号', '此賬號')) +
-					window.wgULS('已经被', '已經被') +
+					(isIP ? uls('此IP地址', '此IP位址') : uls('此账号', '此賬號')) +
+					uls('已经被', '已經被') +
 					(block.partial ? '部分' : '');
 				// Start and end differ, range blocked
-				message += block.rangestart === (block.rangeend ? '段' : '') + window.wgULS('封禁。', '封鎖。');
+				message += block.rangestart === (block.rangeend ? '段' : '') + uls('封禁。', '封鎖。');
 				blockNotice.severe = !block.partial;
 				blockNotice.text = message;
 			}
@@ -126,7 +127,7 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 	Twinkle.arv.lta_list = [
 		{
 			value: '',
-			label: window.wgULS('请选择', '請選擇'),
+			label: uls('请选择', '請選擇'),
 		},
 	];
 	Twinkle.arv.callback.getReportWikitext = (input) => {
@@ -135,7 +136,7 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 		const {uid} = input;
 		const checkTitle = (title, revid) => {
 			if (/https?:\/\//.test(title)) {
-				void mw.notify(window.wgULS('页面名称不能使用网址。', '頁面名稱不能使用網址。'), {
+				void mw.notify(uls('页面名称不能使用网址。', '頁面名稱不能使用網址。'), {
 					type: 'warn',
 					tag: 'twinklearv',
 				});
@@ -147,13 +148,13 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 			} catch {
 				void mw.notify(
 					`${
-						window.wgULS('“', '「') +
+						uls('“', '「') +
 						title +
-						window.wgULS(
+						uls(
 							'”不是一个有效的页面名称，如要使用差异链接请放在“评论”',
 							'」不是一個有效的頁面名稱，如要使用差異連結請放在「評論」'
 						) +
-						(revid ? window.wgULS('，或正确输入“修订版本”', '，或正確輸入「修訂版本」') : '')
+						(revid ? uls('，或正确输入“修订版本”', '，或正確輸入「修訂版本」') : '')
 					}。`,
 					{
 						type: 'warn',
@@ -165,13 +166,13 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 			if (page_.namespace === -1) {
 				void mw.notify(
 					`${
-						window.wgULS('“', '「') +
+						uls('“', '「') +
 						title +
-						window.wgULS(
+						uls(
 							'”属于特殊页面，如要使用差异链接请放在“评论”',
 							'」屬於特殊頁面，如要使用差異連結請放在「評論」'
 						) +
-						(revid ? window.wgULS('，或正确输入“修订版本”', '，或正確輸入「修訂版本」') : '')
+						(revid ? uls('，或正确输入“修订版本”', '，或正確輸入「修訂版本」') : '')
 					}。`,
 					{
 						type: 'warn',
@@ -187,7 +188,7 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 			// Report 3RR
 			case 'ewip': {
 				if (input.reason === '') {
-					void mw.notify(window.wgULS('您必须指定理由', '您必須指定理由'), {
+					void mw.notify(uls('您必须指定理由', '您必須指定理由'), {
 						type: 'warn',
 						tag: 'twinklearv',
 					});
@@ -225,7 +226,7 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 				if (
 					types.includes('侮辱性') &&
 					!confirm(
-						window.wgULS(
+						uls(
 							'警告：严重的侮辱性用户名和针对特定个人的侮辱性用户名不应在公开页面报告，而是应当私下联系监督员处理。是否继续？',
 							'警告：嚴重的侮辱性使用者名稱和針對特定個人的侮辱性使用者名稱不應在公開頁面報告，而是應當私下聯絡監督員處理。是否繼續？'
 						)
@@ -244,13 +245,13 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 				}
 				comment += '}} &ndash; ';
 				if (types.length) {
-					comment += types + window.wgULS('用户名', '使用者名稱');
+					comment += types + uls('用户名', '使用者名稱');
 				}
 				if (types.length && hasShared) {
 					comment += '，';
 				}
 				if (hasShared) {
-					comment += window.wgULS('暗示该账号并非由一人拥有', '暗示該賬號並非由一人擁有');
+					comment += uls('暗示该账号并非由一人拥有', '暗示該賬號並非由一人擁有');
 				}
 				if (types.length || hasShared) {
 					comment += '。';
@@ -261,16 +262,14 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 				comment = Morebits.string.appendPunctuation(comment);
 				comment += '--~~'.concat('~~');
 				comment = comment.replace(/\r?\n/g, '\n*:'); // indent newlines
-				reason = `== 不当用户名报告（${
-					input.hidename ? window.wgULS('已隐藏用户名', '已隱藏使用者名稱') : uid
-				}） ==\n`;
+				reason = `== 不当用户名报告（${input.hidename ? uls('已隐藏用户名', '已隱藏使用者名稱') : uid}） ==\n`;
 				reason += comment;
 				break;
 			}
 			// FWIKI:SPI
 			case 'spi': {
 				if (!input.reason) {
-					void mw.notify(window.wgULS('请输入证据。', '請輸入證據。'), {
+					void mw.notify(uls('请输入证据。', '請輸入證據。'), {
 						type: 'warn',
 						tag: 'twinklearv',
 					});
@@ -282,7 +281,7 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 					})
 				);
 				if (!sockpuppets[0]) {
-					void mw.notify(window.wgULS('您没有指定任何傀儡。', '您沒有指定任何傀儡。'), {
+					void mw.notify(uls('您没有指定任何傀儡。', '您沒有指定任何傀儡。'), {
 						type: 'warn',
 						tag: 'twinklearv',
 					});
@@ -315,13 +314,13 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 			/* falls through */
 			default: {
 				if (!input.arvtype.length && input.reason === '') {
-					void mw.notify(window.wgULS('您必须指定理由', '您必須指定理由'), {
+					void mw.notify(uls('您必须指定理由', '您必須指定理由'), {
 						type: 'warn',
 						tag: 'twinklearv',
 					});
 					return;
 				}
-				reason += `== ${input.hidename ? window.wgULS('已隐藏用户名', '已隱藏使用者名稱') : uid} ==\n`;
+				reason += `== ${input.hidename ? uls('已隐藏用户名', '已隱藏使用者名稱') : uid} ==\n`;
 				reason += `* '''{{vandal|${/[=]/.test(uid) ? '1=' : ''}${uid}`;
 				if (input.hidename) {
 					reason += '|hidename=1';
@@ -389,13 +388,13 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 					}
 					return;
 				}
-				summary = `${window.wgULS('报告', '報告')}[[Special:Contribs/${uid}|${uid}]]`;
+				summary = `${uls('报告', '報告')}[[Special:Contribs/${uid}|${uid}]]`;
 				Morebits.status.init(statusContainer);
 				Morebits.wiki.actionCompleted.redirect = '福瑞百科_talk:管理员告示板';
-				Morebits.wiki.actionCompleted.notice = window.wgULS('报告完成', '報告完成');
+				Morebits.wiki.actionCompleted.notice = uls('报告完成', '報告完成');
 				const ewipPage = new Morebits.wiki.page(
 					'福瑞百科_talk:管理员告示板',
-					window.wgULS('处理EWIP请求', '處理EWIP請求')
+					uls('处理EWIP请求', '處理EWIP請求')
 				);
 				ewipPage.setFollowRedirect(true);
 				ewipPage.load(() => {
@@ -411,20 +410,20 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 					) {
 						ewipPage
 							.getStatusElement()
-							.error(window.wgULS('报告已存在，将不会加入新的', '報告已存在，將不會加入新的'));
+							.error(uls('报告已存在，将不会加入新的', '報告已存在，將不會加入新的'));
 						Morebits.status.printUserText(
 							reason[1],
-							window.wgULS(
+							uls(
 								'您输入的评论已在下方提供，您可以将其加入到',
 								'您輸入的評論已在下方提供，您可以將其加入到'
 							) +
 								$ewipLink +
-								window.wgULS('已存在的小节中：', '已存在的小節中：')
+								uls('已存在的小节中：', '已存在的小節中：')
 						);
 						return;
 					}
 					ewipPage.setPageSection(0);
-					ewipPage.getStatusElement().status(window.wgULS('加入新报告…', '加入新報告…'));
+					ewipPage.getStatusElement().status(uls('加入新报告…', '加入新報告…'));
 					ewipPage.setEditSummary(summary);
 					ewipPage.setChangeTags(Twinkle.changeTags);
 					ewipPage.setAppendText(`\n${reason[0]}`);
@@ -443,11 +442,8 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 				}
 				Morebits.status.init(statusContainer);
 				Morebits.wiki.actionCompleted.redirect = '福瑞百科_talk:管理员告示板';
-				Morebits.wiki.actionCompleted.notice = window.wgULS('报告完成', '報告完成');
-				const uaaPage = new Morebits.wiki.page(
-					'福瑞百科_talk:管理员告示板',
-					window.wgULS('处理UAA请求', '處理UAA請求')
-				);
+				Morebits.wiki.actionCompleted.notice = uls('报告完成', '報告完成');
+				const uaaPage = new Morebits.wiki.page('福瑞百科_talk:管理员告示板', uls('处理UAA请求', '處理UAA請求'));
 				uaaPage.setFollowRedirect(true);
 				uaaPage.load(() => {
 					const text = uaaPage.getPageText();
@@ -459,21 +455,21 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 							)}\\s*(\\||\\})`
 						).test(text)
 					) {
-						uaaPage.getStatusElement().error(window.wgULS('用户已被列入。', '使用者已被列入。'));
+						uaaPage.getStatusElement().error(uls('用户已被列入。', '使用者已被列入。'));
 						const $uaaLink = '<a rel="noopener" target="_blank" href="/wiki/FWIKI:UAA">FWIKI:UAA</a>';
 						Morebits.status.printUserText(
 							reason[1],
-							window.wgULS(
+							uls(
 								'您输入的评论已在下方提供，您可以将其手工加入',
 								'您輸入的評論已在下方提供，您可以將其手工加入'
 							) +
 								$uaaLink +
-								window.wgULS('上该用户的报告中：', '上該使用者的報告中：')
+								uls('上该用户的报告中：', '上該使用者的報告中：')
 						);
 						return;
 					}
-					uaaPage.getStatusElement().status(window.wgULS('加入新报告…', '加入新報告…'));
-					uaaPage.setEditSummary(window.wgULS('新提报', '新提報'));
+					uaaPage.getStatusElement().status(uls('加入新报告…', '加入新報告…'));
+					uaaPage.setEditSummary(uls('新提报', '新提報'));
 					uaaPage.setChangeTags(Twinkle.changeTags);
 					uaaPage.setAppendText(`\n\n${reason[0]}`);
 					uaaPage.append();
@@ -492,10 +488,10 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 				Morebits.status.init(statusContainer);
 				const reportpage = '福瑞百科_talk:管理员告示板';
 				Morebits.wiki.actionCompleted.redirect = reportpage;
-				Morebits.wiki.actionCompleted.notice = window.wgULS('报告完成', '報告完成');
-				const spiPage = new Morebits.wiki.page(reportpage, window.wgULS('抓取讨论页面', '抓取討論頁面'));
+				Morebits.wiki.actionCompleted.notice = uls('报告完成', '報告完成');
+				const spiPage = new Morebits.wiki.page(reportpage, uls('抓取讨论页面', '抓取討論頁面'));
 				spiPage.setFollowRedirect(true);
-				spiPage.setEditSummary(window.wgULS('加入新提报', '加入新提報'));
+				spiPage.setEditSummary(uls('加入新提报', '加入新提報'));
 				spiPage.setChangeTags(Twinkle.changeTags);
 				spiPage.setAppendText(reason[0]);
 				spiPage.setWatchlist(Twinkle.getPref('spiWatchReport'));
@@ -514,17 +510,14 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 					}
 					return;
 				}
-				summary = `${window.wgULS('报告', '報告')}[[Special:Contribs/${uid}|${uid}]]`;
+				summary = `${uls('报告', '報告')}[[Special:Contribs/${uid}|${uid}]]`;
 				if (input.hidename) {
-					summary = window.wgULS('报告一名用户', '報告一名使用者');
+					summary = uls('报告一名用户', '報告一名使用者');
 				}
 				Morebits.status.init(statusContainer);
 				Morebits.wiki.actionCompleted.redirect = '福瑞百科_talk:报告当前破坏';
-				Morebits.wiki.actionCompleted.notice = window.wgULS('报告完成', '報告完成');
-				const aivPage = new Morebits.wiki.page(
-					'福瑞百科_talk:报告当前破坏',
-					window.wgULS('处理VIP请求', '處理VIP請求')
-				);
+				Morebits.wiki.actionCompleted.notice = uls('报告完成', '報告完成');
+				const aivPage = new Morebits.wiki.page('福瑞百科_talk:报告当前破坏', uls('处理VIP请求', '處理VIP請求'));
 				aivPage.setFollowRedirect(true);
 				aivPage.load(() => {
 					const text = aivPage.getPageText();
@@ -539,20 +532,20 @@ import TwArvDialog from './ui/TwArvDialog.vue';
 					) {
 						aivPage
 							.getStatusElement()
-							.error(window.wgULS('报告已存在，将不会加入新的', '報告已存在，將不會加入新的'));
+							.error(uls('报告已存在，将不会加入新的', '報告已存在，將不會加入新的'));
 						Morebits.status.printUserText(
 							reason[1],
-							window.wgULS(
+							uls(
 								'您输入的评论已在下方提供，您可以将其加入到',
 								'您輸入的評論已在下方提供，您可以將其加入到'
 							) +
 								$aivLink +
-								window.wgULS('已存在的小节中：', '已存在的小節中：')
+								uls('已存在的小节中：', '已存在的小節中：')
 						);
 						return;
 					}
 					aivPage.setPageSection(0);
-					aivPage.getStatusElement().status(window.wgULS('加入新报告…', '加入新報告…'));
+					aivPage.getStatusElement().status(uls('加入新报告…', '加入新報告…'));
 					aivPage.setEditSummary(summary);
 					aivPage.setChangeTags(Twinkle.changeTags);
 					aivPage.setAppendText(`\n${reason[0]}`);

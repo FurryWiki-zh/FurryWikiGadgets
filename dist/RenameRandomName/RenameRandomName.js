@@ -47,7 +47,7 @@
     $indicator.on("click", (e) => {
       e.stopPropagation();
       var suffix = Math.random().toString(36).substring(2, 12);
-      $input.val("用户已注销-".concat(suffix)).trigger("input change");
+      $input.val(`用户已注销-${suffix}`).trigger("input change");
     });
   });
 })();

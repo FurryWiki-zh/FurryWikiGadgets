@@ -1,0 +1,78 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @base {@link https://www.mediawiki.org/wiki/MediaWiki:Gadget-whoisactive.css}
+ * @base {@link https://github.com/FurryWiki-zh/FurryWikiGadgets/tree/master/src/GeoLocationReader}
+ * @source {@link https://github.com/FurryWiki-zh/FurryWikiGadgets/tree/master/src/MarkRights-Userpage}
+ * @license CC-BY-SA-4.0 {@link https://furrywiki.org.cn/wiki/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* src/MarkRights-Userpage/MarkRights-Userpage.less */
+.ve-activated .gadget-markrights_userpage {
+  display: none;
+}
+
+/* sfc-style:~/src/MarkRights-Userpage/modules/App.vue?type=style&index=0 */
+.gadget-markrights_userpage__badge[data-v-3a157625] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  margin: 0 0.25em !important;
+  padding: 0 0.5em !important;
+  border: 1px solid #e6e6e6;
+  font-size: 0.9em;
+  white-space: nowrap;
+  border-radius: 0.25em;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.mw-footer .gadget-markrights_userpage__badge[data-v-3a157625] {
+  margin-bottom: 0.25em;
+}
+.gadget-markrights_userpage__badge--steward[data-v-3a157625] {
+  border-color: #800080;
+  color: #800080;
+}
+.gadget-markrights_userpage__badge--sysop[data-v-3a157625] {
+  border-color: #c71590;
+  color: #c71590;
+}
+.gadget-markrights_userpage__badge--patroller[data-v-3a157625] {
+  border-color: #a60;
+  color: #a60;
+}
+.gadget-markrights_userpage__badge--editor[data-v-3a157625] {
+  border-color: #36c;
+  color: #36c;
+}
+.gadget-markrights_userpage__badge--confirmed[data-v-3a157625] {
+  border-color: #338c60;
+  color: #338c60;
+}
+.gadget-markrights_userpage__icon[data-v-3a157625] {
+  width: 1em;
+  height: 1em;
+  color: inherit;
+}
+.gadget-markrights_userpage__icon[data-v-3a157625] svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* </nowiki> */
+

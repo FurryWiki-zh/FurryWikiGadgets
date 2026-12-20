@@ -451,6 +451,14 @@ const popups = () => {
 			return false;
 		}
 	};
+	const getRevisionContent = (revision) => {
+		const content = revision?.slots?.main?.content ?? revision?.content;
+		return typeof content === 'string' ? content : null;
+	};
+	const getRevisionContentModel = (revision) => {
+		const contentmodel = revision?.slots?.main?.contentmodel ?? revision?.contentmodel;
+		return typeof contentmodel === 'string' ? contentmodel : null;
+	};
 	const insertPreview = (download) => {
 		if (!download.owner) {
 			return;
@@ -2441,11 +2449,12 @@ const popups = () => {
 			if (!this.anchor) {
 				return '';
 			}
+			// Anchors may be dot-encoded (legacy `.E7.A0.A3` form) or percent-encoded
+			// (modern HTML5 fragment URLs use `%E7%A0%A3`); decode both forms
 			const split = this.anchor.split(/((?:\.[\dA-F]{2})+)/);
 			const len = split.length;
 			let value;
 			for (let j = 1; j < len; j += 2) {
-				// FIXME s/decodeURI/decodeURIComponent/g ?
 				value = split[j].split('.').join('%');
 				try {
 					value = decodeURIComponent(value);
@@ -2454,24 +2463,28 @@ const popups = () => {
 				}
 				split[j] = value.split('_').join(' ');
 			}
-			return split.join('');
+			let ret = split.join('');
+			if (ret.includes('%')) {
+				// decode percent-encoded sequences in the untouched segments
+				try {
+					ret = decodeURIComponent(ret);
+				} catch {
+					// cannot decode
+				}
+			}
+			return ret;
 		}
 		urlAnchor() {
-			const split = this.anchor.split('/((?:[%][0-9A-F]{2})+)/');
-			const len = split.length;
-			for (let j = 1; j < len; j += 2) {
-				split[j] = split[j].split('%').join('.');
-			}
-			return split.join('');
+			// HTML5 fragment mode (and Parsoid output) uses raw Unicode ids; keep the
+			// anchor as stored and let encodeURI/`urlString` handle the URL escaping
+			// (the previous %-to-dot conversion only matched pre-HTML5 id attributes)
+			return this.anchor;
 		}
 		anchorFromUtf(str) {
-			this.anchor = encodeURIComponent(str.split(' ').join('_'))
-				.split('%3A')
-				.join(':')
-				.split("'")
-				.join('%27')
-				.split('%')
-				.join('.');
+			// HTML5 fragment mode: anchors are the raw UTF-8 text with spaces as
+			// underscores; percent/dot-encoding is applied by the browser when the
+			// link is followed (legacy dot-encoded anchors no longer match page ids)
+			this.anchor = str.split(' ').join('_');
 		}
 		fromURL(h) {
 			if (typeof h !== 'string') {
@@ -2547,7 +2560,7 @@ const popups = () => {
 			// myDecodeURI uses decodeExtras, which removes _,
 			// thus ruining citations previews, which are formated as "cite_note-1"
 			try {
-				let ret = decodeURI(Title.decodeEscapes(txt));
+				let ret = decodeURIComponent(Title.decodeEscapes(txt));
 				ret = ret.replace(/[ _]*$/, '');
 				return ret;
 			} catch {
@@ -2805,9 +2818,10 @@ const popups = () => {
 	// (c) encodeURI (just the straight one, no pg.re.urlNoPopup)
 	const myDecodeURI = (str) => {
 		let ret;
-		// FIXME decodeURIComponent??
+		// decodeURIComponent (rather than decodeURI) so that encoded reserved characters
+		// in titles, such as `%3F` (`?`) or `%27` (`'`), are decoded as well
 		try {
-			ret = decodeURI(str.toString());
+			ret = decodeURIComponent(str.toString());
 		} catch {
 			return str;
 		}
@@ -4065,7 +4079,7 @@ const popups = () => {
 				if (getValueOf('popupImageLinks')) {
 					trail = `&list=imageusage&iutitle=${art}`;
 				}
-				url += `titles=${art}&prop=revisions|imageinfo&rvprop=content${trail}`;
+				url += `titles=${art}&prop=revisions|imageinfo&rvprop=content&rvslots=main${trail}`;
 				htmlGenerator = APIimagepagePreviewHTML;
 				break;
 			}
@@ -4076,7 +4090,7 @@ const popups = () => {
 			case 'revision':
 				url += article.oldid ? `revids=${article.oldid}` : `titles=${article.removeAnchor().urlString()}`;
 				url +=
-					'&prop=revisions|pageprops|info|images|categories&rvprop=ids|timestamp|flags|comment|user|content&cllimit=max&imlimit=max';
+					'&prop=revisions|pageprops|info|images|categories&rvprop=ids|timestamp|flags|comment|user|content&rvslots=main&cllimit=max&imlimit=max';
 				htmlGenerator = APIrevisionPreviewHTML;
 				break;
 		}
@@ -4390,7 +4404,13 @@ const popups = () => {
 				target = 'popupUserData';
 				break;
 			case 'revision':
-				insertPreview(download);
+				if (typeof html === 'string') {
+					// The generator reports a failure (e.g. no revision content): show it instead of falling
+					// back to rendering the raw API JSON (batchcomplete/warnings/…) as the preview text.
+					setPopupTipsAndHTML(html, target, id);
+				} else {
+					insertPreview(download);
+				}
 				return;
 		}
 		setPopupTipsAndHTML(html, target, id);
@@ -4404,14 +4424,16 @@ const popups = () => {
 				download.owner = null;
 				return;
 			}
-			const content =
-				page && page.revisions && page.revisions[0].contentmodel === 'wikitext'
-					? page.revisions[0].content
-					: null;
-			if (typeof content === 'string') {
-				download.data = content;
-				download.lastModified = new Date(page.revisions[0].timestamp);
+			const revision = page?.revisions?.[0];
+			const content = getRevisionContentModel(revision) === 'wikitext' ? getRevisionContent(revision) : null;
+			if (content === null || !revision) {
+				// Never let the raw API JSON (batchcomplete/warnings/…) be rendered as the preview text
+				download.data = '';
+				return popupString('Revision preview failed :(');
 			}
+			download.data = content;
+			download.lastModified = new Date(revision.timestamp);
+			return undefined;
 		} catch {
 			return 'Revision preview failed :(';
 		}
@@ -4442,10 +4464,8 @@ const popups = () => {
 		const popupid = obj.requestid;
 		if (obj.query && obj.query.pages) {
 			const page = anyChild(obj.query.pages);
-			const content =
-				page && page.revisions && page.revisions[0].contentmodel === 'wikitext'
-					? page.revisions[0].content
-					: null;
+			const first = page?.revisions?.[0];
+			const content = getRevisionContentModel(first) === 'wikitext' ? getRevisionContent(first) : null;
 			if (typeof content === 'string' && pg && pg.current && pg.current.link && pg.current.link.navpopup) {
 				/* Not entirely safe, but the best we can do */
 				const p = new Previewmaker(content, pg.current.link.navpopup.article, pg.current.link.navpopup);
@@ -4458,10 +4478,8 @@ const popups = () => {
 		try {
 			const jsObj = getJsObj(download.data);
 			const page = anyChild(jsObj.query.pages);
-			const content =
-				page && page.revisions && page.revisions[0].contentmodel === 'wikitext'
-					? page.revisions[0].content
-					: null;
+			const revision = page?.revisions?.[0];
+			const content = getRevisionContentModel(revision) === 'wikitext' ? getRevisionContent(revision) : null;
 			let ret = '';
 			let alt = '';
 			try {
@@ -4490,7 +4508,7 @@ const popups = () => {
 				const shared_url =
 					`${pg.wiki.apicommonsbase}?format=json&formatversion=2` +
 					'&callback=pg.fn.APIsharedImagePagePreviewHTML' +
-					`&requestid=${navpop.idNumber}&action=query&prop=revisions&rvprop=content&titles=${encart}`;
+					`&requestid=${navpop.idNumber}&action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encart}`;
 				ret = `${ret}<hr>${popupString('Image from Commons')}: <a href="${
 					pg.wiki.commonsbase
 				}?title=${encart}">${popupString('Description page')}</a>`;
@@ -6789,7 +6807,7 @@ const popups = () => {
 				pendingNavpopTask(navpop);
 				let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
 				url += `revids=${navpop.diffData.oldRev.revid}|${navpop.diffData.newRev.revid}`;
-				url += '&prop=revisions&rvprop=ids|timestamp|content';
+				url += '&prop=revisions&rvprop=ids|timestamp|content&rvslots=main';
 				getPageWithCaching(url, doneDiff, navpop);
 				return true; // remove hook once run
 			};
@@ -6979,8 +6997,14 @@ const popups = () => {
 		// for speed reasons, we first do a line-based diff, discard stuff that seems boring, then
 		// do a word-based diff
 		// FIXME: sometimes this gives misleading diffs as distant chunks are squashed together
-		let oldlines = navpop.diffData.oldRev.revision.content.split('\n');
-		let newlines = navpop.diffData.newRev.revision.content.split('\n');
+		const oldContent = getRevisionContent(navpop.diffData.oldRev.revision);
+		const newContent = getRevisionContent(navpop.diffData.newRev.revision);
+		if (oldContent === null || newContent === null) {
+			errlog('Could not get diff content');
+			return;
+		}
+		let oldlines = oldContent.split('\n');
+		let newlines = newContent.split('\n');
 		let inner = stripOuterCommonLines(oldlines, newlines, getValueOf('popupDiffContextLines'));
 		oldlines = inner.a;
 		newlines = inner.b;

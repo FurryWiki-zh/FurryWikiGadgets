@@ -5,6 +5,7 @@
 import {UTC8_OFFSET_MINUTES, normalizeExpiry} from './utc8';
 import {createApp, h, reactive} from 'vue';
 import TwBatchProtectDialog from './ui/TwBatchProtectDialog.vue';
+import {uls} from './ui/useUls';
 
 (function twinklebatchprotect() {
 	/**
@@ -47,8 +48,8 @@ import TwBatchProtectDialog from './ui/TwBatchProtectDialog.vue';
 					list: listData,
 					footerLinks: [
 						{text: '保护条例', href: mw.util.getUrl('FWIKI:PROT')},
-						{text: window.wgULS('帮助文档', '幫助文檔'), href: mw.util.getUrl('H:TW/DOC#保护')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('帮助文档', '幫助文檔'), href: mw.util.getUrl('H:TW/DOC#保护')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer) => {
 						Twinkle.batchprotect.callback.evaluate(params, statusContainer);

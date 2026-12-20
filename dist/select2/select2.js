@@ -49,49 +49,6 @@
 // dist/select2/select2.js
 //! src/select2/select2.js
 /*! Select2 4.0.12 | https://github.com/select2/select2/blob/master/LICENSE.md */
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 !(function(n) {
   typeof define === "function" && define.amd ? define(["jquery"], n) : (
     /*"object"==typeof module&&module.exports?module.exports=function(e,t){return void 0===t&&(t="undefined"!=typeof window?require("jquery"):require("jquery")(e)),n(t),t}:*/
@@ -145,7 +102,7 @@ function _arrayLikeToArray(r, a) {
         const t3 = v[e3];
         delete v[e3], _[e3] = true, o.apply(h, t3);
       }
-      if (!b(m, e3) && !b(_, e3)) throw new Error("No ".concat(e3));
+      if (!b(m, e3) && !b(_, e3)) throw new Error(`No ${e3}`);
       return m[e3];
     }
     function c(e3) {
@@ -162,7 +119,7 @@ function _arrayLikeToArray(r, a) {
           return l(e4, t4);
         };
       })(o2)) : l(e3, o2) : (i2 = (r2 = c(e3 = l(e3, o2)))[0], e3 = r2[1], i2 && (n2 = D(i2))), {
-        f: i2 ? "".concat(i2, "!").concat(e3) : e3,
+        f: i2 ? `${i2}!${e3}` : e3,
         n: e3,
         pr: i2,
         p: n2
@@ -195,7 +152,7 @@ function _arrayLikeToArray(r, a) {
         else if (o2 === "module") i2 = d[l2] = g.module(e3);
         else if (b(m, o2) || b(v, o2) || b(_, o2)) d[l2] = D(o2);
         else {
-          if (!a2.p) throw new Error("".concat(e3, " missing ").concat(o2));
+          if (!a2.p) throw new Error(`${e3} missing ${o2}`);
           a2.p.load(a2.n, A(r2, true), x(o2), {}), d[l2] = m[o2];
         }
         s2 = n2 ? n2.apply(m[e3], d) : void 0, e3 && (i2 && i2.exports !== h && i2.exports !== m[e3] ? m[e3] = i2.exports : s2 === h && u2 || (m[e3] = s2));
@@ -246,16 +203,8 @@ function _arrayLikeToArray(r, a) {
         i3.displayName = r2.displayName, o3.prototype = new function() {
           this.constructor = o3;
         }();
-        var _iterator = _createForOfIteratorHelper(t3), _step;
-        try {
-          for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-            const s2 = _step.value;
-            o3.prototype[s2] = r2.prototype[s2];
-          }
-        } catch (err) {
-          _iterator.e(err);
-        } finally {
-          _iterator.f();
+        for (const s2 of t3) {
+          o3.prototype[s2] = r2.prototype[s2];
         }
         function a2(e5) {
           let t4 = function() {
@@ -266,16 +215,8 @@ function _arrayLikeToArray(r, a) {
             return Array.prototype.unshift.call(arguments, t4), Reflect.apply(n3, this, arguments);
           };
         }
-        var _iterator2 = _createForOfIteratorHelper(e4), _step2;
-        try {
-          for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-            const c2 = _step2.value;
-            o3.prototype[c2] = a2(c2);
-          }
-        } catch (err) {
-          _iterator2.e(err);
-        } finally {
-          _iterator2.f();
+        for (const c2 of e4) {
+          o3.prototype[c2] = a2(c2);
         }
         return o3;
       };
@@ -392,7 +333,7 @@ function _arrayLikeToArray(r, a) {
             return e4.id.toString();
           });
           t3.$results.find(".select2-results__option[aria-selected]").each(function() {
-            const e4 = h2(this), t4 = f2.GetData(this, "data"), n2 = "".concat(t4.id);
+            const e4 = h2(this), t4 = f2.GetData(this, "data"), n2 = `${t4.id}`;
             t4.element != null && t4.element.selected || t4.element == null && h2.inArray(n2, r3) > -1 ? e4.attr("aria-selected", "true") : e4.attr("aria-selected", "false");
           });
         });
@@ -433,7 +374,7 @@ function _arrayLikeToArray(r, a) {
         } else this.template(e3, t3);
         return f2.StoreData(t3, "data", e3), t3;
       }, r2.prototype.bind = function(t3, e3) {
-        const l2 = this, n2 = "".concat(t3.id, "-results");
+        const l2 = this, n2 = `${t3.id}-results`;
         this.$results.attr("id", n2), t3.on("results:all", (e4) => {
           l2.clear(), l2.append(e4.data), t3.isOpen() && (l2.setClasses(), l2.highlightFirstItem());
         }), t3.on("results:append", (e4) => {
@@ -542,7 +483,7 @@ function _arrayLikeToArray(r, a) {
         const e3 = n2('<span class="select2-selection" role="combobox"  aria-haspopup="true" aria-expanded="false"></span>');
         return this._tabindex = 0, r2.GetData(this.$element[0], "old-tabindex") == null ? this.$element.attr("tabindex") != null && (this._tabindex = this.$element.attr("tabindex")) : this._tabindex = r2.GetData(this.$element[0], "old-tabindex"), e3.attr("title", this.$element.attr("title")), e3.attr("tabindex", this._tabindex), e3.attr("aria-disabled", "false"), this.$selection = e3;
       }, o2.prototype.bind = function(e3, t3) {
-        const n3 = this, r3 = "".concat(e3.id, "-results");
+        const n3 = this, r3 = `${e3.id}-results`;
         this.container = e3, this.$selection.on("focus", (e4) => {
           n3.trigger("focus", e4);
         }), this.$selection.on("blur", (e4) => {
@@ -568,14 +509,14 @@ function _arrayLikeToArray(r, a) {
           document.activeElement == t3.$selection[0] || n2.contains(t3.$selection[0], document.activeElement) || t3.trigger("blur", e3);
         }, 1);
       }, o2.prototype._attachCloseHandler = function(e3) {
-        n2(document.body).on("mousedown.select2.".concat(e3.id), (e4) => {
+        n2(document.body).on(`mousedown.select2.${e3.id}`, (e4) => {
           const t3 = n2(e4.target).closest(".select2");
           n2(".select2.select2-container--open").each(function() {
             this != t3[0] && r2.GetData(this, "element").select2("close");
           });
         });
       }, o2.prototype._detachCloseHandler = function(e3) {
-        n2(document.body).off("mousedown.select2.".concat(e3.id));
+        n2(document.body).off(`mousedown.select2.${e3.id}`);
       }, o2.prototype.position = function(e3, t3) {
         t3.find(".selection").append(e3);
       }, o2.prototype.destroy = function() {
@@ -593,7 +534,7 @@ function _arrayLikeToArray(r, a) {
       }, i2.prototype.bind = function(t4, e4) {
         const n3 = this;
         Reflect.apply(i2.__super__.bind, this, arguments);
-        const r3 = "".concat(t4.id, "-container");
+        const r3 = `${t4.id}-container`;
         this.$selection.find(".select2-selection__rendered").attr("id", r3).attr("role", "textbox").attr("aria-readonly", "true"), this.$selection.attr("aria-labelledby", r3), this.$selection.on("mousedown", (e5) => {
           e5.which === 1 && n3.trigger("toggle", {
             originalEvent: e5
@@ -715,7 +656,7 @@ function _arrayLikeToArray(r, a) {
         n2.isOpen() || t3.which != r2.DELETE && t3.which != r2.BACKSPACE || this._handleClear(t3);
       }, e3.prototype.update = function(e4, t3) {
         if (e4.call(this, t3), !(this.$selection.find(".select2-selection__placeholder").length > 0 || t3.length === 0)) {
-          const n2 = this.options.get("translations").get("removeAllItems"), r3 = i2('<span class="select2-selection__clear" title="'.concat(n2(), '">&times;</span>'));
+          const n2 = this.options.get("translations").get("removeAllItems"), r3 = i2(`<span class="select2-selection__clear" title="${n2()}">&times;</span>`);
           a2.StoreData(r3[0], "data", t3), this.$selection.find(".select2-selection__rendered").prepend(r3);
         }
       }, e3;
@@ -729,7 +670,7 @@ function _arrayLikeToArray(r, a) {
         const n2 = e4.call(this);
         return this._transferTabIndex(), n2;
       }, e3.prototype.bind = function(e4, t3, n2) {
-        const r3 = this, i2 = "".concat(t3.id, "-results");
+        const r3 = this, i2 = `${t3.id}-results`;
         e4.call(this, t3, n2), t3.on("open", () => {
           r3.$search.attr("aria-controls", i2), r3.$search.trigger("focus");
         }), t3.on("close", () => {
@@ -789,7 +730,7 @@ function _arrayLikeToArray(r, a) {
       }, e3.prototype.resizeSearch = function() {
         this.$search.css("width", "25px");
         let e4 = "";
-        this.$search.attr("placeholder") === "" ? e4 = "".concat(0.75 * (this.$search.val().length + 1), "em") : e4 = this.$selection.find(".select2-selection__rendered").width();
+        this.$search.attr("placeholder") === "" ? e4 = `${0.75 * (this.$search.val().length + 1)}em` : e4 = this.$selection.find(".select2-selection__rendered").width();
         this.$search.css("width", e4);
       }, e3;
     }), e2.define("select2/selection/eventRelay", ["jquery"], (s2) => {
@@ -800,7 +741,7 @@ function _arrayLikeToArray(r, a) {
         e4.call(this, t3, n2), t3.on("*", (e5, t4) => {
           if (s2.inArray(e5, i2) !== -1) {
             t4 || (t4 = {});
-            const n3 = s2.Event("select2:".concat(e5), {
+            const n3 = s2.Event(`select2:${e5}`, {
               params: t4
             });
             r2.$element.trigger(n3), s2.inArray(e5, o2) !== -1 && (t4.prevented = n3.isDefaultPrevented());
@@ -1680,8 +1621,8 @@ function _arrayLikeToArray(r, a) {
       }, n2.prototype.bind = function(e3, t3) {
       }, n2.prototype.destroy = function() {
       }, n2.prototype.generateResultId = function(e3, t3) {
-        let n3 = "".concat(e3.id, "-result-");
-        return n3 += r2.generateChars(4), t3.id == null ? n3 += "-".concat(r2.generateChars(4)) : n3 += "-".concat(t3.id.toString()), n3;
+        let n3 = `${e3.id}-result-`;
+        return n3 += r2.generateChars(4), t3.id == null ? n3 += `-${r2.generateChars(4)}` : n3 += `-${t3.id.toString()}`, n3;
       }, n2;
     }), e2.define("select2/data/select", ["./base", "../utils", "jquery"], (e3, a2, l2) => {
       function n2(e4, t3) {
@@ -1699,17 +1640,9 @@ function _arrayLikeToArray(r, a) {
         if (this.$element.prop("multiple")) this.current((e4) => {
           const t3 = [];
           (i2 = [i2]).push.apply(i2, e4);
-          var _iterator3 = _createForOfIteratorHelper(i2), _step3;
-          try {
-            for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-              const element = _step3.value;
-              const r2 = element.id;
-              l2.inArray(r2, t3) === -1 && t3.push(r2);
-            }
-          } catch (err) {
-            _iterator3.e(err);
-          } finally {
-            _iterator3.f();
+          for (const element of i2) {
+            const r2 = element.id;
+            l2.inArray(r2, t3) === -1 && t3.push(r2);
           }
           o2.$element.val(t3), o2.$element.trigger("change");
         });
@@ -1815,27 +1748,19 @@ function _arrayLikeToArray(r, a) {
             return g2(this).val() == e5.id;
           };
         }
-        var _iterator4 = _createForOfIteratorHelper(e4), _step4;
-        try {
-          for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-            const element = _step4.value;
-            const a2 = this._normalizeItem(element);
-            if (g2.inArray(a2.id, r3) >= 0) {
-              const l2 = n2.filter(o2(a2)), c2 = this.item(l2), u2 = g2.extend(true, {}, a2, c2), d = this.option(u2);
-              l2.replaceWith(d);
-            } else {
-              const p = this.option(a2);
-              if (a2.children) {
-                const h2 = this.convertToOptions(a2.children);
-                f2.appendMany(p, h2);
-              }
-              i2.push(p);
+        for (const element of e4) {
+          const a2 = this._normalizeItem(element);
+          if (g2.inArray(a2.id, r3) >= 0) {
+            const l2 = n2.filter(o2(a2)), c2 = this.item(l2), u2 = g2.extend(true, {}, a2, c2), d = this.option(u2);
+            l2.replaceWith(d);
+          } else {
+            const p = this.option(a2);
+            if (a2.children) {
+              const h2 = this.convertToOptions(a2.children);
+              f2.appendMany(p, h2);
             }
+            i2.push(p);
           }
-        } catch (err) {
-          _iterator4.e(err);
-        } finally {
-          _iterator4.f();
         }
         return i2;
       }, r2;
@@ -1882,19 +1807,9 @@ function _arrayLikeToArray(r, a) {
         const r2 = n2.get("tags"), i2 = n2.get("createTag");
         void 0 !== i2 && (this.createTag = i2);
         const o2 = n2.get("insertTag");
-        if (void 0 !== o2 && (this.insertTag = o2), e4.call(this, t3, n2), u2.isArray(r2)) {
-          var _iterator5 = _createForOfIteratorHelper(r2), _step5;
-          try {
-            for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-              const a2 = _step5.value;
-              const l2 = this._normalizeItem(a2), c2 = this.option(l2);
-              this.$element.append(c2);
-            }
-          } catch (err) {
-            _iterator5.e(err);
-          } finally {
-            _iterator5.f();
-          }
+        if (void 0 !== o2 && (this.insertTag = o2), e4.call(this, t3, n2), u2.isArray(r2)) for (const a2 of r2) {
+          const l2 = this._normalizeItem(a2), c2 = this.option(l2);
+          this.$element.append(c2);
         }
       }
       return e3.prototype.query = function(e4, c2, u3) {
@@ -2046,7 +1961,7 @@ function _arrayLikeToArray(r, a) {
         const t4 = e4.call(this), n2 = o2('<span class="select2-search select2-search--dropdown"><input class="select2-search__field" type="search" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" role="searchbox" aria-autocomplete="list" /></span>');
         return this.$searchContainer = n2, this.$search = n2.find("input"), t4.prepend(n2), t4;
       }, t3.prototype.bind = function(e4, t4, n2) {
-        const r2 = this, i2 = "".concat(t4.id, "-results");
+        const r2 = this, i2 = `${t4.id}-results`;
         e4.call(this, t4, n2), this.$search.on("keydown", (e5) => {
           r2.trigger("keypress", e5), r2._keyUpPrevented = e5.isDefaultPrevented();
         }), this.$search.on("input", function(e5) {
@@ -2167,7 +2082,7 @@ function _arrayLikeToArray(r, a) {
           }), this._containerResultsHandlersBound = true;
         }
       }, e3.prototype._attachPositioningHandler = function(e4, t3) {
-        const n2 = this, r2 = "scroll.select2.".concat(t3.id), i2 = "resize.select2.".concat(t3.id), o2 = "orientationchange.select2.".concat(t3.id), s2 = this.$container.parents().filter(a2.hasScroll);
+        const n2 = this, r2 = `scroll.select2.${t3.id}`, i2 = `resize.select2.${t3.id}`, o2 = `orientationchange.select2.${t3.id}`, s2 = this.$container.parents().filter(a2.hasScroll);
         s2.each(function() {
           a2.StoreData(this, "select2-scroll-position", {
             x: f2(this).scrollLeft(),
@@ -2176,12 +2091,12 @@ function _arrayLikeToArray(r, a) {
         }), s2.on(r2, function(e5) {
           const t4 = a2.GetData(this, "select2-scroll-position");
           f2(this).scrollTop(t4.y);
-        }), f2(window).on("".concat(r2, " ").concat(i2, " ").concat(o2), (e5) => {
+        }), f2(window).on(`${r2} ${i2} ${o2}`, (e5) => {
           n2._positionDropdown(), n2._resizeDropdown();
         });
       }, e3.prototype._detachPositioningHandler = function(e4, t3) {
-        const n2 = "scroll.select2.".concat(t3.id), r2 = "resize.select2.".concat(t3.id), i2 = "orientationchange.select2.".concat(t3.id);
-        this.$container.parents().filter(a2.hasScroll).off(n2), f2(window).off("".concat(n2, " ").concat(r2, " ").concat(i2));
+        const n2 = `scroll.select2.${t3.id}`, r2 = `resize.select2.${t3.id}`, i2 = `orientationchange.select2.${t3.id}`;
+        this.$container.parents().filter(a2.hasScroll).off(n2), f2(window).off(`${n2} ${r2} ${i2}`);
       }, e3.prototype._positionDropdown = function() {
         let e4 = f2(window), t3 = this.$dropdown.hasClass("select2-dropdown--above"), n2 = this.$dropdown.hasClass("select2-dropdown--below"), r2 = null, i2 = this.$container.offset();
         i2.bottom = i2.top + this.$container.outerHeight(false);
@@ -2198,10 +2113,10 @@ function _arrayLikeToArray(r, a) {
           top: 0,
           left: 0
         };
-        (f2.contains(document.body, p[0]) || p[0].isConnected) && (h2 = p.offset()), d.top -= h2.top, d.left -= h2.left, t3 || n2 || (r2 = "below"), u2 || !c2 || t3 ? !c2 && u2 && t3 && (r2 = "below") : r2 = "above", (r2 == "above" || t3 && r2 !== "below") && (d.top = o2.top - h2.top - s2), r2 != null && (this.$dropdown.removeClass("select2-dropdown--below select2-dropdown--above").addClass("select2-dropdown--".concat(r2)), this.$container.removeClass("select2-container--below select2-container--above").addClass("select2-container--".concat(r2))), this.$dropdownContainer.css(d);
+        (f2.contains(document.body, p[0]) || p[0].isConnected) && (h2 = p.offset()), d.top -= h2.top, d.left -= h2.left, t3 || n2 || (r2 = "below"), u2 || !c2 || t3 ? !c2 && u2 && t3 && (r2 = "below") : r2 = "above", (r2 == "above" || t3 && r2 !== "below") && (d.top = o2.top - h2.top - s2), r2 != null && (this.$dropdown.removeClass("select2-dropdown--below select2-dropdown--above").addClass(`select2-dropdown--${r2}`), this.$container.removeClass("select2-container--below select2-container--above").addClass(`select2-container--${r2}`)), this.$dropdownContainer.css(d);
       }, e3.prototype._resizeDropdown = function() {
         const e4 = {
-          width: "".concat(this.$container.outerWidth(false), "px")
+          width: `${this.$container.outerWidth(false)}px`
         };
         this.options.get("dropdownAutoWidth") && (e4.minWidth = e4.width, e4.position = "relative", e4.width = "auto"), this.$dropdown.css(e4);
       }, e3.prototype._showDropdown = function(e4) {
@@ -2264,17 +2179,17 @@ function _arrayLikeToArray(r, a) {
           return "The results could not be loaded.";
         },
         inputTooLong(e3) {
-          let t3 = e3.input.length - e3.maximum, n2 = "Please delete ".concat(t3, " character");
+          let t3 = e3.input.length - e3.maximum, n2 = `Please delete ${t3} character`;
           return t3 != 1 && (n2 += "s"), n2;
         },
         inputTooShort(e3) {
-          return "Please enter ".concat(e3.minimum - e3.input.length, " or more characters");
+          return `Please enter ${e3.minimum - e3.input.length} or more characters`;
         },
         loadingMore() {
           return "Loading more results…";
         },
         maximumSelected(e3) {
-          let t3 = "You can only select ".concat(e3.maximum, " item");
+          let t3 = `You can only select ${e3.maximum} item`;
           return e3.maximum != 1 && (t3 += "s"), t3;
         },
         noResults() {
@@ -2294,11 +2209,11 @@ function _arrayLikeToArray(r, a) {
       return n2.prototype.apply = function(e4) {
         if ((e4 = c2.extend(true, {}, this.defaults, e4)).dataAdapter == null) {
           if (e4.ajax == null ? e4.data == null ? e4.dataAdapter = _2 : e4.dataAdapter = $2 : e4.dataAdapter = w2, e4.minimumInputLength > 0 && (e4.dataAdapter = y2.Decorate(e4.dataAdapter, x2)), e4.maximumInputLength > 0 && (e4.dataAdapter = y2.Decorate(e4.dataAdapter, D2)), e4.maximumSelectionLength > 0 && (e4.dataAdapter = y2.Decorate(e4.dataAdapter, S2)), e4.tags && (e4.dataAdapter = y2.Decorate(e4.dataAdapter, b2)), e4.tokenSeparators == null && e4.tokenizer == null || (e4.dataAdapter = y2.Decorate(e4.dataAdapter, A2)), e4.query != null) {
-            const t4 = u2("".concat(e4.amdBase, "compat/query"));
+            const t4 = u2(`${e4.amdBase}compat/query`);
             e4.dataAdapter = y2.Decorate(e4.dataAdapter, t4);
           }
           if (e4.initSelection != null) {
-            const n3 = u2("".concat(e4.amdBase, "compat/initSelection"));
+            const n3 = u2(`${e4.amdBase}compat/initSelection`);
             e4.dataAdapter = y2.Decorate(e4.dataAdapter, n3);
           }
         }
@@ -2309,14 +2224,14 @@ function _arrayLikeToArray(r, a) {
             e4.dropdownAdapter = r2;
           }
           if (e4.minimumResultsForSearch !== 0 && (e4.dropdownAdapter = y2.Decorate(e4.dropdownAdapter, L)), e4.closeOnSelect && (e4.dropdownAdapter = y2.Decorate(e4.dropdownAdapter, j)), e4.dropdownCssClass != null || e4.dropdownCss != null || e4.adaptDropdownCssClass != null) {
-            const i2 = u2("".concat(e4.amdBase, "compat/dropdownCss"));
+            const i2 = u2(`${e4.amdBase}compat/dropdownCss`);
             e4.dropdownAdapter = y2.Decorate(e4.dropdownAdapter, i2);
           }
           e4.dropdownAdapter = y2.Decorate(e4.dropdownAdapter, q);
         }
         if (e4.selectionAdapter == null) {
           if (e4.multiple ? e4.selectionAdapter = h2 : e4.selectionAdapter = p, e4.placeholder != null && (e4.selectionAdapter = y2.Decorate(e4.selectionAdapter, f2)), e4.allowClear && (e4.selectionAdapter = y2.Decorate(e4.selectionAdapter, g2)), e4.multiple && (e4.selectionAdapter = y2.Decorate(e4.selectionAdapter, m2)), e4.containerCssClass != null || e4.containerCss != null || e4.adaptContainerCssClass != null) {
-            const o2 = u2("".concat(e4.amdBase, "compat/containerCss"));
+            const o2 = u2(`${e4.amdBase}compat/containerCss`);
             e4.selectionAdapter = y2.Decorate(e4.selectionAdapter, o2);
           }
           e4.selectionAdapter = y2.Decorate(e4.selectionAdapter, v2);
@@ -2391,7 +2306,7 @@ function _arrayLikeToArray(r, a) {
             try {
               o2 = this.defaults.amdLanguageBase + o2, i2 = s2.loadPath(o2);
             } catch {
-              t4 && window.console && console.warn && console.warn('Select2: The language file for "'.concat(o2, '" could not be automatically loaded. A fallback will be used instead.'));
+              t4 && window.console && console.warn && console.warn(`Select2: The language file for "${o2}" could not be automatically loaded. A fallback will be used instead.`);
             }
           }
           else i2 = c2.isPlainObject(o2) ? new s2(o2) : o2;
@@ -2407,7 +2322,7 @@ function _arrayLikeToArray(r, a) {
     }), e2.define("select2/options", ["require", "jquery", "./defaults", "./utils"], (r2, d, i2, p) => {
       function e3(e4, t3) {
         if (this.options = e4, t3 != null && this.fromElement(t3), t3 != null && (this.options = i2.applyFromElement(this.options, t3)), this.options = i2.apply(this.options), t3 && t3.is("input")) {
-          const n2 = r2("".concat(this.get("amdBase"), "compat/inputData"));
+          const n2 = r2(`${this.get("amdBase")}compat/inputData`);
           this.options.dataAdapter = p.Decorate(this.options.dataAdapter, n2);
         }
       }
@@ -2457,7 +2372,7 @@ function _arrayLikeToArray(r, a) {
         }), e3.addClass("select2-hidden-accessible"), e3.attr("aria-hidden", "true"), this._syncAttributes(), u2.StoreData(e3[0], "select2", this), e3.data("select2", this);
       };
       return u2.Extend(d, u2.Observable), d.prototype._generateId = function(e3) {
-        return "select2-".concat((e3.attr("id") == null ? e3.attr("name") == null ? u2.generateChars(4) : "".concat(e3.attr("name"), "-").concat(u2.generateChars(2)) : e3.attr("id")).replace(/(:|\.|\[|\]|,)/g, ""));
+        return `select2-${(e3.attr("id") == null ? e3.attr("name") == null ? u2.generateChars(4) : `${e3.attr("name")}-${u2.generateChars(2)}` : e3.attr("id")).replace(/(:|\.|\[|\]|,)/g, "")}`;
       }, d.prototype._placeContainer = function(e3) {
         e3.insertAfter(this.$element);
         const t3 = this._resolveWidth(this.$element, this.options.get("width"));
@@ -2470,7 +2385,7 @@ function _arrayLikeToArray(r, a) {
         }
         if (t3 == "element") {
           const i3 = e3.outerWidth(false);
-          return i3 <= 0 ? "auto" : "".concat(i3, "px");
+          return i3 <= 0 ? "auto" : `${i3}px`;
         }
         if (t3 != "style") return t3 == "computedstyle" ? window.getComputedStyle(e3[0]).width : t3;
         const o2 = e3.attr("style");
@@ -2621,7 +2536,7 @@ function _arrayLikeToArray(r, a) {
         this.$container.remove(), this.$element[0].detachEvent && this.$element[0].detachEvent("onpropertychange", this._syncA), this._observer == null ? this.$element[0].removeEventListener && (this.$element[0].removeEventListener("DOMAttrModified", this._syncA, false), this.$element[0].removeEventListener("DOMNodeInserted", this._syncS, false), this.$element[0].removeEventListener("DOMNodeRemoved", this._syncS, false)) : (this._observer.disconnect(), this._observer = null), this._syncA = null, this._syncS = null, this.$element.off(".select2"), this.$element.attr("tabindex", u2.GetData(this.$element[0], "old-tabindex")), this.$element.removeClass("select2-hidden-accessible"), this.$element.attr("aria-hidden", "false"), u2.RemoveData(this.$element[0]), this.$element.removeData("select2"), this.dataAdapter.destroy(), this.selection.destroy(), this.dropdown.destroy(), this.results.destroy(), this.dataAdapter = null, this.selection = null, this.dropdown = null, this.results = null;
       }, d.prototype.render = function() {
         const e3 = i2('<span class="select2 select2-container"><span class="selection"></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>');
-        return e3.attr("dir", this.options.get("dir")), this.$container = e3, this.$container.addClass("select2-container--".concat(this.options.get("theme"))), u2.StoreData(e3[0], "element", this.$element), e3;
+        return e3.attr("dir", this.options.get("dir")), this.$container = e3, this.$container.addClass(`select2-container--${this.options.get("theme")}`), u2.StoreData(e3[0], "element", this.$element), e3;
       }, d;
     }), e2.define("jquery-mousewheel", ["jquery"], (e3) => {
       return e3;
@@ -2633,11 +2548,11 @@ function _arrayLikeToArray(r, a) {
             const e4 = i2.extend(true, {}, t4);
             new o2(i2(this), e4);
           }), this;
-          if (typeof t4 !== "string") throw new Error("Invalid arguments for Select2: ".concat(t4));
+          if (typeof t4 !== "string") throw new Error(`Invalid arguments for Select2: ${t4}`);
           let n2, r2 = Array.prototype.slice.call(arguments, 1);
           return this.each(function() {
             const e4 = s2.GetData(this, "select2");
-            e4 == null && window.console && console.error && console.error("The select2('".concat(t4, "') method was called on an element that is not using Select2.")), n2 = e4[t4].apply(e4, r2);
+            e4 == null && window.console && console.error && console.error(`The select2('${t4}') method was called on an element that is not using Select2.`), n2 = e4[t4].apply(e4, r2);
           }), i2.inArray(t4, a2) > -1 ? this : n2;
         };
       }

@@ -38,72 +38,6 @@
 "use strict";
 
 // dist/Wikiplus/Wikiplus.js
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 function _defineProperty(e, r, t) {
   return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
@@ -112,14 +46,9 @@ function _toPropertyKey(t) {
   return "symbol" == typeof i ? i : i + "";
 }
 function _toPrimitive(t, e) {
-  if ("object" != typeof t || !t) return t;
-  var r;
-  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-    var i = r.call(t, e || "default");
-    if ("object" != typeof i) return i;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === e ? String : Number)(t);
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res, err) => function __init() {
@@ -139,7 +68,7 @@ var init_constants = __esm({
     Constants = class Constants {
       constructor() {
         _defineProperty(this, "version", "4.1.0");
-        _defineProperty(this, "userAgent", "FurryWiki/1.1 Wikiplus/".concat(this.version, " (").concat(this.wikiId, ")"));
+        _defineProperty(this, "userAgent", `FurryWiki/1.1 Wikiplus/${this.version} (${this.wikiId})`);
       }
       get isArticle() {
         return window.mw.config.get("wgIsArticle");
@@ -186,41 +115,35 @@ var init_requests = __esm({
     "use strict";
     init_constants();
     Requests = {
-      base: "".concat(location.protocol, "//").concat(location.host).concat(constants_default.scriptPath, "/api.php"),
-      get(query) {
-        return _asyncToGenerator(function* () {
-          const url = new URL(Requests.base);
-          for (var _i = 0, _Object$keys = Object.keys(query); _i < _Object$keys.length; _i++) {
-            const key = _Object$keys[_i];
-            url.searchParams.append(key, query[key]);
+      base: `${location.protocol}//${location.host}${constants_default.scriptPath}/api.php`,
+      async get(query) {
+        const url = new URL(Requests.base);
+        for (const key of Object.keys(query)) {
+          url.searchParams.append(key, query[key]);
+        }
+        const response = await fetch(url, {
+          credentials: "same-origin",
+          headers: {
+            "Api-User-Agent": constants_default.userAgent
           }
-          const response = yield fetch(url, {
-            credentials: "same-origin",
-            headers: {
-              "Api-User-Agent": constants_default.userAgent
-            }
-          });
-          return yield response.json();
-        })();
+        });
+        return await response.json();
       },
-      post(payload) {
-        return _asyncToGenerator(function* () {
-          const url = new URL(Requests.base);
-          const form = new FormData();
-          for (var _i2 = 0, _Object$entries = Object.entries(payload); _i2 < _Object$entries.length; _i2++) {
-            const [key, value] = _Object$entries[_i2];
-            form.append(key, value);
+      async post(payload) {
+        const url = new URL(Requests.base);
+        const form = new FormData();
+        for (const [key, value] of Object.entries(payload)) {
+          form.append(key, value);
+        }
+        const response = await fetch(url, {
+          method: "POST",
+          body: form,
+          credentials: "same-origin",
+          headers: {
+            "Api-User-Agent": constants_default.userAgent
           }
-          const response = yield fetch(url, {
-            method: "POST",
-            body: form,
-            credentials: "same-origin",
-            headers: {
-              "Api-User-Agent": constants_default.userAgent
-            }
-          });
-          return yield response.json();
-        })();
+        });
+        return await response.json();
       }
     };
     requests_default = Requests;
@@ -246,8 +169,7 @@ var init_i18n = __esm({
         this.language = language;
         try {
           const i18nCache = JSON.parse(localStorage.getItem("Wikiplus_i18nCache"));
-          for (var _i3 = 0, _Object$keys2 = Object.keys(i18nCache); _i3 < _Object$keys2.length; _i3++) {
-            const key = _Object$keys2[_i3];
+          for (const key of Object.keys(i18nCache)) {
             this.i18nData[key] = i18nCache[key];
           }
         } catch {
@@ -271,38 +193,27 @@ var init_i18n = __esm({
           this.loadLanguage(this.language);
         }
         if (placeholders.length > 0) {
-          var _iterator = _createForOfIteratorHelper(placeholders.entries()), _step;
-          try {
-            for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-              const [index, placeholder] = _step.value;
-              result = result.replace("$".concat(index + 1), placeholder);
-            }
-          } catch (err) {
-            _iterator.e(err);
-          } finally {
-            _iterator.f();
+          for (const [index, placeholder] of placeholders.entries()) {
+            result = result.replace(`$${index + 1}`, placeholder);
           }
         }
         return result;
       }
-      loadLanguage(language) {
-        var _this = this;
-        return _asyncToGenerator(function* () {
-          if (_this.sessionUpdateLog.includes(language)) {
-            return;
+      async loadLanguage(language) {
+        if (this.sessionUpdateLog.includes(language)) {
+          return;
+        }
+        try {
+          const response = await (await fetch(`https://gitcdn.qiuwen.net.cn/InterfaceAdmin/Wikiplus/raw/branch/dev/languages/${language}.json`)).json();
+          const nowVersion = localStorage.getItem("Wikiplus_LanguageVersion") || "000";
+          this.sessionUpdateLog.push(language);
+          if (response.__version !== nowVersion || !(language in this.i18nData)) {
+            console.info(`Update ${language} support to version ${response.__version}`);
+            this.i18nData[language] = response;
+            localStorage.setItem("Wikiplus_i18nCache", JSON.stringify(this.i18nData));
           }
-          try {
-            const response = yield (yield fetch("https://gitcdn.qiuwen.net.cn/InterfaceAdmin/Wikiplus/raw/branch/dev/languages/".concat(language, ".json"))).json();
-            const nowVersion = localStorage.getItem("Wikiplus_LanguageVersion") || "000";
-            _this.sessionUpdateLog.push(language);
-            if (response.__version !== nowVersion || !(language in _this.i18nData)) {
-              console.info("Update ".concat(language, " support to version ").concat(response.__version));
-              _this.i18nData[language] = response;
-              localStorage.setItem("Wikiplus_i18nCache", JSON.stringify(_this.i18nData));
-            }
-          } catch {
-          }
-        })();
+        } catch {
+        }
       }
     };
     i18n_default = new I18n();
@@ -324,34 +235,27 @@ var init_log = __esm({
     };
     Log = {
       debug(message = "") {
-        console.debug("[Wikiplus-DEBUG] ".concat(message));
+        console.debug(`[Wikiplus-DEBUG] ${message}`);
       },
       info(message = "") {
-        console.info("[Wikiplus-INFO] ".concat(message));
+        console.info(`[Wikiplus-INFO] ${message}`);
       },
       error(errorCode, payloads = []) {
         let template = i18n_default.translate(errorCode);
         if (payloads.length > 0) {
-          var _iterator2 = _createForOfIteratorHelper(payloads.entries()), _step2;
-          try {
-            for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-              const [i, v] = _step2.value;
-              template = template.replace(new RegExp("\\".concat(i + 1), "ig"), v);
-            }
-          } catch (err) {
-            _iterator2.e(err);
-          } finally {
-            _iterator2.f();
+          for (const [i, v] of payloads.entries()) {
+            template = template.replace(new RegExp(`\\${i + 1}`, "ig"), v);
           }
         }
-        console.error("[Wikiplus-ERROR] ".concat(template));
-        throw new WikiplusError("".concat(template), errorCode);
+        console.error(`[Wikiplus-ERROR] ${template}`);
+        throw new WikiplusError(`${template}`, errorCode);
       }
     };
     log_default = Log;
   }
 });
 //! src/Wikiplus/modules/services/wiki.js
+var import_ext_gadget;
 var Wiki;
 var wiki_default;
 var init_wiki = __esm({
@@ -360,6 +264,7 @@ var init_wiki = __esm({
     init_requests();
     init_log();
     init_i18n();
+    import_ext_gadget = require("ext.gadget.Util");
     Wiki = class Wiki {
       constructor() {
         _defineProperty(this, "pageInfoCache", {});
@@ -370,18 +275,16 @@ var init_wiki = __esm({
        *
        * @returns {Promise<string>}
        */
-      getEditToken() {
-        return _asyncToGenerator(function* () {
-          const response = yield requests_default.get({
-            action: "query",
-            meta: "tokens",
-            format: "json"
-          });
-          if (response.query && response.query.tokens && response.query.tokens.csrftoken && response.query.tokens.csrftoken !== "+\\") {
-            return response.query.tokens.csrftoken;
-          }
-          return log_default.error("fail_to_get_edittoken");
-        })();
+      async getEditToken() {
+        const response = await requests_default.get({
+          action: "query",
+          meta: "tokens",
+          format: "json"
+        });
+        if (response.query && response.query.tokens && response.query.tokens.csrftoken && response.query.tokens.csrftoken !== "+\\") {
+          return response.query.tokens.csrftoken;
+        }
+        return log_default.error("fail_to_get_edittoken");
       }
       /**
        * 获得页面上一版本时间戳
@@ -392,57 +295,58 @@ var init_wiki = __esm({
        * @param {params.contentmodel} contentmodel 内容模型 / Content Model
        * @returns {Promise<string>}
        */
-      getPageInfo(_x) {
-        var _this2 = this;
-        return _asyncToGenerator(function* ({
-          title,
-          revisionId
-        }) {
-          try {
-            const params = {
-              action: "query",
-              prop: "revisions|info",
-              rvprop: "timestamp|ids",
-              format: "json"
-            };
-            if (revisionId) {
-              params.revids = revisionId;
-            } else if (title) {
-              if (_this2.pageInfoCache[title]) {
-                return {
-                  timestamp: _this2.pageInfoCache[title].timestamp,
-                  revisionId: _this2.pageInfoCache[title].revid,
-                  contentmodel: _this2.pageInfoCache[title].contentmodel
-                };
-              }
-              params.titles = title;
-            }
-            const response = yield requests_default.get(params);
-            if (response.query && response.query.pages) {
-              const contentmodel = response.query.pages[Object.keys(response.query.pages)[0]].contentmodel;
-              if (Object.keys(response.query.pages)[0] === "-1") {
-                _this2.pageInfoCache[title] = {
-                  contentmodel
-                };
-                return {
-                  contentmodel
-                };
-              }
-              const pageInfo = response.query.pages[Object.keys(response.query.pages)[0]].revisions[0];
-              if (title) {
-                _this2.pageInfoCache[title] = pageInfo;
-                _this2.pageInfoCache[title].contentmodel = contentmodel;
-              }
+      async getPageInfo({
+        title,
+        revisionId
+      }) {
+        try {
+          const params = {
+            action: "query",
+            prop: "revisions|info",
+            rvprop: "timestamp|ids",
+            format: "json",
+            formatversion: "2"
+          };
+          if (revisionId) {
+            params.revids = revisionId;
+          } else if (title) {
+            if (this.pageInfoCache[title]) {
               return {
-                timestamp: pageInfo.timestamp,
-                revisionId: pageInfo.revid,
+                timestamp: this.pageInfoCache[title].timestamp,
+                revisionId: this.pageInfoCache[title].revid,
+                contentmodel: this.pageInfoCache[title].contentmodel
+              };
+            }
+            params.titles = title;
+          }
+          const response = await requests_default.get(params);
+          if (response.query && response.query.pages) {
+            const [page] = response.query.pages;
+            const contentmodel = page.contentmodel;
+            if (page.missing) {
+              this.pageInfoCache[title] = {
+                contentmodel
+              };
+              return {
                 contentmodel
               };
             }
-          } catch {
-            log_default.error("fail_to_get_edittoken");
+            const pageInfo = page.revisions[0];
+            if (title) {
+              this.pageInfoCache[title] = {
+                ...pageInfo,
+                contentmodel
+              };
+            }
+            return {
+              timestamp: pageInfo.timestamp,
+              revisionId: pageInfo.revid,
+              contentmodel
+            };
           }
-        }).apply(this, arguments);
+        } catch {
+          log_default.error("fail_to_get_edittoken");
+        }
       }
       /**
        * 获得页面的 Wikitext
@@ -454,37 +358,38 @@ var init_wiki = __esm({
        * @param {string} config.section 段落号
        * @return {Promise<string>} wikitext内容
        */
-      getWikiText(_x2) {
-        return _asyncToGenerator(function* ({
-          section,
-          revisionId
-        }) {
-          try {
-            const params = {
-              action: "query",
-              prop: "revisions",
-              rvprop: "content",
-              format: "json",
-              revids: revisionId
-            };
-            if (revisionId) {
-              params.revids = revisionId;
-            }
-            if (section) {
-              params.rvsection = section;
-            }
-            const response = yield requests_default.get(params);
-            if (response.query && response.query.pages) {
-              if (Object.keys(response.query.pages)[0] === "-1") {
-                return "";
-              }
-              const pageInfo = response.query.pages[Object.keys(response.query.pages)[0]].revisions[0];
-              return pageInfo["*"];
-            }
-          } catch {
-            log_default.error("fail_to_get_wikitext");
+      async getWikiText({
+        section,
+        revisionId
+      }) {
+        try {
+          const params = {
+            action: "query",
+            prop: "revisions",
+            rvprop: "content",
+            // `formatversion=2` nests the revision content under `slots.main`
+            rvslots: "main",
+            format: "json",
+            formatversion: "2"
+          };
+          if (revisionId) {
+            params.revids = revisionId;
           }
-        }).apply(this, arguments);
+          if (section) {
+            params.rvsection = section;
+          }
+          const response = await requests_default.get(params);
+          if (response.query && response.query.pages) {
+            const [page] = response.query.pages;
+            if (page.missing) {
+              return "";
+            }
+            const [revision] = page.revisions;
+            return revision.slots.main.content;
+          }
+        } catch {
+          log_default.error("fail_to_get_wikitext");
+        }
       }
       /**
        * 解析 Wikitext
@@ -494,23 +399,25 @@ var init_wiki = __esm({
        * @param {Object} config 设置
        * @return {Promise<string>} 解析结果 HTML
        */
-      parseWikiText(_x3) {
-        return _asyncToGenerator(function* (wikitext, title = "", config = {}) {
-          try {
-            const response = yield requests_default.post({
-              format: "json",
-              action: "parse",
-              text: wikitext,
-              title,
-              pst: "true"
-            });
-            if (response.parse && response.parse.text) {
-              return response.parse.text["*"];
-            }
-          } catch {
-            log_default.error("cant_parse_wikitext");
+      async parseWikiText(wikitext, title = "", config = {}) {
+        try {
+          const response = await requests_default.post({
+            format: "json",
+            formatversion: "2",
+            action: "parse",
+            text: wikitext,
+            title,
+            pst: "true",
+            ...config
+          });
+          if (response.parse && response.parse.text) {
+            const $container = $("<div>").html(response.parse.text);
+            (0, import_ext_gadget.unwrapSections)($container[0]);
+            return $container.html();
           }
-        }).apply(this, arguments);
+        } catch {
+          log_default.error("cant_parse_wikitext");
+        }
       }
       /**
        * 编辑页面
@@ -523,49 +430,51 @@ var init_wiki = __esm({
        * @param root0.config
        * @param root0.additionalConfig
        */
-      edit() {
-        return _asyncToGenerator(function* ({
-          title,
-          content,
-          editToken,
-          timestamp,
-          config = {},
-          additionalConfig = {}
-        } = {}) {
-          let response;
-          try {
-            response = yield requests_default.post({
-              action: "edit",
-              format: "json",
-              text: content,
-              title,
-              token: editToken,
-              ...timestamp ? {
-                basetimestamp: timestamp
-              } : {},
-              ...config,
-              ...additionalConfig
-            });
-          } catch {
-            log_default.error("network_edit_error");
+      async edit({
+        title,
+        content,
+        editToken,
+        timestamp,
+        config = {},
+        additionalConfig = {}
+      } = {}) {
+        let response;
+        try {
+          response = await requests_default.post({
+            action: "edit",
+            format: "json",
+            text: content,
+            title,
+            token: editToken,
+            ...timestamp ? {
+              basetimestamp: timestamp
+            } : {},
+            ...config,
+            ...additionalConfig
+          });
+        } catch {
+          log_default.error("network_edit_error");
+        }
+        if (response.edit) {
+          if (response.edit.result === "Success") {
+            return true;
           }
-          if (response.edit) {
-            if (response.edit.result === "Success") {
-              return true;
-            }
-            if (response.edit.code) {
-              throw new Error("\n                        ".concat(i18n_default.translate("hit_abusefilter"), ":").concat(response.edit.info.replace("/Hit AbuseFilter: /ig", ""), '\n                        <br>\n                        <div style="font-size: smaller;">').concat(response.edit.warning, "</div>\n                    "));
-            } else {
-              log_default.error("unknown_edit_error");
-            }
-          } else if (response.error && response.error.code) {
-            log_default.error(response.error.code);
-          } else if (response.code) {
-            log_default.error(response.code);
+          if (response.edit.code) {
+            throw new Error(`
+                        ${i18n_default.translate("hit_abusefilter")}:${response.edit.info.replace("/Hit AbuseFilter: /ig", "")}
+                        <br>
+                        <div style="font-size: smaller;">${response.edit.warning}</div>
+                    `);
           } else {
             log_default.error("unknown_edit_error");
           }
-        }).apply(this, arguments);
+        } else if (response.error && response.error.code) {
+          log_default.error(response.error.code);
+        } else if (response.code) {
+          log_default.error(response.code);
+        } else {
+          log_default.error("unknown_edit_error");
+        }
       }
       /**
        * 获得指定页面最新修订编号
@@ -573,16 +482,13 @@ var init_wiki = __esm({
        *
        * @param {*} title
        */
-      getLatestRevisionIdForPage(title) {
-        var _this3 = this;
-        return _asyncToGenerator(function* () {
-          const {
-            revisionId
-          } = yield _this3.getPageInfo({
-            title
-          });
-          return revisionId;
-        })();
+      async getLatestRevisionIdForPage(title) {
+        const {
+          revisionId
+        } = await this.getPageInfo({
+          title
+        });
+        return revisionId;
       }
     };
     wiki_default = new Wiki();
@@ -624,55 +530,46 @@ var init_page = __esm({
        *
        * @param {string} editToken (optional) 如果提供了editToken，将不会再获取
        */
-      init() {
-        var _this4 = this;
-        return _asyncToGenerator(function* ({
-          editToken = ""
-        } = {}) {
-          const promiseArr = [_this4.getTimestamp(), _this4.getContentModel()];
-          if (!editToken) {
-            promiseArr.push(_this4.getEditToken());
-          }
-          yield Promise.all(promiseArr);
-          _this4.inited = true;
-          log_default.info("Page initialization for ".concat(_this4.title, "#").concat(_this4.revisionId, " finished."));
-        }).apply(this, arguments);
+      async init({
+        editToken = ""
+      } = {}) {
+        const promiseArr = [this.getTimestamp(), this.getContentModel()];
+        if (!editToken) {
+          promiseArr.push(this.getEditToken());
+        }
+        await Promise.all(promiseArr);
+        this.inited = true;
+        log_default.info(`Page initialization for ${this.title}#${this.revisionId} finished.`);
       }
       /**
        * 获得 EditToken
        * Get EditToken
        */
-      getEditToken() {
-        var _this5 = this;
-        return _asyncToGenerator(function* () {
-          yield mw.loader.using("mediawiki.user");
-          if (mw.user.tokens.get("csrfToken") && mw.user.tokens.get("csrfToken") !== "+\\") {
-            _this5.editToken = mw.user.tokens.get("csrfToken");
-            return;
-          }
-          _this5.editToken = yield wiki_default.getEditToken();
-        })();
+      async getEditToken() {
+        await mw.loader.using("mediawiki.user");
+        if (mw.user.tokens.get("csrfToken") && mw.user.tokens.get("csrfToken") !== "+\\") {
+          this.editToken = mw.user.tokens.get("csrfToken");
+          return;
+        }
+        this.editToken = await wiki_default.getEditToken();
       }
       /**
        * 获得编辑基准时间戳
        * Get Base Timestamp
        */
-      getTimestamp() {
-        var _this6 = this;
-        return _asyncToGenerator(function* () {
-          const {
-            timestamp,
-            revisionId
-          } = yield wiki_default.getPageInfo({
-            revisionId: _this6.revisionId,
-            title: _this6.title
-          });
-          _this6.timestamp = timestamp;
-          if (revisionId) {
-            _this6.revisionId = revisionId;
-            _this6.isNewPage = false;
-          }
-        })();
+      async getTimestamp() {
+        const {
+          timestamp,
+          revisionId
+        } = await wiki_default.getPageInfo({
+          revisionId: this.revisionId,
+          title: this.title
+        });
+        this.timestamp = timestamp;
+        if (revisionId) {
+          this.revisionId = revisionId;
+          this.isNewPage = false;
+        }
       }
       /**
        * 获得页面内容模型
@@ -680,17 +577,14 @@ var init_page = __esm({
        * @param {Object} config
        * @param {string} config.revisionId
        */
-      getContentModel() {
-        var _this7 = this;
-        return _asyncToGenerator(function* () {
-          const {
-            contentmodel
-          } = yield wiki_default.getPageInfo({
-            revisionId: _this7.revisionId,
-            title: _this7.title
-          });
-          _this7.contentmodel = contentmodel || "wikitext";
-        })();
+      async getContentModel() {
+        const {
+          contentmodel
+        } = await wiki_default.getPageInfo({
+          revisionId: this.revisionId,
+          title: this.title
+        });
+        this.contentmodel = contentmodel || "wikitext";
       }
       /**
        * 获得 WikiText
@@ -699,34 +593,28 @@ var init_page = __esm({
        * @param {string} config.section
        * @param {string} config.revisionId
        */
-      getWikiText() {
-        var _this8 = this;
-        return _asyncToGenerator(function* ({
-          section = ""
-        } = {}) {
-          const sec = section === -1 ? "" : section;
-          if (_this8.sectionCache[sec]) {
-            return _this8.sectionCache[sec];
-          }
-          const wikiText = yield wiki_default.getWikiText({
-            section: sec,
-            revisionId: _this8.revisionId
-          });
-          log_default.info("Wikitext of ".concat(_this8.title, "#").concat(section, " fetched."));
-          _this8.sectionCache[sec] = wikiText;
-          return wikiText;
-        }).apply(this, arguments);
+      async getWikiText({
+        section = ""
+      } = {}) {
+        const sec = section === -1 ? "" : section;
+        if (this.sectionCache[sec]) {
+          return this.sectionCache[sec];
+        }
+        const wikiText = await wiki_default.getWikiText({
+          section: sec,
+          revisionId: this.revisionId
+        });
+        log_default.info(`Wikitext of ${this.title}#${section} fetched.`);
+        this.sectionCache[sec] = wikiText;
+        return wikiText;
       }
       /**
        * 解析 WikiText
        *
        * @param {string} wikitext
        */
-      parseWikiText(wikitext) {
-        var _this9 = this;
-        return _asyncToGenerator(function* () {
-          return wiki_default.parseWikiText(wikitext, _this9.title);
-        })();
+      async parseWikiText(wikitext) {
+        return wiki_default.parseWikiText(wikitext, this.title);
       }
       /**
        * 编辑页面
@@ -734,31 +622,28 @@ var init_page = __esm({
        * @param {*} config
        * @param payload
        */
-      edit(payload) {
-        var _this0 = this;
-        return _asyncToGenerator(function* () {
-          if (!_this0.editToken) {
-            log_default.error("fail_to_get_edittoken");
-            return;
+      async edit(payload) {
+        if (!this.editToken) {
+          log_default.error("fail_to_get_edittoken");
+          return;
+        }
+        if (!this.timestamp && !this.isNewPage) {
+          log_default.error("fail_to_get_timestamp");
+          return;
+        }
+        return wiki_default.edit({
+          title: this.title,
+          editToken: this.editToken,
+          ...this.timestamp ? {
+            timestamp: this.timestamp
+          } : {},
+          ...payload,
+          additionalConfig: {
+            ...this.isNewPage ? {
+              createonly: this.isNewPage
+            } : {}
           }
-          if (!_this0.timestamp && !_this0.isNewPage) {
-            log_default.error("fail_to_get_timestamp");
-            return;
-          }
-          return wiki_default.edit({
-            title: _this0.title,
-            editToken: _this0.editToken,
-            ..._this0.timestamp ? {
-              timestamp: _this0.timestamp
-            } : {},
-            ...payload,
-            additionalConfig: {
-              ..._this0.isNewPage ? {
-                createonly: _this0.isNewPage
-              } : {}
-            }
-          });
-        })();
+        });
       }
     };
     page_default = Page;
@@ -779,7 +664,7 @@ var init_notification = __esm({
       }
       display(text = "喵~", type = "success", callback = () => {
       }) {
-        $("#MoeNotification").append($("<div>").addClass("MoeNotification-notice").addClass("MoeNotification-notice-".concat(type)).append("<span>".concat(text, "</span>")));
+        $("#MoeNotification").append($("<div>").addClass("MoeNotification-notice").addClass(`MoeNotification-notice-${type}`).append(`<span>${text}</span>`));
         $("#MoeNotification").find(".MoeNotification-notice").last().fadeIn(300);
         this.bind();
         this.clear();
@@ -964,13 +849,13 @@ var init_ui = __esm({
         }
         if (constants_default.skin === "minerva" && $("#p-tb").length > 0) {
           $("#p-tb").append(button);
-          return $("#".concat(id));
+          return $(`#${id}`);
         } else if (constants_default.skin === "moeskin") {
           $(".more-actions-list").first().append(button);
-          return $("#".concat(id));
+          return $(`#${id}`);
         } else if ($("#p-cactions").length > 0) {
           $("#p-cactions ul").append(button);
-          return $("#".concat(id));
+          return $(`#${id}`);
         }
         log_default.info(i18n_default.translate("cant_add_funcbtn"));
       }
@@ -1006,7 +891,7 @@ var init_ui = __esm({
        */
       insertTopQuickEditEntry(onClick) {
         const topBtn = $("<li>").attr("id", "Wikiplus-Edit-TopBtn").attr("class", "mw-list-item");
-        const topBtnLink = $("<a>").attr("href", "javascript:void(0)").text("".concat(i18n_default.translate("quickedit_topbtn")));
+        const topBtnLink = $("<a>").attr("href", "javascript:void(0)").text(`${i18n_default.translate("quickedit_topbtn")}`);
         topBtn.append(topBtnLink);
         switch (constants_default.skin) {
           case "minerva":
@@ -1080,7 +965,7 @@ var init_ui = __esm({
             $(this).after($("<a>").attr({
               href: "javascript:void(0)",
               class: "Wikiplus-Edit-EveryWhereBtn"
-            }).text("(".concat(i18n_default.translate("quickedit_sectionbtn"), ")")).on("click", () => {
+            }).text(`(${i18n_default.translate("quickedit_sectionbtn")})`).on("click", () => {
               var _params$section;
               onClick({
                 targetPageName: params.title,
@@ -1109,20 +994,20 @@ var init_ui = __esm({
         }
         this.quickEditPanelVisible = true;
         window.addEventListener("close", window.onbeforeunload = function() {
-          return "".concat(i18n_default.translate("onclose_confirm"));
+          return `${i18n_default.translate("onclose_confirm")}`;
         });
         const isNewPage = $(".noarticletext").length > 0;
-        const backBtn = $("<span>").attr("id", "Wikiplus-Quickedit-Back").addClass("Wikiplus-Btn").text("".concat(i18n_default.translate("back")));
-        const jumpBtn = $("<span>").attr("id", "Wikiplus-Quickedit-Jump").addClass("Wikiplus-Btn").append($("<a>").attr("href", "#Wikiplus-Quickedit").text("".concat(i18n_default.translate("goto_editbox"))));
+        const backBtn = $("<span>").attr("id", "Wikiplus-Quickedit-Back").addClass("Wikiplus-Btn").text(`${i18n_default.translate("back")}`);
+        const jumpBtn = $("<span>").attr("id", "Wikiplus-Quickedit-Jump").addClass("Wikiplus-Btn").append($("<a>").attr("href", "#Wikiplus-Quickedit").text(`${i18n_default.translate("goto_editbox")}`));
         const inputBox = $("<textarea>").attr("id", "Wikiplus-Quickedit");
         const previewBox = $("<div>").attr("id", "Wikiplus-Quickedit-Preview-Output");
-        const summaryBox = $("<input>").attr("id", "Wikiplus-Quickedit-Summary-Input").attr("placeholder", "".concat(i18n_default.translate("summary_placehold")));
-        const editSubmitBtn = $("<button>").attr("id", "Wikiplus-Quickedit-Submit").text("".concat(i18n_default.translate(isNewPage ? "publish_page" : "publish_change"), "(Ctrl+S)"));
-        const previewSubmitBtn = $("<button>").attr("id", "Wikiplus-Quickedit-Preview-Submit").text("".concat(i18n_default.translate("preview")));
+        const summaryBox = $("<input>").attr("id", "Wikiplus-Quickedit-Summary-Input").attr("placeholder", `${i18n_default.translate("summary_placehold")}`);
+        const editSubmitBtn = $("<button>").attr("id", "Wikiplus-Quickedit-Submit").text(`${i18n_default.translate(isNewPage ? "publish_page" : "publish_change")}(Ctrl+S)`);
+        const previewSubmitBtn = $("<button>").attr("id", "Wikiplus-Quickedit-Preview-Submit").text(`${i18n_default.translate("preview")}`);
         const isMinorEdit = $("<div>").append($("<input>").attr({
           type: "checkbox",
           id: "Wikiplus-Quickedit-MinorEdit"
-        })).append($("<label>").attr("for", "Wikiplus-Quickedit-MinorEdit").text("".concat(i18n_default.translate("mark_minoredit"), "(Ctrl+Shift+S)"))).css({
+        })).append($("<label>").attr("for", "Wikiplus-Quickedit-MinorEdit").text(`${i18n_default.translate("mark_minoredit")}(Ctrl+Shift+S)`)).css({
           margin: "5px 5px 5px -3px",
           display: "inline"
         });
@@ -1132,8 +1017,8 @@ var init_ui = __esm({
           $("#Wikiplus-Quickedit-Summary-Input").val(summary);
         });
         $("#Wikiplus-Quickedit-Back").on("click", onBack);
-        $("#Wikiplus-Quickedit-Preview-Submit").on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
-          const preloadBanner = $("<div>").addClass("Wikiplus-Banner").text("".concat(i18n_default.translate("loading_preview")));
+        $("#Wikiplus-Quickedit-Preview-Submit").on("click", async function() {
+          const preloadBanner = $("<div>").addClass("Wikiplus-Banner").text(`${i18n_default.translate("loading_preview")}`);
           const wikiText = $("#Wikiplus-Quickedit").val();
           $(this).attr("disabled", "disabled");
           $("#Wikiplus-Quickedit-Preview-Output").fadeOut(100, () => {
@@ -1143,16 +1028,16 @@ var init_ui = __esm({
           $("html, body").animate({
             scrollTop: self.scrollTop
           }, 200);
-          const result = yield onParse(wikiText);
+          const result = await onParse(wikiText);
           $("#Wikiplus-Quickedit-Preview-Output").fadeOut("100", () => {
-            $("#Wikiplus-Quickedit-Preview-Output").html('<hr><div class="mw-body-content">'.concat(result, "</div><hr>"));
+            $("#Wikiplus-Quickedit-Preview-Output").html(`<hr><div class="mw-body-content">${result}</div><hr>`);
             $("#Wikiplus-Quickedit-Preview-Output").fadeIn("100");
             $("#Wikiplus-Quickedit-Preview-Submit").prop("disabled", false);
           });
-        }));
-        $("#Wikiplus-Quickedit-Submit").on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
+        });
+        $("#Wikiplus-Quickedit-Submit").on("click", async () => {
           const timer = Date.now();
-          const editBanner = $("<div>").addClass("Wikiplus-Banner").text("".concat(i18n_default.translate("submitting_edit")));
+          const editBanner = $("<div>").addClass("Wikiplus-Banner").text(`${i18n_default.translate("submitting_edit")}`);
           const payload = {
             summary: $("#Wikiplus-Quickedit-Summary-Input").val(),
             content: $("#Wikiplus-Quickedit").val(),
@@ -1167,10 +1052,10 @@ var init_ui = __esm({
             $("#Wikiplus-Quickedit-Preview-Output").fadeIn(100);
           });
           try {
-            yield onEdit(payload);
+            await onEdit(payload);
             const useTime = Date.now() - timer;
             $("#Wikiplus-Quickedit-Preview-Output").find(".Wikiplus-Banner").css("background", "rgba(6, 239, 92, 0.44)");
-            $("#Wikiplus-Quickedit-Preview-Output").find(".Wikiplus-Banner").text("".concat(i18n_default.translate("edit_success", [useTime.toString()])));
+            $("#Wikiplus-Quickedit-Preview-Output").find(".Wikiplus-Banner").text(`${i18n_default.translate("edit_success", [useTime.toString()])}`);
             window.addEventListener("close", window.onbeforeunload = void 0);
             setTimeout(() => {
               location.reload();
@@ -1182,7 +1067,7 @@ var init_ui = __esm({
           } finally {
             $("#Wikiplus-Quickedit-Submit,#Wikiplus-Quickedit,#Wikiplus-Quickedit-Preview-Submit").prop("disabled", false);
           }
-        }));
+        });
         $("#Wikiplus-Quickedit,#Wikiplus-Quickedit-Summary-Input,#Wikiplus-Quickedit-MinorEdit").on("keydown", (e) => {
           if (e.ctrlKey && e.which === 83) {
             if (e.shiftKey) {
@@ -1221,7 +1106,6 @@ var init_ui = __esm({
         onSuccess = () => {
         }
       } = {}) {
-        var _this1 = this;
         const input = $("<input>").addClass("Wikiplus-InterBox-Input").attr("id", "Wikiplus-SR-Title");
         const templateTitle = $("<p>").text("在下方输入附加模板（可选，只对wikitext内容模型生效）");
         const template = $("<input>").addClass("Wikiplus-InterBox-Input").attr("id", "Wikiplus-SR-Template");
@@ -1232,19 +1116,19 @@ var init_ui = __esm({
         const continueBtn = $("<div>").addClass("Wikiplus-InterBox-Btn").attr("id", "Wikiplus-SR-Continue").text(i18n_default.translate("continue"));
         const content = $("<div>").append(input).append(summaryInputTitle).append(summaryInput).append($("<hr>")).append(applyBtn).append(cancelBtn);
         const dialog = this.createDialogBox(i18n_default.translate("redirect_desc"), content, 600);
-        applyBtn.on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
+        applyBtn.on("click", async () => {
           const title = $("#Wikiplus-SR-Title").val();
           const template2 = $("#Wikiplus-SR-Template").val();
           const summary = $("#Wikiplus-SR-Summary").val();
-          $(".Wikiplus-InterBox-Content").html('<div class="Wikiplus-Banner">'.concat(i18n_default.translate("submitting_edit"), "</div>"));
+          $(".Wikiplus-InterBox-Content").html(`<div class="Wikiplus-Banner">${i18n_default.translate("submitting_edit")}</div>`);
           try {
-            yield onEdit({
+            await onEdit({
               title,
               summary,
               forceOverwrite: false
             });
             $(".Wikiplus-Banner").text(i18n_default.translate("redirect_saved"));
-            _this1.hideSimpleRedirectPanel(dialog);
+            this.hideSimpleRedirectPanel(dialog);
             onSuccess({
               title
             });
@@ -1254,18 +1138,18 @@ var init_ui = __esm({
             if (error.code === "articleexists") {
               $(".Wikiplus-InterBox-Content").append($("<hr>")).append(continueBtn).append(cancelBtn);
               cancelBtn.on("click", () => {
-                _this1.hideSimpleRedirectPanel(dialog);
+                this.hideSimpleRedirectPanel(dialog);
               });
-              continueBtn.on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
-                $(".Wikiplus-InterBox-Content").html('<div class="Wikiplus-Banner">'.concat(i18n_default.translate("submitting_edit"), "</div>"));
+              continueBtn.on("click", async () => {
+                $(".Wikiplus-InterBox-Content").html(`<div class="Wikiplus-Banner">${i18n_default.translate("submitting_edit")}</div>`);
                 try {
-                  yield onEdit({
+                  await onEdit({
                     title,
                     summary,
                     forceOverwrite: true
                   });
                   $(".Wikiplus-Banner").text(i18n_default.translate("redirect_saved"));
-                  _this1.hideSimpleRedirectPanel(dialog);
+                  this.hideSimpleRedirectPanel(dialog);
                   onSuccess({
                     title
                   });
@@ -1273,10 +1157,10 @@ var init_ui = __esm({
                   $(".Wikiplus-Banner").css("background", "rgba(218, 142, 167, 0.65)");
                   $(".Wikiplus-Banner").text(error2.message);
                 }
-              }));
+              });
             }
           }
-        }));
+        });
         cancelBtn.on("click", () => {
           this.hideSimpleRedirectPanel(dialog);
         });
@@ -1293,7 +1177,6 @@ var init_ui = __esm({
         onSubmit = () => {
         }
       } = {}) {
-        var _this10 = this;
         const input = $("<textarea>").attr("id", "Wikiplus-Setting-Input").attr("rows", "10");
         const applyBtn = $("<div>").addClass("Wikiplus-InterBox-Btn").attr("id", "Wikiplus-Setting-Apply").text(i18n_default.translate("submit"));
         const cancelBtn = $("<div>").addClass("Wikiplus-InterBox-Btn").attr("id", "Wikiplus-Setting-Cancel").text(i18n_default.translate("cancel"));
@@ -1310,7 +1193,7 @@ var init_ui = __esm({
             $("#Wikiplus-Setting-Input").attr("placeholder", i18n_default.translate("wikiplus_settings_placeholder"));
           }
         });
-        applyBtn.on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
+        applyBtn.on("click", async () => {
           const savedBanner = $("<div>").addClass("Wikiplus-Banner").text(i18n_default.translate("wikiplus_settings_saved"));
           const settings = $("#Wikiplus-Setting-Input").val();
           try {
@@ -1318,12 +1201,12 @@ var init_ui = __esm({
               settings
             });
             $(".Wikiplus-InterBox-Content").html("").append(savedBanner);
-            yield sleep_default(1500);
-            _this10.hideSettingsPanel(dialog);
+            await sleep_default(1500);
+            this.hideSettingsPanel(dialog);
           } catch {
             notification_default.error(i18n_default.translate("wikiplus_settings_grammar_error"));
           }
-        }));
+        });
         cancelBtn.on("click", () => {
           this.hideSettingsPanel(dialog);
         });
@@ -1332,7 +1215,7 @@ var init_ui = __esm({
         dialog.find(".Wikiplus-InterBox-Close").trigger("click");
       }
       bindPreloadEvents(onPreload) {
-        $("#toc").children("ul").find("a").each(function(i) {
+        $("#toc").find("a").each(function(i) {
           $(this).on("mouseover", function() {
             $(this).off("mouseover");
             onPreload({
@@ -1361,7 +1244,7 @@ var init_settings = __esm({
           return;
         }
         try {
-          const customSettingFunction = new Function("return ".concat(settings[key]));
+          const customSettingFunction = new Function(`return ${settings[key]}`);
           if (typeof customSettingFunction === "function") {
             try {
               if (customSettingFunction()(w) === true) {
@@ -1377,9 +1260,8 @@ var init_settings = __esm({
         } catch {
           try {
             let result = settings[key];
-            for (var _i4 = 0, _Object$keys3 = Object.keys(object); _i4 < _Object$keys3.length; _i4++) {
-              const key2 = _Object$keys3[_i4];
-              result = result.replace("${".concat(key2, "}"), object[key2]);
+            for (const key2 of Object.keys(object)) {
+              result = result.replace(`\${${key2}}`, object[key2]);
             }
             return result;
           } catch {
@@ -1409,30 +1291,25 @@ var init_modules = __esm({
     init_constants();
     init_i18n();
     init_wikiplus();
-    $(/* @__PURE__ */ _asyncToGenerator(function* () {
+    $(async () => {
       const Pages = {};
       const isCurrentPageEmpty = $(".noarticletext").length > 0 && constants_default.articleId === 0;
-      const getPage = /* @__PURE__ */ (function() {
-        var _ref7 = _asyncToGenerator(function* ({
+      const getPage = async ({
+        revisionId: revisionId2,
+        title
+      }) => {
+        if (Pages[revisionId2]) {
+          return Pages[revisionId2];
+        }
+        const newPage = new page_default({
           revisionId: revisionId2,
           title
-        }) {
-          if (Pages[revisionId2]) {
-            return Pages[revisionId2];
-          }
-          const newPage = new page_default({
-            revisionId: revisionId2,
-            title
-          });
-          yield newPage.init();
-          Pages[revisionId2] = newPage;
-          return Pages[revisionId2];
         });
-        return function getPage2(_x4) {
-          return _ref7.apply(this, arguments);
-        };
-      })();
-      log_default.info("Wikiplus now loading. Version: ".concat(constants_default.version));
+        await newPage.init();
+        Pages[revisionId2] = newPage;
+        return Pages[revisionId2];
+      };
+      log_default.info(`Wikiplus now loading. Version: ${constants_default.version}`);
       if (!window.mw) {
         console.log("Mediawiki JavaScript not loaded or not a Mediawiki website.");
         return;
@@ -1449,208 +1326,179 @@ var init_modules = __esm({
       window._WikiplusPages = Pages;
       const currentPageName = constants_default.currentPageName;
       const revisionId = constants_default.revisionId;
-      const currentPage = yield getPage({
+      const currentPage = await getPage({
         revisionId,
         title: currentPageName
       });
-      const handleQuickEditButtonClicked = /* @__PURE__ */ (function() {
-        var _ref8 = _asyncToGenerator(function* ({
-          sectionNumber,
+      const handleQuickEditButtonClicked = async ({
+        sectionNumber,
+        sectionName,
+        targetPageName
+      } = {}) => {
+        const isOtherPage = targetPageName !== currentPageName;
+        if (isOtherPage && constants_default.latestRevisionId !== constants_default.revisionId) {
+          log_default.error("cross_page_history_revision_edit_warning");
+          return;
+        }
+        const revisionId2 = isOtherPage ? await wiki_default.getLatestRevisionIdForPage(targetPageName) : constants_default.revisionId;
+        const page = await getPage({
+          revisionId: revisionId2,
+          title: targetPageName
+        });
+        const customSummary = settings_default.getSetting("defaultSummary", {
           sectionName,
-          targetPageName
-        } = {}) {
-          const isOtherPage = targetPageName !== currentPageName;
-          if (isOtherPage && constants_default.latestRevisionId !== constants_default.revisionId) {
-            log_default.error("cross_page_history_revision_edit_warning");
-            return;
-          }
-          const revisionId2 = isOtherPage ? yield wiki_default.getLatestRevisionIdForPage(targetPageName) : constants_default.revisionId;
-          const page = yield getPage({
-            revisionId: revisionId2,
-            title: targetPageName
-          });
-          const customSummary = settings_default.getSetting("defaultSummary", {
-            sectionName,
-            sectionNumber,
-            sectionTargetName: targetPageName
-          });
-          const summary = customSummary || (sectionName ? "/* ".concat(sectionName, " */ ").concat(i18n_default.translate("default_summary_suffix")) : i18n_default.translate("default_summary_suffix"));
-          const timer = setTimeout(() => {
-            notification_default.success(i18n_default.translate("loading"));
-          }, 200);
-          const sectionContent = yield page.getWikiText({
-            section: sectionNumber
-          });
-          const isEditHistoryRevision = !isOtherPage && constants_default.latestRevisionId !== constants_default.revisionId;
-          const escToExit = settings_default.getSetting("esc_to_exit_quickedit") === true || // 兼容老设置key
-          settings_default.getSetting("esc_to_exit_quickedit") === "true" || settings_default.getSetting("escToExitQuickEdit") === true || settings_default.getSetting("escToExitQuickEdit") === "true";
-          const customEditTags = settings_default.getSetting("custom_edit_tags");
-          const defaultEditTags = [];
-          const editTags = customEditTags !== null && customEditTags !== void 0 && customEditTags.length ? customEditTags : defaultEditTags;
-          clearTimeout(timer);
-          notification_default.empty();
-          if (isEditHistoryRevision) {
-            notification_default.warning(i18n_default.translate("history_edit_warning"));
-          }
-          const shouldShowCreatePageTip = isOtherPage ? !revisionId2 : isCurrentPageEmpty;
-          ui_default.showQuickEditPanel({
-            title: "".concat(i18n_default.translate("quickedit_topbtn")).concat(isEditHistoryRevision ? i18n_default.translate("history_edit_warning") : ""),
-            content: shouldShowCreatePageTip ? i18n_default.translate("create_page_tip") : sectionContent,
-            summary,
-            onBack: ui_default.hideQuickEditPanel,
-            onParse: (wikiText) => {
-              return page.parseWikiText(wikiText);
-            },
-            onEdit: (function() {
-              var _ref9 = _asyncToGenerator(function* ({
-                content,
+          sectionNumber,
+          sectionTargetName: targetPageName
+        });
+        const summary = customSummary || (sectionName ? `/* ${sectionName} */ ${i18n_default.translate("default_summary_suffix")}` : i18n_default.translate("default_summary_suffix"));
+        const timer = setTimeout(() => {
+          notification_default.success(i18n_default.translate("loading"));
+        }, 200);
+        const sectionContent = await page.getWikiText({
+          section: sectionNumber
+        });
+        const isEditHistoryRevision = !isOtherPage && constants_default.latestRevisionId !== constants_default.revisionId;
+        const escToExit = settings_default.getSetting("esc_to_exit_quickedit") === true || // 兼容老设置key
+        settings_default.getSetting("esc_to_exit_quickedit") === "true" || settings_default.getSetting("escToExitQuickEdit") === true || settings_default.getSetting("escToExitQuickEdit") === "true";
+        const customEditTags = settings_default.getSetting("custom_edit_tags");
+        const defaultEditTags = [];
+        const editTags = customEditTags !== null && customEditTags !== void 0 && customEditTags.length ? customEditTags : defaultEditTags;
+        clearTimeout(timer);
+        notification_default.empty();
+        if (isEditHistoryRevision) {
+          notification_default.warning(i18n_default.translate("history_edit_warning"));
+        }
+        const shouldShowCreatePageTip = isOtherPage ? !revisionId2 : isCurrentPageEmpty;
+        ui_default.showQuickEditPanel({
+          title: `${i18n_default.translate("quickedit_topbtn")}${isEditHistoryRevision ? i18n_default.translate("history_edit_warning") : ""}`,
+          content: shouldShowCreatePageTip ? i18n_default.translate("create_page_tip") : sectionContent,
+          summary,
+          onBack: ui_default.hideQuickEditPanel,
+          onParse: (wikiText) => {
+            return page.parseWikiText(wikiText);
+          },
+          onEdit: async ({
+            content,
+            summary: summary2,
+            isMinorEdit
+          }) => {
+            const editPayload = {
+              content,
+              config: {
                 summary: summary2,
-                isMinorEdit
-              }) {
-                const editPayload = {
-                  content,
-                  config: {
-                    summary: summary2,
-                    ...sectionNumber === -1 ? {} : {
-                      section: sectionNumber
-                    },
-                    ...editTags.length ? {
-                      tags: editTags.join("|")
-                    } : {}
-                  }
-                };
-                if (isMinorEdit) {
-                  editPayload.config.minor = "true";
-                } else {
-                  editPayload.config.notminor = "true";
-                }
-                yield page.edit(editPayload);
-              });
-              return function onEdit(_x5) {
-                return _ref9.apply(this, arguments);
-              };
-            })(),
-            escExit: escToExit
-          });
+                ...sectionNumber === -1 ? {} : {
+                  section: sectionNumber
+                },
+                ...editTags.length ? {
+                  tags: editTags.join("|")
+                } : {}
+              }
+            };
+            if (isMinorEdit) {
+              editPayload.config.minor = "true";
+            } else {
+              editPayload.config.notminor = "true";
+            }
+            await page.edit(editPayload);
+          },
+          escExit: escToExit
         });
-        return function handleQuickEditButtonClicked2() {
-          return _ref8.apply(this, arguments);
-        };
-      })();
-      const handleSimpleRedirectButtonClicked = /* @__PURE__ */ (function() {
-        var _ref0 = _asyncToGenerator(function* () {
-          ui_default.showSimpleRedirectPanel({
-            onEdit: (function() {
-              var _ref1 = _asyncToGenerator(function* ({
-                title,
-                summary,
-                forceOverwrite = false
-              }) {
-                const page = yield getPage({
-                  title
-                });
-                const template = yield getPage({
-                  template
-                });
-                const currentPageName2 = constants_default.currentPageName;
-                const contentmodel = page.contentmodel;
-                if (summary == "") {
-                  summary = i18n_default.translate("redirect_from_summary", [title, currentPageName2]);
-                }
-                const content = (() => {
-                  let content2;
-                  switch (contentmodel) {
-                    case "javascript":
-                      content2 = '/* #REDIRECT */mw.loader.load("'.concat(location.protocol, "//").concat(location.host).concat(constants_default.scriptPath, "/index.php?title=").concat(mw.util.wikiUrlencode(currentPageName2), '&action=raw&ctype=text/javascript");');
-                      break;
-                    case "css":
-                      content2 = "/* #REDIRECT */@import url(".concat(location.protocol, "//").concat(location.host).concat(constants_default.scriptPath, "/index.php?title=").concat(mw.util.wikiUrlencode(currentPageName2), "&action=raw&ctype=text/css);");
-                      break;
-                    case "Scribunto":
-                      content2 = "return require [[".concat(currentPageName2, "]]");
-                      break;
-                    case "wikitext":
-                    default:
-                      content2 = "#REDIRECT [[".concat(currentPageName2, "]]\n{{").concat(template, "}}");
-                      break;
-                  }
-                  return content2;
-                })();
-                const payload = {
-                  content,
-                  config: {
-                    summary
-                  }
-                };
-                if (!forceOverwrite) {
-                  payload.config.createonly = "true";
-                }
-                yield page.edit(payload);
-              });
-              return function onEdit(_x6) {
-                return _ref1.apply(this, arguments);
-              };
-            })(),
-            onSuccess: ({
+      };
+      const handleSimpleRedirectButtonClicked = async () => {
+        ui_default.showSimpleRedirectPanel({
+          onEdit: async ({
+            title,
+            summary,
+            forceOverwrite = false
+          }) => {
+            const page = await getPage({
               title
-            }) => {
-              location.href = constants_default.articlePath.replace(/\$1/gi, title);
+            });
+            const template = await getPage({
+              template
+            });
+            const currentPageName2 = constants_default.currentPageName;
+            const contentmodel = page.contentmodel;
+            if (summary == "") {
+              summary = i18n_default.translate("redirect_from_summary", [title, currentPageName2]);
             }
-          });
-        });
-        return function handleSimpleRedirectButtonClicked2() {
-          return _ref0.apply(this, arguments);
-        };
-      })();
-      const handleSettingsButtonClicked = /* @__PURE__ */ (function() {
-        var _ref10 = _asyncToGenerator(function* () {
-          ui_default.showSettingsPanel({
-            onSubmit: ({
-              settings
-            }) => {
-              JSON.parse(settings);
-              localStorage.setItem("Wikiplus_Settings", settings);
+            const content = (() => {
+              let content2;
+              switch (contentmodel) {
+                case "javascript":
+                  content2 = `/* #REDIRECT */mw.loader.load("${location.protocol}//${location.host}${constants_default.scriptPath}/index.php?title=${mw.util.wikiUrlencode(currentPageName2)}&action=raw&ctype=text/javascript");`;
+                  break;
+                case "css":
+                  content2 = `/* #REDIRECT */@import url(${location.protocol}//${location.host}${constants_default.scriptPath}/index.php?title=${mw.util.wikiUrlencode(currentPageName2)}&action=raw&ctype=text/css);`;
+                  break;
+                case "Scribunto":
+                  content2 = `return require [[${currentPageName2}]]`;
+                  break;
+                case "wikitext":
+                default:
+                  content2 = `#REDIRECT [[${currentPageName2}]]
+{{${template}}}`;
+                  break;
+              }
+              return content2;
+            })();
+            const payload = {
+              content,
+              config: {
+                summary
+              }
+            };
+            if (!forceOverwrite) {
+              payload.config.createonly = "true";
             }
-          });
+            await page.edit(payload);
+          },
+          onSuccess: ({
+            title
+          }) => {
+            location.href = constants_default.articlePath.replace(/\$1/gi, title);
+          }
         });
-        return function handleSettingsButtonClicked2() {
-          return _ref10.apply(this, arguments);
-        };
-      })();
-      const handlePreload = /* @__PURE__ */ (function() {
-        var _ref11 = _asyncToGenerator(function* ({
-          sectionNumber
-        }) {
-          yield currentPage.getWikiText({
-            section: sectionNumber
-          });
+      };
+      const handleSettingsButtonClicked = async () => {
+        ui_default.showSettingsPanel({
+          onSubmit: ({
+            settings
+          }) => {
+            JSON.parse(settings);
+            localStorage.setItem("Wikiplus_Settings", settings);
+          }
         });
-        return function handlePreload2(_x7) {
-          return _ref11.apply(this, arguments);
-        };
-      })();
+      };
+      const handlePreload = async ({
+        sectionNumber
+      }) => {
+        await currentPage.getWikiText({
+          section: sectionNumber
+        });
+      };
       ui_default.insertTopQuickEditEntry(handleQuickEditButtonClicked);
       ui_default.insertSectionQuickEditEntries(handleQuickEditButtonClicked);
       ui_default.insertLinkEditEntries(handleQuickEditButtonClicked);
       ui_default.insertSimpleRedirectButton(handleSimpleRedirectButtonClicked);
       ui_default.insertSettingsPanelButton(handleSettingsButtonClicked);
       ui_default.bindPreloadEvents(handlePreload);
-    }));
+    });
   }
 });
 //! src/Wikiplus/resize.ts
 var resize_exports = {};
-var import_ext_gadget;
+var import_ext_gadget2;
 var init_resize = __esm({
   "src/Wikiplus/resize.ts"() {
     "use strict";
-    import_ext_gadget = require("ext.gadget.Util");
-    void (0, import_ext_gadget.getBody)().then(($body) => {
+    import_ext_gadget2 = require("ext.gadget.Util");
+    void (0, import_ext_gadget2.getBody)().then(($body) => {
       $(window).on("resize", () => {
         const windowWidth = $(window).width();
         const $wikiplusInterbox = $body.find(".Wikiplus-InterBox");
         if ($wikiplusInterbox) {
-          $wikiplusInterbox.css("max-width", "calc(".concat(windowWidth, "px - 2em)"));
+          $wikiplusInterbox.css("max-width", `calc(${windowWidth}px - 2em)`);
         }
       });
     });
@@ -1665,21 +1513,16 @@ var init_resize = __esm({
   if (wgAction !== "view" || !wgIsArticle) {
     return;
   }
-  const loader = /* @__PURE__ */ (function() {
-    var _ref12 = _asyncToGenerator(function* () {
-      const {
-        "visualeditor-enable": isVeEnable
-      } = mw.user.options.get();
-      if (isVeEnable) {
-        yield mw.loader.using("ext.visualEditor.core");
-      }
-      yield Promise.resolve().then(() => (init_modules(), modules_exports));
-      yield Promise.resolve().then(() => (init_resize(), resize_exports));
-    });
-    return function loader2() {
-      return _ref12.apply(this, arguments);
-    };
-  })();
+  const loader = async () => {
+    const {
+      "visualeditor-enable": isVeEnable
+    } = mw.user.options.get();
+    if (isVeEnable) {
+      await mw.loader.using("ext.visualEditor.core");
+    }
+    await Promise.resolve().then(() => (init_modules(), modules_exports));
+    await Promise.resolve().then(() => (init_resize(), resize_exports));
+  };
   void loader();
 })();
 

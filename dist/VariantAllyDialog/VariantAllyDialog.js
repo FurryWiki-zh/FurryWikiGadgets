@@ -326,7 +326,7 @@ function useModelWrapper(props, emit, name = "modelValue") {
       return props[name];
     },
     set(value) {
-      emit("update:".concat(name), value);
+      emit(`update:${name}`, value);
     }
   });
 }
@@ -356,7 +356,7 @@ var useShuffledVariant_default = useShuffledVariant;
 //! src/VariantAllyDialog/composables/useUniqueId.ts
 var counter = 0;
 function useUniqueId() {
-  return "va-".concat(counter++);
+  return `va-${counter++}`;
 }
 var useUniqueId_default = useUniqueId;
 var VAVariantPrompt_default = /* @__PURE__ */ (0, import_vue11.defineComponent)({
@@ -469,7 +469,7 @@ function render4(_ctx, _cache, $props, $setup, $data, $options) {
     default: (0, import_vue13.withCtx)(() => [$props.open ? ((0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)("div", {
       key: 0,
       ref: "prompt",
-      lang: "zh-".concat($setup.i18nVariant),
+      lang: `zh-${$setup.i18nVariant}`,
       class: "va-variant-prompt",
       role: "dialog",
       "aria-modal": "false",
@@ -499,7 +499,7 @@ function render4(_ctx, _cache, $props, $setup, $data, $options) {
     )), (0, import_vue13.createVNode)($setup["VAFadeTransition"], null, {
       default: (0, import_vue13.withCtx)(() => [!$setup.isVariantNarrowed ? ((0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)("span", {
         key: $setup.shuffledVariant,
-        lang: "zh-".concat($setup.shuffledVariant),
+        lang: `zh-${$setup.shuffledVariant}`,
         class: "va-variant-prompt__title__variant"
       }, (0, import_vue13.toDisplayString)($setup.messages.variants[$setup.shuffledVariant]), 9, _hoisted_32)) : (0, import_vue13.createCommentVNode)("v-if", true)]),
       _: 1
@@ -709,7 +709,7 @@ function render6(_ctx, _cache, $props, $setup, $data, $options) {
     default: (0, import_vue18.withCtx)(() => [$props.open ? ((0, import_vue18.openBlock)(), (0, import_vue18.createElementBlock)("div", {
       key: 0,
       ref: "prompt",
-      lang: "zh-".concat($setup.i18nVariant),
+      lang: `zh-${$setup.i18nVariant}`,
       class: "va-variant-prompt-mobile",
       role: "dialog",
       "aria-modal": "false",

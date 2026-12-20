@@ -24,6 +24,7 @@ type SetWpSummaryContent = import('./wpSummaryContent').SetWpSummaryContent;
 type SetWpTextbox1Content = import('./wpTextbox1Content').SetWpTextbox1Content;
 type UserIsInGroup = import('./userIsInGroup').UserIsInGroup;
 type UniqueArray = import('./uniqueArray').UniqueArray;
+type UnwrapSections = import('./unwrapSections').UnwrapSections;
 
 declare module 'ext.gadget.Util' {
 	export const addEventListenerWithRemover: AddEventListenerWithRemover;
@@ -51,4 +52,5 @@ declare module 'ext.gadget.Util' {
 	export const setWpTextbox1Content: SetWpTextbox1Content;
 	export const userIsInGroup: UserIsInGroup;
 	export const uniqueArray: UniqueArray;
+	export const unwrapSections: UnwrapSections;
 }

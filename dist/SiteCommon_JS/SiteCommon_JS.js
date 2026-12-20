@@ -30,72 +30,6 @@
 
 // dist/SiteCommon_JS/SiteCommon_JS.js
 //! src/SiteCommon_JS/modules/core.ts
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 var import_ext_gadget = require("ext.gadget.Util");
 var {
   wgAction,
@@ -104,77 +38,64 @@ var {
   wgScript,
   wgUserName
 } = mw.config.get();
-var loadWithURL = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* () {
-    const URL_WITH_CSS = mw.util.getParamValue("withCSS");
-    const URL_WITH_JS = mw.util.getParamValue("withJS");
-    const URL_WITH_MODULE = mw.util.getParamValue("withModule");
-    if (URL_WITH_CSS || URL_WITH_JS || URL_WITH_MODULE) {
-      if (URL_WITH_CSS && /^MediaWiki:[^#%&<=>]*\.css$/.test(URL_WITH_CSS)) {
-        mw.loader.load(mw.util.getUrl(URL_WITH_CSS, {
+var loadWithURL = async () => {
+  const URL_WITH_CSS = mw.util.getParamValue("withCSS");
+  const URL_WITH_JS = mw.util.getParamValue("withJS");
+  const URL_WITH_MODULE = mw.util.getParamValue("withModule");
+  if (URL_WITH_CSS || URL_WITH_JS || URL_WITH_MODULE) {
+    if (URL_WITH_CSS && /^MediaWiki:[^#%&<=>]*\.css$/.test(URL_WITH_CSS)) {
+      mw.loader.load(mw.util.getUrl(URL_WITH_CSS, {
+        action: "raw",
+        ctype: "text/css",
+        maxage: "3600",
+        smaxage: "3600"
+      }), "text/css");
+    }
+    if (URL_WITH_JS || URL_WITH_MODULE) {
+      const require2 = await mw.loader.using("ext.gadget.SiteCommon_JS");
+      if (URL_WITH_JS && /^MediaWiki:[^#%&<=>]*\.js$/.test(URL_WITH_JS)) {
+        mw.loader.load(mw.util.getUrl(URL_WITH_JS, {
           action: "raw",
-          ctype: "text/css",
+          ctype: "text/javascript",
           maxage: "3600",
           smaxage: "3600"
-        }), "text/css");
+        }));
       }
-      if (URL_WITH_JS || URL_WITH_MODULE) {
-        const require2 = yield mw.loader.using("ext.gadget.SiteCommon_JS");
-        if (URL_WITH_JS && /^MediaWiki:[^#%&<=>]*\.js$/.test(URL_WITH_JS)) {
-          mw.loader.load(mw.util.getUrl(URL_WITH_JS, {
-            action: "raw",
-            ctype: "text/javascript",
-            maxage: "3600",
-            smaxage: "3600"
-          }));
-        }
-        if (URL_WITH_MODULE && /^(ext\.((?!(ext\.|[,|])).)*[,|]?)+$/.test(URL_WITH_MODULE)) {
-          const modules = (0, import_ext_gadget.uniqueArray)(URL_WITH_MODULE.split(/[,|]/));
-          mw.loader.load(modules);
-        }
+      if (URL_WITH_MODULE && /^(ext\.((?!(ext\.|[,|])).)*[,|]?)+$/.test(URL_WITH_MODULE)) {
+        const modules = (0, import_ext_gadget.uniqueArray)(URL_WITH_MODULE.split(/[,|]/));
+        mw.loader.load(modules);
       }
     }
-    const URL_USE = mw.util.getParamValue("use");
-    if (URL_USE) {
-      const wgUserNameExcaped = mw.util.escapeRegExp(wgUserName !== null && wgUserName !== void 0 ? wgUserName : "");
-      const REGEX_FILE = new RegExp("^(?:MediaWiki:".concat(wgUserNameExcaped ? "|User:".concat(wgUserNameExcaped, "/") : "", ")[^&<>=%#]*\\.(js|css)$"));
-      const REGEX_EXT = /^ext\.[^,]+$/;
-      const path = wgScript;
-      const useFiles = URL_USE.split(/[,|]/);
-      var _iterator = _createForOfIteratorHelper(useFiles), _step;
-      try {
-        for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-          var _REGEX_FILE$exec;
-          const useFile = _step.value;
-          const name = useFile.toString().trim();
-          const what = (_REGEX_FILE$exec = REGEX_FILE.exec(name)) !== null && _REGEX_FILE$exec !== void 0 ? _REGEX_FILE$exec : ["", ""];
-          switch (what[1]) {
-            case "css":
-              mw.loader.load("".concat(path, "?action=raw&ctype=text/css&title=").concat(encodeURIComponent(name)));
-              break;
-            case "js": {
-              const require2 = yield mw.loader.using("ext.gadget.SiteCommon_JS");
-              mw.loader.load("".concat(path, "?action=raw&ctype=text/javascript&title=").concat(encodeURIComponent(name)));
-              break;
-            }
-            default:
-              if (REGEX_EXT.test(name)) {
-                const require2 = yield mw.loader.using("ext.gadget.SiteCommon_JS");
-                mw.loader.load(name);
-              }
+  }
+  const URL_USE = mw.util.getParamValue("use");
+  if (URL_USE) {
+    const wgUserNameExcaped = mw.util.escapeRegExp(wgUserName !== null && wgUserName !== void 0 ? wgUserName : "");
+    const REGEX_FILE = new RegExp(`^(?:MediaWiki:${wgUserNameExcaped ? `|User:${wgUserNameExcaped}/` : ""})[^&<>=%#]*\\.(js|css)$`);
+    const REGEX_EXT = /^ext\.[^,]+$/;
+    const path = wgScript;
+    const useFiles = URL_USE.split(/[,|]/);
+    for (const useFile of useFiles) {
+      var _REGEX_FILE$exec;
+      const name = useFile.toString().trim();
+      const what = (_REGEX_FILE$exec = REGEX_FILE.exec(name)) !== null && _REGEX_FILE$exec !== void 0 ? _REGEX_FILE$exec : ["", ""];
+      switch (what[1]) {
+        case "css":
+          mw.loader.load(`${path}?action=raw&ctype=text/css&title=${encodeURIComponent(name)}`);
+          break;
+        case "js": {
+          const require2 = await mw.loader.using("ext.gadget.SiteCommon_JS");
+          mw.loader.load(`${path}?action=raw&ctype=text/javascript&title=${encodeURIComponent(name)}`);
+          break;
+        }
+        default:
+          if (REGEX_EXT.test(name)) {
+            const require2 = await mw.loader.using("ext.gadget.SiteCommon_JS");
+            mw.loader.load(name);
           }
-        }
-      } catch (err) {
-        _iterator.e(err);
-      } finally {
-        _iterator.f();
       }
     }
-  });
-  return function loadWithURL2() {
-    return _ref.apply(this, arguments);
-  };
-})();
+  }
+};
 var highLightRev = ($body) => {
   const URL_HIGHLIGHT = mw.util.getParamValue("highlight");
   const URL_HILIGHT = mw.util.getParamValue("hilight");
@@ -182,16 +103,8 @@ var highLightRev = ($body) => {
   if (!highlight || wgAction !== "history") {
     return;
   }
-  var _iterator2 = _createForOfIteratorHelper(highlight.split(",")), _step2;
-  try {
-    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-      const version = _step2.value;
-      $body.find("input[name=oldid][value=".concat(version, "]")).parent().addClass("not-patrolled");
-    }
-  } catch (err) {
-    _iterator2.e(err);
-  } finally {
-    _iterator2.f();
+  for (const version of highlight.split(",")) {
+    $body.find(`input[name=oldid][value=${version}]`).parent().addClass("not-patrolled");
   }
 };
 var addTargetBlank = ($body) => {
@@ -203,7 +116,7 @@ var addTargetBlank = ($body) => {
         return false;
       }
     }
-    if (element.href.includes("".concat(location.protocol, "//").concat(location.hostname))) {
+    if (element.href.includes(`${location.protocol}//${location.hostname}`)) {
       element.target = "_blank";
       if (!element.rel.includes("noopener")) {
         element.rel += " noopener";
@@ -292,90 +205,72 @@ var tippyForCitizenHeader = ($body) => {
   if (skin !== "citizen") {
     return;
   }
-  var _iterator3 = _createForOfIteratorHelper($body.find([".citizen-header .citizen-dropdown-summary", ".citizen-header .citizen-echo-notification-badge", ".citizen-header__logo a", ".page-actions>nav>ul>li a", ".page-actions__button"].join(","))), _step3;
-  try {
-    for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-      const element = _step3.value;
-      const $element = $(element);
-      let title = $element.attr("title");
-      if (!title) {
-        continue;
-      }
-      title = title.replace(/\s*?\[.+?]$/, "");
-      $element.attr({
-        "aria-label": title,
-        title: ""
-      });
-      (0, import_ext_gadget2.tippy)($element.get(0), {
-        arrow: true,
-        content: title,
-        placement: "bottom",
-        onCreate: onCreateCallback,
-        onHidden: onCreateCallback,
-        onShow: onShowCallback
-      });
+  for (const element of $body.find([".citizen-header .citizen-dropdown-summary", ".citizen-header .citizen-echo-notification-badge", ".citizen-header__logo a", ".page-actions>nav>ul>li a", ".page-actions__button"].join(","))) {
+    const $element = $(element);
+    let title = $element.attr("title");
+    if (!title) {
+      continue;
     }
-  } catch (err) {
-    _iterator3.e(err);
-  } finally {
-    _iterator3.f();
+    title = title.replace(/\s*?\[.+?]$/, "");
+    $element.attr({
+      "aria-label": title,
+      title: ""
+    });
+    (0, import_ext_gadget2.tippy)($element.get(0), {
+      arrow: true,
+      content: title,
+      placement: "bottom",
+      onCreate: onCreateCallback,
+      onHidden: onCreateCallback,
+      onShow: onShowCallback
+    });
   }
 };
-var tippyForExtension = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* () {
-    const {
-      skin
-    } = mw.config.get();
-    if (skin === "vector-2022") {
-      return;
-    }
-    yield mw.loader.using("ext.CollapsibleSidebar.js");
-    (0, import_ext_gadget2.tippy)("#sidebarButton", {
-      arrow: true,
-      content: getContent,
-      placement: "left",
-      onCreate: onCreateCallback,
-      onHidden: onCreateCallback,
-      onShow: onShowCallback
-    });
-    if (skin === "vector") {
-      yield mw.loader.using("ext.CollapsibleSidebar.vector");
-      (0, import_ext_gadget2.tippy)("#sidebarCollapse", {
-        arrow: true,
-        content: getContent,
-        placement: "right",
-        onCreate: onCreateCallback,
-        onHidden: onCreateCallback,
-        onShow: onShowCallback
-      });
-    }
-    yield mw.loader.using("ext.DarkMode");
-    (0, import_ext_gadget2.tippy)("#darkmode-button", {
-      arrow: true,
-      content: getContent,
-      placement: "left",
-      onCreate: onCreateCallback,
-      onHidden: onCreateCallback,
-      onShow: onShowCallback
-    });
+var tippyForExtension = async () => {
+  const {
+    skin
+  } = mw.config.get();
+  if (skin === "vector-2022") {
+    return;
+  }
+  await mw.loader.using("ext.CollapsibleSidebar.js");
+  (0, import_ext_gadget2.tippy)("#sidebarButton", {
+    arrow: true,
+    content: getContent,
+    placement: "left",
+    onCreate: onCreateCallback,
+    onHidden: onCreateCallback,
+    onShow: onShowCallback
   });
-  return function tippyForExtension2() {
-    return _ref2.apply(this, arguments);
-  };
-})();
+  if (skin === "vector") {
+    await mw.loader.using("ext.CollapsibleSidebar.vector");
+    (0, import_ext_gadget2.tippy)("#sidebarCollapse", {
+      arrow: true,
+      content: getContent,
+      placement: "right",
+      onCreate: onCreateCallback,
+      onHidden: onCreateCallback,
+      onShow: onShowCallback
+    });
+  }
+  await mw.loader.using("ext.DarkMode");
+  (0, import_ext_gadget2.tippy)("#darkmode-button", {
+    arrow: true,
+    content: getContent,
+    placement: "left",
+    onCreate: onCreateCallback,
+    onHidden: onCreateCallback,
+    onShow: onShowCallback
+  });
+};
 //! src/SiteCommon_JS/modules/clearExpiredLocalStorage.ts
 var import_ext_gadget3 = require("ext.gadget.Util");
-var clearExpiredLocalStorage = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* () {
-    while (true) {
-      yield mw.storage.clearExpired();
-      yield (0, import_ext_gadget3.delay)(60 * 1e3);
-    }
-  });
-  return function clearExpiredLocalStorage2() {
-    return _ref3.apply(this, arguments);
-  };
-})();
+var clearExpiredLocalStorage = async () => {
+  while (true) {
+    await mw.storage.clearExpired();
+    await (0, import_ext_gadget3.delay)(60 * 1e3);
+  }
+};
 //! src/SiteCommon_JS/modules/deprecatedFunctions.ts
 var deprecatedFunctions = () => {
   /*!
@@ -436,7 +331,7 @@ var resizeJQueryUI = ($body) => {
     const windowWidth = $(window).width();
     const $jqueryUIDialog = $body.find(".ui-dialog");
     if ($jqueryUIDialog) {
-      $jqueryUIDialog.css("max-width", "calc(".concat(windowWidth, "px - 2em)"));
+      $jqueryUIDialog.css("max-width", `calc(${windowWidth}px - 2em)`);
     }
   });
 };

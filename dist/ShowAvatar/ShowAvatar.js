@@ -49,11 +49,11 @@ var {
   wgUserName
 } = mw.config.get();
 if (wgUserName) {
-  const userAvatarSrc = "".concat(wgServer, "/extensions/Avatar/avatar.php?user=").concat(encodeURIComponent(wgUserName));
+  const userAvatarSrc = `${wgServer}/extensions/Avatar/avatar.php?user=${encodeURIComponent(wgUserName)}`;
   document.querySelectorAll(".citizen-userMenu .mw-ui-icon-wikimedia-userAvatar").forEach((span) => {
     const img = document.createElement("img");
     img.src = userAvatarSrc;
-    img.alt = "".concat(wgUserName, "的头像");
+    img.alt = `${wgUserName}的头像`;
     img.className = "citizen-userAvatar-image";
     span.replaceWith(img);
   });

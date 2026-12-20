@@ -49,50 +49,7 @@
 
 // dist/PreviewWithVariant2017/PreviewWithVariant2017.js
 //! src/PreviewWithVariant2017/PreviewWithVariant2017.ts
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var import_ext_gadget = require("ext.gadget.Util");
+var import_ext_gadget3 = require("ext.gadget.Util");
 //! src/PreviewWithVariant2017/options.json
 var className = "pwv-2017-variant";
 var configKey = "gadget-PreviewWithVariant2017__Initialized";
@@ -135,10 +92,16 @@ var DATA = [{
   msg: "pwv-2017-zh-tw"
 }];
 //! src/PreviewWithVariant2017/modules/messages.ts
+var import_ext_gadget = require("ext.gadget.i18n");
+var uls = (hans, hant = hans) => (0, import_ext_gadget.localize)({
+  "zh-hans": hans,
+  "zh-hant": hant,
+  en: hans
+});
 var PWV2017messages = () => {
   mw.messages.set({
-    "pwv-2017-caption": window.wgULS("选择语言变体", "選擇語言變體"),
-    "pwv-2017-zh": window.wgULS("不转换", "不轉換"),
+    "pwv-2017-caption": uls("选择语言变体", "選擇語言變體"),
+    "pwv-2017-zh": uls("不转换", "不轉換"),
     "pwv-2017-zh-hans": "简体",
     "pwv-2017-zh-hant": "繁體",
     "pwv-2017-zh-cn": "中国大陆简体",
@@ -150,6 +113,7 @@ var PWV2017messages = () => {
   });
 };
 //! src/PreviewWithVariant2017/modules/processVisualEditor.js
+var import_ext_gadget2 = require("ext.gadget.Util");
 PWV2017messages();
 var PendingStackLayout = function PendingStackLayout2(config) {
   PendingStackLayout2.super.call(this, config);
@@ -170,16 +134,11 @@ var processVisualEditor = ($body) => {
     if (skin === "vector") {
       $result.addClass("vector-body");
     }
-    $result.append(
-      $("<h1>").addClass("firstHeading").html(title),
-      // Classes used here:
-      // * mw-content-ltr
-      // * mw-content-rtl
-      $("<div>").addClass("mw-content-".concat(mw.config.get("wgVisualEditor").pageLanguageDir)).attr("lang", DATA.find((item) => {
-        return item.var === variant;
-      }).htmlLang).html(wikitext),
-      $.parseHTML(categories)
-    );
+    const $content = $("<div>").addClass(`mw-content-${mw.config.get("wgVisualEditor").pageLanguageDir}`).attr("lang", DATA.find((item) => {
+      return item.var === variant;
+    }).htmlLang).html(wikitext);
+    (0, import_ext_gadget2.unwrapSections)($content[0]);
+    $result.append($("<h1>").addClass("firstHeading").html(title), $content, $.parseHTML(categories));
     mw.hook("wikipage.content").fire($result);
     ve.targetLinksToNewWindow($result[0]);
     return $result;
@@ -255,22 +214,14 @@ var processVisualEditor = ($body) => {
       saveDialog.pushPending();
       void fetchPreview().then(($previewContent) => {
         target.getSurface().getModel().getDocument().once("transact", () => {
-          var _iterator = _createForOfIteratorHelper(panelLayouts), _step;
-          try {
-            for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-              const item = _step.value;
-              item.$element.empty();
-            }
-          } catch (err) {
-            _iterator.e(err);
-          } finally {
-            _iterator.f();
+          for (const item of panelLayouts) {
+            item.$element.empty();
           }
         });
         saveDialog.swapPanel("preview");
         currentPanel.$element.append($previewContent);
         stackLayout.setItem(stackLayout.findItemFromData(variant));
-        if (!saveDialog.$element.find(".".concat(className)).length) {
+        if (!saveDialog.$element.find(`.${className}`).length) {
           saveDialog.previewPanel.$element.prepend(dropdown.$element);
         }
       }, (error) => {
@@ -334,7 +285,7 @@ var processVisualEditor = ($body) => {
   }
 };
 //! src/PreviewWithVariant2017/PreviewWithVariant2017.ts
-void (0, import_ext_gadget.getBody)().then(function previewWithVariants2017($body) {
+void (0, import_ext_gadget3.getBody)().then(function previewWithVariants2017($body) {
   mw.hook("ve.saveDialog.stateChanged").add(() => {
     processVisualEditor($body);
   });

@@ -42,29 +42,6 @@
 
 // dist/ConfirmLogout/ConfirmLogout.js
 //! src/ConfirmLogout/options.json
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 var logoutElementSelector = '#ca-cb-logout>a,#topbar>a[href*="UserLogout"],#pt-logout>a';
 var logoutElementSelectorOfVector2022StickyHeader = "#pt-logout-sticky-header>a";
 var version = "3.0";
@@ -114,24 +91,19 @@ var refreshEventListener = ($element, clickListener2) => {
 var import_ext_gadget7 = require("ext.gadget.Toastify");
 //! src/ConfirmLogout/modules/api.ts
 var import_ext_gadget3 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget3.initMwApi)("ConfirmLogout/".concat(version));
+var api = (0, import_ext_gadget3.initMwApi)(`ConfirmLogout/${version}`);
 //! src/ConfirmLogout/modules/util/logout.ts
 var import_ext_gadget4 = require("ext.gadget.Toastify");
-var logout = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (toastifyInstance) {
-    yield api.postWithEditToken({
-      action: "logout"
-    });
-    toastifyInstance.hideToast();
-    (0, import_ext_gadget4.toastify)({
-      text: getMessage("Succeed")
-    }, "success");
-    location.reload();
+var logout = async (toastifyInstance) => {
+  await api.postWithEditToken({
+    action: "logout"
   });
-  return function logout2(_x) {
-    return _ref.apply(this, arguments);
-  };
-})();
+  toastifyInstance.hideToast();
+  (0, import_ext_gadget4.toastify)({
+    text: getMessage("Succeed")
+  }, "success");
+  location.reload();
+};
 //! src/ConfirmLogout/modules/util/showError.ts
 var import_ext_gadget5 = require("ext.gadget.Toastify");
 var showError = (error, toastifyInstance) => {
@@ -142,39 +114,29 @@ var showError = (error, toastifyInstance) => {
   }, "error");
 };
 //! src/ConfirmLogout/modules/tryLogout.ts
-var tryLogout = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* (toastifyInstance) {
-    try {
-      yield logout(toastifyInstance);
-    } catch (error) {
-      showError(error, toastifyInstance);
-    }
-  });
-  return function tryLogout2(_x2) {
-    return _ref2.apply(this, arguments);
-  };
-})();
+var tryLogout = async (toastifyInstance) => {
+  try {
+    await logout(toastifyInstance);
+  } catch (error) {
+    showError(error, toastifyInstance);
+  }
+};
 //! src/ConfirmLogout/modules/addListener.ts
 var {
   skin
 } = mw.config.get();
-var clickListener = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* (event) {
-    event.preventDefault();
-    const isConfirm = yield (0, import_ext_gadget6.oouiConfirmWithStyle)(getMessage("Confirm"));
-    if (!isConfirm) {
-      return;
-    }
-    const toastifyInstance = (0, import_ext_gadget7.toastify)({
-      text: mw.message("logging-out-notify").parse(),
-      duration: -1
-    }, "info");
-    void tryLogout(toastifyInstance);
-  });
-  return function clickListener2(_x3) {
-    return _ref3.apply(this, arguments);
-  };
-})();
+var clickListener = async (event) => {
+  event.preventDefault();
+  const isConfirm = await (0, import_ext_gadget6.oouiConfirmWithStyle)(getMessage("Confirm"));
+  if (!isConfirm) {
+    return;
+  }
+  const toastifyInstance = (0, import_ext_gadget7.toastify)({
+    text: mw.message("logging-out-notify").parse(),
+    duration: -1
+  }, "info");
+  void tryLogout(toastifyInstance);
+};
 var addListener = ($element) => {
   var _$body$get;
   refreshEventListener($element, (event) => {

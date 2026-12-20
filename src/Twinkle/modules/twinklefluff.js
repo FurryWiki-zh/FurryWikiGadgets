@@ -2,6 +2,7 @@
 // @ts-nocheck
 
 /*! Twinkle.js - twinklefluff.js */
+import {uls} from './ui/useUls';
 (function twinklefluff() {
 	const $body = $('body');
 	/**
@@ -64,7 +65,7 @@
 	Twinkle.fluff.skipTalk = null;
 	Twinkle.fluff.rollbackInPlace = null;
 	// String to insert when a username is hidden
-	Twinkle.fluff.hiddenName = window.wgULS('已隐藏的用户', '已隱藏的使用者');
+	Twinkle.fluff.hiddenName = uls('已隐藏的用户', '已隱藏的使用者');
 	// Consolidated construction of fluff links
 	Twinkle.fluff.linkBuilder = {
 		spanTag: (color, content) => {
@@ -103,7 +104,7 @@
 			const normNode = document.createElement('strong');
 			const vandNode = document.createElement('strong');
 			const normLink = Twinkle.fluff.linkBuilder.buildLink('SteelBlue', '回退');
-			const vandLink = Twinkle.fluff.linkBuilder.buildLink('Red', window.wgULS('破坏', '破壞'));
+			const vandLink = Twinkle.fluff.linkBuilder.buildLink('Red', uls('破坏', '破壞'));
 			$(normLink).on('click', (e) => {
 				e.preventDefault();
 				Twinkle.fluff.revert('norm', vandal, rev, page);
@@ -132,7 +133,7 @@
 			revertToRevisionNode.style.fontWeight = 'bold';
 			const revertToRevisionLink = Twinkle.fluff.linkBuilder.buildLink(
 				'SaddleBrown',
-				window.wgULS('恢复此版本', '恢復此版本')
+				uls('恢复此版本', '恢復此版本')
 			);
 			$(revertToRevisionLink).on('click', (e) => {
 				e.preventDefault();
@@ -280,7 +281,7 @@
 					revertsummary.setAttribute('name', 'revertsummary');
 					const defaultOption = document.createElement('option');
 					defaultOption.value = '';
-					defaultOption.textContent = window.wgULS('选择回退理由', '選擇回退理由');
+					defaultOption.textContent = uls('选择回退理由', '選擇回退理由');
 					revertsummary.appendChild(defaultOption);
 					for (const item of Twinkle.getPref('customRevertSummary')) {
 						const option = document.createElement('option');
@@ -384,7 +385,7 @@
 			type: 'csrf',
 		};
 		const wikiApi = new Morebits.wiki.api(
-			window.wgULS('抓取较早修订版本信息', '抓取較早修訂版本資訊'),
+			uls('抓取较早修订版本信息', '抓取較早修訂版本資訊'),
 			query,
 			Twinkle.fluff.callbacks.main
 		);
@@ -410,7 +411,7 @@
 			type: 'csrf',
 		};
 		const wikiApi = new Morebits.wiki.api(
-			window.wgULS('抓取较早修订版本信息', '抓取較早修訂版本資訊'),
+			uls('抓取较早修订版本信息', '抓取較早修訂版本資訊'),
 			query,
 			Twinkle.fluff.callbacks.toRevision
 		);
@@ -432,23 +433,20 @@
 			const revertToUserHidden = typeof $(xmlDoc).find('rev').attr('userhidden') === 'string';
 			if (revertToRevID !== apiobj.params.rev) {
 				apiobj.statelem.error(
-					window.wgULS(
-						'抓取到的修订版本与请求的修订版本不符，取消。',
-						'抓取到的修訂版本與請求的修訂版本不符，取消。'
-					)
+					uls('抓取到的修订版本与请求的修订版本不符，取消。', '抓取到的修訂版本與請求的修訂版本不符，取消。')
 				);
 				return;
 			}
 			const optional_summary = prompt(
-				`${window.wgULS('请输入回退理由：', '請輸入回退理由：')}                                `,
+				`${uls('请输入回退理由：', '請輸入回退理由：')}                                `,
 				apiobj.params.summary
 			); // padded out to widen prompt in Firefox
 			if (optional_summary === null) {
-				apiobj.statelem.error(window.wgULS('由用户取消。', '由使用者取消。'));
+				apiobj.statelem.error(uls('由用户取消。', '由使用者取消。'));
 				return;
 			}
 			const summary = Twinkle.fluff.formatSummary(
-				window.wgULS('回退到由$USER做出的修订版本', '回退到由$USER做出的修訂版本') + revertToRevID,
+				uls('回退到由$USER做出的修订版本', '回退到由$USER做出的修訂版本') + revertToRevID,
 				revertToUserHidden ? null : revertToUser,
 				optional_summary
 			);
@@ -483,7 +481,7 @@
 			Morebits.wiki.actionCompleted.redirect = mw.config.get('wgPageName');
 			Morebits.wiki.actionCompleted.notice = '回退完成';
 			const wikiApi = new Morebits.wiki.api(
-				window.wgULS('保存回退内容', '儲存回退內容'),
+				uls('保存回退内容', '儲存回退內容'),
 				query,
 				Twinkle.fluff.callbacks.complete,
 				apiobj.statelem
@@ -505,15 +503,15 @@
 			const {statelem} = apiobj;
 			const {params} = apiobj;
 			if (revs.length < 1) {
-				statelem.error(window.wgULS('没有其它修订版本，无法回退', '沒有其它修訂版本，無法回退'));
+				statelem.error(uls('没有其它修订版本，无法回退', '沒有其它修訂版本，無法回退'));
 				return;
 			}
 			const [top] = revs;
 			const lastuser = top.getAttribute('user');
 			if (lastrevid < params.revid) {
 				Morebits.status.error(
-					window.wgULS('错误', '錯誤'),
-					window.wgULS(
+					uls('错误', '錯誤'),
+					uls(
 						[
 							'从服务器获取的最新修订版本ID ',
 							Morebits.htmlNode('strong', lastrevid),
@@ -539,7 +537,7 @@
 			} else {
 				Morebits.status.warn(
 					'警告',
-					window.wgULS(
+					uls(
 						[
 							'最新修订版本 ',
 							Morebits.htmlNode('strong', lastrevid),
@@ -559,20 +557,17 @@
 				if (lastuser === params.user) {
 					switch (params.type) {
 						case 'vand':
-							Morebits.status.info(window.wgULS('信息', '資訊'), [
-								window.wgULS('最新修订版本由 ', '最新修訂版本由 '),
+							Morebits.status.info(uls('信息', '資訊'), [
+								uls('最新修订版本由 ', '最新修訂版本由 '),
 								Morebits.htmlNode('strong', userNorm),
-								window.wgULS(
-									' 做出，因我们假定破坏，继续回退操作。',
-									' 做出，因我們假定破壞，繼續回退操作。'
-								),
+								uls(' 做出，因我们假定破坏，继续回退操作。', ' 做出，因我們假定破壞，繼續回退操作。'),
 							]);
 							break;
 						default:
 							Morebits.status.warn('提示', [
-								window.wgULS('最新修订版本由 ', '最新修訂版本由 '),
+								uls('最新修订版本由 ', '最新修訂版本由 '),
 								Morebits.htmlNode('strong', userNorm),
-								window.wgULS(' 做出，但我们还是不回退了。', ' 做出，但我們還是不回退了。'),
+								uls(' 做出，但我们还是不回退了。', ' 做出，但我們還是不回退了。'),
 							]);
 							return;
 					}
@@ -584,8 +579,8 @@
 					revs[1].getAttribute('revid') === params.revid
 				) {
 					Morebits.status.info(
-						window.wgULS('信息', '資訊'),
-						window.wgULS(
+						uls('信息', '資訊'),
+						uls(
 							[
 								'最新修订版本由 ',
 								Morebits.htmlNode('strong', lastuser),
@@ -601,8 +596,8 @@
 					index = 2;
 				} else {
 					Morebits.status.error(
-						window.wgULS('错误', '錯誤'),
-						window.wgULS(
+						uls('错误', '錯誤'),
+						uls(
 							[
 								'最新修订版本由 ',
 								Morebits.htmlNode('strong', lastuser),
@@ -621,10 +616,10 @@
 			if (Twinkle.fluff.trustedBots.includes(params.user)) {
 				switch (params.type) {
 					case 'vand':
-						Morebits.status.info(window.wgULS('信息', '資訊'), [
-							window.wgULS('将对 ', '將對 '),
+						Morebits.status.info(uls('信息', '資訊'), [
+							uls('将对 ', '將對 '),
 							Morebits.htmlNode('strong', userNorm),
-							window.wgULS(
+							uls(
 								' 执行破坏回退，这是一个可信的机器人，我们假定您要回退前一个修订版本。',
 								' 執行破壞回退，這是一個可信的機器人，我們假定您要回退前一個修訂版本。'
 							),
@@ -637,21 +632,21 @@
 					/* falls through */
 					default: {
 						const cont = confirm(
-							window.wgULS(
+							uls(
 								'选择了常规回退，但最新修改是由一个可信的机器人（',
 								'選擇了常規回退，但最新修改是由一個可信的機器人（'
 							) +
 								userNorm +
-								window.wgULS(
+								uls(
 									'）做出的。确定以回退前一个修订版本，取消以回退机器人的修改',
 									'）做出的。確定以回退前一個修訂版本，取消以回退機器人的修改'
 								)
 						);
 						if (cont) {
-							Morebits.status.info(window.wgULS('信息', '資訊'), [
-								window.wgULS('将对 ', '將對 '),
+							Morebits.status.info(uls('信息', '資訊'), [
+								uls('将对 ', '將對 '),
 								Morebits.htmlNode('strong', userNorm),
-								window.wgULS(
+								uls(
 									' 执行常规回退，这是一个可信的机器人，基于确认，我们将回退前一个修订版本。',
 									' 執行常規回退，這是一個可信的機器人，基於確認，我們將回退前一個修訂版本。'
 								),
@@ -662,9 +657,9 @@
 							userNorm = params.user || Twinkle.fluff.hiddenName;
 						} else {
 							Morebits.status.warn('提示', [
-								window.wgULS('将对 ', '將對 '),
+								uls('将对 ', '將對 '),
 								Morebits.htmlNode('strong', userNorm),
-								window.wgULS(
+								uls(
 									' 执行常规回退，这是一个可信的机器人，基于确认，我们仍将回退这个修订版本。',
 									' 執行常規回退，這是一個可信的機器人，基於確認，我們仍將回退這個修訂版本。'
 								),
@@ -685,21 +680,18 @@
 			}
 			if (!found) {
 				statelem.error([
-					window.wgULS('未找到之前的修订版本，可能 ', '未找到之前的修訂版本，可能 '),
+					uls('未找到之前的修订版本，可能 ', '未找到之前的修訂版本，可能 '),
 					Morebits.htmlNode('strong', userNorm),
-					window.wgULS(
-						' 是唯一贡献者，或这个用户连续做出了超过 ',
-						' 是唯一貢獻者，或這個用戶連續做出了超過 '
-					) +
+					uls(' 是唯一贡献者，或这个用户连续做出了超过 ', ' 是唯一貢獻者，或這個用戶連續做出了超過 ') +
 						mw.language.convertNumber(Twinkle.getPref('revertMaxRevisions')) +
-						window.wgULS(' 次编辑。', ' 次編輯。'),
+						uls(' 次编辑。', ' 次編輯。'),
 				]);
 				return;
 			}
 			if (!count) {
 				Morebits.status.error(
-					window.wgULS('错误', '錯誤'),
-					window.wgULS(
+					uls('错误', '錯誤'),
+					uls(
 						'我们将要回退0个修订版本，这没有意义，所以取消回退操作。可能是因为这个修订版本已经被回退，但修订版本ID仍是一样的。',
 						'我們將要回退0個修訂版本，這沒有意義，所以取消回退操作。可能是因為這個修訂版本已經被回退，但修訂版本ID仍是一樣的。'
 					)
@@ -712,12 +704,12 @@
 				if (
 					!confirm(
 						userNorm +
-							window.wgULS(' 连续做出了 ', ' 連續做出了 ') +
+							uls(' 连续做出了 ', ' 連續做出了 ') +
 							mw.language.convertNumber(count) +
-							window.wgULS(' 次编辑，是否要全部回退？', ' 次編輯，是否要全部回退？')
+							uls(' 次编辑，是否要全部回退？', ' 次編輯，是否要全部回退？')
 					)
 				) {
-					Morebits.status.info('提示', window.wgULS('用户取消操作', '使用者取消操作'));
+					Morebits.status.info('提示', uls('用户取消操作', '使用者取消操作'));
 					return;
 				}
 				userHasAlreadyConfirmedAction = true;
@@ -728,9 +720,9 @@
 			params.gooduserHidden = good_revision.getAttribute('userhidden') === '';
 			statelem.status([
 				Morebits.htmlNode('strong', mw.language.convertNumber(count)),
-				window.wgULS(' 个修订版本之前由 ', ' 個修訂版本之前由 '),
+				uls(' 个修订版本之前由 ', ' 個修訂版本之前由 '),
 				Morebits.htmlNode('strong', params.gooduserHidden ? Twinkle.fluff.hiddenName : params.gooduser),
-				window.wgULS(' 做出的修订版本 ', ' 做出的修訂版本 '),
+				uls(' 做出的修订版本 ', ' 做出的修訂版本 '),
 				Morebits.htmlNode('strong', params.goodid),
 			]);
 			let summary;
@@ -738,9 +730,9 @@
 			switch (params.type) {
 				case 'vand':
 					summary = Twinkle.fluff.formatSummary(
-						`回退$USER做出的${params.count}${window.wgULS('次编辑，到由', '次編輯，到由')}${
+						`回退$USER做出的${params.count}${uls('次编辑，到由', '次編輯，到由')}${
 							params.gooduserHidden ? Twinkle.fluff.hiddenName : params.gooduser
-						}${window.wgULS('做出的最后修订版本 ', '做出的最後修訂版本 ')}`,
+						}${uls('做出的最后修订版本 ', '做出的最後修訂版本 ')}`,
 						params.userHidden ? null : params.user
 					);
 					break;
@@ -749,17 +741,17 @@
 				default:
 					if (Twinkle.getPref('offerReasonOnNormalRevert')) {
 						extra_summary = prompt(
-							`${window.wgULS('可选的编辑摘要：', '可選的編輯摘要：')}                              `,
+							`${uls('可选的编辑摘要：', '可選的編輯摘要：')}                              `,
 							params.summary
 						); // padded out to widen prompt in Firefox
 						if (extra_summary === null) {
-							statelem.error(window.wgULS('用户取消操作。', '使用者取消操作。'));
+							statelem.error(uls('用户取消操作。', '使用者取消操作。'));
 							return;
 						}
 						userHasAlreadyConfirmedAction = true;
 					}
 					summary = Twinkle.fluff.formatSummary(
-						`回退$USER做出的${params.count}${window.wgULS('次编辑', '次編輯')}`,
+						`回退$USER做出的${params.count}${uls('次编辑', '次編輯')}`,
 						params.userHidden ? null : params.user,
 						extra_summary
 					);
@@ -768,9 +760,9 @@
 			if (
 				Twinkle.getPref('confirmOnFluff') &&
 				!userHasAlreadyConfirmedAction &&
-				!confirm(window.wgULS('回退页面：您确定吗？', '回退頁面：您確定嗎？'))
+				!confirm(uls('回退页面：您确定吗？', '回退頁面：您確定嗎？'))
 			) {
-				statelem.error(window.wgULS('用户取消操作。', '使用者取消操作。'));
+				statelem.error(uls('用户取消操作。', '使用者取消操作。'));
 				return;
 			}
 			// Decide whether to notify the user on success
@@ -817,7 +809,7 @@
 			}
 			Morebits.wiki.actionCompleted.notice = '回退完成';
 			const wikiApi = new Morebits.wiki.api(
-				window.wgULS('保存回退内容', '儲存回退內容'),
+				uls('保存回退内容', '儲存回退內容'),
 				query,
 				Twinkle.fluff.callbacks.complete,
 				statelem
@@ -831,24 +823,21 @@
 			const $edit = $(xml).find('edit');
 			if ($(xml).find('captcha').length > 0) {
 				apiobj.statelem.error(
-					window.wgULS('不能回退，因服务器要求您输入验证码。', '不能回退，因伺服器要求您輸入驗證碼。')
+					uls('不能回退，因服务器要求您输入验证码。', '不能回退，因伺服器要求您輸入驗證碼。')
 				);
 			} else if ($edit.attr('nochange') === '') {
 				apiobj.statelem.error(
-					window.wgULS(
-						'要回退到的版本与当前版本相同，没什么要做的',
-						'要回退到的版本與目前版本相同，沒什麼要做的'
-					)
+					uls('要回退到的版本与当前版本相同，没什么要做的', '要回退到的版本與目前版本相同，沒什麼要做的')
 				);
 			} else {
 				apiobj.statelem.info('完成');
 				const {params} = apiobj;
 				if (params.notifyUser && !params.userHidden) {
 					// notifyUser only from main, not from toRevision
-					Morebits.status.info(window.wgULS('信息', '資訊'), [
-						window.wgULS('开启用户 ', '開啟使用者 '),
+					Morebits.status.info(uls('信息', '資訊'), [
+						uls('开启用户 ', '開啟使用者 '),
 						Morebits.htmlNode('strong', params.user),
-						window.wgULS(' 的讨论页', ' 的討論頁'),
+						uls(' 的讨论页', ' 的討論頁'),
 					]);
 					const windowQuery = {
 						title: `User talk:${params.user}`,
@@ -906,7 +895,7 @@
 				const contribsLink = `[[Special:Contributions/${userName}|${userName}]]`;
 				const contribsLen = unescape(encodeURIComponent(contribsLink)).length;
 				if (resultLen + contribsLen <= 499) {
-					const talkLink = `（[[User talk:${userName}${window.wgULS('|讨论]]）', '|討論]]）')}`;
+					const talkLink = `（[[User talk:${userName}${uls('|讨论]]）', '|討論]]）')}`;
 					if (resultLen + contribsLen + unescape(encodeURIComponent(talkLink)).length <= 499) {
 						result = Morebits.string.safeReplace(result, '$USER', contribsLink + talkLink);
 					} else {

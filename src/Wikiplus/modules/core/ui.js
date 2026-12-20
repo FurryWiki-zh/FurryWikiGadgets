@@ -586,7 +586,6 @@ class UI {
 
 	bindPreloadEvents(onPreload) {
 		$('#toc')
-			.children('ul')
 			.find('a')
 			.each(function (i) {
 				$(this).on('mouseover', function () {

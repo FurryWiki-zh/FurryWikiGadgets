@@ -236,7 +236,7 @@ var initDialog = ($body) => {
   const $caViewsource = $body.find("#ca-viewsource");
   if ($caViewsource.length) {
     const editIcon = isCitizen ? '<span class="citizen-ui-icon mw-ui-icon-wikimedia-edit"></span>' : "";
-    $caViewsource.attr("id", "ca-edit").find("a").attr("aria-label", getMessage("DialogMessage")).html(editIcon + (isCitizen ? "<span>".concat(getMessage("Edit"), "</span>") : getMessage("Edit"))).on("click", (event) => {
+    $caViewsource.attr("id", "ca-edit").find("a").attr("aria-label", getMessage("DialogMessage")).html(editIcon + (isCitizen ? `<span>${getMessage("Edit")}</span>` : getMessage("Edit"))).on("click", (event) => {
       event.preventDefault();
       openDialog();
     });

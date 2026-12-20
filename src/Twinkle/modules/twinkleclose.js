@@ -4,6 +4,8 @@
 /*! Twinkle.js - twinkleclose.js */
 import {createApp, h} from 'vue';
 import TwCloseDialog from './ui/TwCloseDialog.vue';
+import {getHeadingId} from 'ext.gadget.Util';
+import {uls} from './ui/useUls';
 
 (function twinkleclose() {
 	const $body = $('body');
@@ -33,73 +35,107 @@ import TwCloseDialog from './ui/TwCloseDialog.vue';
 			span.append(document.createTextNode(content));
 			return span;
 		};
-		$body
-			.find(
-				'h1:has(.mw-headline),h2:has(.mw-headline),h3:has(.mw-headline),h4:has(.mw-headline),h5:has(.mw-headline),h6:has(.mw-headline)',
-				'#bodyContent'
-			)
-			.each((index, element) => {
-				element.dataset.section = index + 1;
-			});
-		const selector = ':has(.mw-headline a:only-of-type):not(:has(+ div.NavFrame))';
-		const titles = $body.find('#bodyContent').find(`h2${selector}:not(:has(+ p + h3)), h3${selector}`); // really needs to work on
+		const $content = $body.find('#bodyContent');
+		// Section anchors live on the heading element itself under Parsoid and on the inner
+		// `.mw-headline` span under the legacy parser; getHeadingId handles both. TOC headings
+		// (which are also h2 elements) must be excluded from the section numbering.
+		const headings = $content
+			.find('h1, h2, h3, h4, h5, h6')
+			.filter((_index, element) => {
+				const id = getHeadingId(element);
+				return id !== '' && !id.startsWith('mw-toc') && element.closest('#toc, .toc, nav') === null;
+			})
+			.toArray();
+		for (const [index, element] of headings.entries()) {
+			element.dataset.section = String(index + 1);
+		}
+		// A NavFrame immediately following the heading indicates an archived discussion;
+		// skip the `<section>` wrappers that the Parsoid parser adds around content
+		const isFollowedByNavFrame = (heading) => {
+			let next = (heading.closest('.mw-heading') ?? heading).nextElementSibling;
+			while (next?.tagName === 'SECTION') {
+				next = next.nextElementSibling;
+			}
+			return next?.classList.contains('NavFrame') ?? false;
+		};
+		const subscribeLinkSelector = '.ext-discussiontools-init-section-subscribe-link';
 		const delNode = document.createElement('strong');
 		const delLink = document.createElement('a');
 		delLink.append(spanTag('Black', '['));
-		delLink.append(spanTag('Red', window.wgULS('关闭讨论', '關閉討論')));
+		delLink.append(spanTag('Red', uls('关闭讨论', '關閉討論')));
 		delLink.append(spanTag('Black', ']'));
 		delNode.append(delLink);
-		for (const current of titles) {
-			const headlinehref = $(current)
-				.find('.mw-headline a:not(.ext-discussiontools-init-section-subscribe-link)')
-				.attr('href');
-			if (headlinehref !== undefined) {
-				let title = null;
-				if (headlinehref.includes('redlink=1')) {
-					title = headlinehref.slice(19, -22);
-				} else {
-					const m = headlinehref.match(/\/wiki\/([^?]+)/, '$1');
-					if (m !== null) {
-						[, title] = m;
-					}
-				}
-				if (title !== null) {
-					title = decodeURIComponent(title);
-					title = title.replace(/_/g, ' '); // Normalize for using in interface and summary
-					const pagenotexist = $(current).find('.mw-headline a').hasClass('new');
-					const {section} = current.dataset;
-					const [node] = current.querySelectorAll('.mw-headline');
-					node.append(document.createTextNode(' '));
-					const tmpNode = delNode.cloneNode(true);
-					tmpNode.firstChild.href = `#${section}`;
-					$(tmpNode.firstChild).on('click', () => {
-						Twinkle.close.callback(title, section, pagenotexist);
-						return false;
-					});
-					node.append(tmpNode);
+		for (const [index, current] of headings.entries()) {
+			if (!current.matches('h2, h3') || isFollowedByNavFrame(current)) {
+				continue;
+			}
+			if (current.matches('h2')) {
+				// an h2 followed by any deeper heading is a parent section, not a page title
+				const nextHeading = headings[index + 1];
+				if (nextHeading?.matches('h3, h4, h5, h6')) {
+					continue;
 				}
 			}
+			// A page title heading carries exactly one link, pointing to that page
+			const link = $(current).find(`a:not(${subscribeLinkSelector})`).get(0);
+			if (!link) {
+				continue;
+			}
+			const href = link.getAttribute('href') ?? '';
+			// Page links are `/wiki/Page?…` in legacy output and `./Page?…` in Parsoid output;
+			// both forms (including redlinks) carry the page title before the query string
+			const match = href.match(/\/wiki\/([^?#]+)/) ?? href.match(/^\.\/([^?#]+)/);
+			if (!match) {
+				continue;
+			}
+			const title = match[1];
+			let normalized;
+			try {
+				normalized = decodeURIComponent(title);
+			} catch (error) {
+				if (!(error instanceof URIError)) {
+					throw error;
+				}
+				normalized = title;
+			}
+			normalized = normalized.replace(/_/g, ' '); // Normalize for using in interface and summary
+			const pagenotexist = link.classList.contains('new');
+			const {section} = current.dataset;
+			if (section === undefined) {
+				continue;
+			}
+			// The anchor node is the `.mw-headline` span in legacy output, the heading itself under Parsoid
+			const node = current.querySelector('.mw-headline') ?? current;
+			node.append(document.createTextNode(' '));
+			const tmpNode = delNode.cloneNode(true);
+			const anchor = tmpNode.firstChild;
+			anchor.href = `#${section}`;
+			$(anchor).on('click', () => {
+				Twinkle.close.callback(normalized, section, pagenotexist);
+				return false;
+			});
+			node.append(tmpNode);
 		}
 	};
 	// Keep this synchronized with {{delh}}
 	Twinkle.close.codes = [
 		{
-			key: window.wgULS('请求无效', '請求無效'),
+			key: uls('请求无效', '請求無效'),
 			value: {
 				ir: {
-					label: window.wgULS('请求无效', '請求無效'),
+					label: uls('请求无效', '請求無效'),
 					action: 'keep',
 				},
 				rep: {
-					label: window.wgULS('重复提出，无效', '重複提出，無效'),
+					label: uls('重复提出，无效', '重複提出，無效'),
 					action: 'keep',
 				},
 				ne: {
-					label: window.wgULS('目标页面或文件不存在，无效', '目標頁面或檔案不存在，無效'),
+					label: uls('目标页面或文件不存在，无效', '目標頁面或檔案不存在，無效'),
 					action: 'keep',
 				},
 				nq: {
-					label: window.wgULS('提删者未获取提删资格，无效', '提刪者未取得提刪資格，無效'),
+					label: uls('提删者未获取提删资格，无效', '提刪者未取得提刪資格，無效'),
 					action: 'keep',
 				},
 			},
@@ -117,65 +153,65 @@ import TwCloseDialog from './ui/TwCloseDialog.vue';
 					action: 'keep',
 				},
 				tk: {
-					label: window.wgULS('暂时保留，改挂维护模板（收录标准等）', '暫時保留，改掛維護模板（收錄標準等）'),
-					value: window.wgULS('暂时保留', '暫時保留'),
+					label: uls('暂时保留，改挂维护模板（收录标准等）', '暫時保留，改掛維護模板（收錄標準等）'),
+					value: uls('暂时保留', '暫時保留'),
 					action: 'keep',
 				},
 				rr: {
-					label: window.wgULS('请求理由消失', '請求理由消失'),
+					label: uls('请求理由消失', '請求理由消失'),
 					action: 'keep',
 					selected: Twinkle.getPref('XfdClose') === 'nonadminonly',
 				},
 				dan: {
-					label: window.wgULS('删后重建', '刪後重建'),
+					label: uls('删后重建', '刪後重建'),
 					action: 'keep',
 					adminonly: true,
 				},
 			},
 		},
 		{
-			key: window.wgULS('删除', '刪除'),
+			key: uls('删除', '刪除'),
 			value: {
 				d: {
-					label: window.wgULS('删除', '刪除'),
+					label: uls('删除', '刪除'),
 					action: 'del',
 					adminonly: true,
 					selected: Twinkle.getPref('XfdClose') === 'all',
 				},
 				ic: {
-					label: window.wgULS('图像因侵权被删', '圖像因侵權被刪'),
+					label: uls('图像因侵权被删', '圖像因侵權被刪'),
 					action: 'del',
 					adminonly: true,
 				},
 			},
 		},
 		{
-			key: window.wgULS('快速删除', '快速刪除'),
+			key: uls('快速删除', '快速刪除'),
 			value: {
 				sd: {
-					label: window.wgULS('快速删除', '快速刪除'),
+					label: uls('快速删除', '快速刪除'),
 					action: 'del',
 				},
 				lssd: {
-					label: window.wgULS('无来源或著作权信息，快速删除', '無來源或版權資訊，快速刪除'),
+					label: uls('无来源或著作权信息，快速删除', '無來源或版權資訊，快速刪除'),
 					action: 'del',
 				},
 				svg: {
-					label: window.wgULS('已改用SVG图形，快速删除', '已改用SVG圖形，快速刪除'),
+					label: uls('已改用SVG图形，快速删除', '已改用SVG圖形，快速刪除'),
 					action: 'del',
 				},
 				drep: {
-					label: window.wgULS('多次被删除，条目锁定', '多次被刪除，條目鎖定'),
+					label: uls('多次被删除，条目锁定', '多次被刪除，條目鎖定'),
 					action: 'del',
 					adminonly: true,
 				},
 			},
 		},
 		{
-			key: window.wgULS('其他处理方法', '其他處理方法'),
+			key: uls('其他处理方法', '其他處理方法'),
 			value: {
 				c: {
-					label: window.wgULS('转交侵权', '轉交侵權'),
+					label: uls('转交侵权', '轉交侵權'),
 					action: 'noop',
 				},
 				r: {
@@ -184,28 +220,28 @@ import TwCloseDialog from './ui/TwCloseDialog.vue';
 					adminonly: true,
 				},
 				cr: {
-					label: window.wgULS('分类重定向', '分類重定向'),
+					label: uls('分类重定向', '分類重定向'),
 					action: 'keep',
 					adminonly: true,
 				},
 				m: {
-					label: window.wgULS('移动', '移動'),
+					label: uls('移动', '移動'),
 					action: 'keep',
 					adminonly: true,
 				},
 				merge: {
-					label: window.wgULS('并入', '併入'),
+					label: uls('并入', '併入'),
 					action: 'keep',
 					adminonly: true,
 				},
 				mergeapproved: {
-					label: window.wgULS('允许并入', '允許併入'),
+					label: uls('允许并入', '允許併入'),
 					action: 'keep',
 					adminonly: true,
 				},
 				nc: {
-					label: window.wgULS('无共识暂时保留', '無共識暫時保留'),
-					value: window.wgULS('无共识', '無共識'),
+					label: uls('无共识暂时保留', '無共識暫時保留'),
+					value: uls('无共识', '無共識'),
 					action: 'keep',
 				},
 			},
@@ -253,7 +289,7 @@ import TwCloseDialog from './ui/TwCloseDialog.vue';
 					footerLinks: [
 						{text: '存废讨论设置', href: mw.util.getUrl('H:TW/PREF#close')},
 						{text: 'Twinkle帮助', href: mw.util.getUrl('H:TW/DOC#close')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer) => {
 						Twinkle.close.callback.evaluate(params, statusContainer);
@@ -365,16 +401,14 @@ import TwCloseDialog from './ui/TwCloseDialog.vue';
 				return;
 			}
 			const redirectDeleter = new Morebits.batchOperation(
-				window.wgULS('正在删除到 ', '正在刪除到 ') +
-					apiobj.params.title +
-					window.wgULS(' 的重定向', ' 的重新導向')
+				uls('正在删除到 ', '正在刪除到 ') + apiobj.params.title + uls(' 的重定向', ' 的重新導向')
 			);
 			redirectDeleter.setOption('chunkSize', Twinkle.getPref('batchdeleteChunks'));
 			redirectDeleter.setPageList(pages);
 			redirectDeleter.run((pageName) => {
-				const wikiPage = new Morebits.wiki.page(pageName, window.wgULS('正在删除 ', '正在刪除 ') + pageName);
+				const wikiPage = new Morebits.wiki.page(pageName, uls('正在删除 ', '正在刪除 ') + pageName);
 				wikiPage.setEditSummary(
-					`[[FWIKI:CSD#G5|G5]]：${window.wgULS('指向已删页面“', '指向已刪頁面「')}${apiobj.params.title}${window.wgULS(
+					`[[FWIKI:CSD#G5|G5]]：${uls('指向已删页面“', '指向已刪頁面「')}${apiobj.params.title}${uls(
 						'”的重定向',
 						'」的重新導向'
 					)}`
@@ -392,12 +426,10 @@ import TwCloseDialog from './ui/TwCloseDialog.vue';
 			}
 			const page = new Morebits.wiki.page(
 				apiobj.params.talkPage,
-				window.wgULS('正在删除页面 ', '正在刪除頁面 ') +
-					apiobj.params.title +
-					window.wgULS(' 的讨论页', ' 的討論頁')
+				uls('正在删除页面 ', '正在刪除頁面 ') + apiobj.params.title + uls(' 的讨论页', ' 的討論頁')
 			);
 			page.setEditSummary(
-				`[[FWIKI:CSD#G5|G5]]：${window.wgULS('已删页面“', '已刪頁面「')}${apiobj.params.title}${window.wgULS(
+				`[[FWIKI:CSD#G5|G5]]：${uls('已删页面“', '已刪頁面「')}${apiobj.params.title}${uls(
 					'”的[[Help:讨论页|讨论页]]',
 					'」的[[Help:討論頁|討論頁]]'
 				)}`
@@ -416,10 +448,7 @@ import TwCloseDialog from './ui/TwCloseDialog.vue';
 			const pagetitle = mw.Title.newFromText(params.title);
 			if (pagetitle.getNamespaceId() % 2 === 0) {
 				const talkpagetitle = new mw.Title(pagetitle.getMainText(), pagetitle.getNamespaceId() + 1);
-				const talkpage = new Morebits.wiki.page(
-					talkpagetitle.toString(),
-					window.wgULS('标记讨论页', '標記討論頁')
-				);
+				const talkpage = new Morebits.wiki.page(talkpagetitle.toString(), uls('标记讨论页', '標記討論頁'));
 				const reason = params.messageData.value || params.messageData.label;
 				const vfdkept = `{{Old vfd multi|${mw.config
 					.get('wgPageName')

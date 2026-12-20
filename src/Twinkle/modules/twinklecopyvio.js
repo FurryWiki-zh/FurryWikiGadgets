@@ -3,6 +3,7 @@
 /*! Twinkle.js - twinklecopyvio.js */
 import {createApp, h} from 'vue';
 import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
+import {uls} from './ui/useUls';
 
 (function twinklecopyvio() {
 	/**
@@ -29,9 +30,9 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 		}
 		Twinkle.addPortletLink(
 			Twinkle.copyvio.callback,
-			window.wgULS('侵权', '侵權'),
+			uls('侵权', '侵權'),
 			'tw-copyvio',
-			window.wgULS('提报侵权页面', '提報侵權頁面'),
+			uls('提报侵权页面', '提報侵權頁面'),
 			''
 		);
 	};
@@ -41,11 +42,11 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 		const app = createApp({
 			render: () => {
 				return h(TwCopyvioDialog, {
-					title: window.wgULS('提报侵权页面', '提報侵權頁面'),
+					title: uls('提报侵权页面', '提報侵權頁面'),
 					footerLinks: [
-						{text: window.wgULS('侵权设置', '侵權設定'), href: mw.util.getUrl('H:TW/PREF#copyvio')},
-						{text: window.wgULS('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#copyvio')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('侵权设置', '侵權設定'), href: mw.util.getUrl('H:TW/PREF#copyvio')},
+						{text: uls('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#copyvio')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer) => {
 						Twinkle.copyvio.callback.evaluate(params, statusContainer);
@@ -65,11 +66,8 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 			const text = pageobj.getPageText();
 			if (text.includes('{{Copyvio|')) {
 				Morebits.status.error(
-					window.wgULS('错误', '錯誤'),
-					window.wgULS(
-						'页面已经标记侵权，请人工确认是否已经提报。',
-						'頁面已經標記侵權，請人工確認是否已經提報。'
-					)
+					uls('错误', '錯誤'),
+					uls('页面已经标记侵权，请人工确认是否已经提报。', '頁面已經標記侵權，請人工確認是否已經提報。')
 				);
 			} else {
 				Twinkle.copyvio.callbacks.taggingArticle(pageobj);
@@ -84,7 +82,7 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 			const params = pageobj.getCallbackParameters();
 			const initialContrib = pageobj.getCreator();
 			// Adding discussion
-			const wikiPage = new Morebits.wiki.page(params.logpage, window.wgULS('加入侵权记录项', '加入侵權記錄項'));
+			const wikiPage = new Morebits.wiki.page(params.logpage, uls('加入侵权记录项', '加入侵權記錄項'));
 			wikiPage.setFollowRedirect(true);
 			wikiPage.setCallbackParameters(params);
 			wikiPage.load(Twinkle.copyvio.callbacks.copyvioList);
@@ -92,14 +90,14 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 			if (params.notify) {
 				const usertalkpage = new Morebits.wiki.page(
 					`User talk:${initialContrib}`,
-					`${window.wgULS('通知页面创建者（', '通知頁面建立者（') + initialContrib}）`
+					`${uls('通知页面创建者（', '通知頁面建立者（') + initialContrib}）`
 				);
 				const notifytext = '\n{{'.concat('subst:', `CopyvioNotice|${mw.config.get('wgPageName')}}`);
 				usertalkpage.setAppendText(notifytext);
 				usertalkpage.setEditSummary(
-					window.wgULS('通知：页面[[', '通知：頁面[[') +
+					uls('通知：页面[[', '通知：頁面[[') +
 						mw.config.get('wgPageName') +
-						window.wgULS(']]疑似侵犯著作权', ']]疑似侵犯版權')
+						uls(']]疑似侵犯著作权', ']]疑似侵犯版權')
 				);
 				usertalkpage.setChangeTags(Twinkle.changeTags);
 				usertalkpage.setCreateOption('recreate');
@@ -125,7 +123,7 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 			if (
 				oldcsd &&
 				confirm(
-					window.wgULS(
+					uls(
 						'在页面上找到快速删除模板，要保留吗？\n\n当页面同时侵犯著作权又符合快速删除标准时，应该优先走快速删除程序。\n单击“确认”以保留快速删除模板，若您认为快速删除理由不合，单击“取消”以移除快速删除模板。',
 						'在頁面上找到快速刪除模板，要保留嗎？\n\n當頁面同時侵犯版權又符合快速刪除標準時，應該優先走快速刪除程序。\n點擊「確認」以保留快速刪除模板，若您認為快速刪除理由不合，點擊「取消」以移除快速刪除模板。'
 					)
@@ -145,7 +143,7 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 				tag = `${speedyTag}\n${tag}`;
 			}
 			pageobj.setPageText(tag);
-			pageobj.setEditSummary(window.wgULS('此页面疑似侵犯著作权', '此頁面疑似侵犯版權'));
+			pageobj.setEditSummary(uls('此页面疑似侵犯著作权', '此頁面疑似侵犯版權'));
 			pageobj.setChangeTags(Twinkle.changeTags);
 			pageobj.setWatchlist(Twinkle.getPref('copyvioWatchPage'));
 			// pageobj.setCreateOption('recreate');
@@ -175,7 +173,7 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 	};
 	Twinkle.copyvio.callback.evaluate = (params, statusContainer) => {
 		if (!params.source.trim()) {
-			void mw.notify(window.wgULS('请指定侵权来源', '請指定侵權來源'), {
+			void mw.notify(uls('请指定侵权来源', '請指定侵權來源'), {
 				type: 'warn',
 				tag: 'twinklecopyvio',
 			});
@@ -186,14 +184,11 @@ import TwCopyvioDialog from './ui/TwCopyvioDialog.vue';
 		Morebits.wiki.addCheckpoint();
 		// Updating data for the action completed event
 		Morebits.wiki.actionCompleted.redirect = mw.config.get('wgPageName');
-		Morebits.wiki.actionCompleted.notice = window.wgULS(
-			'提报完成，将在几秒内刷新页面',
-			'提報完成，將在幾秒內重新整理頁面'
-		);
+		Morebits.wiki.actionCompleted.notice = uls('提报完成，将在几秒内刷新页面', '提報完成，將在幾秒內重新整理頁面');
 		// Tagging file
 		const wikiPage = new Morebits.wiki.page(
 			mw.config.get('wgPageName'),
-			window.wgULS('加入侵权模板到页面', '加入侵權模板到頁面')
+			uls('加入侵权模板到页面', '加入侵權模板到頁面')
 		);
 		wikiPage.setCallbackParameters(params);
 		wikiPage.load(Twinkle.copyvio.callbacks.tryTagging);

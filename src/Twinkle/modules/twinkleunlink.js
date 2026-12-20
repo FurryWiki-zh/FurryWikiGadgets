@@ -3,6 +3,7 @@
 /*! Twinkle.js - twinkleunlink.js */
 import {createApp, h, reactive} from 'vue';
 import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
+import {uls} from './ui/useUls';
 
 (function twinkleunlink() {
 	/**
@@ -20,9 +21,9 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 		}
 		Twinkle.addPortletLink(
 			Twinkle.unlink.callback,
-			window.wgULS('消链', '消連'),
+			uls('消链', '消連'),
 			'tw-unlink',
-			window.wgULS('取消到本页的链接', '取消到本頁的連結')
+			uls('取消到本页的链接', '取消到本頁的連結')
 		);
 	};
 	// the parameter is used when invoking unlink from admin speedy
@@ -41,25 +42,20 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 		const linkPlainAfter = fileSpace ? `<!-- [[${escape(pageName)}]] -->` : escape(pageName);
 		const docHtml =
 			`${
-				window.wgULS(
-					'这个工具可以取消所有指向该页的链接（“链入”）',
-					'這個工具可以取消所有指向該頁的連結（「連入」）'
-				) +
+				uls('这个工具可以取消所有指向该页的链接（“链入”）', '這個工具可以取消所有指向該頁的連結（「連入」）') +
 				(fileSpace
-					? window.wgULS(
+					? uls(
 							'，或通过加入<!-- -->注释标记隐藏所有对此文件的使用',
 							'，或透過加入<!-- -->注釋標記隱藏所有對此檔案的使用'
 						)
 					: '')
 			}。例如：` +
-			`<code>[[${fileSpace ? ':' : ''}${escape(pageName)}${escape(
-				window.wgULS('|链接文字]]', '|連結文字]]')
-			)}</code>` +
-			`${window.wgULS('将会变成', '將會變成')}<code>${window.wgULS('链接文字', '連結文字')}</code>，` +
+			`<code>[[${fileSpace ? ':' : ''}${escape(pageName)}${escape(uls('|链接文字]]', '|連結文字]]'))}</code>` +
+			`${uls('将会变成', '將會變成')}<code>${uls('链接文字', '連結文字')}</code>，` +
 			`<code>[[${escape(pageName)}]]</code>` +
-			`${window.wgULS('将会变成', '將會變成')}<code>${linkPlainAfter}</code>，` +
+			`${uls('将会变成', '將會變成')}<code>${linkPlainAfter}</code>，` +
 			`<code>{{${escape(mw.config.get('wgTitle'))}}}</code>` +
-			`${window.wgULS('将会被移除', '將會被移除')}${window.wgULS('。请小心使用。', '。請小心使用。')}`;
+			`${uls('将会被移除', '將會被移除')}${uls('。请小心使用。', '。請小心使用。')}`;
 		let dialogInstance = null;
 		const app = createApp({
 			render: () => {
@@ -67,17 +63,15 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 					ref: (instance) => {
 						dialogInstance = instance;
 					},
-					title:
-						window.wgULS('取消链入', '取消連入') +
-						(fileSpace ? window.wgULS('和模板、文件使用', '和模板、檔案使用') : ''),
+					title: uls('取消链入', '取消連入') + (fileSpace ? uls('和模板、文件使用', '和模板、檔案使用') : ''),
 					fileSpace,
 					presetReason: presetReason || '',
 					docHtml,
 					list: listData,
 					footerLinks: [
-						{text: window.wgULS('链入设置', '連入設定'), href: mw.util.getUrl('H:TW/PREF#unlink')},
-						{text: window.wgULS('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#unlink')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('链入设置', '連入設定'), href: mw.util.getUrl('H:TW/PREF#unlink')},
+						{text: uls('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#unlink')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer) => {
 						Twinkle.unlink.callback.evaluate(params, statusContainer);
@@ -113,7 +107,7 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 			query.blfilterredir = 'nonredirects';
 		}
 		const wikiApi = new Morebits.wiki.api(
-			window.wgULS('抓取链入', '抓取連入'),
+			uls('抓取链入', '抓取連入'),
 			query,
 			Twinkle.unlink.callbacks.display.backlinks
 		);
@@ -121,12 +115,12 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 			list: listData,
 			image: fileSpace,
 		};
-		wikiApi.statelem.status(window.wgULS('加载中……', '載入中……'));
+		wikiApi.statelem.status(uls('加载中……', '載入中……'));
 		wikiApi.post();
 	};
 	Twinkle.unlink.callback.evaluate = (params, statusContainer) => {
 		if (!params.reason) {
-			void mw.notify(window.wgULS('您必须指定取消链入的理由。', '您必須指定取消連入的理由。'), {
+			void mw.notify(uls('您必须指定取消链入的理由。', '您必須指定取消連入的理由。'), {
 				type: 'warn',
 				tag: 'twinkleunlink',
 			});
@@ -134,22 +128,18 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 		}
 		const pages = Morebits.array.uniq([...params.backlinks, ...params.imageusage]);
 		if (!pages.length) {
-			void mw.notify(
-				window.wgULS('您必须至少选择一个要取消链入的页面。', '您必須至少選擇一個要取消連入的頁面。'),
-				{
-					type: 'warn',
-					tag: 'twinkleunlink',
-				}
-			);
+			void mw.notify(uls('您必须至少选择一个要取消链入的页面。', '您必須至少選擇一個要取消連入的頁面。'), {
+				type: 'warn',
+				tag: 'twinkleunlink',
+			});
 			return;
 		}
 		Morebits.status.init(statusContainer);
 		const unlinker = new Morebits.batchOperation(
 			`取消${
 				params.backlinks.length
-					? window.wgULS('链入', '連入') +
-						(params.imageusage.length ? window.wgULS('与文件使用', '與檔案使用') : '')
-					: window.wgULS('文件使用', '檔案使用')
+					? uls('链入', '連入') + (params.imageusage.length ? uls('与文件使用', '與檔案使用') : '')
+					: uls('文件使用', '檔案使用')
 			}`
 		);
 		unlinker.setOption('preserveIndividualStatusLines', true);
@@ -161,7 +151,7 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 		unlinker.run((pageName) => {
 			const wikiPage = new Morebits.wiki.page(
 				pageName,
-				window.wgULS('在页面“', '在頁面「') + pageName + window.wgULS('”中取消链入', '」中取消連入')
+				uls('在页面“', '在頁面「') + pageName + uls('”中取消链入', '」中取消連入')
 			);
 			wikiPage.setBotEdit(true); // unlink considered a floody operation
 			wikiPage.setCallbackParameters({
@@ -180,9 +170,9 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 				const namespaces = [];
 				for (const v of Twinkle.getPref('unlinkNamespaces')) {
 					namespaces[namespaces.length] =
-						v === '0' ? window.wgULS('（条目）', '（條目）') : mw.config.get('wgFormattedNamespaces')[v];
+						v === '0' ? uls('（条目）', '（條目）') : mw.config.get('wgFormattedNamespaces')[v];
 				}
-				list.namespacesText = window.wgULS('已选择的命名空间：', '已選擇的命名空間：') + namespaces.join('、');
+				list.namespacesText = uls('已选择的命名空间：', '已選擇的命名空間：') + namespaces.join('、');
 				if (apiobj.params.image) {
 					const imageusage = response.query.imageusage ?? [];
 					list.imageusage.push(
@@ -209,12 +199,12 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 			let text;
 			// remove image usages
 			if (params.doImageusage) {
-				text = wikiPage.commentOutImage(mw.config.get('wgTitle'), window.wgULS('注释', '注釋')).getText();
+				text = wikiPage.commentOutImage(mw.config.get('wgTitle'), uls('注释', '注釋')).getText();
 				// did we actually make any changes?
 				if (text === oldtext) {
-					warningString = window.wgULS('文件使用', '檔案使用');
+					warningString = uls('文件使用', '檔案使用');
 				} else {
-					summaryText = window.wgULS('注释文件使用', '注釋檔案使用');
+					summaryText = uls('注释文件使用', '注釋檔案使用');
 					oldtext = text;
 				}
 			}
@@ -225,28 +215,22 @@ import TwUnlinkDialog from './ui/TwUnlinkDialog.vue';
 				// did we actually make any changes?
 				if (text === oldtext) {
 					warningString = warningString
-						? window.wgULS('取消链入或文件使用', '取消連入或檔案使用')
-						: window.wgULS('取消链入', '取消連入');
+						? uls('取消链入或文件使用', '取消連入或檔案使用')
+						: uls('取消链入', '取消連入');
 				} else {
-					summaryText = (summaryText ? `${summaryText} / ` : '') + window.wgULS('取消链接到', '取消連結到');
+					summaryText = (summaryText ? `${summaryText} / ` : '') + uls('取消链接到', '取消連結到');
 					oldtext = text;
 				}
 			}
 			if (warningString) {
 				// nothing to do!
-				pageobj
-					.getStatusElement()
-					.error(`${window.wgULS('未能在页面上找到', '未能在頁面上找到') + warningString}。`);
+				pageobj.getStatusElement().error(`${uls('未能在页面上找到', '未能在頁面上找到') + warningString}。`);
 				params.unlinker.workerFailure(pageobj);
 				return;
 			}
 			pageobj.setPageText(text);
 			pageobj.setEditSummary(
-				summaryText +
-					window.wgULS('“', '「') +
-					Morebits.pageNameNorm +
-					window.wgULS('”：', '」：') +
-					params.reason
+				summaryText + uls('“', '「') + Morebits.pageNameNorm + uls('”：', '」：') + params.reason
 			);
 			pageobj.setChangeTags(Twinkle.changeTags);
 			pageobj.setCreateOption('nocreate');

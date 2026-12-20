@@ -94,7 +94,7 @@ var generateChangeTags = ({
   originalChangeTags,
   changeTag: changeTag2
 }) => {
-  return selected ? "".concat(originalChangeTags, ",").concat(changeTag2) : originalChangeTags.replace(",".concat(changeTag2), "");
+  return selected ? `${originalChangeTags},${changeTag2}` : originalChangeTags.replace(`,${changeTag2}`, "");
 };
 //! src/Editform_AiAssisted/modules/i18n.ts
 var import_ext_gadget = require("ext.gadget.i18n");
@@ -117,7 +117,7 @@ var processVisualEditor = ($body) => {
   if (mw.config.get(configKeyVe)) {
     return;
   }
-  const $target = $body.find(".".concat(targetClassVe));
+  const $target = $body.find(`.${targetClassVe}`);
   if (!$target.length) {
     return;
   }

@@ -4,6 +4,7 @@
 import {createApp, h, reactive} from 'vue';
 import TwBatchUndeleteDialog from './ui/TwBatchUndeleteDialog.vue';
 import {UTC8_OFFSET_MINUTES} from './utc8';
+import {uls} from './ui/useUls';
 
 (function twinklebatchundelete() {
 	/**
@@ -22,9 +23,9 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 		}
 		Twinkle.addPortletLink(
 			Twinkle.batchundelete.callback,
-			window.wgULS('批复', '批復'),
+			uls('批复', '批復'),
 			'tw-batch-undel',
-			window.wgULS('反删除页面', '反刪除頁面')
+			uls('反删除页面', '反刪除頁面')
 		);
 	};
 	Twinkle.batchundelete.callback = () => {
@@ -38,14 +39,14 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 					ref: (instance) => {
 						dialogInstance = instance;
 					},
-					title: window.wgULS('批量反删除', '批次反刪除'),
+					title: uls('批量反删除', '批次反刪除'),
 					list,
 					footerLinks: [
 						{
-							text: window.wgULS('Twinkle帮助', 'Twinkle說明'),
+							text: uls('Twinkle帮助', 'Twinkle說明'),
 							href: mw.util.getUrl('H:TW/DOC#batchundelete'),
 						},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer) => {
 						Twinkle.batchundelete.callback.evaluate(params, statusContainer);
@@ -70,9 +71,9 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 			titles: mw.config.get('wgPageName'),
 			gpllimit: Twinkle.getPref('batchMax'),
 		};
-		const statelem = new Morebits.status(window.wgULS('抓取页面列表', '抓取頁面列表'));
+		const statelem = new Morebits.status(uls('抓取页面列表', '抓取頁面列表'));
 		const wikiApi = new Morebits.wiki.api(
-			window.wgULS('加载中…', '載入中…'),
+			uls('加载中…', '載入中…'),
 			query,
 			(apiobj) => {
 				const xml = apiobj.responseXML;
@@ -87,12 +88,12 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 						label:
 							title +
 							(isProtected
-								? `（${window.wgULS('全保护，', '全保護，')}${
+								? `（${uls('全保护，', '全保護，')}${
 										$editprot.attr('expiry') === 'infinity'
-											? window.wgULS('无限期', '無限期')
+											? uls('无限期', '無限期')
 											: `${new Morebits.date($editprot.attr('expiry')).calendar(
 													UTC8_OFFSET_MINUTES
-												)} (UTC+8)${window.wgULS('过期', '過期')}`
+												)} (UTC+8)${uls('过期', '過期')}`
 									}）`
 								: ''),
 						isProtected,
@@ -104,14 +105,14 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 		wikiApi.post();
 	};
 	Twinkle.batchundelete.callback.evaluate = (params, statusContainer) => {
-		Morebits.wiki.actionCompleted.notice = window.wgULS('反删除已完成', '反刪除已完成');
+		Morebits.wiki.actionCompleted.notice = uls('反删除已完成', '反刪除已完成');
 		const numProtected = params.protectedCount;
 		if (
 			numProtected > 0 &&
 			!confirm(
-				window.wgULS('您正要反删除 ', '您正要反刪除 ') +
+				uls('您正要反删除 ', '您正要反刪除 ') +
 					numProtected +
-					window.wgULS(' 个全保护页面，您确定吗？', ' 個全保護頁面，您確定嗎？')
+					uls(' 个全保护页面，您确定吗？', ' 個全保護頁面，您確定嗎？')
 			)
 		) {
 			return;
@@ -128,13 +129,10 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 		}
 		Morebits.status.init(statusContainer);
 		if (pages.length === 0) {
-			Morebits.status.error(
-				window.wgULS('错误', '錯誤'),
-				window.wgULS('没什么要反删除的，取消操作', '沒什麼要反刪除的，取消操作')
-			);
+			Morebits.status.error(uls('错误', '錯誤'), uls('没什么要反删除的，取消操作', '沒什麼要反刪除的，取消操作'));
 			return;
 		}
-		const pageUndeleter = new Morebits.batchOperation(window.wgULS('反删除页面', '反刪除頁面'));
+		const pageUndeleter = new Morebits.batchOperation(uls('反删除页面', '反刪除頁面'));
 		pageUndeleter.setOption('chunkSize', Twinkle.getPref('batchChunks'));
 		pageUndeleter.setOption('preserveIndividualStatusLines', true);
 		pageUndeleter.setPageList(pages);
@@ -145,7 +143,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 				reason,
 				pageUndeleter,
 			};
-			const wikiPage = new Morebits.wiki.page(pageName, window.wgULS('反删除页面', '反刪除頁面') + pageName);
+			const wikiPage = new Morebits.wiki.page(pageName, uls('反删除页面', '反刪除頁面') + pageName);
 			wikiPage.setCallbackParameters(pageParams);
 			wikiPage.setEditSummary(`${reason} (批量)`);
 			wikiPage.setChangeTags(Twinkle.changeTags);
@@ -177,7 +175,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 						titles: talkpagename,
 					};
 					wikiApi = new Morebits.wiki.api(
-						window.wgULS('检查讨论页的已删版本', '檢查討論頁的已刪版本'),
+						uls('检查讨论页的已删版本', '檢查討論頁的已刪版本'),
 						query,
 						Twinkle.batchundelete.callbacks.undeleteTalk
 					);
@@ -197,12 +195,12 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 			}
 			const page = new Morebits.wiki.page(
 				apiobj.params.talkPage,
-				window.wgULS('正在反删除', '正在反刪除') + apiobj.params.page + window.wgULS('的讨论页', '的討論頁')
+				uls('正在反删除', '正在反刪除') + apiobj.params.page + uls('的讨论页', '的討論頁')
 			);
 			page.setEditSummary(
-				window.wgULS('反删除“', '反刪除「') +
+				uls('反删除“', '反刪除「') +
 					apiobj.params.page +
-					window.wgULS('”的[[Help:讨论页|讨论页]]', '」的[[Help:討論頁|討論頁]]')
+					uls('”的[[Help:讨论页|讨论页]]', '」的[[Help:討論頁|討論頁]]')
 			);
 			page.setChangeTags(Twinkle.changeTags);
 			page.undeletePage();

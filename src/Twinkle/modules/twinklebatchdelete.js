@@ -5,6 +5,7 @@
 import {createApp, h, reactive} from 'vue';
 import TwBatchDeleteDialog from './ui/TwBatchDeleteDialog.vue';
 import {UTC8_OFFSET_MINUTES} from './utc8';
+import {uls} from './ui/useUls';
 
 (function twinklebatchdelete() {
 	/**
@@ -21,9 +22,9 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 		) {
 			Twinkle.addPortletLink(
 				Twinkle.batchdelete.callback,
-				window.wgULS('批删', '批刪'),
+				uls('批删', '批刪'),
 				'tw-batch',
-				window.wgULS('删除此分类或页面中的所有链接', '刪除此分類或頁面中的所有連結')
+				uls('删除此分类或页面中的所有链接', '刪除此分類或頁面中的所有連結')
 			);
 		}
 	};
@@ -43,17 +44,17 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 					ref: (instance) => {
 						dialogInstance = instance;
 					},
-					title: window.wgULS('批量删除', '批次刪除'),
+					title: uls('批量删除', '批次刪除'),
 					reasonList: Twinkle.batchdelete.deletereasonlist,
 					appendPunctuation: Morebits.string.appendPunctuation,
 					list: listData,
 					footerLinks: [
 						{
-							text: window.wgULS('Twinkle帮助', 'Twinkle說明'),
+							text: uls('Twinkle帮助', 'Twinkle說明'),
 							href: mw.util.getUrl('H:TW/DOC#batchdelete'),
 						},
 						{
-							text: window.wgULS('反馈意见', '回報意見'),
+							text: uls('反馈意见', '回報意見'),
 							href: mw.util.getUrl('HT:TW'),
 						},
 					],
@@ -74,9 +75,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 									return;
 								}
 								const subpageApi = new Morebits.wiki.api(
-									window.wgULS('正在获取 ', '正在取得 ') +
-										pageName +
-										window.wgULS(' 的子页面', ' 的子頁面'),
+									uls('正在获取 ', '正在取得 ') + pageName + uls(' 的子页面', ' 的子頁面'),
 									{
 										action: 'query',
 										prop: 'revisions|info|imageinfo',
@@ -107,25 +106,22 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 											}
 											if (isProtected) {
 												metadata[metadata.length] =
-													window.wgULS('全保护，', '全保護，') +
+													uls('全保护，', '全保護，') +
 													($editprot.attr('expiry') === 'infinity'
-														? window.wgULS('无限期', '無限期')
+														? uls('无限期', '無限期')
 														: `${new Morebits.date($editprot.attr('expiry')).calendar(
 																UTC8_OFFSET_MINUTES
 															)} (UTC+8)`) +
-													window.wgULS('过期', '過期');
+													uls('过期', '過期');
 											}
 											if (ns === '6') {
 												// mimic what delimages used to show for files
 												metadata[metadata.length] = `${
-													window.wgULS('上传者：', '上傳者：') + $page.find('ii').attr('user')
-												}，${window.wgULS(
-													'最后编辑：',
-													'最後編輯：'
-												)}${$page.find('rev').attr('user')}`;
+													uls('上传者：', '上傳者：') + $page.find('ii').attr('user')
+												}，${uls('最后编辑：', '最後編輯：')}${$page.find('rev').attr('user')}`;
 											} else {
 												metadata[metadata.length] =
-													mw.language.convertNumber(size) + window.wgULS('字节', '位元組');
+													mw.language.convertNumber(size) + uls('字节', '位元組');
 											}
 											subpageList[subpageList.length] = {
 												title,
@@ -212,9 +208,9 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 			query.titles = mw.config.get('wgPageName');
 			query.gpllimit = Twinkle.getPref('batchMax');
 		}
-		const statelem = new Morebits.status(window.wgULS('抓取页面列表', '抓取頁面列表'));
+		const statelem = new Morebits.status(uls('抓取页面列表', '抓取頁面列表'));
 		const wikiApi = new Morebits.wiki.api(
-			window.wgULS('加载中…', '載入中…'),
+			uls('加载中…', '載入中…'),
 			query,
 			(apiobj) => {
 				const xml = apiobj.responseXML;
@@ -229,25 +225,25 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 					const size = $page.find('rev').attr('size');
 					const metadata = [];
 					if (isRedir) {
-						metadata[metadata.length] = window.wgULS('重定向', '重新導向');
+						metadata[metadata.length] = uls('重定向', '重新導向');
 					}
 					if (isProtected) {
 						metadata[metadata.length] =
-							window.wgULS('全保护，', '全保護，') +
+							uls('全保护，', '全保護，') +
 							($editprot.attr('expiry') === 'infinity'
-								? window.wgULS('无限期', '無限期')
+								? uls('无限期', '無限期')
 								: `${new Morebits.date($editprot.attr('expiry')).calendar(
 										UTC8_OFFSET_MINUTES
 									)} (UTC+8)`) +
-							window.wgULS('过期', '過期');
+							uls('过期', '過期');
 					}
 					if (ns === '6') {
 						// mimic what delimages used to show for files
 						metadata[metadata.length] = `${
-							window.wgULS('上传者：', '上傳者：') + $page.find('ii').attr('user')
-						}，${window.wgULS('最后编辑：', '最後編輯：')}${$page.find('rev').attr('user')}`;
+							uls('上传者：', '上傳者：') + $page.find('ii').attr('user')
+						}，${uls('最后编辑：', '最後編輯：')}${$page.find('rev').attr('user')}`;
 					} else {
-						metadata[metadata.length] = mw.language.convertNumber(size) + window.wgULS('字节', '位元組');
+						metadata[metadata.length] = mw.language.convertNumber(size) + uls('字节', '位元組');
 					}
 					listData.pages.push({
 						title,
@@ -263,90 +259,84 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 	};
 	Twinkle.batchdelete.deletereasonlist = [
 		{
-			label: window.wgULS('请选择', '請選擇'),
+			label: uls('请选择', '請選擇'),
 			value: '',
 		},
 		{
-			label: window.wgULS(
+			label: uls(
 				'G6：原作者提请删除或清空页面，且页面原作者仅有一人',
 				'G6：原作者提請刪除或清空頁面，且頁面原作者僅有一人'
 			),
-			value: window.wgULS(
+			value: uls(
 				'[[FWIKI:CSD#G6|G6]]：原作者提请删除或清空页面，且页面原作者仅有一人',
 				'[[FWIKI:CSD#G6|G6]]：原作者提請刪除或清空頁面，且頁面原作者僅有一人'
 			),
 		},
 		{
-			label: window.wgULS(
+			label: uls(
 				'G9：孤立页面，比如没有主页面的讨论页、指向空页面的重定向等',
 				'G9：孤立頁面，比如沒有主頁面的討論頁、指向空頁面的重定向等'
 			),
-			value: window.wgULS('[[FWIKI:CSD#G9|G9]]：孤立页面', '[[FWIKI:CSD#G9|G9]]：孤立頁面'),
+			value: uls('[[FWIKI:CSD#G9|G9]]：孤立页面', '[[FWIKI:CSD#G9|G9]]：孤立頁面'),
 		},
 		{
-			label: window.wgULS('R1：不能发挥实际作用的重定向。', 'R1：不能發揮實際作用的重定向。'),
-			value: window.wgULS(
+			label: uls('R1：不能发挥实际作用的重定向。', 'R1：不能發揮實際作用的重定向。'),
+			value: uls(
 				'[[FWIKI:CSD#R1|R1]]：不能发挥实际作用的重定向。',
 				'[[FWIKI:CSD#R1|R1]]：不能發揮實際作用的重定向。'
 			),
 		},
 		{
-			label: window.wgULS(
+			label: uls(
 				'R2：名称与导向目标代表事物不一致或不完全一致的重定向。',
 				'R2：名稱與導向目標代表事物不一致或不完全一致的重定向。'
 			),
-			value: window.wgULS(
+			value: uls(
 				'[[FWIKI:CSD#R2|R2]]：名称与导向目标代表事物不一致或不完全一致的重定向。',
 				'[[FWIKI:CSD#R2|R2]]：名稱與導向目標代表事物不一致或不完全一致的重定向。'
 			),
 		},
 		{
-			label: window.wgULS('F4：可被替代的合理使用文件', 'F4：可被替代的合理使用檔案'),
-			value: window.wgULS(
-				'[[FWIKI:CSD#F4|F4]]：可被替代的合理使用文件',
-				'[[FWIKI:CSD#F4|F4]]：可被替代的合理使用檔案'
-			),
+			label: uls('F4：可被替代的合理使用文件', 'F4：可被替代的合理使用檔案'),
+			value: uls('[[FWIKI:CSD#F4|F4]]：可被替代的合理使用文件', '[[FWIKI:CSD#F4|F4]]：可被替代的合理使用檔案'),
 		},
 		{
-			label: window.wgULS(
+			label: uls(
 				'F5：没有被条目使用的非自由著作权文件、没有填写任何合理使用依据的非自由著作权文件',
 				'F5：沒有被條目使用的非自由版權檔案、沒有填寫任何合理使用依據的非自由版權檔案'
 			),
-			value: window.wgULS(
+			value: uls(
 				'[[FWIKI:CSD#F5|F5]]：没有被条目使用的非自由著作权文件、没有填写任何合理使用依据的非自由著作权文件',
 				'[[FWIKI:CSD#F5|F5]]：沒有被條目使用的非自由版權檔案、沒有填寫任何合理使用依據的非自由版權檔案'
 			),
 		},
 		{
-			label: window.wgULS(
-				'O1：用户请求删除自己的用户页或其子页面',
-				'O1：使用者請求刪除自己的使用者頁面或其子頁面'
-			),
-			value: window.wgULS(
+			label: uls('O1：用户请求删除自己的用户页或其子页面', 'O1：使用者請求刪除自己的使用者頁面或其子頁面'),
+			value: uls(
 				'[[FWIKI:CSD#O1|O1]]：用户请求删除自己的[[Help:用户页|用户页]]或其子页面。',
 				'[[FWIKI:CSD#O1|O1]]：使用者請求刪除自己的[[Help:用户页|使用者頁面]]或其子頁面。'
 			),
 		},
 		{
-			label: window.wgULS('O2：空的分类（没有条目也没有子分类）', 'O2：空的分類（沒有條目也沒有子分類）'),
-			value: window.wgULS(
+			label: uls('O2：空的分类（没有条目也没有子分类）', 'O2：空的分類（沒有條目也沒有子分類）'),
+			value: uls(
 				'[[FWIKI:CSD#O2|O2]]：空的分类（没有条目也没有子分类）。',
 				'[[FWIKI:CSD#O2|O2]]：空的分類（沒有條目也沒有子分類）。'
 			),
 		},
 		{
-			label: window.wgULS('O3：废弃草稿', 'O3：廢棄草稿'),
-			value: window.wgULS('[[FWIKI:CSD#O3|O3]]：废弃草稿。', '[[FWIKI:CSD#O3|O3]]：廢棄草稿。'),
+			label: uls('O3：废弃草稿', 'O3：廢棄草稿'),
+			value: uls('[[FWIKI:CSD#O3|O3]]：废弃草稿。', '[[FWIKI:CSD#O3|O3]]：廢棄草稿。'),
 		},
 	];
 	Twinkle.batchdelete.callback.evaluate = (params, statusContainer) => {
-		Morebits.wiki.actionCompleted.notice = window.wgULS('批量删除已完成', '批次刪除已完成');
+		Morebits.wiki.actionCompleted.notice = uls('批量删除已完成', '批次刪除已完成');
 		if (
 			params.protectedCount > 0 &&
 			!confirm(
-				window.wgULS('您正要删除 ', '您正要刪除 ') +
+				uls('您正要删除 ', '您正要刪除 ') +
 					mw.language.convertNumber(params.protectedCount) +
-					window.wgULS(' 个全保护页面，您确定吗？', ' 個全保護頁面，您確定嗎？')
+					uls(' 个全保护页面，您确定吗？', ' 個全保護頁面，您確定嗎？')
 			)
 		) {
 			return;
@@ -374,7 +364,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 		const unlink_page = params.unlink_page;
 		const unlink_file = params.unlink_file;
 		if (!reason) {
-			void mw.notify(window.wgULS('您需要给出一个理由', '您需要給出一個理由'), {
+			void mw.notify(uls('您需要给出一个理由', '您需要給出一個理由'), {
 				type: 'warn',
 				tag: 'twinklebatchdelete',
 			});
@@ -382,16 +372,11 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 		}
 		Morebits.status.init(statusContainer);
 		if (pages.length === 0) {
-			Morebits.status.error(
-				window.wgULS('错误', '錯誤'),
-				window.wgULS('没有要删除的内容，中止', '沒有要刪除的內容，中止')
-			);
+			Morebits.status.error(uls('错误', '錯誤'), uls('没有要删除的内容，中止', '沒有要刪除的內容，中止'));
 			return;
 		}
 		const pageDeleter = new Morebits.batchOperation(
-			delete_page
-				? window.wgULS('正在删除页面', '正在刪除頁面')
-				: window.wgULS('正在启动要求的任务', '正在啟動要求的任務')
+			delete_page ? uls('正在删除页面', '正在刪除頁面') : uls('正在启动要求的任务', '正在啟動要求的任務')
 		);
 		pageDeleter.setOption('chunkSize', Twinkle.getPref('batchChunks'));
 		// we only need the initial status lines if we're deleting the pages in the pages array
@@ -409,10 +394,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 					reason,
 					pageDeleter,
 				};
-				const wikiPage = new Morebits.wiki.page(
-					pageName,
-					window.wgULS('正在删除页面 ', '正在刪除頁面 ') + pageName
-				);
+				const wikiPage = new Morebits.wiki.page(pageName, uls('正在删除页面 ', '正在刪除頁面 ') + pageName);
 				wikiPage.setCallbackParameters(workerParams);
 				if (delete_page) {
 					wikiPage.setEditSummary(`${reason}（批量）`);
@@ -425,9 +407,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 			},
 			() => {
 				if (delete_subpages) {
-					const subpageDeleter = new Morebits.batchOperation(
-						window.wgULS('正在删除子页面', '正在刪除子頁面')
-					);
+					const subpageDeleter = new Morebits.batchOperation(uls('正在删除子页面', '正在刪除子頁面'));
 					subpageDeleter.setOption('chunkSize', Twinkle.getPref('batchChunks'));
 					subpageDeleter.setOption('preserveIndividualStatusLines', true);
 					subpageDeleter.setPageList(subpages);
@@ -444,7 +424,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 						};
 						const wikiPage = new Morebits.wiki.page(
 							pageName,
-							window.wgULS('正在删除子页面 ', '正在刪除子頁面 ') + pageName
+							uls('正在删除子页面 ', '正在刪除子頁面 ') + pageName
 						);
 						wikiPage.setCallbackParameters(workerParams);
 						wikiPage.setEditSummary(`${reason}（批量）`);
@@ -480,7 +460,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 				};
 
 				wikiApi = new Morebits.wiki.api(
-					window.wgULS('正在获取链入', '正在取得連入'),
+					uls('正在获取链入', '正在取得連入'),
 					query,
 					Twinkle.batchdelete.callbacks.unlinkBacklinksMain
 				);
@@ -496,7 +476,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 				};
 
 				wikiApi = new Morebits.wiki.api(
-					window.wgULS('正在获取文件链入', '正在取得檔案連入'),
+					uls('正在获取文件链入', '正在取得檔案連入'),
 					query,
 					Twinkle.batchdelete.callbacks.unlinkImageInstancesMain
 				);
@@ -513,7 +493,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 					};
 
 					wikiApi = new Morebits.wiki.api(
-						window.wgULS('正在获取重定向', '正在取得重新導向'),
+						uls('正在获取重定向', '正在取得重新導向'),
 						query,
 						Twinkle.batchdelete.callbacks.deleteRedirectsMain
 					);
@@ -529,7 +509,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 							titles: pageTitle.toText(),
 						};
 						wikiApi = new Morebits.wiki.api(
-							window.wgULS('正在检查讨论页面是否存在', '正在檢查討論頁面是否存在'),
+							uls('正在检查讨论页面是否存在', '正在檢查討論頁面是否存在'),
 							query,
 							Twinkle.batchdelete.callbacks.deleteTalk
 						);
@@ -552,16 +532,14 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 				return;
 			}
 			const redirectDeleter = new Morebits.batchOperation(
-				window.wgULS('正在删除到 ', '正在刪除到 ') +
-					apiobj.params.page +
-					window.wgULS(' 的重定向', ' 的重新導向')
+				uls('正在删除到 ', '正在刪除到 ') + apiobj.params.page + uls(' 的重定向', ' 的重新導向')
 			);
 			redirectDeleter.setOption('chunkSize', Twinkle.getPref('batchChunks'));
 			redirectDeleter.setPageList(pages);
 			redirectDeleter.run((pageName) => {
-				const wikiPage = new Morebits.wiki.page(pageName, window.wgULS('正在删除 ', '正在刪除 ') + pageName);
+				const wikiPage = new Morebits.wiki.page(pageName, uls('正在删除 ', '正在刪除 ') + pageName);
 				wikiPage.setEditSummary(
-					`[[FWIKI:CSD#G9|G9]]: ${window.wgULS('指向已删页面“', '指向已刪頁面「')}${apiobj.params.page}${window.wgULS(
+					`[[FWIKI:CSD#G9|G9]]: ${uls('指向已删页面“', '指向已刪頁面「')}${apiobj.params.page}${uls(
 						'”的重定向',
 						'」的重新導向'
 					)}`
@@ -579,12 +557,10 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 			}
 			const page = new Morebits.wiki.page(
 				apiobj.params.talkPage,
-				window.wgULS('正在删除页面 ', '正在刪除頁面 ') +
-					apiobj.params.page +
-					window.wgULS(' 的讨论页', ' 的討論頁')
+				uls('正在删除页面 ', '正在刪除頁面 ') + apiobj.params.page + uls(' 的讨论页', ' 的討論頁')
 			);
 			page.setEditSummary(
-				`[[FWIKI:CSD#G9|G9]]: ${window.wgULS('已删页面“', '已刪頁面「')}${apiobj.params.page}${window.wgULS(
+				`[[FWIKI:CSD#G9|G9]]: ${uls('已删页面“', '已刪頁面「')}${apiobj.params.page}${uls(
 					'”的[[Help:讨论页|讨论页]]',
 					'」的[[Help:討論頁|討論頁]]'
 				)}`
@@ -604,14 +580,14 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 				return;
 			}
 			const unlinker = new Morebits.batchOperation(
-				`正在取消到 ${apiobj.params.page}${window.wgULS(' 的链入', ' 的連入')}`
+				`正在取消到 ${apiobj.params.page}${uls(' 的链入', ' 的連入')}`
 			);
 			unlinker.setOption('chunkSize', Twinkle.getPref('batchChunks'));
 			unlinker.setPageList(pages);
 			unlinker.run((pageName) => {
 				const wikiPage = new Morebits.wiki.page(
 					pageName,
-					`正在取消 ${pageName}${window.wgULS(' 上的链入', ' 上的連入')}`
+					`正在取消 ${pageName}${uls(' 上的链入', ' 上的連入')}`
 				);
 				const params = {
 					...apiobj.params,
@@ -644,9 +620,7 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 				params.unlinker.workerSuccess(pageobj);
 				return;
 			}
-			pageobj.setEditSummary(
-				window.wgULS('取消到已删页面', '取消到已刪頁面') + params.page + window.wgULS('的链入', '的連入')
-			);
+			pageobj.setEditSummary(uls('取消到已删页面', '取消到已刪頁面') + params.page + uls('的链入', '的連入'));
 			pageobj.setChangeTags(Twinkle.changeTags);
 			pageobj.setPageText(text);
 			pageobj.setCreateOption('nocreate');
@@ -665,14 +639,14 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 				return;
 			}
 			const unlinker = new Morebits.batchOperation(
-				`正在取消到 ${apiobj.params.page}${window.wgULS(' 的链入', ' 的連入')}`
+				`正在取消到 ${apiobj.params.page}${uls(' 的链入', ' 的連入')}`
 			);
 			unlinker.setOption('chunkSize', Twinkle.getPref('batchChunks'));
 			unlinker.setPageList(pages);
 			unlinker.run((pageName) => {
 				const wikiPage = new Morebits.wiki.page(
 					pageName,
-					`取消 ${pageName}${window.wgULS(' 的文件使用', ' 的檔案使用')}`
+					`取消 ${pageName}${uls(' 的文件使用', ' 的檔案使用')}`
 				);
 				const params = {
 					...apiobj.params,
@@ -699,21 +673,19 @@ import {UTC8_OFFSET_MINUTES} from './utc8';
 			}
 			const old_text = text;
 			const wikiPage = new Morebits.wikitext.page(text);
-			text = wikiPage.commentOutImage(image, window.wgULS('因文件已删，故注解', '因檔案已刪，故註解')).getText();
+			text = wikiPage.commentOutImage(image, uls('因文件已删，故注解', '因檔案已刪，故註解')).getText();
 			Twinkle.batchdelete.unlinkCache[params.title] = text;
 			if (text === old_text) {
 				pageobj
 					.getStatusElement()
-					.error(
-						`在 ${pageobj.getPageName()} 上取消 ${image}${window.wgULS(' 的文件使用失败', ' 的檔案使用失敗')}`
-					);
+					.error(`在 ${pageobj.getPageName()} 上取消 ${image}${uls(' 的文件使用失败', ' 的檔案使用失敗')}`);
 				params.unlinker.workerFailure(pageobj);
 				return;
 			}
 			pageobj.setEditSummary(
-				window.wgULS('取消使用已被删除文件', '取消使用已被刪除檔案') +
+				uls('取消使用已被删除文件', '取消使用已被刪除檔案') +
 					image +
-					window.wgULS('，因为：', '，因為：') +
+					uls('，因为：', '，因為：') +
 					params.reason
 			);
 			pageobj.setChangeTags(Twinkle.changeTags);

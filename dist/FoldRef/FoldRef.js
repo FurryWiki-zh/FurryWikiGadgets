@@ -27,49 +27,6 @@
 
 // dist/FoldRef/FoldRef.js
 //! src/FoldRef/modules/FoldRef.module.less
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var expand = "FoldRef-module__expand_FNkcvW__4100";
 var refarea = "FoldRef-module__refarea_FNkcvW__4100";
 //! src/FoldRef/modules/i18n.ts
@@ -99,28 +56,20 @@ var processElement = ($element) => {
 //! src/FoldRef/modules/core.ts
 var foldRef = ($body) => {
   const $foldRef = $body.find(".mw-references-wrap,.refbegin");
-  var _iterator = _createForOfIteratorHelper($foldRef), _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-      const element = _step.value;
-      const $element = $(element);
-      if ($element.parent("div").parent("div").hasClass(refarea) || $element.parent("div").hasClass(refarea)) {
-        continue;
-      }
-      const height = $element.height();
-      if (!height || height <= window.innerHeight * 0.9) {
-        continue;
-      }
-      processElement($element);
+  for (const element of $foldRef) {
+    const $element = $(element);
+    if ($element.parent("div").parent("div").hasClass(refarea) || $element.parent("div").hasClass(refarea)) {
+      continue;
     }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
+    const height = $element.height();
+    if (!height || height <= window.innerHeight * 0.9) {
+      continue;
+    }
+    processElement($element);
   }
-  $body.find(".".concat(expand)).on("click", (event) => {
+  $body.find(`.${expand}`).on("click", (event) => {
     const $element = $(event.currentTarget);
-    $element.prev(".".concat(refarea)).removeClass(refarea);
+    $element.prev(`.${refarea}`).removeClass(refarea);
     $element.remove();
   });
 };

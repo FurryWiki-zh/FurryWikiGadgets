@@ -25,55 +25,15 @@
 
 // dist/morebits/morebits.js
 //! src/morebits/morebits.js
-var _templateObject;
-var _templateObject2;
-function _taggedTemplateLiteral(e, t) {
-  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var import_ext_gadget = require("ext.gadget.Util");
+var import_ext_gadget2 = require("ext.gadget.Util");
+//! src/morebits/utils/useUls.ts
+var import_ext_gadget = require("ext.gadget.i18n");
+var uls = (hans, hant = hans) => (0, import_ext_gadget.localize)({
+  "zh-hans": hans,
+  "zh-hant": hant,
+  en: hans
+});
+//! src/morebits/morebits.js
 /*! Twinkle.js - morebits.js */
 (function morebits($) {
   const Morebits = {};
@@ -127,7 +87,7 @@ var import_ext_gadget = require("ext.gadget.Util");
     const [firstChar] = pageName;
     const remainder = Morebits.string.escapeRegExp(pageName.slice(1));
     if (mw.Title.phpCharToUpper(firstChar) !== firstChar.toLowerCase()) {
-      return "[".concat(mw.Title.phpCharToUpper(firstChar)).concat(firstChar.toLowerCase(), "]").concat(remainder);
+      return `[${mw.Title.phpCharToUpper(firstChar)}${firstChar.toLowerCase()}]${remainder}`;
     }
     return Morebits.string.escapeRegExp(firstChar) + remainder;
   };
@@ -136,31 +96,15 @@ var import_ext_gadget = require("ext.gadget.Util");
     if (!input) {
       return fragment;
     }
-    input = (0, import_ext_gadget.generateArray)(input);
-    var _iterator = _createForOfIteratorHelper(input), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        const element = _step.value;
-        if (element instanceof Node) {
-          fragment.appendChild(element);
-        } else {
-          var _iterator2 = _createForOfIteratorHelper($.parseHTML(Morebits.createHtml.renderWikilinks(element))), _step2;
-          try {
-            for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-              const node = _step2.value;
-              fragment.appendChild(node);
-            }
-          } catch (err) {
-            _iterator2.e(err);
-          } finally {
-            _iterator2.f();
-          }
+    input = (0, import_ext_gadget2.generateArray)(input);
+    for (const element of input) {
+      if (element instanceof Node) {
+        fragment.appendChild(element);
+      } else {
+        for (const node of $.parseHTML(Morebits.createHtml.renderWikilinks(element))) {
+          fragment.appendChild(node);
         }
       }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
     }
     return fragment;
   };
@@ -169,16 +113,15 @@ var import_ext_gadget = require("ext.gadget.Util");
     ub.unbind("<code>", "</code>");
     ub.content = ub.content.replace(/\[\[:?(?:([^|\]]+?)\|)?([^\]|]+?)\]\]/g, (_, target, text_) => {
       target || (target = text_);
-      return '<a rel="noopener" target="_blank" href="'.concat(mw.util.getUrl(target), '" title="').concat(target.replace(/"/g, "&#34;"), '">').concat(text_, "</a>");
+      return `<a rel="noopener" target="_blank" href="${mw.util.getUrl(target)}" title="${target.replace(/"/g, "&#34;")}">${text_}</a>`;
     });
     return ub.rebind();
   };
   Morebits.namespaceRegex = (namespaces) => {
-    namespaces = (0, import_ext_gadget.generateArray)(namespaces);
+    namespaces = (0, import_ext_gadget2.generateArray)(namespaces);
     const aliases = [];
     let regex;
-    for (var _i = 0, _Object$entries = Object.entries(mw.config.get("wgNamespaceIds")); _i < _Object$entries.length; _i++) {
-      const [name, number] = _Object$entries[_i];
+    for (const [name, number] of Object.entries(mw.config.get("wgNamespaceIds"))) {
       if (namespaces.includes(number)) {
         aliases[aliases.length] = [...name].map((char) => {
           return Morebits.pageNameRegex(char);
@@ -193,7 +136,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         [regex] = aliases;
         break;
       default:
-        regex = "(?:".concat(aliases.join("|"), ")");
+        regex = `(?:${aliases.join("|")})`;
         break;
     }
     return regex;
@@ -230,16 +173,8 @@ var import_ext_gadget = require("ext.gadget.Util");
   };
   Morebits.quickForm.element.prototype.render = function(internalSubgroupId) {
     const currentNode = this.compute(this.data, internalSubgroupId);
-    var _iterator3 = _createForOfIteratorHelper(this.childs), _step3;
-    try {
-      for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-        const child = _step3.value;
-        currentNode[1].appendChild(child.render());
-      }
-    } catch (err) {
-      _iterator3.e(err);
-    } finally {
-      _iterator3.f();
+    for (const child of this.childs) {
+      currentNode[1].appendChild(child.render());
     }
     return currentNode[0];
   };
@@ -247,7 +182,7 @@ var import_ext_gadget = require("ext.gadget.Util");
     let node;
     let childContainer = null;
     let label;
-    const id = "".concat(inId ? "".concat(inId, "_") : "", "node_").concat(Morebits.quickForm.element.id++);
+    const id = `${inId ? `${inId}_` : ""}node_${Morebits.quickForm.element.id++}`;
     if (data.adminonly && !Morebits.userIsSysop) {
       data.type = "hidden";
     }
@@ -268,7 +203,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         return [node, node];
       case "select": {
         node = document.createElement("div");
-        node.setAttribute("id", "div_".concat(id));
+        node.setAttribute("id", `div_${id}`);
         if (data.label) {
           label = node.appendChild(document.createElement("label"));
           label.setAttribute("for", id);
@@ -347,7 +282,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         node = document.createElement("div");
         if (data.list) {
           for (i = 0; i < data.list.length; ++i) {
-            const curId = "".concat(id, "_").concat(i);
+            const curId = `${id}_${i}`;
             current = data.list[i];
             let curDiv;
             if (current.type === "header") {
@@ -389,26 +324,18 @@ var import_ext_gadget = require("ext.gadget.Util");
             let event;
             if (current.subgroup) {
               let tmpgroup = current.subgroup;
-              tmpgroup = (0, import_ext_gadget.generateArray)(tmpgroup);
+              tmpgroup = (0, import_ext_gadget2.generateArray)(tmpgroup);
               const subgroupRaw = new Morebits.quickForm.element({
                 type: "div",
-                id: "".concat(id, "_").concat(i, "_subgroup")
+                id: `${id}_${i}_subgroup`
               });
-              var _iterator4 = _createForOfIteratorHelper(tmpgroup), _step4;
-              try {
-                for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-                  const el = _step4.value;
-                  const newEl = {
-                    ...el
-                  };
-                  newEl.type || (newEl.type = data.type);
-                  newEl.name = "".concat(current.name || data.name, ".").concat(newEl.name);
-                  subgroupRaw.append(newEl);
-                }
-              } catch (err) {
-                _iterator4.e(err);
-              } finally {
-                _iterator4.f();
+              for (const el of tmpgroup) {
+                const newEl = {
+                  ...el
+                };
+                newEl.type || (newEl.type = data.type);
+                newEl.name = `${current.name || data.name}.${newEl.name}`;
+                subgroupRaw.append(newEl);
               }
               const subgroup = subgroupRaw.render(curId);
               subgroup.className = "quickformSubgroup";
@@ -463,7 +390,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       case "number":
       case "input":
         node = document.createElement("div");
-        node.setAttribute("id", "div_".concat(id));
+        node.setAttribute("id", `div_${id}`);
         if (data.hidden) {
           node.setAttribute("hidden", "");
         }
@@ -484,21 +411,18 @@ var import_ext_gadget = require("ext.gadget.Util");
           subnode.setAttribute("type", "text");
         } else {
           subnode.setAttribute("type", "number");
-          for (var _i2 = 0, _arr = ["min", "max", "step", "list"]; _i2 < _arr.length; _i2++) {
-            const att = _arr[_i2];
+          for (const att of ["min", "max", "step", "list"]) {
             if (data[att]) {
               subnode.setAttribute(att, data[att]);
             }
           }
         }
-        for (var _i3 = 0, _arr2 = ["value", "size", "placeholder", "maxlength"]; _i3 < _arr2.length; _i3++) {
-          const att = _arr2[_i3];
+        for (const att of ["value", "size", "placeholder", "maxlength"]) {
           if (data[att]) {
             subnode.setAttribute(att, data[att]);
           }
         }
-        for (var _i4 = 0, _arr3 = ["disabled", "required", "readonly"]; _i4 < _arr3.length; _i4++) {
-          const att = _arr3[_i4];
+        for (const att of ["disabled", "required", "readonly"]) {
           if (data[att]) {
             subnode.setAttribute(att, att);
           }
@@ -648,7 +572,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         break;
       case "textarea":
         node = document.createElement("div");
-        node.setAttribute("id", "div_".concat(id));
+        node.setAttribute("id", `div_${id}`);
         if (data.hidden) {
           node.setAttribute("hidden", "");
         }
@@ -685,7 +609,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         childContainer = subnode;
         break;
       default:
-        throw new Error("Morebits.quickForm: unknown element type ".concat(data.type.toString()));
+        throw new Error(`Morebits.quickForm: unknown element type ${data.type.toString()}`);
     }
     childContainer || (childContainer = node);
     if (data.tooltip) {
@@ -701,7 +625,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       childContainer.setAttribute("style", data.style);
     }
     if (data.className) {
-      childContainer.className = childContainer.className ? "".concat(childContainer.className, " ").concat(data.className) : data.className;
+      childContainer.className = childContainer.className ? `${childContainer.className} ${data.className}` : data.className;
     }
     childContainer.setAttribute("id", data.id || id);
     return [node, childContainer];
@@ -723,60 +647,52 @@ var import_ext_gadget = require("ext.gadget.Util");
   };
   Morebits.quickForm.getInputData = (form) => {
     const result = {};
-    var _iterator5 = _createForOfIteratorHelper(form.elements), _step5;
-    try {
-      for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-        const field = _step5.value;
-        if (field.disabled || !field.name || !field.type || field.type === "submit" || field.type === "button") {
-          continue;
-        }
-        const fieldNameNorm = field.name.slice(field.name.indexOf(".") + 1);
-        switch (field.type) {
-          case "radio":
-            if (field.checked) {
-              result[fieldNameNorm] = field.value;
-            }
-            break;
-          case "checkbox":
-            if (field.dataset.single) {
-              result[fieldNameNorm] = field.checked;
-            } else {
-              result[fieldNameNorm] || (result[fieldNameNorm] = []);
-              if (field.checked) {
-                result[fieldNameNorm][result[fieldNameNorm].length] = field.value;
-              }
-            }
-            break;
-          case "select-multiple":
-            result[fieldNameNorm] = $(field).val();
-            break;
-          case "text":
-          // falls through
-          case "textarea":
-            result[fieldNameNorm] = field.value.trim();
-            break;
-          default:
-            if (field.value) {
-              result[fieldNameNorm] = field.value;
-            }
-            break;
-        }
+    for (const field of form.elements) {
+      if (field.disabled || !field.name || !field.type || field.type === "submit" || field.type === "button") {
+        continue;
       }
-    } catch (err) {
-      _iterator5.e(err);
-    } finally {
-      _iterator5.f();
+      const fieldNameNorm = field.name.slice(field.name.indexOf(".") + 1);
+      switch (field.type) {
+        case "radio":
+          if (field.checked) {
+            result[fieldNameNorm] = field.value;
+          }
+          break;
+        case "checkbox":
+          if (field.dataset.single) {
+            result[fieldNameNorm] = field.checked;
+          } else {
+            result[fieldNameNorm] || (result[fieldNameNorm] = []);
+            if (field.checked) {
+              result[fieldNameNorm][result[fieldNameNorm].length] = field.value;
+            }
+          }
+          break;
+        case "select-multiple":
+          result[fieldNameNorm] = $(field).val();
+          break;
+        case "text":
+        // falls through
+        case "textarea":
+          result[fieldNameNorm] = field.value.trim();
+          break;
+        default:
+          if (field.value) {
+            result[fieldNameNorm] = field.value;
+          }
+          break;
+      }
     }
     return result;
   };
   Morebits.quickForm.getElements = (form, fieldName) => {
     const $form = $(form);
     fieldName = $.escapeSelector(fieldName);
-    let $elements = $form.find('[name="'.concat(fieldName, '"]'));
+    let $elements = $form.find(`[name="${fieldName}"]`);
     if ($elements.length > 0) {
       return $elements.toArray();
     }
-    $elements = $form.find("#".concat(fieldName));
+    $elements = $form.find(`#${fieldName}`);
     return $elements.toArray();
   };
   Morebits.quickForm.getCheckboxOrRadio = (elementArray, value) => {
@@ -1071,19 +987,11 @@ var import_ext_gadget = require("ext.gadget.Util");
         }
       }
       for (let i = 0; i < str.length; ++i) {
-        var _iterator6 = _createForOfIteratorHelper(skiplist), _step6;
-        try {
-          for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-            const element = _step6.value;
-            if (str.slice(i, i + element.length) === element) {
-              i += element.length - 1;
-              continue;
-            }
+        for (const element of skiplist) {
+          if (str.slice(i, i + element.length) === element) {
+            i += element.length - 1;
+            continue;
           }
-        } catch (err) {
-          _iterator6.e(err);
-        } finally {
-          _iterator6.f();
         }
         if (str.slice(i, i + start.length) === start) {
           if (initial === null) {
@@ -1122,7 +1030,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         const sig = "~~".concat("~~");
         const sigIndex = reason.lastIndexOf(sig);
         if (sigIndex === -1 || sigIndex !== reason.length - sig.length) {
-          reason += " ".concat(sig);
+          reason += ` ${sig}`;
         }
       }
       return reason.trim();
@@ -1183,28 +1091,28 @@ var import_ext_gadget = require("ext.gadget.Util");
     formatTime: (time) => {
       let m;
       if ((m = time.match(/^\s*(\d+)\s*sec(ond)?s?\s*$/)) !== null) {
-        return "".concat(m[1], "秒");
+        return `${m[1]}秒`;
       }
       if ((m = time.match(/^\s*(\d+)\s*min(ute)?s?\s*$/)) !== null) {
-        return "".concat(m[1], "分");
+        return `${m[1]}分`;
       }
       if ((m = time.match(/^\s*(\d+)\s*hours?\s*$/)) !== null) {
-        return m[1] + window.wgULS("小时", "小時");
+        return m[1] + uls("小时", "小時");
       }
       if ((m = time.match(/^\s*(\d+)\s*days?\s*$/)) !== null) {
-        return "".concat(m[1], "天");
+        return `${m[1]}天`;
       }
       if ((m = time.match(/^\s*(\d+)\s*weeks?\s*$/)) !== null) {
-        return m[1] + window.wgULS("周", "週");
+        return m[1] + uls("周", "週");
       }
       if ((m = time.match(/^\s*(\d+)\s*months?\s*$/)) !== null) {
-        return m[1] + window.wgULS("个月", "個月");
+        return m[1] + uls("个月", "個月");
       }
       if ((m = time.match(/^\s*(\d+)\s*years?\s*$/)) !== null) {
-        return "".concat(m[1], "年");
+        return `${m[1]}年`;
       }
       if (Morebits.string.isInfinity(time.trim())) {
-        return window.wgULS("无限期", "無限期");
+        return uls("无限期", "無限期");
       }
       return time;
     },
@@ -1308,7 +1216,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       wordBeginning: (params, data) => {
         const originalMatcher = $.fn.select2.defaults.defaults.matcher;
         const result = originalMatcher(params, data);
-        if (!params.term || result && new RegExp("\\b".concat(mw.util.escapeRegExp(params.term)), "i").test(result.text)) {
+        if (!params.term || result && new RegExp(`\\b${mw.util.escapeRegExp(params.term)}`, "i").test(result.text)) {
           return result;
         }
         return null;
@@ -1366,7 +1274,7 @@ var import_ext_gadget = require("ext.gadget.Util");
     this.content = string;
     this.counter = 0;
     this.history = {};
-    this.prefix = "%UNIQ::".concat(Math.random(), "::");
+    this.prefix = `%UNIQ::${Math.random()}::`;
     this.postfix = "::UNIQ%";
   };
   Morebits.unbinder.prototype = {
@@ -1383,7 +1291,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (!prefix || !postfix) {
         throw new Error("Both prefix and postfix must be provided");
       }
-      const re = new RegExp("".concat(prefix, "([\\s\\S]*?)").concat(postfix), "g");
+      const re = new RegExp(`${prefix}([\\s\\S]*?)${postfix}`, "g");
       this.content = this.content.replace(re, Morebits.unbinder.getCallback(this));
     },
     /**
@@ -1438,7 +1346,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         }
       }
     }
-    (_this$_d = this._d) !== null && _this$_d !== void 0 ? _this$_d : this._d = new (Function.prototype.bind.apply(Date, [Date, ...(0, import_ext_gadget.generateArray)(args)]))();
+    (_this$_d = this._d) !== null && _this$_d !== void 0 ? _this$_d : this._d = new (Function.prototype.bind.apply(Date, [Date, ...(0, import_ext_gadget2.generateArray)(args)]))();
     if (!this.isValid()) {
       mw.log.warn("Invalid Morebits.date initialisation:", args);
     }
@@ -1532,22 +1440,22 @@ var import_ext_gadget = require("ext.gadget.Util");
     add(number, unit) {
       let num = Number.parseInt(number, 10);
       if (Number.isNaN(num)) {
-        throw new TypeError('Invalid number "'.concat(number, '" provided.'));
+        throw new TypeError(`Invalid number "${number}" provided.`);
       }
       unit = unit.toLowerCase();
       const {
         unitMap
       } = Morebits.date;
-      let unitNorm = unitMap[unit] || unitMap["".concat(unit, "s")];
+      let unitNorm = unitMap[unit] || unitMap[`${unit}s`];
       if (unitNorm) {
         if (unitNorm === "Week") {
           unitNorm = "Date";
           num *= 7;
         }
-        this["set".concat(unitNorm)](this["get".concat(unitNorm)]() + num);
+        this[`set${unitNorm}`](this[`get${unitNorm}`]() + num);
         return this;
       }
-      throw new Error('Invalid unit "'.concat(unit, '": Only ').concat(Object.keys(unitMap).join(", "), " are allowed."));
+      throw new Error(`Invalid unit "${unit}": Only ${Object.keys(unitMap).join(", ")} are allowed.`);
     },
     /**
      * Subtracts a given number of minutes, hours, days, weeks, months, or years to the date.
@@ -1612,7 +1520,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       }
       const pad = (num, len) => {
         len || (len = 2);
-        return "00".concat(num).toString().slice(0 - len);
+        return `00${num}`.toString().slice(0 - len);
       };
       const h24 = udate.getHours();
       const m = udate.getMinutes();
@@ -1648,7 +1556,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         Y
       };
       const unbinder = new Morebits.unbinder(formatstr);
-      unbinder.unbind(String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["["], ["\\["]))), String.raw(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["]"], ["\\]"]))));
+      unbinder.unbind(String.raw`\[`, String.raw`\]`);
       unbinder.content = unbinder.content.replace(
         /* Regex notes:
          * d(d{2,3})? matches exactly 1, 3 or 4 occurrences of 'd' ('dd' is treated as a double match of 'd')
@@ -1693,7 +1601,7 @@ var import_ext_gadget = require("ext.gadget.Util");
      * @returns {RegExp}
      */
     monthHeaderRegex() {
-      return new RegExp("^(==+)\\s*".concat(this.getUTCFullYear(), "年(?:").concat(this.getUTCMonthName(), "|").concat(this.getUTCMonthNameAbbrev(), ")\\s*\\1"), "mg");
+      return new RegExp(`^(==+)\\s*${this.getUTCFullYear()}年(?:${this.getUTCMonthName()}|${this.getUTCMonthNameAbbrev()})\\s*\\1`, "mg");
     },
     /**
      * Creates a wikitext section header with the month and year.
@@ -1706,27 +1614,19 @@ var import_ext_gadget = require("ext.gadget.Util");
       level = Number.parseInt(level, 10);
       level = Number.isNaN(level) ? 2 : level;
       const header = "=".repeat(level);
-      const text = "".concat(this.getUTCFullYear(), "年").concat(this.getUTCMonthName());
+      const text = `${this.getUTCFullYear()}年${this.getUTCMonthName()}`;
       if (header.length) {
-        return "".concat(header, " ").concat(text, " ").concat(header);
+        return `${header} ${text} ${header}`;
       }
       return text;
     }
   };
-  var _iterator7 = _createForOfIteratorHelper(Object.getOwnPropertyNames(Date.prototype)), _step7;
-  try {
-    for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-      const func = _step7.value;
-      if (!["add", "getDayName", "getMonthName"].includes(func)) {
-        Morebits.date.prototype[func] = function(...args) {
-          return this._d[func](...args);
-        };
-      }
+  for (const func of Object.getOwnPropertyNames(Date.prototype)) {
+    if (!["add", "getDayName", "getMonthName"].includes(func)) {
+      Morebits.date.prototype[func] = function(...args) {
+        return this._d[func](...args);
+      };
     }
-  } catch (err) {
-    _iterator7.e(err);
-  } finally {
-    _iterator7.f();
   }
   Morebits.wiki = {};
   Morebits.wiki.isPageRedirect = () => {
@@ -1841,12 +1741,11 @@ var import_ext_gadget = require("ext.gadget.Util");
     post(callerAjaxParameters) {
       ++Morebits.wiki.numberOfActionsLeft;
       const queryStringArr = [];
-      for (var _i5 = 0, _Object$entries2 = Object.entries(this.query); _i5 < _Object$entries2.length; _i5++) {
-        const [i, val] = _Object$entries2[_i5];
+      for (const [i, val] of Object.entries(this.query)) {
         if (Array.isArray(val)) {
-          queryStringArr[queryStringArr.length] = "".concat(encodeURIComponent(i), "=").concat(val.map(encodeURIComponent).join("|"));
+          queryStringArr[queryStringArr.length] = `${encodeURIComponent(i)}=${val.map(encodeURIComponent).join("|")}`;
         } else if (val !== void 0) {
-          queryStringArr[queryStringArr.length] = "".concat(encodeURIComponent(i), "=").concat(encodeURIComponent(val));
+          queryStringArr[queryStringArr.length] = `${encodeURIComponent(i)}=${encodeURIComponent(val)}`;
         }
       }
       const queryString = queryStringArr.join("&").replace(/^(.*?)(\btoken=[^&]*)&(.*)/, "$1$3&$2");
@@ -1892,21 +1791,21 @@ var import_ext_gadget = require("ext.gadget.Util");
         function onAPIfailure(error, statusText, errorThrown) {
           this.statusText = statusText;
           this.errorThrown = errorThrown;
-          this.errorText = statusText + window.wgULS("在调用API时发生了错误“", "在呼叫API時發生了錯誤「") + error.statusText + window.wgULS("”。", "」。");
+          this.errorText = statusText + uls("在调用API时发生了错误“", "在呼叫API時發生了錯誤「") + error.statusText + uls("”。", "」。");
           return this.returnError();
         }
       );
     },
     returnError(callerAjaxParameters) {
       if (this.errorCode === "badtoken" && !this.badtokenRetry) {
-        this.statelem.warn(window.wgULS("无效令牌，获取新的令牌并重试……", "無效權杖，取得新的權杖並重試……"));
+        this.statelem.warn(uls("无效令牌，获取新的令牌并重试……", "無效權杖，取得新的權杖並重試……"));
         this.badtokenRetry = true;
         return Morebits.wiki.api.getToken().then((token) => {
           this.query.token = token;
           return this.post(callerAjaxParameters);
         });
       }
-      this.statelem.error("".concat(this.errorText, "（").concat(this.errorCode, "）"));
+      this.statelem.error(`${this.errorText}（${this.errorCode}）`);
       if (this.onError) {
         this.onError.call(this.parent, this);
       }
@@ -1948,11 +1847,11 @@ var import_ext_gadget = require("ext.gadget.Util");
   };
   let morebitsWikiApiUserAgent = "Qiuwen/1.1 (morebits.js)";
   Morebits.wiki.api.setApiUserAgent = (ua) => {
-    morebitsWikiApiUserAgent = "Qiuwen/1.1 (morebits.js".concat(ua ? "; ".concat(ua) : "", ")");
+    morebitsWikiApiUserAgent = `Qiuwen/1.1 (morebits.js${ua ? `; ${ua}` : ""})`;
   };
   const morebitsWikiChangeTag = "";
   Morebits.wiki.api.getToken = () => {
-    const tokenApi = new Morebits.wiki.api(window.wgULS("获取令牌", "取得權杖"), {
+    const tokenApi = new Morebits.wiki.api(uls("获取令牌", "取得權杖"), {
       action: "query",
       meta: "tokens",
       type: "csrf",
@@ -1963,7 +1862,7 @@ var import_ext_gadget = require("ext.gadget.Util");
     });
   };
   Morebits.wiki.page = function(pageName, status) {
-    status || (status = window.wgULS("打开页面“", "打開頁面「") + pageName + window.wgULS("”", "」"));
+    status || (status = uls("打开页面“", "打開頁面「") + pageName + uls("”", "」"));
     const ctx = {
       // backing fields for public properties
       pageName,
@@ -2094,7 +1993,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (Morebits.userIsSysop) {
         ctx.loadQuery.inprop += "|protection";
       }
-      ctx.loadApi = new Morebits.wiki.api(window.wgULS("抓取页面……", "抓取頁面……"), ctx.loadQuery, fnLoadSuccess, ctx.statusElement, ctx.onLoadFailure);
+      ctx.loadApi = new Morebits.wiki.api(uls("抓取页面……", "抓取頁面……"), ctx.loadQuery, fnLoadSuccess, ctx.statusElement, ctx.onLoadFailure);
       ctx.loadApi.setParent(this);
       ctx.loadApi.post();
     };
@@ -2116,8 +2015,10 @@ var import_ext_gadget = require("ext.gadget.Util");
           return;
         }
       }
-      if (ctx.fullyProtected && !ctx.suppressProtectWarning && !confirm(ctx.fullyProtected === "infinity" ? window.wgULS("您即将编辑全保护页面“", "您即將編輯全保護頁面「") + ctx.pageName + window.wgULS("”（无限期）。\n\n单击确定以确定，或单击取消以取消操作。", "」（無限期）。\n\n點擊確定以確定，或點擊取消以取消操作。") : "".concat(window.wgULS("您即将编辑全保护页面“", "您即將編輯全保護頁面「") + ctx.pageName + window.wgULS("”（到期：", "」（到期：") + new Morebits.date(ctx.fullyProtected).calendar("utc"), " (UTC)）。\n\n").concat(window.wgULS("单击确定以确定，或单击取消以取消操作。", "點擊確定以確定，或點擊取消以取消操作。")))) {
-        ctx.statusElement.error(window.wgULS("已取消对全保护页面的编辑。", "已取消對全保護頁面的編輯。"));
+      if (ctx.fullyProtected && !ctx.suppressProtectWarning && !confirm(ctx.fullyProtected === "infinity" ? uls("您即将编辑全保护页面“", "您即將編輯全保護頁面「") + ctx.pageName + uls("”（无限期）。\n\n单击确定以确定，或单击取消以取消操作。", "」（無限期）。\n\n點擊確定以確定，或點擊取消以取消操作。") : `${uls("您即将编辑全保护页面“", "您即將編輯全保護頁面「") + ctx.pageName + uls("”（到期：", "」（到期：") + new Morebits.date(ctx.fullyProtected).calendar("utc")} (UTC)）。
+
+${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定以確定，或點擊取消以取消操作。")}`)) {
+        ctx.statusElement.error(uls("已取消对全保护页面的编辑。", "已取消對全保護頁面的編輯。"));
         ctx.onSaveFailure(this);
         return;
       }
@@ -2196,7 +2097,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (canUseMwUserToken && ctx.followRedirect) {
         query.redirect = true;
       }
-      ctx.saveApi = new Morebits.wiki.api(window.wgULS("保存页面……", "儲存頁面……"), query, fnSaveSuccess, ctx.statusElement, fnSaveError);
+      ctx.saveApi = new Morebits.wiki.api(uls("保存页面……", "儲存頁面……"), query, fnSaveSuccess, ctx.statusElement, fnSaveError);
       ctx.saveApi.setParent(this);
       ctx.saveApi.post();
     };
@@ -2452,7 +2353,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (ctx.followRedirect) {
         query.redirects = "";
       }
-      ctx.lookupCreationApi = new Morebits.wiki.api(window.wgULS("抓取页面创建者信息", "抓取頁面建立者資訊"), query, fnLookupCreationSuccess, ctx.statusElement, ctx.onLookupCreationFailure);
+      ctx.lookupCreationApi = new Morebits.wiki.api(uls("抓取页面创建者信息", "抓取頁面建立者資訊"), query, fnLookupCreationSuccess, ctx.statusElement, ctx.onLookupCreationFailure);
       ctx.lookupCreationApi.setParent(this);
       ctx.lookupCreationApi.post();
     };
@@ -2482,7 +2383,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         fnProcessMove.call(this, this);
       } else {
         const query = fnNeedTokenInfoQuery("move");
-        ctx.moveApi = new Morebits.wiki.api(window.wgULS("获取令牌……", "取得權杖……"), query, fnProcessMove, ctx.statusElement, ctx.onMoveFailure);
+        ctx.moveApi = new Morebits.wiki.api(uls("获取令牌……", "取得權杖……"), query, fnProcessMove, ctx.statusElement, ctx.onMoveFailure);
         ctx.moveApi.setParent(this);
         ctx.moveApi.post();
       }
@@ -2511,7 +2412,7 @@ var import_ext_gadget = require("ext.gadget.Util");
           rclimit: 1,
           format: "json"
         };
-        ctx.patrolApi = new Morebits.wiki.api(window.wgULS("获取令牌……", "取得權杖……"), patrolQuery, fnProcessPatrol);
+        ctx.patrolApi = new Morebits.wiki.api(uls("获取令牌……", "取得權杖……"), patrolQuery, fnProcessPatrol);
         ctx.patrolApi.setParent(this);
         ctx.patrolApi.post();
       }
@@ -2526,7 +2427,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         fnProcessDelete.call(this, this);
       } else {
         const query = fnNeedTokenInfoQuery("delete");
-        ctx.deleteApi = new Morebits.wiki.api(window.wgULS("获取令牌……", "取得權杖……"), query, fnProcessDelete, ctx.statusElement, ctx.onDeleteFailure);
+        ctx.deleteApi = new Morebits.wiki.api(uls("获取令牌……", "取得權杖……"), query, fnProcessDelete, ctx.statusElement, ctx.onDeleteFailure);
         ctx.deleteApi.setParent(this);
         ctx.deleteApi.post();
       }
@@ -2541,7 +2442,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         fnProcessUndelete.call(this, this);
       } else {
         const query = fnNeedTokenInfoQuery("undelete");
-        ctx.undeleteApi = new Morebits.wiki.api(window.wgULS("获取令牌……", "取得權杖……"), query, fnProcessUndelete, ctx.statusElement, ctx.onUndeleteFailure);
+        ctx.undeleteApi = new Morebits.wiki.api(uls("获取令牌……", "取得權杖……"), query, fnProcessUndelete, ctx.statusElement, ctx.onUndeleteFailure);
         ctx.undeleteApi.setParent(this);
         ctx.undeleteApi.post();
       }
@@ -2558,7 +2459,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         return;
       }
       const query = fnNeedTokenInfoQuery("protect");
-      ctx.protectApi = new Morebits.wiki.api(window.wgULS("获取令牌……", "取得權杖……"), query, fnProcessProtect, ctx.statusElement, ctx.onProtectFailure);
+      ctx.protectApi = new Morebits.wiki.api(uls("获取令牌……", "取得權杖……"), query, fnProcessProtect, ctx.statusElement, ctx.onProtectFailure);
       ctx.protectApi.setParent(this);
       ctx.protectApi.post();
     };
@@ -2626,13 +2527,13 @@ var import_ext_gadget = require("ext.gadget.Util");
       }
       ctx.csrfToken = response.tokens.csrftoken;
       if (!ctx.csrfToken) {
-        ctx.statusElement.error(window.wgULS("未能获取编辑令牌。", "未能取得編輯權杖。"));
+        ctx.statusElement.error(uls("未能获取编辑令牌。", "未能取得編輯權杖。"));
         ctx.onLoadFailure(this);
         return;
       }
       ctx.loadTime = ctx.loadApi.getResponse().curtimestamp;
       if (!ctx.loadTime) {
-        ctx.statusElement.error(window.wgULS("未能获取当前时间戳。", "未能取得當前時間戳。"));
+        ctx.statusElement.error(uls("未能获取当前时间戳。", "未能取得當前時間戳。"));
         ctx.onLoadFailure(this);
         return;
       }
@@ -2651,8 +2552,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       ctx.revertCurID = page.lastrevid;
       const testactions = page.actions;
       ctx.testActions = [];
-      for (var _i6 = 0, _Object$keys = Object.keys(testactions); _i6 < _Object$keys.length; _i6++) {
-        const action = _Object$keys[_i6];
+      for (const action of Object.keys(testactions)) {
         if (testactions[action]) {
           ctx.testActions[ctx.testActions.length] = action;
         }
@@ -2660,21 +2560,21 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (ctx.editMode === "revert") {
         ctx.revertCurID = rev && rev.revid;
         if (!ctx.revertCurID) {
-          ctx.statusElement.error(window.wgULS("未能获取当前修订版本ID。", "未能取得目前修訂版本ID。"));
+          ctx.statusElement.error(uls("未能获取当前修订版本ID。", "未能取得目前修訂版本ID。"));
           ctx.onLoadFailure(this);
           return;
         }
         ctx.revertUser = rev && rev.user;
         if (!ctx.revertUser) {
           if (rev && rev.userhidden) {
-            ctx.revertUser = window.wgULS("<用户名已隐藏>", "<使用者名稱已隱藏>");
+            ctx.revertUser = uls("<用户名已隐藏>", "<使用者名稱已隱藏>");
           } else {
-            ctx.statusElement.error(window.wgULS("未能获取此修订版本的编辑者。", "未能取得此修訂版本的編輯者。"));
+            ctx.statusElement.error(uls("未能获取此修订版本的编辑者。", "未能取得此修訂版本的編輯者。"));
             ctx.onLoadFailure(this);
             return;
           }
         }
-        ctx.editSummary = "[[QW:UNDO|撤销]]由 ".concat(ctx.revertUser, " 所做出的").concat(window.wgULS("修订 ", "修訂 ")).concat(ctx.revertOldID, "：").concat(ctx.editSummary);
+        ctx.editSummary = `[[QW:UNDO|撤销]]由 ${ctx.revertUser} 所做出的${uls("修订 ", "修訂 ")}${ctx.revertOldID}：${ctx.editSummary}`;
       }
       ctx.pageLoaded = true;
       ctx.onLoadSuccess(this);
@@ -2684,7 +2584,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       const page = response.pages && response.pages[0];
       if (page) {
         if (page.invalid) {
-          ctx.statusElement.error(window.wgULS("标题不合法：", "標題不合法：".concat(ctx.pageName)));
+          ctx.statusElement.error(uls("标题不合法：", `標題不合法：${ctx.pageName}`));
           onFailure(this);
           return false;
         }
@@ -2693,15 +2593,15 @@ var import_ext_gadget = require("ext.gadget.Util");
           const origNs = new mw.Title(ctx.pageName).namespace;
           const newNs = new mw.Title(resolvedName).namespace;
           if (origNs !== newNs && !ctx.followCrossNsRedirect) {
-            ctx.statusElement.error(ctx.pageName + window.wgULS("是跨命名空间重定向到", "是跨命名空間重新導向到") + resolvedName + window.wgULS("，略过", "，略過"));
+            ctx.statusElement.error(ctx.pageName + uls("是跨命名空间重定向到", "是跨命名空間重新導向到") + resolvedName + uls("，略过", "，略過"));
             onFailure(this);
             return false;
           }
-          new Morebits.status(window.wgULS("信息", "資訊"), window.wgULS("从 ", "從 ") + ctx.pageName + window.wgULS(" 重定向到 ", " 重新導向到 ") + resolvedName);
+          new Morebits.status(uls("信息", "資訊"), uls("从 ", "從 ") + ctx.pageName + uls(" 重定向到 ", " 重新導向到 ") + resolvedName);
         }
         ctx.pageName = resolvedName;
       } else {
-        ctx.statusElement.error(window.wgULS("不能解析页面的重定向：", "不能解析頁面的重新導向：") + ctx.pageName);
+        ctx.statusElement.error(uls("不能解析页面的重定向：", "不能解析頁面的重新導向：") + ctx.pageName);
         onFailure(this);
         ++Morebits.wiki.numberOfActionsLeft;
         return false;
@@ -2745,9 +2645,9 @@ var import_ext_gadget = require("ext.gadget.Util");
         return;
       }
       if (response.edit.captcha) {
-        ctx.statusElement.error(window.wgULS("不能保存页面，因服务器要求您输入验证码。", "不能儲存頁面，因伺服器要求您輸入驗證碼。"));
+        ctx.statusElement.error(uls("不能保存页面，因服务器要求您输入验证码。", "不能儲存頁面，因伺服器要求您輸入驗證碼。"));
       } else {
-        ctx.statusElement.error(window.wgULS("保存页面时由API得到未知错误", "儲存頁面時由API得到未知錯誤"));
+        ctx.statusElement.error(uls("保存页面时由API得到未知错误", "儲存頁面時由API得到未知錯誤"));
       }
       ++Morebits.wiki.numberOfActionsLeft;
       ctx.onSaveFailure(this);
@@ -2760,9 +2660,9 @@ var import_ext_gadget = require("ext.gadget.Util");
           titles: ctx.pageName
           // redirects are already resolved
         };
-        const purgeApi = new Morebits.wiki.api(window.wgULS("检测到编辑冲突，正在更新服务器缓存", "檢測到編輯衝突，正在更新伺服器快取"), purgeQuery, () => {
+        const purgeApi = new Morebits.wiki.api(uls("检测到编辑冲突，正在更新服务器缓存", "檢測到編輯衝突，正在更新伺服器快取"), purgeQuery, () => {
           --Morebits.wiki.numberOfActionsLeft;
-          ctx.statusElement.info(window.wgULS("检测到编辑冲突，重试修改", "檢測到編輯衝突，重試修改"));
+          ctx.statusElement.info(uls("检测到编辑冲突，重试修改", "檢測到編輯衝突，重試修改"));
           if (fnCanUseMwUserToken("edit")) {
             ctx.saveApi.post();
           } else {
@@ -2771,7 +2671,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         }, ctx.statusElement);
         purgeApi.post();
       } else if ((errorCode === null || errorCode === void 0) && ctx.retries++ < ctx.maxRetries) {
-        ctx.statusElement.info(window.wgULS("保存失败，在2秒后重试……", "儲存失敗，在2秒後重試……"));
+        ctx.statusElement.info(uls("保存失败，在2秒后重试……", "儲存失敗，在2秒後重試……"));
         --Morebits.wiki.numberOfActionsLeft;
         sleep(2e3).then(() => {
           ctx.saveApi.post();
@@ -2782,21 +2682,21 @@ var import_ext_gadget = require("ext.gadget.Util");
         response.errors[0].data;
         switch (errorCode) {
           case "protectedpage":
-            ctx.statusElement.error(window.wgULS("不能保存修改：页面被保护", "不能儲存修改：頁面被保護"));
+            ctx.statusElement.error(uls("不能保存修改：页面被保护", "不能儲存修改：頁面被保護"));
             break;
           case "abusefilter-disallowed":
-            ctx.statusElement.error(window.wgULS("编辑被防滥用过滤器规则“", "編輯被防濫用過濾器規則「") + errorData.abusefilter.description + window.wgULS("”阻止。若您认为您的该次编辑是有意义的，请至 Qiuwen_talk:管理员告示板 提报。", "」阻止。若您認為您的該次編輯是有意義的，請至 Qiuwen_talk:管理員告示板 提報。"));
+            ctx.statusElement.error(uls("编辑被防滥用过滤器规则“", "編輯被防濫用過濾器規則「") + errorData.abusefilter.description + uls("”阻止。若您认为您的该次编辑是有意义的，请至 Qiuwen_talk:管理员告示板 提报。", "」阻止。若您認為您的該次編輯是有意義的，請至 Qiuwen_talk:管理員告示板 提報。"));
             break;
           case "abusefilter-warning":
-            ctx.statusElement.error([window.wgULS("编辑被防滥用过滤器规则“", "編輯被防濫用過濾器規則「"), errorData.abusefilter.description, window.wgULS("”警告，若您仍希望做出该编辑，请尝试重新提交，根据过滤器的设置您可能可以作出此编辑。", "」警告，若您仍希望做出該編輯，請嘗試重新提交，根據過濾器的設定您可能可以作出此編輯。")]);
+            ctx.statusElement.error([uls("编辑被防滥用过滤器规则“", "編輯被防濫用過濾器規則「"), errorData.abusefilter.description, uls("”警告，若您仍希望做出该编辑，请尝试重新提交，根据过滤器的设置您可能可以作出此编辑。", "」警告，若您仍希望做出該編輯，請嘗試重新提交，根據過濾器的設定您可能可以作出此編輯。")]);
             break;
           case "spamblacklist": {
             const [spam] = errorData.spamblacklist.matches;
-            ctx.statusElement.error(window.wgULS("不能保存页面，因URL ", "不能儲存頁面，因URL ") + spam + window.wgULS(" 在垃圾链接黑名单中。", " 在垃圾連結黑名單中。"));
+            ctx.statusElement.error(uls("不能保存页面，因URL ", "不能儲存頁面，因URL ") + spam + uls(" 在垃圾链接黑名单中。", " 在垃圾連結黑名單中。"));
             break;
           }
           default:
-            ctx.statusElement.error(window.wgULS("不能保存修改：", "不能儲存修改：") + ctx.saveApi.getErrorText());
+            ctx.statusElement.error(uls("不能保存修改：", "不能儲存修改：") + ctx.saveApi.getErrorText());
         }
         ctx.editMode = "all";
         if (ctx.onSaveFailure) {
@@ -2809,7 +2709,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         return false;
       }
       return Morebits.l10n.redirectTagAliases.some((tag) => {
-        return new RegExp("^\\s*".concat(tag, "\\W"), "i").test(text);
+        return new RegExp(`^\\s*${tag}\\W`, "i").test(text);
       });
     };
     const fnLookupCreationSuccess = function() {
@@ -2819,29 +2719,29 @@ var import_ext_gadget = require("ext.gadget.Util");
       }
       const rev = response.pages[0].revisions && response.pages[0].revisions[0];
       if (!rev) {
-        ctx.statusElement.error(window.wgULS("无法找到", "無法找到") + ctx.pageName + window.wgULS("的任何修订版本", "的任何修訂版本"));
+        ctx.statusElement.error(uls("无法找到", "無法找到") + ctx.pageName + uls("的任何修订版本", "的任何修訂版本"));
         ctx.onLookupCreationFailure(this);
         return;
       }
       if (!ctx.lookupNonRedirectCreator || !isTextRedirect(rev.content)) {
         ctx.creator = rev.user;
         if (!ctx.creator) {
-          ctx.statusElement.error(window.wgULS("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
+          ctx.statusElement.error(uls("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
           ctx.onLookupCreationFailure(this);
           return;
         }
         ctx.timestamp = rev.timestamp;
         if (!ctx.timestamp) {
-          ctx.statusElement.error(window.wgULS("无法获取页面创建时间", "無法取得頁面建立時間"));
+          ctx.statusElement.error(uls("无法获取页面创建时间", "無法取得頁面建立時間"));
           ctx.onLookupCreationFailure(this);
           return;
         }
-        ctx.statusElement.info(window.wgULS("已获取页面创建信息", "已取得頁面建立資訊"));
+        ctx.statusElement.info(uls("已获取页面创建信息", "已取得頁面建立資訊"));
         ctx.onLookupCreationSuccess(this);
       } else {
         ctx.lookupCreationApi.query.rvlimit = 50;
         ctx.lookupCreationApi.query.titles = ctx.pageName;
-        ctx.lookupCreationApi = new Morebits.wiki.api(window.wgULS("获取页面创建信息", "取得頁面建立資訊"), ctx.lookupCreationApi.query, fnLookupNonRedirectCreator, ctx.statusElement, ctx.onLookupCreationFailure);
+        ctx.lookupCreationApi = new Morebits.wiki.api(uls("获取页面创建信息", "取得頁面建立資訊"), ctx.lookupCreationApi.query, fnLookupNonRedirectCreator, ctx.statusElement, ctx.onLookupCreationFailure);
         ctx.lookupCreationApi.setParent(this);
         ctx.lookupCreationApi.post();
       }
@@ -2849,46 +2749,38 @@ var import_ext_gadget = require("ext.gadget.Util");
     const fnLookupNonRedirectCreator = function() {
       const response = ctx.lookupCreationApi.getResponse().query;
       const revs = response.pages[0].revisions;
-      var _iterator8 = _createForOfIteratorHelper(revs), _step8;
-      try {
-        for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-          const rev = _step8.value;
-          if (!isTextRedirect(rev.content)) {
-            ctx.creator = rev.user;
-            ctx.timestamp = rev.timestamp;
-            break;
-          }
+      for (const rev of revs) {
+        if (!isTextRedirect(rev.content)) {
+          ctx.creator = rev.user;
+          ctx.timestamp = rev.timestamp;
+          break;
         }
-      } catch (err) {
-        _iterator8.e(err);
-      } finally {
-        _iterator8.f();
       }
       if (!ctx.creator) {
         ctx.creator = revs[0].user;
         ctx.timestamp = revs[0].timestamp;
         if (!ctx.creator) {
-          ctx.statusElement.error(window.wgULS("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
+          ctx.statusElement.error(uls("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
           ctx.onLookupCreationFailure(this);
           return;
         }
       }
       if (!ctx.timestamp) {
-        ctx.statusElement.error(window.wgULS("无法获取页面创建时间", "無法取得頁面建立時間"));
+        ctx.statusElement.error(uls("无法获取页面创建时间", "無法取得頁面建立時間"));
         ctx.onLookupCreationFailure(this);
         return;
       }
-      ctx.statusElement.info(window.wgULS("已获取页面创建信息", "已取得頁面建立資訊"));
+      ctx.statusElement.info(uls("已获取页面创建信息", "已取得頁面建立資訊"));
       ctx.onLookupCreationSuccess(this);
     };
     const fnPreflightChecks = function(action, onFailure) {
       if (!Morebits.userIsSysop && action !== "move") {
-        ctx.statusElement.error(window.wgULS("无法对页面进行“", "無法對頁面進行「") + action + window.wgULS("”操作：只有管理员可以进行此操作", "」操作：只有管理員可以進行此操作"));
+        ctx.statusElement.error(uls("无法对页面进行“", "無法對頁面進行「") + action + uls("”操作：只有管理员可以进行此操作", "」操作：只有管理員可以進行此操作"));
         onFailure(this);
         return false;
       }
       if (!ctx.editSummary) {
-        ctx.statusElement.error("Internal error: ".concat(action, " reason not set (use setEditSummary function)!"));
+        ctx.statusElement.error(`Internal error: ${action} reason not set (use setEditSummary function)!`);
         onFailure(this);
         return false;
       }
@@ -2902,7 +2794,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       const protectMissing = action === "protect" && missing && (ctx.protectEdit || ctx.protectMove);
       const saltMissing = action === "protect" && !missing && ctx.protectCreate;
       if (actionMissing || protectMissing || saltMissing) {
-        ctx.statusElement.error("".concat(window.wgULS("无法对页面进行“", "無法對頁面進行「") + action + window.wgULS("”操作，因为页面", "」操作，因為頁面") + (missing ? "已不" : window.wgULS("已经", "已經")), "存在"));
+        ctx.statusElement.error(`${uls("无法对页面进行“", "無法對頁面進行「") + action + uls("”操作，因为页面", "」操作，因為頁面") + (missing ? "已不" : uls("已经", "已經"))}存在`);
         onFailure(this);
         return false;
       }
@@ -2916,13 +2808,13 @@ var import_ext_gadget = require("ext.gadget.Util");
           return pr.type === "edit" && pr.level === "sysop";
         });
       }
-      if (editprot && !ctx.suppressProtectWarning && !confirm(window.wgULS("您即将对全保护页面“", "您即將對全保護頁面「") + ctx.pageName + (editprot.expiry === "infinity" ? window.wgULS("”（永久）", "」（永久）") : "".concat(window.wgULS("”（到期：", "」（到期：") + new Morebits.date(editprot.expiry).calendar("utc"), " (UTC)）")) + window.wgULS("”进行“", "」進行「") + action + window.wgULS("”操作", "」操作") + window.wgULS("。\n\n单击确定以继续操作，或单击取消以取消操作。", "。\n\n點擊確定以繼續操作，或點擊取消以取消操作。"))) {
-        ctx.statusElement.error(window.wgULS("已取消对全保护页面的操作。", "已取消對全保護頁面的操作。"));
+      if (editprot && !ctx.suppressProtectWarning && !confirm(uls("您即将对全保护页面“", "您即將對全保護頁面「") + ctx.pageName + (editprot.expiry === "infinity" ? uls("”（永久）", "」（永久）") : `${uls("”（到期：", "」（到期：") + new Morebits.date(editprot.expiry).calendar("utc")} (UTC)）`) + uls("”进行“", "」進行「") + action + uls("”操作", "」操作") + uls("。\n\n单击确定以继续操作，或单击取消以取消操作。", "。\n\n點擊確定以繼續操作，或點擊取消以取消操作。"))) {
+        ctx.statusElement.error(uls("已取消对全保护页面的操作。", "已取消對全保護頁面的操作。"));
         onFailure(this);
         return false;
       }
       if (!response.tokens.csrftoken) {
-        ctx.statusElement.error(window.wgULS("无法获取令牌。", "無法取得權杖。"));
+        ctx.statusElement.error(uls("无法获取令牌。", "無法取得權杖。"));
         onFailure(this);
         return false;
       }
@@ -2968,7 +2860,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (ctx.moveSuppressRedirect) {
         query.noredirect = "true";
       }
-      ctx.moveProcessApi = new Morebits.wiki.api(window.wgULS("移动页面……", "移動頁面……"), query, ctx.onMoveSuccess, ctx.statusElement, ctx.onMoveFailure);
+      ctx.moveProcessApi = new Morebits.wiki.api(uls("移动页面……", "移動頁面……"), query, ctx.onMoveSuccess, ctx.statusElement, ctx.onMoveFailure);
       ctx.moveProcessApi.setParent(this);
       ctx.moveProcessApi.post();
     };
@@ -3001,8 +2893,8 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (ctx.changeTags) {
         query.tags = ctx.changeTags;
       }
-      const patrolStat = new Morebits.status(window.wgULS("标记页面为已巡查", "標記頁面為已巡查"));
-      ctx.patrolProcessApi = new Morebits.wiki.api(window.wgULS("巡查页面……", "巡查頁面……"), query, null, patrolStat);
+      const patrolStat = new Morebits.status(uls("标记页面为已巡查", "標記頁面為已巡查"));
+      ctx.patrolProcessApi = new Morebits.wiki.api(uls("巡查页面……", "巡查頁面……"), query, null, patrolStat);
       ctx.patrolProcessApi.setParent(this);
       ctx.patrolProcessApi.post();
     };
@@ -3036,23 +2928,23 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (fnApplyWatchlistExpiry()) {
         query.watchlistexpiry = ctx.watchlistExpiry;
       }
-      ctx.deleteProcessApi = new Morebits.wiki.api(window.wgULS("删除页面……", "刪除頁面……"), query, ctx.onDeleteSuccess, ctx.statusElement, fnProcessDeleteError);
+      ctx.deleteProcessApi = new Morebits.wiki.api(uls("删除页面……", "刪除頁面……"), query, ctx.onDeleteSuccess, ctx.statusElement, fnProcessDeleteError);
       ctx.deleteProcessApi.setParent(this);
       ctx.deleteProcessApi.post();
     };
     const fnProcessDeleteError = function() {
       const errorCode = ctx.deleteProcessApi.getErrorCode();
       if (errorCode === "internal_api_error_DBQueryError" && ctx.retries++ < ctx.maxRetries) {
-        ctx.statusElement.info(window.wgULS("数据库查询错误，重试", "資料庫查詢錯誤，重試"));
+        ctx.statusElement.info(uls("数据库查询错误，重试", "資料庫查詢錯誤，重試"));
         --Morebits.wiki.numberOfActionsLeft;
         ctx.deleteProcessApi.post();
       } else if (errorCode === "missingtitle") {
-        ctx.statusElement.error(window.wgULS("不能删除页面，因其已不存在", "不能刪除頁面，因其已不存在"));
+        ctx.statusElement.error(uls("不能删除页面，因其已不存在", "不能刪除頁面，因其已不存在"));
         if (ctx.onDeleteFailure) {
           ctx.onDeleteFailure.call(this, ctx.deleteProcessApi);
         }
       } else {
-        ctx.statusElement.error(window.wgULS("无法删除页面：", "無法刪除頁面：") + ctx.deleteProcessApi.getErrorText());
+        ctx.statusElement.error(uls("无法删除页面：", "無法刪除頁面：") + ctx.deleteProcessApi.getErrorText());
         if (ctx.onDeleteFailure) {
           ctx.onDeleteFailure.call(this, ctx.deleteProcessApi);
         }
@@ -3088,7 +2980,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (fnApplyWatchlistExpiry()) {
         query.watchlistexpiry = ctx.watchlistExpiry;
       }
-      ctx.undeleteProcessApi = new Morebits.wiki.api(window.wgULS("还原页面……", "還原頁面……"), query, ctx.onUndeleteSuccess, ctx.statusElement, fnProcessUndeleteError);
+      ctx.undeleteProcessApi = new Morebits.wiki.api(uls("还原页面……", "還原頁面……"), query, ctx.onUndeleteSuccess, ctx.statusElement, fnProcessUndeleteError);
       ctx.undeleteProcessApi.setParent(this);
       ctx.undeleteProcessApi.post();
     };
@@ -3096,22 +2988,22 @@ var import_ext_gadget = require("ext.gadget.Util");
       const errorCode = ctx.undeleteProcessApi.getErrorCode();
       if (errorCode === "internal_api_error_DBQueryError") {
         if (ctx.retries++ < ctx.maxRetries) {
-          ctx.statusElement.info(window.wgULS("数据库查询错误，重试", "資料庫查詢錯誤，重試"));
+          ctx.statusElement.info(uls("数据库查询错误，重试", "資料庫查詢錯誤，重試"));
           --Morebits.wiki.numberOfActionsLeft;
           ctx.undeleteProcessApi.post();
         } else {
-          ctx.statusElement.error(window.wgULS("持续的数据库查询错误，重新加载页面并重试", "持續的資料庫查詢錯誤，重新載入頁面並重試"));
+          ctx.statusElement.error(uls("持续的数据库查询错误，重新加载页面并重试", "持續的資料庫查詢錯誤，重新載入頁面並重試"));
           if (ctx.onUndeleteFailure) {
             ctx.onUndeleteFailure.call(this, ctx.undeleteProcessApi);
           }
         }
       } else if (errorCode === "cantundelete") {
-        ctx.statusElement.error(window.wgULS("无法还原删除页面，因没有版本供还原或已被还原", "無法還原刪除頁面，因沒有版本供還原或已被還原"));
+        ctx.statusElement.error(uls("无法还原删除页面，因没有版本供还原或已被还原", "無法還原刪除頁面，因沒有版本供還原或已被還原"));
         if (ctx.onUndeleteFailure) {
           ctx.onUndeleteFailure.call(this, ctx.undeleteProcessApi);
         }
       } else {
-        ctx.statusElement.error(window.wgULS("无法还原页面：", "無法還原頁面：") + ctx.undeleteProcessApi.getErrorText());
+        ctx.statusElement.error(uls("无法还原页面：", "無法還原頁面：") + ctx.undeleteProcessApi.getErrorText());
         if (ctx.onUndeleteFailure) {
           ctx.onUndeleteFailure.call(this, ctx.undeleteProcessApi);
         }
@@ -3130,22 +3022,14 @@ var import_ext_gadget = require("ext.gadget.Util");
       let editprot;
       let moveprot;
       let createprot;
-      var _iterator9 = _createForOfIteratorHelper(prs), _step9;
-      try {
-        for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
-          const pr = _step9.value;
-          if (pr.type === "edit" && !pr.source) {
-            editprot = pr;
-          } else if (pr.type === "move") {
-            moveprot = pr;
-          } else if (pr.type === "create") {
-            createprot = pr;
-          }
+      for (const pr of prs) {
+        if (pr.type === "edit" && !pr.source) {
+          editprot = pr;
+        } else if (pr.type === "move") {
+          moveprot = pr;
+        } else if (pr.type === "create") {
+          createprot = pr;
         }
-      } catch (err) {
-        _iterator9.e(err);
-      } finally {
-        _iterator9.f();
       }
       if (!ctx.protectEdit && editprot) {
         ctx.protectEdit = {
@@ -3171,8 +3055,8 @@ var import_ext_gadget = require("ext.gadget.Util");
         }).length;
       }
       if (ctx.protectCascade) {
-        if ((!ctx.protectEdit || ctx.protectEdit.level !== "sysop" || !ctx.protectMove || ctx.protectMove.level !== "sysop") && !confirm(window.wgULS("您已对“", "您已對「") + ctx.pageName + window.wgULS("”启用了连锁保护", "」啟用了連鎖保護") + window.wgULS("，但没有设置仅管理员的保护级别。\n\n", "，但沒有設定僅管理員的保護級別。\n\n") + window.wgULS("单击确认以自动调整并继续连锁全保护，单击取消以跳过此操作", "點擊確認以自動調整並繼續連鎖全保護，點擊取消以跳過此操作"))) {
-          ctx.statusElement.error(window.wgULS("连锁保护已取消。", "連鎖保護已取消。"));
+        if ((!ctx.protectEdit || ctx.protectEdit.level !== "sysop" || !ctx.protectMove || ctx.protectMove.level !== "sysop") && !confirm(uls("您已对“", "您已對「") + ctx.pageName + uls("”启用了连锁保护", "」啟用了連鎖保護") + uls("，但没有设置仅管理员的保护级别。\n\n", "，但沒有設定僅管理員的保護級別。\n\n") + uls("单击确认以自动调整并继续连锁全保护，单击取消以跳过此操作", "點擊確認以自動調整並繼續連鎖全保護，點擊取消以跳過此操作"))) {
+          ctx.statusElement.error(uls("连锁保护已取消。", "連鎖保護已取消。"));
           ctx.onProtectFailure(this);
           return;
         }
@@ -3182,15 +3066,15 @@ var import_ext_gadget = require("ext.gadget.Util");
       const protections = [];
       const expirys = [];
       if (ctx.protectEdit) {
-        protections[protections.length] = "edit=".concat(ctx.protectEdit.level);
+        protections[protections.length] = `edit=${ctx.protectEdit.level}`;
         expirys[expirys.length] = ctx.protectEdit.expiry;
       }
       if (ctx.protectMove) {
-        protections[protections.length] = "move=".concat(ctx.protectMove.level);
+        protections[protections.length] = `move=${ctx.protectMove.level}`;
         expirys[expirys.length] = ctx.protectMove.expiry;
       }
       if (ctx.protectCreate) {
-        protections[protections.length] = "create=".concat(ctx.protectCreate.level);
+        protections[protections.length] = `create=${ctx.protectCreate.level}`;
         expirys[expirys.length] = ctx.protectCreate.expiry;
       }
       const query = {
@@ -3212,7 +3096,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (ctx.protectCascade) {
         query.cascade = "true";
       }
-      ctx.protectProcessApi = new Morebits.wiki.api(window.wgULS("保护页面……", "保護頁面……"), query, ctx.onProtectSuccess, ctx.statusElement, ctx.onProtectFailure);
+      ctx.protectProcessApi = new Morebits.wiki.api(uls("保护页面……", "保護頁面……"), query, ctx.onProtectSuccess, ctx.statusElement, ctx.onProtectFailure);
       ctx.protectProcessApi.setParent(this);
       ctx.protectProcessApi.post();
     };
@@ -3232,7 +3116,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       Morebits.status.init(statusspan);
       let pageName = mw.config.get("wgPageName");
       if (mw.config.get("wgPageContentModel") !== "wikitext") {
-        pageName = "Draft:".concat(pageName);
+        pageName = `Draft:${pageName}`;
       }
       const query = {
         action: "parse",
@@ -3252,17 +3136,20 @@ var import_ext_gadget = require("ext.gadget.Util");
         query.section = "new";
         query.sectiontitle = sectionTitle;
       }
-      const renderApi = new Morebits.wiki.api(window.wgULS("加载中……", "載入中……"), query, fnRenderSuccess, new Morebits.status(window.wgULS("预览", "預覽")));
+      const renderApi = new Morebits.wiki.api(uls("加载中……", "載入中……"), query, fnRenderSuccess, new Morebits.status(uls("预览", "預覽")));
       renderApi.post();
     };
     const fnRenderSuccess = (apiobj) => {
       const response = apiobj.getResponse();
       const html = response.parse.text;
       if (!html) {
-        apiobj.statelem.error(window.wgULS("加载预览失败，或模板为空", "載入預覽失敗，或模板為空"));
+        apiobj.statelem.error(uls("加载预览失败，或模板为空", "載入預覽失敗，或模板為空"));
         return;
       }
       previewbox.innerHTML = html;
+      for (const section of previewbox.querySelectorAll("section[data-mw-section-id]")) {
+        section.replaceWith(...section.childNodes);
+      }
       mw.loader.load(response.parse.modulestyles);
       mw.loader.load(response.parse.modules);
       $(previewbox).find("a").attr("target", "_blank").attr("rel", "noopener noreferrer");
@@ -3364,13 +3251,13 @@ var import_ext_gadget = require("ext.gadget.Util");
       const title = mwTitle.getMainText();
       let linkRegexString = "";
       if (namespaceID !== 0) {
-        linkRegexString = "".concat(Morebits.namespaceRegex(namespaceID), ":");
+        linkRegexString = `${Morebits.namespaceRegex(namespaceID)}:`;
       }
       linkRegexString += Morebits.pageNameRegex(title);
       const isFileOrCategory = [6, 14].includes(namespaceID);
       const colon = isFileOrCategory ? ":" : ":?";
-      const simpleLinkRegex = new RegExp("\\[\\[".concat(colon, "(").concat(linkRegexString, ")\\]\\]"), "g");
-      const pipedLinkRegex = new RegExp("\\[\\[".concat(colon).concat(linkRegexString, "\\|(.+?)\\]\\]"), "g");
+      const simpleLinkRegex = new RegExp(`\\[\\[${colon}(${linkRegexString})\\]\\]`, "g");
+      const pipedLinkRegex = new RegExp(`\\[\\[${colon}${linkRegexString}\\|(.+?)\\]\\]`, "g");
       this.text = this.text.replace(simpleLinkRegex, "$1").replace(pipedLinkRegex, "$1");
       return this;
     },
@@ -3386,30 +3273,22 @@ var import_ext_gadget = require("ext.gadget.Util");
       this.text = this.text.replace(/--!>/g, "-->");
       const unbinder = new Morebits.unbinder(this.text);
       unbinder.unbind("<!--", "-->");
-      reason = reason ? "".concat(reason, ": ") : "";
+      reason = reason ? `${reason}: ` : "";
       const imageRegexString = Morebits.pageNameRegex(image);
-      const linksRegex = new RegExp("\\[\\[".concat(Morebits.namespaceRegex(6), ":\\s*").concat(imageRegexString, "\\s*[\\|(?:\\]\\])]"));
+      const linksRegex = new RegExp(`\\[\\[${Morebits.namespaceRegex(6)}:\\s*${imageRegexString}\\s*[\\|(?:\\]\\])]`);
       const allLinks = Morebits.string.splitWeightedByKeys(unbinder.content, "[[", "]]");
-      var _iterator0 = _createForOfIteratorHelper(allLinks), _step0;
-      try {
-        for (_iterator0.s(); !(_step0 = _iterator0.n()).done; ) {
-          const allLink = _step0.value;
-          if (linksRegex.test(allLink)) {
-            const replacement = "<!-- ".concat(reason).concat(allLink, " -->");
-            unbinder.content = unbinder.content.replace(allLink, replacement);
-            unbinder.unbind("<!--", "-->");
-          }
+      for (const allLink of allLinks) {
+        if (linksRegex.test(allLink)) {
+          const replacement = `<!-- ${reason}${allLink} -->`;
+          unbinder.content = unbinder.content.replace(allLink, replacement);
+          unbinder.unbind("<!--", "-->");
         }
-      } catch (err) {
-        _iterator0.e(err);
-      } finally {
-        _iterator0.f();
       }
-      const galleryImageRegex = new RegExp("(^\\s*".concat(Morebits.namespaceRegex(6), ":\\s*").concat(imageRegexString, "\\s*(?:\\|.*?$|$))"), "mg");
-      unbinder.content = unbinder.content.replace(galleryImageRegex, "<!-- ".concat(reason, "$1 -->"));
+      const galleryImageRegex = new RegExp(`(^\\s*${Morebits.namespaceRegex(6)}:\\s*${imageRegexString}\\s*(?:\\|.*?$|$))`, "mg");
+      unbinder.content = unbinder.content.replace(galleryImageRegex, `<!-- ${reason}$1 -->`);
       unbinder.unbind("<!--", "-->");
-      const freeImageRegex = new RegExp("(\\|\\s*(?:[\\w\\s]+\\=)?\\s*(?:".concat(Morebits.namespaceRegex(6), ":\\s*)?").concat(imageRegexString, ")"), "mg");
-      unbinder.content = unbinder.content.replace(freeImageRegex, "<!-- ".concat(reason, "$1 -->"));
+      const freeImageRegex = new RegExp(`(\\|\\s*(?:[\\w\\s]+\\=)?\\s*(?:${Morebits.namespaceRegex(6)}:\\s*)?${imageRegexString})`, "mg");
+      unbinder.content = unbinder.content.replace(freeImageRegex, `<!-- ${reason}$1 -->`);
       this.text = unbinder.rebind();
       return this;
     },
@@ -3422,24 +3301,16 @@ var import_ext_gadget = require("ext.gadget.Util");
      */
     addToImageComment(image, data) {
       const imageRegexString = Morebits.pageNameRegex(image);
-      const linksRegex = new RegExp("\\[\\[".concat(Morebits.namespaceRegex(6), ":\\s*").concat(imageRegexString, "\\s*[\\|(?:\\]\\])]"));
+      const linksRegex = new RegExp(`\\[\\[${Morebits.namespaceRegex(6)}:\\s*${imageRegexString}\\s*[\\|(?:\\]\\])]`);
       const allLinks = Morebits.string.splitWeightedByKeys(this.text, "[[", "]]");
-      var _iterator1 = _createForOfIteratorHelper(allLinks), _step1;
-      try {
-        for (_iterator1.s(); !(_step1 = _iterator1.n()).done; ) {
-          let replacement = _step1.value;
-          if (linksRegex.test(replacement)) {
-            replacement = replacement.replace(/\]\]$/, "|".concat(data, "]]"));
-            this.text = this.text.replace(replacement, replacement);
-          }
+      for (let replacement of allLinks) {
+        if (linksRegex.test(replacement)) {
+          replacement = replacement.replace(/\]\]$/, `|${data}]]`);
+          this.text = this.text.replace(replacement, replacement);
         }
-      } catch (err) {
-        _iterator1.e(err);
-      } finally {
-        _iterator1.f();
       }
-      const galleryRegex = new RegExp("^(\\s*".concat(imageRegexString, ".*?)\\|?(.*?)$"), "mg");
-      const newtext = "$1|$2 ".concat(data);
+      const galleryRegex = new RegExp(`^(\\s*${imageRegexString}.*?)\\|?(.*?)$`, "mg");
+      const newtext = `$1|$2 ${data}`;
       this.text = this.text.replace(galleryRegex, newtext);
       return this;
     },
@@ -3452,20 +3323,12 @@ var import_ext_gadget = require("ext.gadget.Util");
      */
     removeTemplate(template) {
       const templateRegexString = Morebits.pageNameRegex(template);
-      const linksRegex = new RegExp("\\{\\{(?:".concat(Morebits.namespaceRegex(10), ":)?\\s*").concat(templateRegexString, "\\s*[\\|(?:\\}\\})]"));
+      const linksRegex = new RegExp(`\\{\\{(?:${Morebits.namespaceRegex(10)}:)?\\s*${templateRegexString}\\s*[\\|(?:\\}\\})]`);
       const allTemplates = Morebits.string.splitWeightedByKeys(this.text, "{{", "}}", ["{{{", "}}}"]);
-      var _iterator10 = _createForOfIteratorHelper(allTemplates), _step10;
-      try {
-        for (_iterator10.s(); !(_step10 = _iterator10.n()).done; ) {
-          const allTemplate = _step10.value;
-          if (linksRegex.test(allTemplate)) {
-            this.text = this.text.replace(allTemplate, "");
-          }
+      for (const allTemplate of allTemplates) {
+        if (linksRegex.test(allTemplate)) {
+          this.text = this.text.replace(allTemplate, "");
         }
-      } catch (err) {
-        _iterator10.e(err);
-      } finally {
-        _iterator10.f();
       }
       return this;
     },
@@ -3512,17 +3375,11 @@ var import_ext_gadget = require("ext.gadget.Util");
         // end template format
         // end capture
         // trailing whitespace
-        "^\\s*(?:((?:\\s*".concat(
-          // Pre-template regex, such as leading html comments
-          preRegex,
-          "|\\{\\{\\s*(?:"
-        ).concat(
-          // Template regex
-          regex,
-          ")\\d*\\s*(\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?\\}\\})+(?:\\s*\\n)?)\\s*)?"
-        ),
+        `^\\s*(?:((?:\\s*${// Pre-template regex, such as leading html comments
+        preRegex}|\\{\\{\\s*(?:${// Template regex
+        regex})\\d*\\s*(\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?\\}\\})+(?:\\s*\\n)?)\\s*)?`,
         flags
-      ), "$1".concat(tag));
+      ), `$1${tag}`);
       return this;
     },
     /**
@@ -3546,14 +3403,17 @@ var import_ext_gadget = require("ext.gadget.Util");
       if (!logText) {
         return def.reject();
       }
-      const page = new Morebits.wiki.page("User:".concat(mw.config.get("wgUserName"), "/").concat(logPageName), window.wgULS("将项目加入到用户空间日志", "將項目加入到使用者空間日誌"));
+      const page = new Morebits.wiki.page(`User:${mw.config.get("wgUserName")}/${logPageName}`, uls("将项目加入到用户空间日志", "將項目加入到使用者空間日誌"));
       page.load((pageobj) => {
         let text = pageobj.getPageText() || this.initialText;
         const date = new Morebits.date(pageobj.getLoadTime());
         if (!date.monthHeaderRegex().exec(text)) {
-          text += "\n\n".concat(date.monthHeader(this.headerLevel));
+          text += `
+
+${date.monthHeader(this.headerLevel)}`;
         }
-        pageobj.setPageText("".concat(text, "\n").concat(logText));
+        pageobj.setPageText(`${text}
+${logText}`);
         pageobj.setEditSummary(summaryText);
         pageobj.setChangeTags(this.changeTags);
         pageobj.setCreateOption("recreate");
@@ -3629,7 +3489,7 @@ var import_ext_gadget = require("ext.gadget.Util");
           if (Morebits.status.errorEvent) {
             Morebits.status.errorEvent();
           }
-          console.error("[Morebits] ".concat(this.textRaw, ": ").concat(this.statRaw));
+          console.error(`[Morebits] ${this.textRaw}: ${this.statRaw}`);
         }
       }
       this.render();
@@ -3644,7 +3504,7 @@ var import_ext_gadget = require("ext.gadget.Util");
     },
     /** Complete the html, for the second part of the status message. */
     render() {
-      this.node.className = "morebits_status_".concat(this.type);
+      this.node.className = `morebits_status_${this.type}`;
       while (this.target.hasChildNodes()) {
         this.target.removeChild(this.target.firstChild);
       }
@@ -3758,7 +3618,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         preserveIndividualStatusLines: false
       },
       // internal counters, etc.
-      statusElement: new Morebits.status(currentAction || window.wgULS("执行批量操作", "執行批次操作")),
+      statusElement: new Morebits.status(currentAction || uls("执行批量操作", "執行批次操作")),
       worker: null,
       // function that executes for each item in pageList
       postFinish: null,
@@ -3781,7 +3641,7 @@ var import_ext_gadget = require("ext.gadget.Util");
     };
     this.run = (worker, postFinish) => {
       if (ctx.running) {
-        ctx.statusElement.error(window.wgULS("批量操作已在运行", "批次操作已在執行"));
+        ctx.statusElement.error(uls("批量操作已在运行", "批次操作已在執行"));
         return;
       }
       ctx.running = true;
@@ -3794,7 +3654,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       ctx.pageChunks = [];
       const total = ctx.pageList.length;
       if (!total) {
-        ctx.statusElement.info(window.wgULS("没有指定页面", "沒有指定頁面"));
+        ctx.statusElement.info(uls("没有指定页面", "沒有指定頁面"));
         ctx.running = false;
         if (ctx.postFinish) {
           ctx.postFinish();
@@ -3812,7 +3672,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         if (ctx.options.preserveIndividualStatusLines) {
           if (arg.getPageName || arg.pageName || arg.query && arg.query.title) {
             const pageName = arg.getPageName ? arg.getPageName() : arg.pageName || arg.query.title;
-            statelem.info("完成（[[".concat(pageName, "]]）"));
+            statelem.info(`完成（[[${pageName}]]）`);
           } else {
             statelem.info("完成");
           }
@@ -3820,7 +3680,7 @@ var import_ext_gadget = require("ext.gadget.Util");
           statelem.unlink();
         }
       } else if (typeof arg === "string" && ctx.options.preserveIndividualStatusLines) {
-        new Morebits.status(arg, "完成（[[".concat(arg, "]]）"));
+        new Morebits.status(arg, `完成（[[${arg}]]）`);
       }
       ctx.countFinishedSuccess++;
       fnDoneOne();
@@ -3835,16 +3695,8 @@ var import_ext_gadget = require("ext.gadget.Util");
         return;
       }
       ctx.countStarted += chunk.length;
-      var _iterator11 = _createForOfIteratorHelper(chunk), _step11;
-      try {
-        for (_iterator11.s(); !(_step11 = _iterator11.n()).done; ) {
-          const page = _step11.value;
-          ctx.worker(page, thisProxy);
-        }
-      } catch (err) {
-        _iterator11.e(err);
-      } finally {
-        _iterator11.f();
+      for (const page of chunk) {
+        ctx.worker(page, thisProxy);
       }
     };
     const fnDoneOne = () => {
@@ -3852,12 +3704,12 @@ var import_ext_gadget = require("ext.gadget.Util");
       const total = ctx.pageList.length;
       if (ctx.countFinished < total) {
         const progress = Math.round(100 * ctx.countFinished / total);
-        ctx.statusElement.status("".concat(progress, "%"));
+        ctx.statusElement.status(`${progress}%`);
         if (ctx.countFinished >= ctx.countStarted - Math.max(ctx.options.chunkSize / 10, 2) && Math.floor(ctx.countFinished / ctx.options.chunkSize) > ctx.currentChunkIndex) {
           fnStartNewChunk();
         }
       } else if (ctx.countFinished === total) {
-        const statusString = "完成（".concat(ctx.countFinishedSuccess, "/").concat(ctx.countFinished, "操作成功完成）");
+        const statusString = `完成（${ctx.countFinishedSuccess}/${ctx.countFinished}操作成功完成）`;
         if (ctx.countFinishedSuccess < ctx.countFinished) {
           ctx.statusElement.warn(statusString);
         } else {
@@ -3869,7 +3721,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         Morebits.wiki.removeCheckpoint();
         ctx.running = false;
       } else {
-        ctx.statusElement.warn("".concat(window.wgULS("完成（多执行了", "完成（多執行了") + (ctx.countFinished - total), "次）"));
+        ctx.statusElement.warn(`${uls("完成（多执行了", "完成（多執行了") + (ctx.countFinished - total)}次）`);
         Morebits.wiki.removeCheckpoint();
         ctx.running = false;
       }
@@ -3879,7 +3731,7 @@ var import_ext_gadget = require("ext.gadget.Util");
     const content = document.createElement("div");
     this.content = content;
     content.className = "morebits-dialog-content";
-    content.id = "morebits-dialog-content-".concat(Math.round(Math.random() * 1e15));
+    content.id = `morebits-dialog-content-${Math.round(Math.random() * 1e15)}`;
     this.height = height;
     $(this.content).dialog({
       autoOpen: false,
@@ -3922,7 +3774,7 @@ var import_ext_gadget = require("ext.gadget.Util");
     const linksspan = document.createElement("span");
     linksspan.className = "morebits-dialog-footerlinks";
     $widget.find(".ui-dialog-buttonpane").append(buttonspan, linksspan);
-    $widget.resizable("option", "alsoResize", "#".concat(this.content.id, " .morebits-scrollbox, #").concat(this.content.id));
+    $widget.resizable("option", "alsoResize", `#${this.content.id} .morebits-scrollbox, #${this.content.id}`);
   };
   Morebits.simpleWindow.prototype = {
     buttons: [],
@@ -3964,7 +3816,7 @@ var import_ext_gadget = require("ext.gadget.Util");
         $widget.find(".morebits-dialog-scriptname").remove();
         const scriptnamespan = document.createElement("span");
         scriptnamespan.className = "morebits-dialog-scriptname";
-        scriptnamespan.textContent = "".concat(this.scriptName, " · ");
+        scriptnamespan.textContent = `${this.scriptName} · `;
         $widget.find(".ui-dialog-title").prepend(scriptnamespan);
       }
       const dialog = $(this.content).dialog("open");
@@ -4020,7 +3872,7 @@ var import_ext_gadget = require("ext.gadget.Util");
       } else {
         $(this.content).dialog("option", "height", "auto");
       }
-      $(this.content).dialog("widget").find(".morebits-dialog-content")[0].style.maxHeight = "".concat(Number.parseInt(this.height - 30, 10), "px");
+      $(this.content).dialog("widget").find(".morebits-dialog-content")[0].style.maxHeight = `${Number.parseInt(this.height - 30, 10)}px`;
       return this;
     },
     /**

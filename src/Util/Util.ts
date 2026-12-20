@@ -17,5 +17,6 @@ export {queryUserGroups} from './modules/queryUserGroups';
 export {scrollTop} from './modules/scrollTop';
 export {userIsInGroup} from './modules/userIsInGroup';
 export {uniqueArray} from './modules/uniqueArray';
+export {unwrapSections} from './modules/unwrapSections';
 export {getWpSummaryContent, setWpSummaryContent} from './modules/wpSummaryContent';
 export {getWpTextbox1Content, setWpTextbox1Content} from './modules/wpTextbox1Content';

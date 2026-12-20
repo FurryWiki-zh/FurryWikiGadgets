@@ -4,6 +4,7 @@
 /*! Twinkle.js - friendlytalkback.js */
 import {createApp, h} from 'vue';
 import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
+import {uls} from './ui/useUls';
 
 (function friendlytalkback() {
 	/**
@@ -16,17 +17,12 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 		if (!mw.config.get('wgRelevantUserName')) {
 			return;
 		}
-		Twinkle.addPortletLink(
-			Twinkle.talkback.callback,
-			'通告',
-			'friendly-talkback',
-			window.wgULS('回复通告', '回覆通告')
-		);
+		Twinkle.addPortletLink(Twinkle.talkback.callback, '通告', 'friendly-talkback', uls('回复通告', '回覆通告'));
 	};
 	Twinkle.talkback.callback = () => {
 		if (
 			mw.config.get('wgRelevantUserName') === mw.config.get('wgUserName') &&
-			!confirm(window.wgULS('您寂寞到了要自己回复自己的程度么？', '您寂寞到了要自己回覆自己的程度麼？'))
+			!confirm(uls('您寂寞到了要自己回复自己的程度么？', '您寂寞到了要自己回覆自己的程度麼？'))
 		) {
 			return;
 		}
@@ -45,17 +41,17 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 		const app = createApp({
 			render: () => {
 				return h(TwTalkbackDialog, {
-					title: window.wgULS('回复通告', '回覆通告'),
+					title: uls('回复通告', '回覆通告'),
 					noticeboards,
 					defaultNoticeboard,
 					footerLinks: [
 						{
-							text: window.wgULS('关于{{talkback}}', '關於{{talkback}}'),
+							text: uls('关于{{talkback}}', '關於{{talkback}}'),
 							href: mw.util.getUrl('Template:Talkback'),
 						},
-						{text: window.wgULS('通告设置', '通告設定'), href: mw.util.getUrl('H:TW/PREF#talkback')},
-						{text: window.wgULS('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#talkback')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('通告设置', '通告設定'), href: mw.util.getUrl('H:TW/PREF#talkback')},
+						{text: uls('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#talkback')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer) => {
 						Twinkle.talkback.evaluate(params, statusContainer);
@@ -98,7 +94,7 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 			ellimit: '1',
 		};
 		const wikiApi = new Morebits.wiki.api(
-			window.wgULS('抓取退出通告信息', '抓取退出通告資訊'),
+			uls('抓取退出通告信息', '抓取退出通告資訊'),
 			query,
 			Twinkle.talkback.callback.optoutStatus
 		);
@@ -109,7 +105,7 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 		const $el = $(apiobj.getXML()).find('el');
 		if ($el.length) {
 			Twinkle.talkback.optout =
-				mw.config.get('wgRelevantUserName') + window.wgULS('不希望收到回复通告', '不希望收到回覆通告');
+				mw.config.get('wgRelevantUserName') + uls('不希望收到回复通告', '不希望收到回覆通告');
 			const url = $el.text();
 			const reason = mw.util.getParamValue('reason', url);
 			Twinkle.talkback.optout += reason ? `：${Morebits.string.appendPunctuation(reason)}` : '。';
@@ -121,13 +117,13 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 	};
 	Twinkle.talkback.noticeboards = {
 		affp: {
-			label: `FWIKI:AF/FP（${window.wgULS('过滤器处理/报告', '過濾器處理/報告')}）`,
-			title: window.wgULS('过滤器错误报告有新回应', '過濾器錯誤報告有新回應'),
-			content: `${window.wgULS(
+			label: `FWIKI:AF/FP（${uls('过滤器处理/报告', '過濾器處理/報告')}）`,
+			title: uls('过滤器错误报告有新回应', '過濾器錯誤報告有新回應'),
+			content: `${uls(
 				'您的[[福瑞百科_talk:过滤器处理/报告|过滤器错误报告]]已有回应，请前往查看。',
 				'您的[[福瑞百科_talk:过滤器处理/报告|過濾器錯誤報告]]已有回應，請前往查看。'
 			)}--~~`.concat('~~'),
-			editSummary: window.wgULS(
+			editSummary: uls(
 				'有关[[福瑞百科_talk:过滤器处理/报告|过滤器错误报告]]的通知',
 				'有關[[福瑞百科_talk:过滤器处理/报告|過濾器錯誤報告]]的通知'
 			),
@@ -135,24 +131,24 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 		},
 		sbl: {
 			label: 'Spam-blacklist',
-			title: window.wgULS('垃圾链接黑名单请求有新回应', '垃圾連結黑名單請求有新回應'),
-			content: `${window.wgULS(
+			title: uls('垃圾链接黑名单请求有新回应', '垃圾連結黑名單請求有新回應'),
+			content: `${uls(
 				'您的[[福瑞百科_talk:管理员告示板|垃圾链接黑名单请求]]已有回应，请前往查看。',
 				'您的[[福瑞百科_talk:管理员告示板|垃圾連結黑名單請求]]已有回應，請前往查看。'
 			)}--~~`.concat('~~'),
-			editSummary: window.wgULS(
+			editSummary: uls(
 				'有关[[福瑞百科_talk:管理员告示板|垃圾链接黑名单请求]]的通知',
 				'有關[[福瑞百科_talk:管理员告示板|垃圾連結黑名單請求]]的通知'
 			),
 		},
 		shl: {
 			label: 'Spam-whitelist',
-			title: window.wgULS('垃圾链接白名单请求有新回应', '垃圾連結白名單請求有新回應'),
-			content: `${window.wgULS(
+			title: uls('垃圾链接白名单请求有新回应', '垃圾連結白名單請求有新回應'),
+			content: `${uls(
 				'您的[[福瑞百科_talk:管理员告示板|垃圾链接白名单请求]]已有回应，请前往查看。',
 				'您的[[福瑞百科_talk:管理员告示板|垃圾連結白名單請求]]已有回應，請前往查看。'
 			)}--~~`.concat('~~'),
-			editSummary: window.wgULS(
+			editSummary: uls(
 				'有关[[福瑞百科_talk:管理员告示板|垃圾链接白名单请求]]的通知',
 				'有關[[福瑞百科_talk:管理员告示板|垃圾連結白名單請求]]的通知'
 			),
@@ -171,12 +167,12 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 				break;
 
 			case 'mail':
-				editSummary = window.wgULS('通知：有新邮件', '通知：有新郵件');
+				editSummary = uls('通知：有新邮件', '通知：有新郵件');
 
 				break;
 
 			case 'see':
-				editSummary = `${window.wgULS('请看看', '請看看')}[[:${page}${section ? `#${section}` : ''}]]${window.wgULS(
+				editSummary = `${uls('请看看', '請看看')}[[:${page}${section ? `#${section}` : ''}]]${uls(
 					'上的讨论',
 					'上的討論'
 				)}`;
@@ -185,7 +181,7 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 
 			default:
 				// tbtarget one of mytalk, usertalk, other
-				editSummary = `${window.wgULS('回复通告', '回覆通告')}（[[:`;
+				editSummary = `${uls('回复通告', '回覆通告')}（[[:`;
 				if (tbtarget !== 'other' && !new RegExp(`^\\s*${Morebits.namespaceRegex(3)}:`, 'i').test(page)) {
 					editSummary += 'User talk:';
 				}
@@ -196,12 +192,12 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 			mw.config.get('wgFormattedNamespaces')[mw.config.get('wgNamespaceIds').user_talk]
 		}:${mw.config.get('wgRelevantUserName')}`;
 		Morebits.wiki.actionCompleted.redirect = fullUserTalkPageName;
-		Morebits.wiki.actionCompleted.notice = window.wgULS(
+		Morebits.wiki.actionCompleted.notice = uls(
 			'回复通告完成，将在几秒内刷新页面',
 			'回覆通告完成，將在幾秒內重新整理頁面'
 		);
 		const text = `\n\n${Twinkle.talkback.getNoticeWikitext(tbtarget, page, section, message)[0]}`;
-		const talkpage = new Morebits.wiki.page(fullUserTalkPageName, window.wgULS('加入回复通告', '加入回覆通告'));
+		const talkpage = new Morebits.wiki.page(fullUserTalkPageName, uls('加入回复通告', '加入回覆通告'));
 		talkpage.setEditSummary(editSummary);
 		talkpage.setChangeTags(Twinkle.changeTags);
 		talkpage.setAppendText(text);
@@ -220,7 +216,7 @@ import TwTalkbackDialog from './ui/TwTalkbackDialog.vue';
 			content = Morebits.string.safeReplace(Twinkle.talkback.noticeboards[page].content, '$SECTION', section);
 			text = `== ${title} ==\n${content}`;
 		} else if (tbtarget === 'see') {
-			title = page + window.wgULS('的相关讨论', '的相關討論');
+			title = page + uls('的相关讨论', '的相關討論');
 			content = '{{'.concat(
 				'subst:',
 				`Please see|location=${page}${section ? `#${section}` : ''}|more=${message.trim()}}}`

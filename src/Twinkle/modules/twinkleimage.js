@@ -3,6 +3,7 @@
 /*! Twinkle.js - twinkleimage.js */
 import {createApp, h} from 'vue';
 import TwImageDialog from './ui/TwImageDialog.vue';
+import {uls} from './ui/useUls';
 
 (function twinkleimage() {
 	/**
@@ -18,9 +19,9 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 		) {
 			Twinkle.addPortletLink(
 				Twinkle.image.callback,
-				window.wgULS('图权', '圖權'),
+				uls('图权', '圖權'),
 				'tw-di',
-				window.wgULS('提交文件快速删除', '提交檔案快速刪除')
+				uls('提交文件快速删除', '提交檔案快速刪除')
 			);
 		}
 	};
@@ -30,13 +31,13 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 		const app = createApp({
 			render: () => {
 				return h(TwImageDialog, {
-					title: window.wgULS('文件快速删除候选', '檔案快速刪除候選'),
+					title: uls('文件快速删除候选', '檔案快速刪除候選'),
 					initialNotify: Twinkle.getPref('notifyUserOnDeli'),
 					footerLinks: [
-						{text: window.wgULS('快速删除条例', '快速刪除方針'), href: mw.util.getUrl('FWIKI:CSD')},
-						{text: window.wgULS('图权设置', '圖權設定'), href: mw.util.getUrl('H:TW/PREF#image')},
-						{text: window.wgULS('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#image')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('快速删除条例', '快速刪除方針'), href: mw.util.getUrl('FWIKI:CSD')},
+						{text: uls('图权设置', '圖權設定'), href: mw.util.getUrl('H:TW/PREF#image')},
+						{text: uls('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#image')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer) => {
 						Twinkle.image.callback.evaluate(params, statusContainer);
@@ -85,7 +86,7 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 		params.normalized = csdcrit;
 		params.lognomination = lognomination;
 		if (csdcrit === 'f4' && !params.f4_type) {
-			void mw.notify(window.wgULS('CSD F4：请选择适用类型。', 'CSD F4：請選擇適用類別。'), {
+			void mw.notify(uls('CSD F4：请选择适用类型。', 'CSD F4：請選擇適用類別。'), {
 				type: 'warn',
 				tag: 'twinkleimage',
 			});
@@ -93,12 +94,9 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 		}
 		Morebits.status.init(statusContainer);
 		Morebits.wiki.actionCompleted.redirect = mw.config.get('wgPageName');
-		Morebits.wiki.actionCompleted.notice = window.wgULS('标记完成', '標記完成');
+		Morebits.wiki.actionCompleted.notice = uls('标记完成', '標記完成');
 		// Tagging image
-		const wikiPage = new Morebits.wiki.page(
-			mw.config.get('wgPageName'),
-			window.wgULS('加入删除标记', '加入刪除標記')
-		);
+		const wikiPage = new Morebits.wiki.page(mw.config.get('wgPageName'), uls('加入删除标记', '加入刪除標記'));
 		wikiPage.setCallbackParameters(params);
 		wikiPage.load(Twinkle.image.callbacks.taggingImage);
 		// Notifying uploader
@@ -119,7 +117,7 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 					)
 				);
 				Morebits.status.info('提示', [
-					window.wgULS('这些内容应贴进上传者对话页：', '這些內容應貼進上傳者討論頁：'),
+					uls('这些内容应贴进上传者对话页：', '這些內容應貼進上傳者討論頁：'),
 					noteData,
 				]);
 			}
@@ -138,7 +136,7 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 			if (params.type !== 'orphaned fair use') {
 				const wikiPage = new Morebits.wiki.page(
 					'福瑞百科_talk:存废讨论/文件快速删除提报',
-					window.wgULS('加入快速删除记录项', '加入快速刪除記錄項')
+					uls('加入快速删除记录项', '加入快速刪除記錄項')
 				);
 				wikiPage.setFollowRedirect(true);
 				wikiPage.setCallbackParameters(params);
@@ -172,12 +170,12 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 			);
 			if (
 				text !== textNoSd &&
-				confirm(window.wgULS('在页面上找到快速删除模板，要移除吗？', '在頁面上找到快速刪除模板，要移除嗎？'))
+				confirm(uls('在页面上找到快速删除模板，要移除吗？', '在頁面上找到快速刪除模板，要移除嗎？'))
 			) {
 				text = textNoSd;
 			}
 			pageobj.setPageText(tag + text);
-			let editSummary = window.wgULS('请求快速删除（', '請求快速刪除（');
+			let editSummary = uls('请求快速删除（', '請求快速刪除（');
 			editSummary += `[[FWIKI:CSD#${params.normalized.toUpperCase()}|CSD ${params.normalized.toUpperCase()}]]`;
 			editSummary += '）';
 			pageobj.setEditSummary(editSummary);
@@ -193,12 +191,12 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 			if (initialContrib === mw.config.get('wgUserName')) {
 				pageobj
 					.getStatusElement()
-					.warn(`您（${initialContrib}）${window.wgULS('创建了该页，跳过通知', '建立了該頁，跳過通知')}`);
+					.warn(`您（${initialContrib}）${uls('创建了该页，跳过通知', '建立了該頁，跳過通知')}`);
 			} else {
 				const talkPageName = `User talk:${initialContrib}`;
 				const usertalkpage = new Morebits.wiki.page(
 					talkPageName,
-					`${window.wgULS('通知上传者', '通知上傳者')}（${initialContrib}）`
+					`${uls('通知上传者', '通知上傳者')}（${initialContrib}）`
 				);
 				const notifytext = '\n{{'.concat(
 					'subst:',
@@ -207,9 +205,9 @@ import TwImageDialog from './ui/TwImageDialog.vue';
 				);
 				usertalkpage.setAppendText(notifytext);
 				usertalkpage.setEditSummary(
-					window.wgULS('通知：文件[[', '通知：檔案[[') +
+					uls('通知：文件[[', '通知：檔案[[') +
 						Morebits.pageNameNorm +
-						window.wgULS(']]快速删除提名', ']]快速刪除提名')
+						uls(']]快速删除提名', ']]快速刪除提名')
 				);
 				usertalkpage.setChangeTags(Twinkle.changeTags);
 				usertalkpage.setCreateOption('recreate');

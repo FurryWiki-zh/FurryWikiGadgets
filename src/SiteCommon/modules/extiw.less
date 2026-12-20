@@ -1,10 +1,15 @@
 /* 非福瑞百科跨站链接以绿色标记 */
-.mw-parser-output a.extiw {
-	&:not([href*='.furrywiki.org.cn']) {
-		color: #062;
+.mw-parser-output {
+	&,
+	section {
+		a.extiw {
+			&:not([href*='.furrywiki.org.cn']) {
+				color: #062;
 
-		&:visited {
-			color: #084;
+				&:visited {
+					color: #084;
+				}
+			}
 		}
 	}
 }

@@ -5,12 +5,11 @@
 	"actions": ["view"],
 	"default": true,
 	"dependencies": [
+		"@wikimedia/codex",
 		"ext.gadget.i18n",
-		"ext.gadget.JSX",
-		"ext.gadget.Tippy",
 		"ext.gadget.Util",
 		"mediawiki.api",
-		"mediawiki.storage"
-	],
-	"peers": ["AdvancedSiteNotices-pagestyles"]
+		"mediawiki.storage",
+		"vue"
+	]
 }

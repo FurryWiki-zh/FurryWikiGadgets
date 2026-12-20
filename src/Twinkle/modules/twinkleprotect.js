@@ -4,6 +4,7 @@ import {UTC8_OFFSET_MINUTES, normalizeExpiry} from './utc8';
 import {createApp, h, reactive} from 'vue';
 import TwProtectDialog from './ui/TwProtectDialog.vue';
 import {api} from './api';
+import {uls} from './ui/useUls';
 
 /*! Twinkle.js - twinkleprotect.js */
 (function twinkleprotect() {
@@ -19,9 +20,9 @@ import {api} from './api';
 		}
 		Twinkle.addPortletLink(
 			Twinkle.protect.callback,
-			window.wgULS('保护', '保護'),
+			uls('保护', '保護'),
 			'tw-rpp',
-			Morebits.userIsSysop ? window.wgULS('保护页面', '保護頁面') : window.wgULS('请求保护页面', '請求保護頁面')
+			Morebits.userIsSysop ? uls('保护页面', '保護頁面') : uls('请求保护页面', '請求保護頁面')
 		);
 	};
 	// Holds reactive state displayed inside the Vue dialog
@@ -47,13 +48,13 @@ import {api} from './api';
 					isTemplate,
 					protectionInfo,
 					title: Morebits.userIsSysop
-						? window.wgULS('施行或请求保护页面', '施行或請求保護頁面')
-						: window.wgULS('请求保护页面', '請求保護頁面'),
+						? uls('施行或请求保护页面', '施行或請求保護頁面')
+						: uls('请求保护页面', '請求保護頁面'),
 					footerLinks: [
-						{text: window.wgULS('保护条例', '保護方針'), href: mw.util.getUrl('FWIKI:PROT')},
-						{text: window.wgULS('保护设置', '保護設定'), href: mw.util.getUrl('H:TW/PREF#protect')},
-						{text: window.wgULS('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#protect')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('保护条例', '保護方針'), href: mw.util.getUrl('FWIKI:PROT')},
+						{text: uls('保护设置', '保護設定'), href: mw.util.getUrl('H:TW/PREF#protect')},
+						{text: uls('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#protect')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					protectionLevels: Twinkle.protect.protectionLevels,
 					protectionLengths: Twinkle.protect.protectionLengths,
@@ -142,11 +143,11 @@ import {api} from './api';
 		const currentlyProtected = Object.keys(Twinkle.protect.currentProtectionLevels).length !== 0;
 		if (Twinkle.protect.hasProtectLog) {
 			protectionInfo.previousNotice = currentlyProtected
-				? window.wgULS('先前保护', '先前保護')
-				: `${window.wgULS('此页面曾在', '此頁面曾在')}${new Morebits.date(
+				? uls('先前保护', '先前保護')
+				: `${uls('此页面曾在', '此頁面曾在')}${new Morebits.date(
 						Twinkle.protect.previousProtectionLog.timestamp
 					).calendar(UTC8_OFFSET_MINUTES)}` +
-					`被${Twinkle.protect.previousProtectionLog.user}${window.wgULS(
+					`被${Twinkle.protect.previousProtectionLog.user}${uls(
 						'保护',
 						'保護'
 					)}：${Twinkle.protect.formatProtectionDescription(Twinkle.protect.previousProtectionLevels)}`;
@@ -166,20 +167,20 @@ import {api} from './api';
 			value: 'all',
 		},
 		{
-			label: window.wgULS('仅允许自动确认用户', '僅允許自動確認使用者'),
+			label: uls('仅允许自动确认用户', '僅允許自動確認使用者'),
 			value: 'autoconfirmed',
 		},
 		{
-			label: window.wgULS('仅模板编辑员和管理员', '僅模板編輯員和管理員'),
+			label: uls('仅模板编辑员和管理员', '僅模板編輯員和管理員'),
 			value: 'templateeditor',
 		},
 		{
-			label: window.wgULS('仅管理员', '僅管理員'),
+			label: uls('仅管理员', '僅管理員'),
 			value: 'sysop',
 			selected: true,
 		},
 		{
-			label: window.wgULS('仅允许百科理事员', '僅允許百科理事員'),
+			label: uls('仅允许百科理事员', '僅允許百科理事員'),
 			value: 'officialprotected',
 		},
 	];
@@ -195,23 +196,23 @@ import {api} from './api';
 			value: '3 days',
 		},
 		{
-			label: window.wgULS('1周', '1週'),
+			label: uls('1周', '1週'),
 			value: '1 week',
 		},
 		{
-			label: window.wgULS('2周', '2週'),
+			label: uls('2周', '2週'),
 			value: '2 weeks',
 		},
 		{
-			label: window.wgULS('1个月', '1個月'),
+			label: uls('1个月', '1個月'),
 			value: '1 month',
 		},
 		{
-			label: window.wgULS('3个月', '3個月'),
+			label: uls('3个月', '3個月'),
 			value: '3 months',
 		},
 		{
-			label: window.wgULS('6个月', '6個月'),
+			label: uls('6个月', '6個月'),
 			value: '6 months',
 		},
 		{
@@ -219,87 +220,87 @@ import {api} from './api';
 			value: '1 year',
 		},
 		{
-			label: window.wgULS('无限期', '無限期'),
+			label: uls('无限期', '無限期'),
 			value: 'infinity',
 		},
 		{
-			label: window.wgULS('自定义……', '自訂……'),
+			label: uls('自定义……', '自訂……'),
 			value: 'custom',
 		},
 	];
 	Twinkle.protect.protectionTypesAdmin = [
 		{
-			label: window.wgULS('解除保护', '解除保護'),
+			label: uls('解除保护', '解除保護'),
 			value: 'unprotect',
 		},
 		{
-			label: window.wgULS('全保护', '全保護'),
+			label: uls('全保护', '全保護'),
 			list: [
 				{
-					label: window.wgULS('常规（全）', '常規（全）'),
+					label: uls('常规（全）', '常規（全）'),
 					value: 'pp-protected',
 				},
 				{
-					label: window.wgULS('争议、编辑战（全）', '爭議、編輯戰（全）'),
+					label: uls('争议、编辑战（全）', '爭議、編輯戰（全）'),
 					value: 'pp-dispute',
 				},
 			],
 		},
 		{
-			label: window.wgULS('模板保护', '模板保護'),
+			label: uls('模板保护', '模板保護'),
 			list: [
 				{
-					label: window.wgULS('高风险模板（模板）', '高風險模板（模板）'),
+					label: uls('高风险模板（模板）', '高風險模板（模板）'),
 					value: 'pp-template',
 				},
 			],
 		},
 		{
-			label: window.wgULS('半保护', '半保護'),
+			label: uls('半保护', '半保護'),
 			list: [
 				{
-					label: window.wgULS('常规（半）', '常規（半）'),
+					label: uls('常规（半）', '常規（半）'),
 					value: 'pp-semi-protected',
 				},
 				{
-					label: window.wgULS('持续破坏（半）', '持續破壞（半）'),
+					label: uls('持续破坏（半）', '持續破壞（半）'),
 					value: 'pp-semi-vandalism',
 				},
 				{
-					label: window.wgULS('违反生者传记条例（半）', '違反生者傳記方針（半）'),
+					label: uls('违反生者传记条例（半）', '違反生者傳記方針（半）'),
 					value: 'pp-semi-blp',
 				},
 				{
-					label: window.wgULS('傀儡破坏（半）', '傀儡破壞（半）'),
+					label: uls('傀儡破坏（半）', '傀儡破壞（半）'),
 					value: 'pp-semi-sock',
 				},
 				{
-					label: window.wgULS('高风险模板（半）', '高風險模板（半）'),
+					label: uls('高风险模板（半）', '高風險模板（半）'),
 					value: 'pp-semi-template',
 				},
 				{
-					label: window.wgULS('被封禁用户滥用讨论页（半）', '被封禁使用者濫用討論頁（半）'),
+					label: uls('被封禁用户滥用讨论页（半）', '被封禁使用者濫用討論頁（半）'),
 					value: 'pp-semi-usertalk',
 				},
 			],
 		},
 		{
-			label: window.wgULS('移动保护', '移動保護'),
+			label: uls('移动保护', '移動保護'),
 			list: [
 				{
-					label: window.wgULS('常规（移动）', '常規（移動）'),
+					label: uls('常规（移动）', '常規（移動）'),
 					value: 'pp-move',
 				},
 				{
-					label: window.wgULS('争议、移动战（移动）', '爭議、移動戰（移動）'),
+					label: uls('争议、移动战（移动）', '爭議、移動戰（移動）'),
 					value: 'pp-move-dispute',
 				},
 				{
-					label: window.wgULS('移动破坏（移动）', '移動破壞（移動）'),
+					label: uls('移动破坏（移动）', '移動破壞（移動）'),
 					value: 'pp-move-vandalism',
 				},
 				{
-					label: window.wgULS('高风险页面（移动）', '高風險頁面（移動）'),
+					label: uls('高风险页面（移动）', '高風險頁面（移動）'),
 					value: 'pp-move-indef',
 				},
 			],
@@ -314,22 +315,22 @@ import {api} from './api';
 	);
 	Twinkle.protect.protectionTypesCreateOnly = [
 		{
-			label: window.wgULS('白纸保护', '白紙保護'),
+			label: uls('白纸保护', '白紙保護'),
 			list: [
 				{
-					label: window.wgULS('常规（白纸）', '常規（白紙）'),
+					label: uls('常规（白纸）', '常規（白紙）'),
 					value: 'pp-create',
 				},
 				{
-					label: window.wgULS('多次重复创建（白纸）', '多次重複建立（白紙）'),
+					label: uls('多次重复创建（白纸）', '多次重複建立（白紙）'),
 					value: 'pp-create-repeat',
 				},
 				{
-					label: window.wgULS('持续破坏（白纸）', '持續破壞（白紙）'),
+					label: uls('持续破坏（白纸）', '持續破壞（白紙）'),
 					value: 'pp-create-vandalism',
 				},
 				{
-					label: window.wgULS('已封禁用户的用户页（白纸）', '已封禁使用者的使用者頁（白紙）'),
+					label: uls('已封禁用户的用户页（白纸）', '已封禁使用者的使用者頁（白紙）'),
 					value: 'pp-create-userpage',
 				},
 			],
@@ -357,48 +358,48 @@ import {api} from './api';
 		'pp-dispute': {
 			edit: 'sysop',
 			move: 'sysop',
-			reason: window.wgULS('编辑战', '編輯戰'),
+			reason: uls('编辑战', '編輯戰'),
 		},
 		'pp-template': {
 			edit: 'templateeditor',
 			move: 'templateeditor',
 			expiry: 'infinity',
-			reason: window.wgULS('[[FWIKI:HRT|高风险模板]]', '[[FWIKI:HRT|高風險模板]]'),
+			reason: uls('[[FWIKI:HRT|高风险模板]]', '[[FWIKI:HRT|高風險模板]]'),
 			template: 'noop',
 		},
 		'pp-vandalism': {
 			edit: 'sysop',
 			move: 'sysop',
-			reason: window.wgULS('被自动确认用户破坏', '被自動確認使用者破壞'),
+			reason: uls('被自动确认用户破坏', '被自動確認使用者破壞'),
 		},
 		'pp-sock': {
 			edit: 'sysop',
 			move: 'sysop',
-			reason: window.wgULS('持续的傀儡破坏', '持續的傀儡破壞'),
+			reason: uls('持续的傀儡破坏', '持續的傀儡破壞'),
 		},
 		'pp-semi-vandalism': {
 			edit: 'autoconfirmed',
-			reason: window.wgULS('被新用户破坏', '被新使用者破壞'),
+			reason: uls('被新用户破坏', '被新使用者破壞'),
 			template: 'pp-vandalism',
 		},
 		'pp-semi-blp': {
 			edit: 'autoconfirmed',
-			reason: window.wgULS('新用户违反生者传记条例', '新使用者違反生者傳記方針'),
+			reason: uls('新用户违反生者传记条例', '新使用者違反生者傳記方針'),
 		},
 		'pp-semi-usertalk': {
 			edit: 'autoconfirmed',
-			reason: window.wgULS('被封禁用户滥用其讨论页', '被封禁使用者濫用其討論頁'),
+			reason: uls('被封禁用户滥用其讨论页', '被封禁使用者濫用其討論頁'),
 		},
 		'pp-semi-template': {
 			// removed for now
 			edit: 'autoconfirmed',
 			expiry: 'infinity',
-			reason: window.wgULS('[[FWIKI:HRT|高风险模板]]', '[[FWIKI:HRT|高風險模板]]'),
+			reason: uls('[[FWIKI:HRT|高风险模板]]', '[[FWIKI:HRT|高風險模板]]'),
 			template: 'noop',
 		},
 		'pp-semi-sock': {
 			edit: 'autoconfirmed',
-			reason: window.wgULS('持续的傀儡破坏', '持續的傀儡破壞'),
+			reason: uls('持续的傀儡破坏', '持續的傀儡破壞'),
 			template: 'pp-sock',
 		},
 		'pp-semi-protected': {
@@ -412,16 +413,16 @@ import {api} from './api';
 		},
 		'pp-move-dispute': {
 			move: 'sysop',
-			reason: window.wgULS('页面移动战', '頁面移動戰'),
+			reason: uls('页面移动战', '頁面移動戰'),
 		},
 		'pp-move-vandalism': {
 			move: 'sysop',
-			reason: window.wgULS('移动破坏', '移動破壞'),
+			reason: uls('移动破坏', '移動破壞'),
 		},
 		'pp-move-indef': {
 			move: 'sysop',
 			expiry: 'infinity',
-			reason: window.wgULS('高风险页面', '高風險頁面'),
+			reason: uls('高风险页面', '高風險頁面'),
 		},
 		unprotect: {
 			edit: 'all',
@@ -436,36 +437,36 @@ import {api} from './api';
 		},
 		'pp-create-repeat': {
 			create: 'autoconfirmed',
-			reason: window.wgULS('多次重复创建', '多次重複建立'),
+			reason: uls('多次重复创建', '多次重複建立'),
 		},
 		'pp-create-vandalism': {
 			create: 'autoconfirmed',
-			reason: window.wgULS('被新用户破坏', '被新使用者破壞'),
+			reason: uls('被新用户破坏', '被新使用者破壞'),
 		},
 		'pp-create-userpage': {
 			create: 'sysop',
 			expiry: 'infinity',
-			reason: window.wgULS('被永久封禁的用户页', '被永久封禁的使用者頁面'),
+			reason: uls('被永久封禁的用户页', '被永久封禁的使用者頁面'),
 		},
 	};
 	Twinkle.protect.protectionTags = [
 		{
-			label: window.wgULS('无（移除现有模板）', '無（移除現有模板）'),
+			label: uls('无（移除现有模板）', '無（移除現有模板）'),
 			value: 'none',
 		},
 		{
-			label: window.wgULS('无（不移除现有模板）', '無（不移除現有模板）'),
+			label: uls('无（不移除现有模板）', '無（不移除現有模板）'),
 			value: 'noop',
 		},
 		{
 			label: '通用模板',
 			list: [
 				{
-					label: `{{pp-dispute}}: ${window.wgULS('争议', '爭議')}`,
+					label: `{{pp-dispute}}: ${uls('争议', '爭議')}`,
 					value: 'pp-dispute',
 				},
 				{
-					label: `{{pp-vandalism}}: ${window.wgULS('破坏', '破壞')}`,
+					label: `{{pp-vandalism}}: ${uls('破坏', '破壞')}`,
 					value: 'pp-vandalism',
 					selected: true,
 				},
@@ -474,49 +475,49 @@ import {api} from './api';
 					value: 'pp-sock',
 				},
 				{
-					label: `{{pp-template}}: ${window.wgULS('高风险模板', '高風險模板')}`,
+					label: `{{pp-template}}: ${uls('高风险模板', '高風險模板')}`,
 					value: 'pp-template',
 				},
 				{
-					label: `{{pp-protected}}: ${window.wgULS('常规', '常規')}`,
+					label: `{{pp-protected}}: ${uls('常规', '常規')}`,
 					value: 'pp-protected',
 				},
 			],
 		},
 		{
-			label: window.wgULS('半保护模板', '半保護模板'),
+			label: uls('半保护模板', '半保護模板'),
 			list: [
 				{
-					label: `{{pp-semi-usertalk}}: ${window.wgULS('封禁的用户', '封禁的使用者')}`,
+					label: `{{pp-semi-usertalk}}: ${uls('封禁的用户', '封禁的使用者')}`,
 					value: 'pp-semi-usertalk',
 				},
 				{
-					label: `{{pp-semi-blp}}: ${window.wgULS('生者传记', '生者傳記')}`,
+					label: `{{pp-semi-blp}}: ${uls('生者传记', '生者傳記')}`,
 					value: 'pp-semi-blp',
 				},
 				{
-					label: `{{pp-semi-indef}}: ${window.wgULS('长期', '長期')}`,
+					label: `{{pp-semi-indef}}: ${uls('长期', '長期')}`,
 					value: 'pp-semi-indef',
 				},
 			],
 		},
 		{
-			label: window.wgULS('移动保护模板', '移動保護模板'),
+			label: uls('移动保护模板', '移動保護模板'),
 			list: [
 				{
-					label: `{{pp-move-dispute}}: ${window.wgULS('争议', '爭議')}`,
+					label: `{{pp-move-dispute}}: ${uls('争议', '爭議')}`,
 					value: 'pp-move-dispute',
 				},
 				{
-					label: `{{pp-move-vandalism}}: ${window.wgULS('破坏', '破壞')}`,
+					label: `{{pp-move-vandalism}}: ${uls('破坏', '破壞')}`,
 					value: 'pp-move-vandalism',
 				},
 				{
-					label: `{{pp-move-indef}}: ${window.wgULS('长期', '長期')}`,
+					label: `{{pp-move-indef}}: ${uls('长期', '長期')}`,
 					value: 'pp-move-indef',
 				},
 				{
-					label: `{{pp-move}}: ${window.wgULS('常规', '常規')}`,
+					label: `{{pp-move}}: ${uls('常规', '常規')}`,
 					value: 'pp-move',
 				},
 			],
@@ -597,7 +598,7 @@ import {api} from './api';
 			case 'protect': {
 				// protect the page
 				Morebits.wiki.actionCompleted.redirect = mw.config.get('wgPageName');
-				Morebits.wiki.actionCompleted.notice = window.wgULS('保护完成', '保護完成');
+				Morebits.wiki.actionCompleted.notice = uls('保护完成', '保護完成');
 				let statusInited = false;
 				let thispage;
 				const allDone = () => {
@@ -610,7 +611,7 @@ import {api} from './api';
 					if (closeparams && closeparams.type) {
 						const rppPage = new Morebits.wiki.page(
 							'福瑞百科_talk:页面保护请求',
-							window.wgULS('关闭请求', '關閉請求')
+							uls('关闭请求', '關閉請求')
 						);
 						rppPage.setFollowRedirect(true);
 						rppPage.setCallbackParameters(closeparams);
@@ -618,10 +619,7 @@ import {api} from './api';
 					}
 				};
 				const protectIt = (next) => {
-					thispage = new Morebits.wiki.page(
-						mw.config.get('wgPageName'),
-						window.wgULS('保护页面', '保護頁面')
-					);
+					thispage = new Morebits.wiki.page(mw.config.get('wgPageName'), uls('保护页面', '保護頁面'));
 					if (mw.config.get('wgArticleId')) {
 						if (input.editmodify) {
 							thispage.setEditProtection(input.editlevel, input.editexpiry);
@@ -631,7 +629,7 @@ import {api} from './api';
 							if (input.movelevel) {
 								thispage.setMoveProtection(input.movelevel, input.moveexpiry);
 							} else {
-								void mw.notify(window.wgULS('您需要选择保护层级！', '您需要選擇保護層級！'), {
+								void mw.notify(uls('您需要选择保护层级！', '您需要選擇保護層級！'), {
 									type: 'warn',
 									tag: 'twinkleprotect',
 								});
@@ -651,7 +649,7 @@ import {api} from './api';
 						thispage.setChangeTags(Twinkle.changeTags);
 					} else {
 						void mw.notify(
-							window.wgULS(
+							uls(
 								'您必须输入保护理由，这将被记录在保护日志中。',
 								'您必須輸入保護理由，這將被記錄在保護日誌中。'
 							),
@@ -676,7 +674,7 @@ import {api} from './api';
 					protectIt(allDone);
 				} else {
 					void mw.notify(
-						window.wgULS(
+						uls(
 							'请告诉Twinkle要做什么！\n若您只是想标记该页，请选择上面的“用保护模板标记此页”选项。',
 							'請告訴Twinkle要做什麼！\n若您只是想標記該頁，請選擇上面的「用保護模板標記此頁」選項。'
 						),
@@ -696,7 +694,7 @@ import {api} from './api';
 				Morebits.status.init(statusContainer);
 				Morebits.wiki.actionCompleted.redirect = mw.config.get('wgPageName');
 				Morebits.wiki.actionCompleted.followRedirect = false;
-				Morebits.wiki.actionCompleted.notice = window.wgULS('标记完成', '標記完成');
+				Morebits.wiki.actionCompleted.notice = uls('标记完成', '標記完成');
 				Twinkle.protect.callbacks.taggingPageInitial(tagparams);
 				break;
 			case 'request': {
@@ -706,10 +704,10 @@ import {api} from './api';
 				switch (input.category) {
 					case 'pp-dispute':
 					case 'pp-protected':
-						typename = window.wgULS('全保护', '全保護');
+						typename = uls('全保护', '全保護');
 						break;
 					case 'pp-template':
-						typename = window.wgULS('模板保护', '模板保護');
+						typename = uls('模板保护', '模板保護');
 						break;
 					case 'pp-vandalism':
 					case 'pp-semi-disruptive':
@@ -720,13 +718,13 @@ import {api} from './api';
 					case 'pp-semi-sock':
 					case 'pp-semi-blp':
 					case 'pp-semi-protected':
-						typename = window.wgULS('半保护', '半保護');
+						typename = uls('半保护', '半保護');
 						break;
 					case 'pp-move':
 					case 'pp-move-dispute':
 					case 'pp-move-indef':
 					case 'pp-move-vandalism':
-						typename = window.wgULS('移动保护', '移動保護');
+						typename = uls('移动保护', '移動保護');
 						break;
 					case 'pp-create':
 					case 'pp-create-offensive':
@@ -735,51 +733,51 @@ import {api} from './api';
 					case 'pp-create-userpage':
 					case 'pp-create-repeat':
 					case 'pp-create-vandalism':
-						typename = window.wgULS('白纸保护', '白紙保護');
+						typename = uls('白纸保护', '白紙保護');
 						break;
 					/* case 'unprotect': */
 					/* falls through */
 					default:
-						typename = window.wgULS('解除保护', '解除保護');
+						typename = uls('解除保护', '解除保護');
 						break;
 				}
 				switch (input.category) {
 					case 'pp-dispute':
-						typereason = window.wgULS('争议、编辑战', '爭議、編輯戰');
+						typereason = uls('争议、编辑战', '爭議、編輯戰');
 						break;
 					case 'pp-vandalism':
 					case 'pp-semi-vandalism':
 					case 'pp-create-vandalism':
-						typereason = window.wgULS('持续破坏', '持續破壞');
+						typereason = uls('持续破坏', '持續破壞');
 						break;
 					case 'pp-template':
 					case 'pp-semi-template':
 						// removed for now
-						typereason = window.wgULS('高风险模板', '高風險模板');
+						typereason = uls('高风险模板', '高風險模板');
 						break;
 					case 'pp-create-userpage':
-						typereason = window.wgULS('被永久封禁的用户页', '被永久封鎖的使用者頁面');
+						typereason = uls('被永久封禁的用户页', '被永久封鎖的使用者頁面');
 						break;
 					case 'pp-semi-usertalk':
-						typereason = window.wgULS('已封禁用户的讨论页', '已封鎖使用者的討論頁');
+						typereason = uls('已封禁用户的讨论页', '已封鎖使用者的討論頁');
 						break;
 					case 'pp-semi-sock':
-						typereason = window.wgULS('傀儡破坏', '傀儡破壞');
+						typereason = uls('傀儡破坏', '傀儡破壞');
 						break;
 					case 'pp-semi-blp':
-						typereason = window.wgULS('违反生者传记条例', '違反生者傳記方針');
+						typereason = uls('违反生者传记条例', '違反生者傳記方針');
 						break;
 					case 'pp-move-dispute':
-						typereason = window.wgULS('争议、移动战', '爭議、移動戰');
+						typereason = uls('争议、移动战', '爭議、移動戰');
 						break;
 					case 'pp-move-vandalism':
-						typereason = window.wgULS('移动破坏', '移動破壞');
+						typereason = uls('移动破坏', '移動破壞');
 						break;
 					case 'pp-move-indef':
-						typereason = window.wgULS('高风险页面', '高風險頁面');
+						typereason = uls('高风险页面', '高風險頁面');
 						break;
 					case 'pp-create-repeat':
-						typereason = window.wgULS('多次重复创建', '多次重複建立');
+						typereason = uls('多次重复创建', '多次重複建立');
 						break;
 					default:
 						typereason = '';
@@ -805,11 +803,8 @@ import {api} from './api';
 				const rppName = '福瑞百科_talk:页面保护请求';
 				// Updating data for the action completed event
 				Morebits.wiki.actionCompleted.redirect = rppName;
-				Morebits.wiki.actionCompleted.notice = window.wgULS(
-					'提名完成，重定向到讨论页',
-					'提名完成，重新導向到討論頁'
-				);
-				const rppPage = new Morebits.wiki.page(rppName, window.wgULS('请求保护页面', '請求保護頁面'));
+				Morebits.wiki.actionCompleted.notice = uls('提名完成，重定向到讨论页', '提名完成，重新導向到討論頁');
+				const rppPage = new Morebits.wiki.page(rppName, uls('请求保护页面', '請求保護頁面'));
 				rppPage.setFollowRedirect(true);
 				rppPage.setCallbackParameters(rppparams);
 				rppPage.load(Twinkle.protect.callbacks.fileRequest);
@@ -826,14 +821,11 @@ import {api} from './api';
 	Twinkle.protect.callbacks = {
 		taggingPageInitial: (tagparams) => {
 			if (tagparams.tag === 'noop') {
-				Morebits.status.info(
-					window.wgULS('应用保护模板', '應用保護模板'),
-					window.wgULS('没什么要做的', '沒什麼要做的')
-				);
+				Morebits.status.info(uls('应用保护模板', '應用保護模板'), uls('没什么要做的', '沒什麼要做的'));
 				return;
 			}
 			const pageName = mw.config.get('wgPageName');
-			const protectedPage = new Morebits.wiki.page(pageName, window.wgULS('标记页面', '標記頁面'));
+			const protectedPage = new Morebits.wiki.page(pageName, uls('标记页面', '標記頁面'));
 			protectedPage.setCallbackParameters(tagparams);
 			protectedPage.load(Twinkle.protect.callbacks.taggingPage);
 		},
@@ -847,9 +839,9 @@ import {api} from './api';
 				re_result &&
 				(params.tag === 'none' ||
 					confirm(
-						window.wgULS('在页面上找到{{', '在頁面上找到{{') +
+						uls('在页面上找到{{', '在頁面上找到{{') +
 							re_result[1] +
-							window.wgULS(
+							uls(
 								'}}\n单击确定以移除，或单击取消以取消操作。',
 								'}}\n點擊確定以移除，或點擊取消以取消操作。'
 							)
@@ -858,7 +850,7 @@ import {api} from './api';
 				text = text.replace(oldtag_re, '');
 			}
 			if (params.tag === 'none') {
-				summary = window.wgULS('移除保护模板', '移除保護模板');
+				summary = uls('移除保护模板', '移除保護模板');
 			} else {
 				({tag} = params);
 				if (params.reason) {
@@ -878,10 +870,7 @@ import {api} from './api';
 							/{{(?:Redirect[ _]category shell|Rcat[ _]shell|This[ _]is a redirect|多种类型重定向|多種類型重定向|多種類型重新導向|多种类型重新导向|R0|其他重定向|RCS|Redirect[ _]shell)/i
 						)
 					) {
-						Morebits.status.info(
-							'已存在Redirect category shell',
-							window.wgULS('没什么可做的', '沒什麼可做的')
-						);
+						Morebits.status.info('已存在Redirect category shell', uls('没什么可做的', '沒什麼可做的'));
 						return;
 					}
 					text = text.replace(
@@ -940,7 +929,7 @@ import {api} from './api';
 			if (tag) {
 				statusElement.error([
 					rppLink,
-					window.wgULS('已有对此页面的保护提名，取消操作。', '已有對此頁面的保護提名，取消操作。'),
+					uls('已有对此页面的保护提名，取消操作。', '已有對此頁面的保護提名，取消操作。'),
 				]);
 				return;
 			}
@@ -948,14 +937,14 @@ import {api} from './api';
 			if (new RegExp(`^${mw.util.escapeRegExp(newtag).replace(/\s+/g, String.raw`\s*`)}`, 'm').test(text)) {
 				statusElement.error([
 					rppLink,
-					window.wgULS('已有对此页面的保护提名，取消操作。', '已有對此頁面的保護提名，取消操作。'),
+					uls('已有对此页面的保护提名，取消操作。', '已有對此頁面的保護提名，取消操作。'),
 				]);
 				return;
 			}
 			let words;
 			switch (params.expiry) {
 				case 'temporary':
-					words = window.wgULS('临时', '臨時');
+					words = uls('临时', '臨時');
 					break;
 				case 'infinity':
 					words = '永久';
@@ -965,11 +954,11 @@ import {api} from './api';
 					break;
 			}
 			words += params.typename;
-			newtag += `* <span style="font-size: 90%">${window.wgULS('当前保护状态', '目前保護狀態')}：{{protection status|${
+			newtag += `* <span style="font-size: 90%">${uls('当前保护状态', '目前保護狀態')}：{{protection status|${
 				/[=]/.test(Morebits.pageNameNorm) ? '1=' : ''
 			}${Morebits.pageNameNorm}}}</span>\n`;
 			newtag += `${
-				window.wgULS('请求', '請求') +
+				uls('请求', '請求') +
 				Morebits.string.toUpperCaseFirstChar(words) +
 				(params.reason === '' ? '。' : `：${Morebits.string.formatReasonText(params.reason)}`)
 			}--~~`.concat('~~');
@@ -984,9 +973,9 @@ import {api} from './api';
 			if (text.length === originalTextLength) {
 				const linknode = document.createElement('a');
 				linknode.setAttribute('href', mw.util.getUrl('Help:Twinkle/修复RFPP'));
-				linknode.appendChild(document.createTextNode(window.wgULS('如何修复RFPP', '如何修復RFPP')));
+				linknode.appendChild(document.createTextNode(uls('如何修复RFPP', '如何修復RFPP')));
 				statusElement.error([
-					window.wgULS(
+					uls(
 						'无法在FWIKI:RFPP上找到相关定位点标记，要修复此问题，请参见',
 						'無法在FWIKI:RFPP上找到相關定位點標記，要修復此問題，請參見'
 					),
@@ -997,7 +986,7 @@ import {api} from './api';
 			}
 			statusElement.status('加入新提名…');
 			rppPage.setEditSummary(
-				`/* ${Morebits.pageNameNorm} */ ${window.wgULS('请求对', '請求對')}[[${Morebits.pageNameNorm}]]${
+				`/* ${Morebits.pageNameNorm} */ ${uls('请求对', '請求對')}[[${Morebits.pageNameNorm}]]${
 					params.typename
 				}`
 			);
@@ -1024,7 +1013,7 @@ import {api} from './api';
 						watch_query.expiry = watchPref;
 					}
 					new Morebits.wiki.api(
-						window.wgULS('将请求保护的页面加入到监视列表', '將請求保護的頁面加入到監視清單'),
+						uls('将请求保护的页面加入到监视列表', '將請求保護的頁面加入到監視清單'),
 						watch_query
 					).post();
 				}
@@ -1040,7 +1029,7 @@ import {api} from './api';
 				linknode2.setAttribute('href', mw.util.getUrl('Help:Twinkle/修复RFPP'));
 				linknode2.appendChild(document.createTextNode('如何修复RFPP'));
 				statusElement.error([
-					window.wgULS(
+					uls(
 						'无法在FWIKI:RFPP上找到相关定位点标记，要修复此问题，请参见',
 						'無法在FWIKI:RFPP上找到相關定位點標記，要修復此問題，請參見'
 					),
@@ -1082,7 +1071,7 @@ import {api} from './api';
 				}
 			}
 			if (!found) {
-				statusElement.warn(window.wgULS('没有找到相关的请求', '沒有找到相關的請求'));
+				statusElement.warn(uls('没有找到相关的请求', '沒有找到相關的請求'));
 				return;
 			}
 			if (params.type === 'unprotect') {
@@ -1098,31 +1087,31 @@ import {api} from './api';
 			}
 			switch (params.type) {
 				case 'semi':
-					summary = window.wgULS('半保护', '半保護');
+					summary = uls('半保护', '半保護');
 					break;
 				case 'temp':
-					summary = window.wgULS('模板保护', '模板保護');
+					summary = uls('模板保护', '模板保護');
 					break;
 				case 'ecp':
-					summary = window.wgULS('延伸确认保护', '延伸確認保護');
+					summary = uls('延伸确认保护', '延伸確認保護');
 					break;
 				case 'full':
-					summary = window.wgULS('全保护', '全保護');
+					summary = uls('全保护', '全保護');
 					break;
 				case 'officialprotected':
-					summary = window.wgULS('百科理事员保护', '百科理事員保護');
+					summary = uls('百科理事员保护', '百科理事員保護');
 					break;
 				case 'move':
-					summary = window.wgULS('移动保护', '移動保護');
+					summary = uls('移动保护', '移動保護');
 					break;
 				case 'salt':
-					summary = window.wgULS('白纸保护', '白紙保護');
+					summary = uls('白纸保护', '白紙保護');
 					break;
 				case 'unprotect':
-					summary = window.wgULS('解除保护', '解除保護');
+					summary = uls('解除保护', '解除保護');
 					break;
 				default:
-					statusElement.warn(window.wgULS('未知保护类型', '未知保護類別'));
+					statusElement.warn(uls('未知保护类型', '未知保護類別'));
 					return;
 			}
 			if (Morebits.string.isInfinity(params.expiry)) {
@@ -1138,23 +1127,23 @@ import {api} from './api';
 	};
 	Twinkle.protect.formatProtectionDescription = (protectionLevels) => {
 		if (Object.keys(protectionLevels).length === 0) {
-			return window.wgULS('无保护', '無保護');
+			return uls('无保护', '無保護');
 		}
 		const descriptions = [];
 		for (const [type, settings] of Object.entries(protectionLevels)) {
 			let label;
 			switch (type) {
 				case 'edit':
-					label = window.wgULS('编辑', '編輯');
+					label = uls('编辑', '編輯');
 					break;
 				case 'move':
-					label = window.wgULS('移动', '移動');
+					label = uls('移动', '移動');
 					break;
 				case 'create':
-					label = window.wgULS('创建', '建立');
+					label = uls('创建', '建立');
 					break;
 				case 'upload':
-					label = window.wgULS('上传', '上傳');
+					label = uls('上传', '上傳');
 					break;
 				default:
 					label = type;
@@ -1163,16 +1152,16 @@ import {api} from './api';
 			let level;
 			switch (settings.level) {
 				case 'officialprotected':
-					level = window.wgULS('仅允许百科理事员', '僅允許百科理事員');
+					level = uls('仅允许百科理事员', '僅允許百科理事員');
 					break;
 				case 'autoconfirmed':
-					level = window.wgULS('仅允许自动确认用户', '僅允許自動確認使用者');
+					level = uls('仅允许自动确认用户', '僅允許自動確認使用者');
 					break;
 				case 'templateeditor':
-					level = window.wgULS('仅模板编辑员和管理员', '僅模板編輯員和管理員');
+					level = uls('仅模板编辑员和管理员', '僅模板編輯員和管理員');
 					break;
 				case 'sysop':
-					level = window.wgULS('仅管理员', '僅管理員');
+					level = uls('仅管理员', '僅管理員');
 					break;
 				default:
 					({level} = settings);
@@ -1180,15 +1169,14 @@ import {api} from './api';
 			}
 			let description = `${label}：${level}`;
 			if (Morebits.string.isInfinity(settings.expiry)) {
-				description += window.wgULS('（无限期）', '（無限期）');
+				description += uls('（无限期）', '（無限期）');
 			} else {
 				description += `${
-					window.wgULS('（过期：', '（過期：') +
-					new Morebits.date(settings.expiry).calendar(UTC8_OFFSET_MINUTES)
+					uls('（过期：', '（過期：') + new Morebits.date(settings.expiry).calendar(UTC8_OFFSET_MINUTES)
 				}）`;
 			}
 			if (settings.cascade) {
-				description += window.wgULS('（连锁）', '（連鎖）');
+				description += uls('（连锁）', '（連鎖）');
 			}
 			descriptions.push(description);
 		}

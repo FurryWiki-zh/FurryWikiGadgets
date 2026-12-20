@@ -44,29 +44,6 @@
 "use strict";
 
 // dist/Wikiplus-highlight/Wikiplus-highlight.js
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res, err) => function __init() {
   if (err) throw err[0];
@@ -280,77 +257,72 @@ var init_core = __esm({
       828: "lua",
       274: "html"
     };
-    getPageMode = /* @__PURE__ */ (function() {
-      var _ref = _asyncToGenerator(function* (value) {
-        let WikiplusPages;
-        if (typeof _WikiplusPages === "object") {
-          WikiplusPages = _WikiplusPages;
-        } else if (typeof Pages === "object") {
-          WikiplusPages = Pages;
+    getPageMode = async (value) => {
+      let WikiplusPages;
+      if (typeof _WikiplusPages === "object") {
+        WikiplusPages = _WikiplusPages;
+      } else if (typeof Pages === "object") {
+        WikiplusPages = Pages;
+      }
+      if (WikiplusPages) {
+        const pages = Object.values(WikiplusPages).filter(({
+          sectionCache
+        }) => {
+          return Object.values(sectionCache).includes(value);
+        });
+        if (pages.some(({
+          title
+        }) => {
+          return !title.endsWith("/doc");
+        })) {
+          await mw.loader.using("mediawiki.Title");
         }
-        if (WikiplusPages) {
-          const pages = Object.values(WikiplusPages).filter(({
-            sectionCache
-          }) => {
-            return Object.values(sectionCache).includes(value);
-          });
-          if (pages.some(({
-            title
-          }) => {
-            return !title.endsWith("/doc");
-          })) {
-            yield mw.loader.using("mediawiki.Title");
+        const modes = new Set(pages.map(({
+          title
+        }) => {
+          var _EXTS, _t$getExtension$toLow, _t$getExtension;
+          if (title.endsWith("/doc")) {
+            return "template";
           }
-          const modes = new Set(pages.map(({
-            title
-          }) => {
-            var _EXTS, _t$getExtension$toLow, _t$getExtension;
-            if (title.endsWith("/doc")) {
-              return "template";
-            }
-            const t = new mw.Title(title), namespace = t.getNamespaceId();
-            if (namespace % 2) {
-              return "mediawiki";
-            }
-            const mode = (_EXTS = EXTS[(_t$getExtension$toLow = (_t$getExtension = t.getExtension()) === null || _t$getExtension === void 0 ? void 0 : _t$getExtension.toLowerCase()) !== null && _t$getExtension$toLow !== void 0 ? _t$getExtension$toLow : ""]) !== null && _EXTS !== void 0 ? _EXTS : NAMESPACES[namespace];
-            switch (mode) {
-              case "javascript":
-                return namespace === 8 || namespace === 2300 ? "gadget" : mode;
-              case "css":
-                return namespace === 2 || namespace === 8 || namespace === 2300 ? mode : "sanitized-css";
-              case void 0:
-                return namespace === 10 || namespace === 2 ? "template" : "mediawiki";
-              default:
-                return mode;
-            }
-          }));
-          if (modes.size === 1) {
-            const [mode] = modes, title = pages.length === 1 ? pages[0].title : void 0;
-            if (mode === "gadget") {
-              return ["javascript", 8];
-            }
-            return mode === "template" ? ["mediawiki", 10, title] : [mode, void 0, title];
-          } else if (modes.size === 2) {
-            if (modes.has("javascript") && modes.has("gadget")) {
-              return ["javascript"];
-            } else if (modes.has("mediawiki") && modes.has("template")) {
-              return ["mediawiki"];
-            }
+          const t = new mw.Title(title), namespace = t.getNamespaceId();
+          if (namespace % 2) {
+            return "mediawiki";
+          }
+          const mode = (_EXTS = EXTS[(_t$getExtension$toLow = (_t$getExtension = t.getExtension()) === null || _t$getExtension === void 0 ? void 0 : _t$getExtension.toLowerCase()) !== null && _t$getExtension$toLow !== void 0 ? _t$getExtension$toLow : ""]) !== null && _EXTS !== void 0 ? _EXTS : NAMESPACES[namespace];
+          switch (mode) {
+            case "javascript":
+              return namespace === 8 || namespace === 2300 ? "gadget" : mode;
+            case "css":
+              return namespace === 2 || namespace === 8 || namespace === 2300 ? mode : "sanitized-css";
+            case void 0:
+              return namespace === 10 || namespace === 2 ? "template" : "mediawiki";
+            default:
+              return mode;
+          }
+        }));
+        if (modes.size === 1) {
+          const [mode] = modes, title = pages.length === 1 ? pages[0].title : void 0;
+          if (mode === "gadget") {
+            return ["javascript", 8];
+          }
+          return mode === "template" ? ["mediawiki", 10, title] : [mode, void 0, title];
+        } else if (modes.size === 2) {
+          if (modes.has("javascript") && modes.has("gadget")) {
+            return ["javascript"];
+          } else if (modes.has("mediawiki") && modes.has("template")) {
+            return ["mediawiki"];
           }
         }
-        if (ns !== 274 && contentmodel !== "Scribunto" || page.endsWith("/doc")) {
-          var _CONTENTMODELS$conten;
-          return [(_CONTENTMODELS$conten = CONTENTMODELS[contentmodel]) !== null && _CONTENTMODELS$conten !== void 0 ? _CONTENTMODELS$conten : contentmodel, contentmodel === "javascript" ? ns : void 0];
-        }
-        if (yield contentModelConfirm(mw.message("cm-mw-contentmodel").parse(), "Wikitext", ns === 274 ? "Widget" : "Lua")) {
-          return ["mediawiki"];
-        }
-        return [ns === 274 ? "html" : "lua"];
-      });
-      return function getPageMode2(_x) {
-        return _ref.apply(this, arguments);
-      };
-    })();
+      }
+      if (ns !== 274 && contentmodel !== "Scribunto" || page.endsWith("/doc")) {
+        var _CONTENTMODELS$conten;
+        return [(_CONTENTMODELS$conten = CONTENTMODELS[contentmodel]) !== null && _CONTENTMODELS$conten !== void 0 ? _CONTENTMODELS$conten : contentmodel, contentmodel === "javascript" ? ns : void 0];
+      }
+      if (await contentModelConfirm(mw.message("cm-mw-contentmodel").parse(), "Wikitext", ns === 274 ? "Widget" : "Lua")) {
+        return ["mediawiki"];
+      }
+      return [ns === 274 ? "html" : "lua"];
+    };
     submit = /** 提交编辑 */
     () => {
       document.querySelector("#Wikiplus-Quickedit-Submit").dispatchEvent(new PointerEvent("click"));
@@ -370,38 +342,33 @@ var init_core = __esm({
       }
       return false;
     };
-    renderEditor = /* @__PURE__ */ (function() {
-      var _ref2 = _asyncToGenerator(function* (target, setting) {
-        var _cm$view$dom, _cm$view;
-        const cm = yield CodeMirror6.fromTextArea(target, ...setting ? ["json"] : yield getPageMode(target.value));
-        ((_cm$view$dom = (_cm$view = cm.view) === null || _cm$view === void 0 ? void 0 : _cm$view.dom) !== null && _cm$view$dom !== void 0 ? _cm$view$dom : cm.editor.getDomNode()).id = "Wikiplus-CodeMirror";
-        if (!setting) {
-          if (cm.editor) {
-            cm.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, submit);
-            cm.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyS, submitMinor);
-            cm.editor.addCommand(monaco.KeyCode.Escape, escapeEdit);
-          } else {
-            cm.extraKeys([{
-              key: "Mod-S",
-              run: submit
-            }, {
-              key: "Shift-Mod-S",
-              run: submitMinor
-            }, {
-              key: "Esc",
-              run: escapeEdit
-            }]);
-          }
+    renderEditor = async (target, setting) => {
+      var _cm$view$dom, _cm$view;
+      const cm = await CodeMirror6.fromTextArea(target, ...setting ? ["json"] : await getPageMode(target.value));
+      ((_cm$view$dom = (_cm$view = cm.view) === null || _cm$view === void 0 ? void 0 : _cm$view.dom) !== null && _cm$view$dom !== void 0 ? _cm$view$dom : cm.editor.getDomNode()).id = "Wikiplus-CodeMirror";
+      if (!setting) {
+        if (cm.editor) {
+          cm.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, submit);
+          cm.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyS, submitMinor);
+          cm.editor.addCommand(monaco.KeyCode.Escape, escapeEdit);
+        } else {
+          cm.extraKeys([{
+            key: "Mod-S",
+            run: submit
+          }, {
+            key: "Shift-Mod-S",
+            run: submitMinor
+          }, {
+            key: "Esc",
+            run: escapeEdit
+          }]);
         }
-        const jump = document.querySelector("#Wikiplus-Quickedit-Jump > a");
-        if (jump) {
-          jump.href = "#Wikiplus-CodeMirror";
-        }
-      });
-      return function renderEditor2(_x2, _x3) {
-        return _ref2.apply(this, arguments);
-      };
-    })();
+      }
+      const jump = document.querySelector("#Wikiplus-Quickedit-Jump > a");
+      if (jump) {
+        jump.href = "#Wikiplus-CodeMirror";
+      }
+    };
   }
 });
 //! src/Wikiplus-highlight/modules/main.ts
@@ -417,7 +384,7 @@ var init_main = __esm({
      * @author Bhsd <https://github.com/bhsd-harry>
      * @license GPL-3.0
      */
-    _asyncToGenerator(function* () {
+    (async () => {
       if (!mw.config.get("wgIsArticle") || mw.config.get("wgAction") !== "view") {
         return;
       }
@@ -433,9 +400,9 @@ var init_main = __esm({
           version,
           ...wphl
         };
-        const MW_CDN = "npm/@bhsd/codemirror-mediawiki@".concat((_libs$wphl$cmVersion = libs.wphl.cmVersion) !== null && _libs$wphl$cmVersion !== void 0 ? _libs$wphl$cmVersion : "latest", "/dist/wiki.min.js");
+        const MW_CDN = `npm/@bhsd/codemirror-mediawiki@${(_libs$wphl$cmVersion = libs.wphl.cmVersion) !== null && _libs$wphl$cmVersion !== void 0 ? _libs$wphl$cmVersion : "latest"}/dist/wiki.min.js`;
         if (typeof CodeMirror6 !== "function") {
-          yield $.ajax("".concat((wphl === null || wphl === void 0 ? void 0 : wphl.CDN) || CDN, "/").concat(MW_CDN), {
+          await $.ajax(`${(wphl === null || wphl === void 0 ? void 0 : wphl.CDN) || CDN}/${MW_CDN}`, {
             dataType: "script",
             cache: true
           });
@@ -483,21 +450,16 @@ var import_ext_gadget = require("ext.gadget.Util");
   if ("ontouchstart" in document) {
     return;
   }
-  const loader = /* @__PURE__ */ (function() {
-    var _ref4 = _asyncToGenerator(function* () {
-      yield (0, import_ext_gadget.checkDependencies)("Wikiplus");
-      const {
-        "visualeditor-enable": isVeEnable
-      } = mw.user.options.get();
-      if (isVeEnable) {
-        yield mw.loader.using("ext.visualEditor.core");
-      }
-      yield Promise.resolve().then(() => (init_main(), main_exports));
-    });
-    return function loader2() {
-      return _ref4.apply(this, arguments);
-    };
-  })();
+  const loader = async () => {
+    await (0, import_ext_gadget.checkDependencies)("Wikiplus");
+    const {
+      "visualeditor-enable": isVeEnable
+    } = mw.user.options.get();
+    if (isVeEnable) {
+      await mw.loader.using("ext.visualEditor.core");
+    }
+    await Promise.resolve().then(() => (init_main(), main_exports));
+  };
   void loader();
 })();
 

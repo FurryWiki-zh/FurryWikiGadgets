@@ -4,6 +4,7 @@ import './processVisualEditor.less';
 import * as OPTIONS from '../options.json';
 import {DATA} from './constant';
 import {PWV2017messages} from './messages';
+import {unwrapSections} from 'ext.gadget.Util';
 
 PWV2017messages();
 
@@ -28,22 +29,22 @@ const processVisualEditor = ($body) => {
 			$result.addClass('vector-body');
 		}
 
-		$result.append(
-			$('<h1>').addClass('firstHeading').html(title),
-			// Classes used here:
-			// * mw-content-ltr
-			// * mw-content-rtl
-			$('<div>')
-				.addClass(`mw-content-${mw.config.get('wgVisualEditor').pageLanguageDir}`)
-				.attr(
-					'lang',
-					DATA.find((item) => {
-						return item.var === variant;
-					}).htmlLang
-				)
-				.html(wikitext),
-			$.parseHTML(categories)
-		);
+		// Classes used here:
+		// * mw-content-ltr
+		// * mw-content-rtl
+		const $content = $('<div>')
+			.addClass(`mw-content-${mw.config.get('wgVisualEditor').pageLanguageDir}`)
+			.attr(
+				'lang',
+				DATA.find((item) => {
+					return item.var === variant;
+				}).htmlLang
+			)
+			.html(wikitext);
+		// 剥离 Parsoid 的 <section> 包装，保证预览结构与页面渲染一致
+		unwrapSections($content[0]);
+
+		$result.append($('<h1>').addClass('firstHeading').html(title), $content, $.parseHTML(categories));
 
 		// Make other things like Reference Tooltip function
 		mw.hook('wikipage.content').fire($result);

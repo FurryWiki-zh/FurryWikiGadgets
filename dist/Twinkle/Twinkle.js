@@ -24,76 +24,6 @@
 "use strict";
 
 // dist/Twinkle/Twinkle.js
-var _templateObject;
-function _taggedTemplateLiteral(e, t) {
-  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
-}
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res, err) => function __init() {
   if (err) throw err[0];
@@ -113,12 +43,27 @@ var init_api = __esm({
     api = (0, import_ext_gadget.initMwApi)("morebits.js; Twinkle/1.1");
   }
 });
+//! src/Twinkle/modules/ui/useUls.ts
+var import_ext_gadget2;
+var uls;
+var init_useUls = __esm({
+  "src/Twinkle/modules/ui/useUls.ts"() {
+    "use strict";
+    import_ext_gadget2 = require("ext.gadget.i18n");
+    uls = (hans, hant = hans) => (0, import_ext_gadget2.localize)({
+      "zh-hans": hans,
+      "zh-hant": hant,
+      en: hans
+    });
+  }
+});
 //! src/Twinkle/modules/twinkle.js
 var twinkle_exports = {};
 var init_twinkle = __esm({
   "src/Twinkle/modules/twinkle.js"() {
     "use strict";
     init_api();
+    init_useUls();
     /*! Twinkle.js - twinkle.js */
     (function twinkle() {
       var _window;
@@ -254,8 +199,8 @@ var init_twinkle = __esm({
         markTalkbackAsMinor: true,
         insertTalkbackSignature: true,
         // always sign talkback templates
-        talkbackHeading: window.wgULS("回复通告", "回覆通告"),
-        mailHeading: window.wgULS("您有新邮件！", "您有新郵件！")
+        talkbackHeading: uls("回复通告", "回覆通告"),
+        mailHeading: uls("您有新邮件！", "您有新郵件！")
       };
       switch (mw.config.get("skin")) {
         case "vector":
@@ -297,11 +242,11 @@ var init_twinkle = __esm({
         return Twinkle2.defaultConfig[name];
       };
       Twinkle2.addPortlet = (navigation, id, text, type, nextnodeid) => {
-        const root = document.querySelector(/^(?:#|\.)/.test(navigation) ? navigation : "#".concat(navigation));
+        const root = document.querySelector(/^(?:#|\.)/.test(navigation) ? navigation : `#${navigation}`);
         if (!root) {
           return null;
         }
-        const item = document.querySelector("#".concat(id));
+        const item = document.querySelector(`#${id}`);
         if (item) {
           if (item.parentNode && item.parentNode === root) {
             return item;
@@ -310,7 +255,7 @@ var init_twinkle = __esm({
         }
         let nextnode;
         if (nextnodeid) {
-          nextnode = document.querySelector("#".concat(nextnodeid));
+          nextnode = document.querySelector(`#${nextnodeid}`);
         }
         const skin = mw.config.get("skin");
         if (skin !== "vector" && skin !== "vector-2022" || navigation !== "left-navigation" && navigation !== "right-navigation") {
@@ -359,26 +304,26 @@ var init_twinkle = __esm({
           outerNav = document.createElement("nav");
           heading = document.createElement("h3");
         }
-        outerNav.setAttribute("aria-labelledby", "".concat(id, "-label"));
-        outerNav.className = "".concat(outerNavClass, " emptyPortlet");
+        outerNav.setAttribute("aria-labelledby", `${id}-label`);
+        outerNav.className = `${outerNavClass} emptyPortlet`;
         outerNav.id = id;
         if (nextnode && nextnode.parentNode === root) {
           nextnode.before(outerNav);
         } else {
           root.append(outerNav);
         }
-        heading.id = "".concat(id, "-label");
+        heading.id = `${id}-label`;
         const ul = document.createElement("ul");
         if (skin === "vector" || skin === "vector-2022") {
-          heading.setAttribute("for", "".concat(id, "-dropdown-checkbox"));
+          heading.setAttribute("for", `${id}-dropdown-checkbox`);
           ul.className = "vector-menu-content-list";
           heading.className = "vector-menu-heading vector-dropdown-label";
           if (outerNavClass.includes("vector-menu-dropdown")) {
             const chkbox = document.createElement("input");
-            chkbox.id = "".concat(id, "-dropdown-checkbox");
+            chkbox.id = `${id}-dropdown-checkbox`;
             chkbox.className = "vector-menu-checkbox vector-dropdown-checkbox";
             chkbox.setAttribute("type", "checkbox");
-            chkbox.setAttribute("aria-labelledby", "".concat(id, "-label"));
+            chkbox.setAttribute("aria-labelledby", `${id}-label`);
             outerNav.append(chkbox);
             const span = document.createElement("span");
             span.append(document.createTextNode(text));
@@ -431,7 +376,7 @@ var init_twinkle = __esm({
         rvprop: "content",
         format: "json",
         formatversion: "2",
-        titles: "User:".concat(mw.config.get("wgUserName"), "/twinkleoptions.js"),
+        titles: `User:${mw.config.get("wgUserName")}/twinkleoptions.js`,
         rvlimit: "1",
         rvslots: "main"
       }).then((response) => {
@@ -442,7 +387,7 @@ var init_twinkle = __esm({
             try {
               window.eval(content);
             } catch {
-              void mw.notify(window.wgULS("未能加载您的Twinkle参数设置", "未能載入您的Twinkle偏好設定"), {
+              void mw.notify(uls("未能加载您的Twinkle参数设置", "未能載入您的Twinkle偏好設定"), {
                 type: "error",
                 tag: "twinkle"
               });
@@ -450,7 +395,7 @@ var init_twinkle = __esm({
           }
         }
       }).fail(() => {
-        void mw.notify(window.wgULS("未能加载您的Twinkle参数设置", "未能載入您的Twinkle偏好設定"), {
+        void mw.notify(uls("未能加载您的Twinkle参数设置", "未能載入您的Twinkle偏好設定"), {
           type: "error",
           tag: "twinkle"
         });
@@ -476,16 +421,8 @@ var init_twinkle = __esm({
             func();
           }
         };
-        var _iterator = _createForOfIteratorHelper(Twinkle2.initCallbacks), _step;
-        try {
-          for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-            const module2 = _step.value;
-            Twinkle2.addInitCallback(module2.func, module2.name);
-          }
-        } catch (err) {
-          _iterator.e(err);
-        } finally {
-          _iterator.f();
+        for (const module2 of Twinkle2.initCallbacks) {
+          Twinkle2.addInitCallback(module2.func, module2.name);
         }
         if (Twinkle2.getPref("dialogLargeFont")) {
           mw.util.addCSS(".morebits-dialog-content,.morebits-dialog-footerlinks{font-size:100%!important}.morebits-dialog input,.morebits-dialog select,.morebits-dialog-content button{font-size:inherit !important}");
@@ -559,7 +496,7 @@ var init_TwDialog = __esm({
         __expose();
         const props = __props;
         const emit = __emit;
-        const resolvedTitle = (0, import_vue2.computed)(() => props.scriptName ? "".concat(props.scriptName, " · ").concat(props.title) : props.title);
+        const resolvedTitle = (0, import_vue2.computed)(() => props.scriptName ? `${props.scriptName} · ${props.title}` : props.title);
         const __returned__ = {
           props,
           emit,
@@ -663,21 +600,13 @@ var init_TwStatus = __esm({
             return;
           }
           const items = [];
-          var _iterator2 = _createForOfIteratorHelper(raw.value.children), _step2;
-          try {
-            for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-              const node = _step2.value;
-              const element = node;
-              const type = element.className.includes("morebits_status_warn") ? "warning" : element.className.includes("morebits_status_error") ? "error" : element.className.includes("morebits_status_info") ? "success" : "notice";
-              items.push({
-                type,
-                html: element.innerHTML
-              });
-            }
-          } catch (err) {
-            _iterator2.e(err);
-          } finally {
-            _iterator2.f();
+          for (const node of raw.value.children) {
+            const element = node;
+            const type = element.className.includes("morebits_status_warn") ? "warning" : element.className.includes("morebits_status_error") ? "error" : element.className.includes("morebits_status_info") ? "success" : "notice";
+            items.push({
+              type,
+              html: element.innerHTML
+            });
           }
           messages.value = items;
         };
@@ -696,43 +625,27 @@ var init_TwStatus = __esm({
           }
           const originals = raw.value.children;
           const rendered = messagesRoot.value.children;
-          var _iterator3 = _createForOfIteratorHelper([...rendered].entries()), _step3;
-          try {
-            for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-              var _originals$index$quer, _originals$index;
-              const [index, messageElement] = _step3.value;
-              const originalLinks = (_originals$index$quer = (_originals$index = originals[index]) === null || _originals$index === void 0 ? void 0 : _originals$index.querySelectorAll("a")) !== null && _originals$index$quer !== void 0 ? _originals$index$quer : [];
-              const renderedLinks = messageElement.querySelectorAll("a");
-              var _iterator4 = _createForOfIteratorHelper([...renderedLinks].entries()), _step4;
-              try {
-                for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-                  const [linkIndex, link] = _step4.value;
-                  const original = originalLinks[linkIndex];
-                  if (!original || link.dataset["twForwarded"] === "1" || !hasClickHandler(original)) {
-                    continue;
-                  }
-                  link.dataset["twForwarded"] = "1";
-                  if (link.getAttribute("href") === "#") {
-                    link.addEventListener("click", (event) => {
-                      event.preventDefault();
-                      original.click();
-                    });
-                  }
-                }
-              } catch (err) {
-                _iterator4.e(err);
-              } finally {
-                _iterator4.f();
+          for (const [index, messageElement] of [...rendered].entries()) {
+            var _originals$index$quer, _originals$index;
+            const originalLinks = (_originals$index$quer = (_originals$index = originals[index]) === null || _originals$index === void 0 ? void 0 : _originals$index.querySelectorAll("a")) !== null && _originals$index$quer !== void 0 ? _originals$index$quer : [];
+            const renderedLinks = messageElement.querySelectorAll("a");
+            for (const [linkIndex, link] of [...renderedLinks].entries()) {
+              const original = originalLinks[linkIndex];
+              if (!original || link.dataset["twForwarded"] === "1" || !hasClickHandler(original)) {
+                continue;
+              }
+              link.dataset["twForwarded"] = "1";
+              if (link.getAttribute("href") === "#") {
+                link.addEventListener("click", (event) => {
+                  event.preventDefault();
+                  original.click();
+                });
               }
             }
-          } catch (err) {
-            _iterator3.e(err);
-          } finally {
-            _iterator3.f();
           }
         };
-        (0, import_vue5.watch)(messages, /* @__PURE__ */ _asyncToGenerator(function* () {
-          yield (0, import_vue5.nextTick)();
+        (0, import_vue5.watch)(messages, async () => {
+          await (0, import_vue5.nextTick)();
           forwardActionLinks();
           if (messages.value.length > 0) {
             var _messagesRoot$value;
@@ -740,7 +653,7 @@ var init_TwStatus = __esm({
               block: "start"
             });
           }
-        }));
+        });
         (0, import_vue5.onMounted)(() => {
           if (raw.value) {
             observer = new MutationObserver(sync);
@@ -855,16 +768,6 @@ var init_TwStatus4 = __esm({
     TwStatus_default.__file = "src\\Twinkle\\modules\\ui\\TwStatus.vue";
     TwStatus_default.__scopeId = "data-v-dc2c89b3";
     TwStatus_default2 = TwStatus_default;
-  }
-});
-//! src/Twinkle/modules/ui/useUls.ts
-var uls;
-var init_useUls = __esm({
-  "src/Twinkle/modules/ui/useUls.ts"() {
-    "use strict";
-    uls = (simplified, traditional) => {
-      return typeof wgULS === "function" ? wgULS(simplified, traditional) : simplified;
-    };
   }
 });
 var import_vue7;
@@ -997,7 +900,7 @@ var init_TwArvDialog = __esm({
             sockpuppets.value.push("");
           }
         };
-        const sockmasterNotice = (0, import_vue8.computed)(() => "{{".concat("subst:", "Socksuspectnotice|1=".concat(sockmaster.value, "}}")));
+        const sockmasterNotice = (0, import_vue8.computed)(() => "{{".concat("subst:", `Socksuspectnotice|1=${sockmaster.value}}}`));
         const removeSockpuppet = (index) => {
           if (sockpuppets.value.length > 2) {
             sockpuppets.value.splice(index, 1);
@@ -1189,7 +1092,7 @@ function render3(_ctx, _cache, $props, $setup, $data, $options) {
               class: "tw-arv-dyninput"
             }, [(0, import_vue9.createVNode)($setup["CdxTextInput"], {
               "model-value": (_$setup$pages$index = $setup.pages[index]) !== null && _$setup$pages$index !== void 0 ? _$setup$pages$index : "",
-              "aria-label": "".concat($setup.uls("页面：", "頁面："), " ").concat(index + 1),
+              "aria-label": `${$setup.uls("页面：", "頁面：")} ${index + 1}`,
               disabled: $setup.submitting,
               "onUpdate:modelValue": ($event) => $setup.updatePage(index, $event)
             }, null, 8, ["model-value", "aria-label", "disabled", "onUpdate:modelValue"]), $setup.pages.length > 1 ? ((0, import_vue9.openBlock)(), (0, import_vue9.createBlock)($setup["CdxButton"], {
@@ -1354,7 +1257,7 @@ function render3(_ctx, _cache, $props, $setup, $data, $options) {
               class: "tw-arv-dyninput"
             }, [(0, import_vue9.createVNode)($setup["CdxTextInput"], {
               "model-value": (_$setup$sockpuppets$i = $setup.sockpuppets[index]) !== null && _$setup$sockpuppets$i !== void 0 ? _$setup$sockpuppets$i : "",
-              "aria-label": "".concat($setup.uls("傀儡：", "傀儡："), " ").concat(index + 1),
+              "aria-label": `${$setup.uls("傀儡：", "傀儡：")} ${index + 1}`,
               disabled: $setup.submitting,
               "onUpdate:modelValue": ($event) => $setup.updateSockpuppet(index, $event)
             }, null, 8, ["model-value", "aria-label", "disabled", "onUpdate:modelValue"]), $setup.sockpuppets.length > 2 ? ((0, import_vue9.openBlock)(), (0, import_vue9.createBlock)($setup["CdxButton"], {
@@ -1638,6 +1541,7 @@ var init_twinklearv = __esm({
     "use strict";
     import_vue10 = require("vue");
     init_TwArvDialog4();
+    init_useUls();
     /*! Twinkle.js - twinklearv.js */
     (function twinklearv() {
       Twinkle.arv = () => {
@@ -1646,14 +1550,14 @@ var init_twinklearv = __esm({
           return;
         }
         const isIP = mw.util.isIPAddress(username);
-        const title = isIP ? window.wgULS("报告IP给管理员", "報告IP給管理員") : window.wgULS("报告用户给管理人员", "報告使用者給管理人員");
+        const title = isIP ? uls("报告IP给管理员", "報告IP給管理員") : uls("报告用户给管理人员", "報告使用者給管理人員");
         Twinkle.addPortletLink(() => {
           Twinkle.arv.callback(username, isIP);
-        }, window.wgULS("告状", "告狀"), "tw-arv", title);
+        }, uls("告状", "告狀"), "tw-arv", title);
       };
       Twinkle.arv.callback = (uid, isIP) => {
         if (uid === mw.config.get("wgUserName")) {
-          void mw.notify(window.wgULS("你不想报告你自己，对吧？", "你不想報告你自己，對吧？"), {
+          void mw.notify(uls("你不想报告你自己，对吧？", "你不想報告你自己，對吧？"), {
             type: "warn",
             tag: "twinklearv"
           });
@@ -1672,15 +1576,15 @@ var init_twinklearv = __esm({
               uid,
               isIP,
               blockNotice,
-              title: window.wgULS("报告用户给管理人员", "報告使用者給管理人員"),
+              title: uls("报告用户给管理人员", "報告使用者給管理人員"),
               footerLinks: [{
-                text: window.wgULS("告状设置", "告狀設定"),
+                text: uls("告状设置", "告狀設定"),
                 href: mw.util.getUrl("H:TW/PREF#arv")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW#arv")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer, restore) => {
@@ -1713,7 +1617,7 @@ var init_twinklearv = __esm({
                     title = mw.config.get("wgPageName");
                     break;
                 }
-                previewer.beginRender("__NOTOC__".concat(reason[0]), title);
+                previewer.beginRender(`__NOTOC__${reason[0]}`, title);
               },
               onClose: () => {
                 app.unmount();
@@ -1734,12 +1638,12 @@ var init_twinklearv = __esm({
         } else {
           query.bkusers = uid;
         }
-        new Morebits.wiki.api(window.wgULS("检查用户的封禁状态", "檢查使用者的封鎖狀態"), query, (apiobj) => {
+        new Morebits.wiki.api(uls("检查用户的封禁状态", "檢查使用者的封鎖狀態"), query, (apiobj) => {
           const blocklist = apiobj.getResponse().query.blocks;
           if (blocklist.length) {
             const [block] = blocklist;
-            let message = (isIP ? window.wgULS("此IP地址", "此IP位址") : window.wgULS("此账号", "此賬號")) + window.wgULS("已经被", "已經被") + (block.partial ? "部分" : "");
-            message += block.rangestart === (block.rangeend ? "段" : "") + window.wgULS("封禁。", "封鎖。");
+            let message = (isIP ? uls("此IP地址", "此IP位址") : uls("此账号", "此賬號")) + uls("已经被", "已經被") + (block.partial ? "部分" : "");
+            message += block.rangestart === (block.rangeend ? "段" : "") + uls("封禁。", "封鎖。");
             blockNotice.severe = !block.partial;
             blockNotice.text = message;
           }
@@ -1747,7 +1651,7 @@ var init_twinklearv = __esm({
       };
       Twinkle.arv.lta_list = [{
         value: "",
-        label: window.wgULS("请选择", "請選擇")
+        label: uls("请选择", "請選擇")
       }];
       Twinkle.arv.callback.getReportWikitext = (input) => {
         let reason = "";
@@ -1757,7 +1661,7 @@ var init_twinklearv = __esm({
         } = input;
         const checkTitle = (title, revid) => {
           if (/https?:\/\//.test(title)) {
-            void mw.notify(window.wgULS("页面名称不能使用网址。", "頁面名稱不能使用網址。"), {
+            void mw.notify(uls("页面名称不能使用网址。", "頁面名稱不能使用網址。"), {
               type: "warn",
               tag: "twinklearv"
             });
@@ -1767,14 +1671,14 @@ var init_twinklearv = __esm({
           try {
             page_ = new mw.Title(title);
           } catch {
-            void mw.notify("".concat(window.wgULS("“", "「") + title + window.wgULS("”不是一个有效的页面名称，如要使用差异链接请放在“评论”", "」不是一個有效的頁面名稱，如要使用差異連結請放在「評論」") + (revid ? window.wgULS("，或正确输入“修订版本”", "，或正確輸入「修訂版本」") : ""), "。"), {
+            void mw.notify(`${uls("“", "「") + title + uls("”不是一个有效的页面名称，如要使用差异链接请放在“评论”", "」不是一個有效的頁面名稱，如要使用差異連結請放在「評論」") + (revid ? uls("，或正确输入“修订版本”", "，或正確輸入「修訂版本」") : "")}。`, {
               type: "warn",
               tag: "twinklearv"
             });
             return false;
           }
           if (page_.namespace === -1) {
-            void mw.notify("".concat(window.wgULS("“", "「") + title + window.wgULS("”属于特殊页面，如要使用差异链接请放在“评论”", "」屬於特殊頁面，如要使用差異連結請放在「評論」") + (revid ? window.wgULS("，或正确输入“修订版本”", "，或正確輸入「修訂版本」") : ""), "。"), {
+            void mw.notify(`${uls("“", "「") + title + uls("”属于特殊页面，如要使用差异链接请放在“评论”", "」屬於特殊頁面，如要使用差異連結請放在「評論」") + (revid ? uls("，或正确输入“修订版本”", "，或正確輸入「修訂版本」") : "")}。`, {
               type: "warn",
               tag: "twinklearv"
             });
@@ -1787,38 +1691,35 @@ var init_twinklearv = __esm({
           // Report 3RR
           case "ewip": {
             if (input.reason === "") {
-              void mw.notify(window.wgULS("您必须指定理由", "您必須指定理由"), {
+              void mw.notify(uls("您必须指定理由", "您必須指定理由"), {
                 type: "warn",
                 tag: "twinklearv"
               });
               return;
             }
-            reason += "== 编辑战举报（".concat(uid, "） ==\n");
-            reason += "* '''{{vandal|".concat(/[=]/.test(uid) ? "1=" : "").concat(uid, "}}'''\n");
+            reason += `== 编辑战举报（${uid}） ==
+`;
+            reason += `* '''{{vandal|${/[=]/.test(uid) ? "1=" : ""}${uid}}}'''
+`;
             const pages = input.pages.map((value) => {
               return value || null;
             });
-            var _iterator5 = _createForOfIteratorHelper(pages), _step5;
-            try {
-              for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-                const page_ = _step5.value;
-                page = checkTitle(page_, false);
-                if (!page) {
-                  return;
-                }
-                comment += "* {{pagelinks|".concat(page.getPrefixedText().includes("=") ? "1=" : "").concat(page.getPrefixedText(), "}}\n");
+            for (const page_ of pages) {
+              page = checkTitle(page_, false);
+              if (!page) {
+                return;
               }
-            } catch (err) {
-              _iterator5.e(err);
-            } finally {
-              _iterator5.f();
+              comment += `* {{pagelinks|${page.getPrefixedText().includes("=") ? "1=" : ""}${page.getPrefixedText()}}}
+`;
             }
             input.reason = input.reason.replace(/\n\n+/g, "\n");
             input.reason = input.reason.replace(/\r?\n/g, "\n*:");
-            comment += "* ".concat(input.reason, "\n");
+            comment += `* ${input.reason}
+`;
             comment = comment.trim();
             comment = Morebits.string.appendPunctuation(comment);
-            reason += "".concat(comment, "\n* 提报人：~~");
+            reason += `${comment}
+* 提报人：~~`;
             break;
           }
           // Report inappropriate username
@@ -1828,7 +1729,7 @@ var init_twinklearv = __esm({
             if (hasShared) {
               types.splice(types.indexOf("shared"), 1);
             }
-            if (types.includes("侮辱性") && !confirm(window.wgULS("警告：严重的侮辱性用户名和针对特定个人的侮辱性用户名不应在公开页面报告，而是应当私下联系监督员处理。是否继续？", "警告：嚴重的侮辱性使用者名稱和針對特定個人的侮辱性使用者名稱不應在公開頁面報告，而是應當私下聯絡監督員處理。是否繼續？"))) {
+            if (types.includes("侮辱性") && !confirm(uls("警告：严重的侮辱性用户名和针对特定个人的侮辱性用户名不应在公开页面报告，而是应当私下联系监督员处理。是否继续？", "警告：嚴重的侮辱性使用者名稱和針對特定個人的侮辱性使用者名稱不應在公開頁面報告，而是應當私下聯絡監督員處理。是否繼續？"))) {
               return;
             }
             if (types.length <= 2) {
@@ -1836,19 +1737,19 @@ var init_twinklearv = __esm({
             } else {
               types = [types.slice(0, -1).join("、"), types.slice(-1)].join("和");
             }
-            comment += "*{{user-uaa|1=".concat(uid);
+            comment += `*{{user-uaa|1=${uid}`;
             if (input.hidename) {
               comment += "|hidename=1";
             }
             comment += "}} &ndash; ";
             if (types.length) {
-              comment += types + window.wgULS("用户名", "使用者名稱");
+              comment += types + uls("用户名", "使用者名稱");
             }
             if (types.length && hasShared) {
               comment += "，";
             }
             if (hasShared) {
-              comment += window.wgULS("暗示该账号并非由一人拥有", "暗示該賬號並非由一人擁有");
+              comment += uls("暗示该账号并非由一人拥有", "暗示該賬號並非由一人擁有");
             }
             if (types.length || hasShared) {
               comment += "。";
@@ -1859,14 +1760,15 @@ var init_twinklearv = __esm({
             comment = Morebits.string.appendPunctuation(comment);
             comment += "--~~".concat("~~");
             comment = comment.replace(/\r?\n/g, "\n*:");
-            reason = "== 不当用户名报告（".concat(input.hidename ? window.wgULS("已隐藏用户名", "已隱藏使用者名稱") : uid, "） ==\n");
+            reason = `== 不当用户名报告（${input.hidename ? uls("已隐藏用户名", "已隱藏使用者名稱") : uid}） ==
+`;
             reason += comment;
             break;
           }
           // FWIKI:SPI
           case "spi": {
             if (!input.reason) {
-              void mw.notify(window.wgULS("请输入证据。", "請輸入證據。"), {
+              void mw.notify(uls("请输入证据。", "請輸入證據。"), {
                 type: "warn",
                 tag: "twinklearv"
               });
@@ -1876,7 +1778,7 @@ var init_twinklearv = __esm({
               return o.trim() || null;
             }));
             if (!sockpuppets[0]) {
-              void mw.notify(window.wgULS("您没有指定任何傀儡。", "您沒有指定任何傀儡。"), {
+              void mw.notify(uls("您没有指定任何傀儡。", "您沒有指定任何傀儡。"), {
                 type: "warn",
                 tag: "twinklearv"
               });
@@ -1884,11 +1786,13 @@ var init_twinklearv = __esm({
             }
             comment += "{{".concat("subst:", "SPI report|");
             if (!sockpuppets.includes(input.sockmaster)) {
-              comment += "1={{".concat("subst:", "#ifexist:{{", "subst:", "FULLPAGENAME}}||".concat(input.sockmaster, "}}|"));
+              comment += "1={{".concat("subst:", "#ifexist:{{", "subst:", `FULLPAGENAME}}||${input.sockmaster}}}|`);
             }
-            comment += "".concat(sockpuppets.map((sock, index) => {
-              return "".concat(index + 2, "=").concat(sock);
-            }).join("|"), "\n|evidence=").concat(Morebits.string.appendPunctuation(input.reason), "\n");
+            comment += `${sockpuppets.map((sock, index) => {
+              return `${index + 2}=${sock}`;
+            }).join("|")}
+|evidence=${Morebits.string.appendPunctuation(input.reason)}
+`;
             if (input.checkuser) {
               comment += "|checkuser=yes";
             }
@@ -1901,14 +1805,15 @@ var init_twinklearv = __esm({
           /* falls through */
           default: {
             if (!input.arvtype.length && input.reason === "") {
-              void mw.notify(window.wgULS("您必须指定理由", "您必須指定理由"), {
+              void mw.notify(uls("您必须指定理由", "您必須指定理由"), {
                 type: "warn",
                 tag: "twinklearv"
               });
               return;
             }
-            reason += "== ".concat(input.hidename ? window.wgULS("已隐藏用户名", "已隱藏使用者名稱") : uid, " ==\n");
-            reason += "* '''{{vandal|".concat(/[=]/.test(uid) ? "1=" : "").concat(uid);
+            reason += `== ${input.hidename ? uls("已隐藏用户名", "已隱藏使用者名稱") : uid} ==
+`;
+            reason += `* '''{{vandal|${/[=]/.test(uid) ? "1=" : ""}${uid}`;
             if (input.hidename) {
               reason += "|hidename=1";
             }
@@ -1934,15 +1839,15 @@ var init_twinklearv = __esm({
               if (!page) {
                 return;
               }
-              comment += "* {{pagelinks|".concat(page.getPrefixedText().includes("=") ? "1=" : "").concat(page.getPrefixedText(), "}}");
+              comment += `* {{pagelinks|${page.getPrefixedText().includes("=") ? "1=" : ""}${page.getPrefixedText()}}}`;
               if (input.badid) {
                 var _input$goodid;
-                comment += "（{{diff|".concat(page.getPrefixedText(), "|").concat(input.badid, "|").concat((_input$goodid = input.goodid) !== null && _input$goodid !== void 0 ? _input$goodid : "", "|diff}}）");
+                comment += `（{{diff|${page.getPrefixedText()}|${input.badid}|${(_input$goodid = input.goodid) !== null && _input$goodid !== void 0 ? _input$goodid : ""}|diff}}）`;
               }
               comment += "\n";
             }
             if (types) {
-              comment += "* ".concat(types);
+              comment += `* ${types}`;
             }
             if (input.reason !== "") {
               input.reason = input.reason.replace(/\n\n+/g, "\n");
@@ -1951,7 +1856,8 @@ var init_twinklearv = __esm({
             }
             comment = comment.trim();
             comment = Morebits.string.appendPunctuation(comment);
-            reason += "".concat(comment, "\n* 发现人：~~");
+            reason += `${comment}
+* 发现人：~~`;
             break;
           }
         }
@@ -1974,25 +1880,26 @@ var init_twinklearv = __esm({
               }
               return;
             }
-            summary = "".concat(window.wgULS("报告", "報告"), "[[Special:Contribs/").concat(uid, "|").concat(uid, "]]");
+            summary = `${uls("报告", "報告")}[[Special:Contribs/${uid}|${uid}]]`;
             Morebits.status.init(statusContainer);
             Morebits.wiki.actionCompleted.redirect = "福瑞百科_talk:管理员告示板";
-            Morebits.wiki.actionCompleted.notice = window.wgULS("报告完成", "報告完成");
-            const ewipPage = new Morebits.wiki.page("福瑞百科_talk:管理员告示板", window.wgULS("处理EWIP请求", "處理EWIP請求"));
+            Morebits.wiki.actionCompleted.notice = uls("报告完成", "報告完成");
+            const ewipPage = new Morebits.wiki.page("福瑞百科_talk:管理员告示板", uls("处理EWIP请求", "處理EWIP請求"));
             ewipPage.setFollowRedirect(true);
             ewipPage.load(() => {
               const text = ewipPage.getPageText();
               const $ewipLink = '<a rel="noopener" target="_blank" href="/wiki/FWIKI:EWIP">FWIKI:EWIP</a>';
-              if (new RegExp("===\\s*\\{\\{\\s*(?:[Vv]andal)\\s*\\|\\s*(?:1=)?\\s*".concat(Morebits.string.escapeRegExp(uid), "\\s*\\}\\}\\s*===")).test(text)) {
-                ewipPage.getStatusElement().error(window.wgULS("报告已存在，将不会加入新的", "報告已存在，將不會加入新的"));
-                Morebits.status.printUserText(reason[1], window.wgULS("您输入的评论已在下方提供，您可以将其加入到", "您輸入的評論已在下方提供，您可以將其加入到") + $ewipLink + window.wgULS("已存在的小节中：", "已存在的小節中："));
+              if (new RegExp(`===\\s*\\{\\{\\s*(?:[Vv]andal)\\s*\\|\\s*(?:1=)?\\s*${Morebits.string.escapeRegExp(uid)}\\s*\\}\\}\\s*===`).test(text)) {
+                ewipPage.getStatusElement().error(uls("报告已存在，将不会加入新的", "報告已存在，將不會加入新的"));
+                Morebits.status.printUserText(reason[1], uls("您输入的评论已在下方提供，您可以将其加入到", "您輸入的評論已在下方提供，您可以將其加入到") + $ewipLink + uls("已存在的小节中：", "已存在的小節中："));
                 return;
               }
               ewipPage.setPageSection(0);
-              ewipPage.getStatusElement().status(window.wgULS("加入新报告…", "加入新報告…"));
+              ewipPage.getStatusElement().status(uls("加入新报告…", "加入新報告…"));
               ewipPage.setEditSummary(summary);
               ewipPage.setChangeTags(Twinkle.changeTags);
-              ewipPage.setAppendText("\n".concat(reason[0]));
+              ewipPage.setAppendText(`
+${reason[0]}`);
               ewipPage.append();
             });
             break;
@@ -2008,21 +1915,23 @@ var init_twinklearv = __esm({
             }
             Morebits.status.init(statusContainer);
             Morebits.wiki.actionCompleted.redirect = "福瑞百科_talk:管理员告示板";
-            Morebits.wiki.actionCompleted.notice = window.wgULS("报告完成", "報告完成");
-            const uaaPage = new Morebits.wiki.page("福瑞百科_talk:管理员告示板", window.wgULS("处理UAA请求", "處理UAA請求"));
+            Morebits.wiki.actionCompleted.notice = uls("报告完成", "報告完成");
+            const uaaPage = new Morebits.wiki.page("福瑞百科_talk:管理员告示板", uls("处理UAA请求", "處理UAA請求"));
             uaaPage.setFollowRedirect(true);
             uaaPage.load(() => {
               const text = uaaPage.getPageText();
-              if (new RegExp("\\{\\{\\s*user-uaa\\s*\\|\\s*(1\\s*=\\s*)?".concat(Morebits.string.escapeRegExp(uid), "\\s*(\\||\\})")).test(text)) {
-                uaaPage.getStatusElement().error(window.wgULS("用户已被列入。", "使用者已被列入。"));
+              if (new RegExp(`\\{\\{\\s*user-uaa\\s*\\|\\s*(1\\s*=\\s*)?${Morebits.string.escapeRegExp(uid)}\\s*(\\||\\})`).test(text)) {
+                uaaPage.getStatusElement().error(uls("用户已被列入。", "使用者已被列入。"));
                 const $uaaLink = '<a rel="noopener" target="_blank" href="/wiki/FWIKI:UAA">FWIKI:UAA</a>';
-                Morebits.status.printUserText(reason[1], window.wgULS("您输入的评论已在下方提供，您可以将其手工加入", "您輸入的評論已在下方提供，您可以將其手工加入") + $uaaLink + window.wgULS("上该用户的报告中：", "上該使用者的報告中："));
+                Morebits.status.printUserText(reason[1], uls("您输入的评论已在下方提供，您可以将其手工加入", "您輸入的評論已在下方提供，您可以將其手工加入") + $uaaLink + uls("上该用户的报告中：", "上該使用者的報告中："));
                 return;
               }
-              uaaPage.getStatusElement().status(window.wgULS("加入新报告…", "加入新報告…"));
-              uaaPage.setEditSummary(window.wgULS("新提报", "新提報"));
+              uaaPage.getStatusElement().status(uls("加入新报告…", "加入新報告…"));
+              uaaPage.setEditSummary(uls("新提报", "新提報"));
               uaaPage.setChangeTags(Twinkle.changeTags);
-              uaaPage.setAppendText("\n\n".concat(reason[0]));
+              uaaPage.setAppendText(`
+
+${reason[0]}`);
               uaaPage.append();
             });
             break;
@@ -2039,10 +1948,10 @@ var init_twinklearv = __esm({
             Morebits.status.init(statusContainer);
             const reportpage = "福瑞百科_talk:管理员告示板";
             Morebits.wiki.actionCompleted.redirect = reportpage;
-            Morebits.wiki.actionCompleted.notice = window.wgULS("报告完成", "報告完成");
-            const spiPage = new Morebits.wiki.page(reportpage, window.wgULS("抓取讨论页面", "抓取討論頁面"));
+            Morebits.wiki.actionCompleted.notice = uls("报告完成", "報告完成");
+            const spiPage = new Morebits.wiki.page(reportpage, uls("抓取讨论页面", "抓取討論頁面"));
             spiPage.setFollowRedirect(true);
-            spiPage.setEditSummary(window.wgULS("加入新提报", "加入新提報"));
+            spiPage.setEditSummary(uls("加入新提报", "加入新提報"));
             spiPage.setChangeTags(Twinkle.changeTags);
             spiPage.setAppendText(reason[0]);
             spiPage.setWatchlist(Twinkle.getPref("spiWatchReport"));
@@ -2060,28 +1969,29 @@ var init_twinklearv = __esm({
               }
               return;
             }
-            summary = "".concat(window.wgULS("报告", "報告"), "[[Special:Contribs/").concat(uid, "|").concat(uid, "]]");
+            summary = `${uls("报告", "報告")}[[Special:Contribs/${uid}|${uid}]]`;
             if (input.hidename) {
-              summary = window.wgULS("报告一名用户", "報告一名使用者");
+              summary = uls("报告一名用户", "報告一名使用者");
             }
             Morebits.status.init(statusContainer);
             Morebits.wiki.actionCompleted.redirect = "福瑞百科_talk:报告当前破坏";
-            Morebits.wiki.actionCompleted.notice = window.wgULS("报告完成", "報告完成");
-            const aivPage = new Morebits.wiki.page("福瑞百科_talk:报告当前破坏", window.wgULS("处理VIP请求", "處理VIP請求"));
+            Morebits.wiki.actionCompleted.notice = uls("报告完成", "報告完成");
+            const aivPage = new Morebits.wiki.page("福瑞百科_talk:报告当前破坏", uls("处理VIP请求", "處理VIP請求"));
             aivPage.setFollowRedirect(true);
             aivPage.load(() => {
               const text = aivPage.getPageText();
               const $aivLink = '<a rel="noopener" target="_blank" href="/wiki/FWIKI:VIP">FWIKI:VIP</a>';
-              if (new RegExp("===\\s*\\{\\{\\s*(?:[Vv]andal)\\s*\\|\\s*(?:1=)?\\s*".concat(Morebits.string.escapeRegExp(uid), "\\s*\\}\\}\\s*===")).test(text)) {
-                aivPage.getStatusElement().error(window.wgULS("报告已存在，将不会加入新的", "報告已存在，將不會加入新的"));
-                Morebits.status.printUserText(reason[1], window.wgULS("您输入的评论已在下方提供，您可以将其加入到", "您輸入的評論已在下方提供，您可以將其加入到") + $aivLink + window.wgULS("已存在的小节中：", "已存在的小節中："));
+              if (new RegExp(`===\\s*\\{\\{\\s*(?:[Vv]andal)\\s*\\|\\s*(?:1=)?\\s*${Morebits.string.escapeRegExp(uid)}\\s*\\}\\}\\s*===`).test(text)) {
+                aivPage.getStatusElement().error(uls("报告已存在，将不会加入新的", "報告已存在，將不會加入新的"));
+                Morebits.status.printUserText(reason[1], uls("您输入的评论已在下方提供，您可以将其加入到", "您輸入的評論已在下方提供，您可以將其加入到") + $aivLink + uls("已存在的小节中：", "已存在的小節中："));
                 return;
               }
               aivPage.setPageSection(0);
-              aivPage.getStatusElement().status(window.wgULS("加入新报告…", "加入新報告…"));
+              aivPage.getStatusElement().status(uls("加入新报告…", "加入新報告…"));
               aivPage.setEditSummary(summary);
               aivPage.setChangeTags(Twinkle.changeTags);
-              aivPage.setAppendText("\n".concat(reason[0]));
+              aivPage.setAppendText(`
+${reason[0]}`);
               aivPage.append();
             });
             break;
@@ -2174,9 +2084,8 @@ var init_TwWarnDialog = __esm({
         const createEntries = (contents, val) => {
           const level = val.replace(/^\D+/g, "");
           const entries = [];
-          for (var _i2 = 0, _Object$entries = Object.entries(contents); _i2 < _Object$entries.length; _i2++) {
+          for (const [itemKey, itemPropertiesRaw] of Object.entries(contents)) {
             var _itemProperties$label;
-            const [itemKey, itemPropertiesRaw] = _Object$entries[_i2];
             const itemProperties = itemPropertiesRaw;
             if (level && !itemProperties[val]) {
               continue;
@@ -2186,7 +2095,7 @@ var init_TwWarnDialog = __esm({
             const levelData = level ? itemProperties[val] : null;
             entries.push({
               value: template,
-              label: "{{".concat(template, "}}: ").concat(levelData ? levelData.label : String((_itemProperties$label = itemProperties["label"]) !== null && _itemProperties$label !== void 0 ? _itemProperties$label : "")),
+              label: `{{${template}}}: ${levelData ? levelData.label : String((_itemProperties$label = itemProperties["label"]) !== null && _itemProperties$label !== void 0 ? _itemProperties$label : "")}`,
               messageData: itemProperties
             });
           }
@@ -2207,16 +2116,8 @@ var init_TwWarnDialog = __esm({
                 ...props.messages.singlewarn
               };
               const sortedSingletMessages = {};
-              var _iterator6 = _createForOfIteratorHelper(Object.keys(unSortedSinglets).sort()), _step6;
-              try {
-                for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-                  const key = _step6.value;
-                  sortedSingletMessages[key] = unSortedSinglets[key];
-                }
-              } catch (err) {
-                _iterator6.e(err);
-              } finally {
-                _iterator6.f();
+              for (const key of Object.keys(unSortedSinglets).sort()) {
+                sortedSingletMessages[key] = unSortedSinglets[key];
               }
               return [{
                 key: null,
@@ -2234,21 +2135,12 @@ var init_TwWarnDialog = __esm({
               }];
             case "kitchensink": {
               const groups = [];
-              for (var _i3 = 0, _arr = ["level1", "level2"]; _i3 < _arr.length; _i3++) {
-                const lvl = _arr[_i3];
-                var _iterator7 = _createForOfIteratorHelper(props.messages.levels), _step7;
-                try {
-                  for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-                    const levelGroup = _step7.value;
-                    groups.push({
-                      key: levelGroup.category,
-                      entries: createEntries(levelGroup.list, lvl)
-                    });
-                  }
-                } catch (err) {
-                  _iterator7.e(err);
-                } finally {
-                  _iterator7.f();
+              for (const lvl of ["level1", "level2"]) {
+                for (const levelGroup of props.messages.levels) {
+                  groups.push({
+                    key: levelGroup.category,
+                    entries: createEntries(levelGroup.list, lvl)
+                  });
                 }
               }
               groups.push({
@@ -2284,26 +2176,10 @@ var init_TwWarnDialog = __esm({
         });
         (0, import_vue12.watch)(subGroups, (groups) => {
           const mapping = {};
-          var _iterator8 = _createForOfIteratorHelper(groups), _step8;
-          try {
-            for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-              const group = _step8.value;
-              var _iterator9 = _createForOfIteratorHelper(group.entries), _step9;
-              try {
-                for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
-                  const entry = _step9.value;
-                  mapping[entry.value] = entry.messageData;
-                }
-              } catch (err) {
-                _iterator9.e(err);
-              } finally {
-                _iterator9.f();
-              }
+          for (const group of groups) {
+            for (const entry of group.entries) {
+              mapping[entry.value] = entry.messageData;
             }
-          } catch (err) {
-            _iterator8.e(err);
-          } finally {
-            _iterator8.f();
           }
           subMessageData.value = mapping;
         }, {
@@ -2312,36 +2188,20 @@ var init_TwWarnDialog = __esm({
         });
         const lookupMenuItems = (0, import_vue12.computed)(() => {
           const items = [];
-          var _iterator0 = _createForOfIteratorHelper(subGroups.value.entries()), _step0;
-          try {
-            for (_iterator0.s(); !(_step0 = _iterator0.n()).done; ) {
-              const [groupIndex, group] = _step0.value;
-              if (group.key) {
-                items.push({
-                  value: "__group_".concat(groupIndex),
-                  label: group.key,
-                  disabled: true
-                });
-              }
-              var _iterator1 = _createForOfIteratorHelper(group.entries), _step1;
-              try {
-                for (_iterator1.s(); !(_step1 = _iterator1.n()).done; ) {
-                  const entry = _step1.value;
-                  items.push({
-                    value: entry.value,
-                    label: entry.label
-                  });
-                }
-              } catch (err) {
-                _iterator1.e(err);
-              } finally {
-                _iterator1.f();
-              }
+          for (const [groupIndex, group] of subGroups.value.entries()) {
+            if (group.key) {
+              items.push({
+                value: `__group_${groupIndex}`,
+                label: group.key,
+                disabled: true
+              });
             }
-          } catch (err) {
-            _iterator0.e(err);
-          } finally {
-            _iterator0.f();
+            for (const entry of group.entries) {
+              items.push({
+                value: entry.value,
+                label: entry.label
+              });
+            }
           }
           return items;
         });
@@ -2671,13 +2531,14 @@ var init_twinklewarn = __esm({
     "use strict";
     import_vue14 = require("vue");
     init_TwWarnDialog4();
+    init_useUls();
     /*! Twinkle.js - twinklewarn.js */
     (function twinklewarn() {
       const $body = $("body");
       const relevantUserName = mw.config.get("wgRelevantUserName");
       Twinkle.warn = () => {
         if (relevantUserName) {
-          Twinkle.addPortletLink(Twinkle.warn.callback, "警告", "tw-warn", window.wgULS("警告或提醒用户", "警告或提醒使用者"));
+          Twinkle.addPortletLink(Twinkle.warn.callback, "警告", "tw-warn", uls("警告或提醒用户", "警告或提醒使用者"));
           if (Twinkle.getPref("autoMenuAfterRollback") && mw.config.get("wgNamespaceNumber") === 3 && mw.util.getParamValue("vanarticle") && !mw.util.getParamValue("noautowarn")) {
             Twinkle.warn.callback();
           }
@@ -2698,19 +2559,19 @@ var init_twinklewarn = __esm({
         }
       };
       Twinkle.warn.makeVandalTalkLink = ($vandalTalkLink, pagename) => {
-        $vandalTalkLink.wrapInner($("<span>").attr("title", window.wgULS("如果合适，您可以用Twinkle在该用户讨论页上做出警告。", "如果合適，您可以用Twinkle在該使用者討論頁上做出警告。")));
-        const extraParam = "vanarticle=".concat(mw.util.rawurlencode(pagename));
+        $vandalTalkLink.wrapInner($("<span>").attr("title", uls("如果合适，您可以用Twinkle在该用户讨论页上做出警告。", "如果合適，您可以用Twinkle在該使用者討論頁上做出警告。")));
+        const extraParam = `vanarticle=${mw.util.rawurlencode(pagename)}`;
         const href = $vandalTalkLink.attr("href");
         if (href.includes("?")) {
-          $vandalTalkLink.attr("href", "".concat(href, "&").concat(extraParam));
+          $vandalTalkLink.attr("href", `${href}&${extraParam}`);
         } else {
-          $vandalTalkLink.attr("href", "".concat(href, "?").concat(extraParam));
+          $vandalTalkLink.attr("href", `${href}?${extraParam}`);
         }
       };
       Twinkle.warn.dialog = null;
       let previewer = null;
       Twinkle.warn.callback = () => {
-        if (relevantUserName === mw.config.get("wgUserName") && !confirm(window.wgULS("您将要警告自己！您确定要继续吗？", "您將要警告自己！您確定要繼續嗎？"))) {
+        if (relevantUserName === mw.config.get("wgUserName") && !confirm(uls("您将要警告自己！您确定要继续吗？", "您將要警告自己！您確定要繼續嗎？"))) {
           return;
         }
         const root = document.createElement("div");
@@ -2731,7 +2592,7 @@ var init_twinklewarn = __esm({
             const defaultGroup = Number.parseInt(Twinkle.getPref("defaultWarningGroup"), 6);
             const mainGroupOptions = [{
               value: "autolevel",
-              label: window.wgULS("自动选择层级", "自動選擇層級"),
+              label: uls("自动选择层级", "自動選擇層級"),
               selected: defaultGroup === 7
             }, {
               value: "level1",
@@ -2745,24 +2606,24 @@ var init_twinklewarn = __esm({
             if (Twinkle.getPref("combinedSingletMenus")) {
               mainGroupOptions.push({
                 value: "singlecombined",
-                label: window.wgULS("单层级消息", "單層級訊息"),
+                label: uls("单层级消息", "單層級訊息"),
                 selected: defaultGroup === 3 || defaultGroup === 4
               });
             } else {
               mainGroupOptions.push({
                 value: "singlenotice",
-                label: window.wgULS("单层级提醒", "單層級提醒"),
+                label: uls("单层级提醒", "單層級提醒"),
                 selected: defaultGroup === 3
               }, {
                 value: "singlewarn",
-                label: window.wgULS("单层级警告", "單層級警告"),
+                label: uls("单层级警告", "單層級警告"),
                 selected: defaultGroup === 4
               });
             }
             if (Twinkle.getPref("customWarningList").length) {
               mainGroupOptions.push({
                 value: "custom",
-                label: window.wgULS("自定义警告", "自訂警告"),
+                label: uls("自定义警告", "自訂警告"),
                 selected: defaultGroup === 5
               });
             }
@@ -2775,7 +2636,7 @@ var init_twinklewarn = __esm({
               return option.selected;
             })) === null || _mainGroupOptions$fin2 === void 0 ? void 0 : _mainGroupOptions$fin2.value) !== null && _mainGroupOptions$fin !== void 0 ? _mainGroupOptions$fin : "autolevel";
             return (0, import_vue14.h)(TwWarnDialog_default2, {
-              title: window.wgULS("警告、提醒用户", "警告、提醒使用者"),
+              title: uls("警告、提醒用户", "警告、提醒使用者"),
               mainGroupOptions,
               initialMainGroup,
               initialArticle: mw.util.getParamValue("vanarticle") || "",
@@ -2784,13 +2645,13 @@ var init_twinklewarn = __esm({
               notice,
               autolevelInfo: autolevelInfo.data,
               footerLinks: [{
-                text: window.wgULS("警告设置", "警告設定"),
+                text: uls("警告设置", "警告設定"),
                 href: mw.util.getUrl("H:TW/PREF#warn")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#warn")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer, restore) => {
@@ -2813,7 +2674,7 @@ var init_twinklewarn = __esm({
                 if (Twinkle.warn.talkpageObj) {
                   autolevelProc();
                 } else {
-                  const usertalk_page = new Morebits.wiki.page("User_talk:".concat(relevantUserName), window.wgULS("加载上次警告", "載入上次警告"));
+                  const usertalk_page = new Morebits.wiki.page(`User_talk:${relevantUserName}`, uls("加载上次警告", "載入上次警告"));
                   usertalk_page.setFollowRedirect(true, false);
                   usertalk_page.load((pageobj) => {
                     Twinkle.warn.talkpageObj = pageobj;
@@ -2847,19 +2708,19 @@ var init_twinklewarn = __esm({
               rvdir: "newer",
               rvprop: "user"
             };
-            new Morebits.wiki.api(window.wgULS("检查您是否成功回退该页面", "檢查您是否成功回退該頁面"), query, (apiobj) => {
+            new Morebits.wiki.api(uls("检查您是否成功回退该页面", "檢查您是否成功回退該頁面"), query, (apiobj) => {
               const revertUser = $(apiobj.getResponse()).find("revisions rev")[1].getAttribute("user");
               if (revertUser && revertUser !== mw.config.get("wgUserName")) {
-                message += window.wgULS("其他人回退了该页面，并可能已经警告该用户。", "其他人回退了該頁面，並可能已經警告該使用者。");
-                notice.text = "警告：".concat(message);
+                message += uls("其他人回退了该页面，并可能已经警告该用户。", "其他人回退了該頁面，並可能已經警告該使用者。");
+                notice.text = `警告：${message}`;
               }
             }).post();
           }
           const checkStale = (vantimestamp_) => {
             const revDate = new Morebits.date(vantimestamp_);
             if (vantimestamp_ && revDate.isValid() && revDate.add(24, "hours").isBefore(/* @__PURE__ */ new Date())) {
-              message += window.wgULS("这笔编辑是在24小时前做出的，现在警告可能已过时。", "這筆編輯是在24小時前做出的，現在警告可能已過時。");
-              notice.text = "警告：".concat(message);
+              message += uls("这笔编辑是在24小时前做出的，现在警告可能已过时。", "這筆編輯是在24小時前做出的，現在警告可能已過時。");
+              notice.text = `警告：${message}`;
             }
           };
           let vantimestamp = mw.util.getParamValue("vantimestamp");
@@ -2872,7 +2733,7 @@ var init_twinklewarn = __esm({
               rvprop: "timestamp",
               revids: vanrevid
             };
-            new Morebits.wiki.api(window.wgULS("获取版本时间戳", "取得版本時間戳"), query, (apiobj) => {
+            new Morebits.wiki.api(uls("获取版本时间戳", "取得版本時間戳"), query, (apiobj) => {
               vantimestamp = $(apiobj.getResponse()).find("revisions rev").attr("timestamp");
               checkStale(vantimestamp);
             }).post();
@@ -2881,252 +2742,252 @@ var init_twinklewarn = __esm({
       };
       Twinkle.warn.messages = {
         levels: [{
-          category: window.wgULS("不同类型的非建设编辑", "不同類別的非建設編輯"),
+          category: uls("不同类型的非建设编辑", "不同類別的非建設編輯"),
           list: {
             "uw-copyright": {
               level1: {
-                label: window.wgULS("侵犯著作权", "侵犯版權"),
-                summary: window.wgULS("注意：侵犯著作权", "注意：侵犯版權")
+                label: uls("侵犯著作权", "侵犯版權"),
+                summary: uls("注意：侵犯著作权", "注意：侵犯版權")
               },
               level2: {
-                label: window.wgULS("多次侵犯著作权", "多次侵犯版權"),
-                summary: window.wgULS("警告：多次侵犯著作权", "警告：多次侵犯版權")
+                label: uls("多次侵犯著作权", "多次侵犯版權"),
+                summary: uls("警告：多次侵犯著作权", "警告：多次侵犯版權")
               }
             },
             "uw-crystal": {
               level1: {
-                label: window.wgULS("加入臆测或未确认的消息", "加入臆測或未確認的訊息"),
-                summary: window.wgULS("注意：加入臆测或未确认的消息", "注意：加入臆測或未確認的訊息")
+                label: uls("加入臆测或未确认的消息", "加入臆測或未確認的訊息"),
+                summary: uls("注意：加入臆测或未确认的消息", "注意：加入臆測或未確認的訊息")
               },
               level2: {
-                label: window.wgULS("多次加入臆测或未确认的消息", "多次加入臆測或未確認的訊息"),
-                summary: window.wgULS("警告：多次加入臆测或未确认的消息", "警告：多次加入臆測或未確認的訊息")
+                label: uls("多次加入臆测或未确认的消息", "多次加入臆測或未確認的訊息"),
+                summary: uls("警告：多次加入臆测或未确认的消息", "警告：多次加入臆測或未確認的訊息")
               }
             },
             "uw-delete": {
               level1: {
-                label: window.wgULS("不恰当地移除页面内容、模板或资料", "不恰當地移除頁面內容、模板或資料"),
-                summary: window.wgULS("注意：不恰当地移除页面内容、模板或资料", "注意：不恰當地移除頁面內容、模板或資料")
+                label: uls("不恰当地移除页面内容、模板或资料", "不恰當地移除頁面內容、模板或資料"),
+                summary: uls("注意：不恰当地移除页面内容、模板或资料", "注意：不恰當地移除頁面內容、模板或資料")
               },
               level2: {
-                label: window.wgULS("不恰当地移除页面内容、模板或资料", "不恰當地移除頁面內容、模板或資料"),
-                summary: window.wgULS("警告：不恰当地移除页面内容、模板或资料", "警告：不恰當地移除頁面內容、模板或資料")
+                label: uls("不恰当地移除页面内容、模板或资料", "不恰當地移除頁面內容、模板或資料"),
+                summary: uls("警告：不恰当地移除页面内容、模板或资料", "警告：不恰當地移除頁面內容、模板或資料")
               }
             },
             "uw-image": {
               level1: {
-                label: window.wgULS("在页面中加入不当图片", "在頁面中加入不當圖片"),
-                summary: window.wgULS("注意：在页面中加入不当图片", "注意：在頁面中加入不當圖片")
+                label: uls("在页面中加入不当图片", "在頁面中加入不當圖片"),
+                summary: uls("注意：在页面中加入不当图片", "注意：在頁面中加入不當圖片")
               },
               level2: {
-                label: window.wgULS("在页面中加入不当图片", "在頁面中加入不當圖片"),
-                summary: window.wgULS("警告：在页面中加入不当图片", "警告：在頁面中加入不當圖片")
+                label: uls("在页面中加入不当图片", "在頁面中加入不當圖片"),
+                summary: uls("警告：在页面中加入不当图片", "警告：在頁面中加入不當圖片")
               }
             },
             "uw-newpage": {
               level1: {
-                label: window.wgULS("创建不当页面", "建立不當頁面"),
-                summary: window.wgULS("注意：创建不当页面", "注意：建立不當頁面")
+                label: uls("创建不当页面", "建立不當頁面"),
+                summary: uls("注意：创建不当页面", "注意：建立不當頁面")
               },
               level2: {
-                label: window.wgULS("创建不当页面", "建立不當頁面"),
-                summary: window.wgULS("警告：创建不当页面", "警告：建立不當頁面")
+                label: uls("创建不当页面", "建立不當頁面"),
+                summary: uls("警告：创建不当页面", "警告：建立不當頁面")
               }
             },
             "uw-nor": {
               level1: {
-                label: window.wgULS("在条目中加入原创研究", "在條目中加入原創研究"),
-                summary: window.wgULS("注意：在条目中加入原创研究", "注意：在條目中加入原創研究")
+                label: uls("在条目中加入原创研究", "在條目中加入原創研究"),
+                summary: uls("注意：在条目中加入原创研究", "注意：在條目中加入原創研究")
               },
               level2: {
-                label: window.wgULS("在条目中加入原创研究", "在條目中加入原創研究"),
-                summary: window.wgULS("警告：在条目中加入原创研究", "警告：在條目中加入原創研究")
+                label: uls("在条目中加入原创研究", "在條目中加入原創研究"),
+                summary: uls("警告：在条目中加入原创研究", "警告：在條目中加入原創研究")
               }
             },
             "uw-opov": {
               level1: {
-                label: window.wgULS("违反客观原则", "違反客觀原則"),
-                summary: window.wgULS("注意：违反客观原则", "注意：違反客觀原則")
+                label: uls("违反客观原则", "違反客觀原則"),
+                summary: uls("注意：违反客观原则", "注意：違反客觀原則")
               },
               level2: {
-                label: window.wgULS("违反客观原则", "違反客觀原則"),
-                summary: window.wgULS("警告：违反客观原则", "警告：違反客觀原則")
+                label: uls("违反客观原则", "違反客觀原則"),
+                summary: uls("警告：违反客观原则", "警告：違反客觀原則")
               }
             },
             "uw-redirect": {
               level1: {
-                label: window.wgULS("创建破坏性的重定向", "建立破壞性的重定向"),
-                summary: window.wgULS("注意：创建破坏性的重定向", "注意：建立破壞性的重定向")
+                label: uls("创建破坏性的重定向", "建立破壞性的重定向"),
+                summary: uls("注意：创建破坏性的重定向", "注意：建立破壞性的重定向")
               },
               level2: {
-                label: window.wgULS("创建恶意重定向", "建立惡意重定向"),
-                summary: window.wgULS("警告：创建恶意重定向", "警告：建立惡意重定向")
+                label: uls("创建恶意重定向", "建立惡意重定向"),
+                summary: uls("警告：创建恶意重定向", "警告：建立惡意重定向")
               }
             },
             "uw-upload": {
               level1: {
-                label: window.wgULS("上传不当图像", "上傳不當圖像"),
-                summary: window.wgULS("注意：上传不当图像", "注意：上傳不當圖像")
+                label: uls("上传不当图像", "上傳不當圖像"),
+                summary: uls("注意：上传不当图像", "注意：上傳不當圖像")
               },
               level2: {
-                label: window.wgULS("上传不当图像", "上傳不當圖像"),
-                summary: window.wgULS("警告：上传不当图像", "警告：上傳不當圖像")
+                label: uls("上传不当图像", "上傳不當圖像"),
+                summary: uls("警告：上传不当图像", "警告：上傳不當圖像")
               }
             },
             "uw-vandalism": {
               level1: {
-                label: window.wgULS("明显的破坏", "明顯的破壞"),
-                summary: window.wgULS("注意：明显破坏", "注意：明顯破壞")
+                label: uls("明显的破坏", "明顯的破壞"),
+                summary: uls("注意：明显破坏", "注意：明顯破壞")
               },
               level2: {
-                label: window.wgULS("明显的破坏", "明顯的破壞"),
-                summary: window.wgULS("警告：明显破坏", "警告：明顯破壞")
+                label: uls("明显的破坏", "明顯的破壞"),
+                summary: uls("警告：明显破坏", "警告：明顯破壞")
               }
             },
             "uw-tdel": {
               level1: {
-                label: window.wgULS("在问题仍未解决的情况下移除维护性模板", "在問題仍未解決的情況下移除維護性模板"),
-                summary: window.wgULS("注意：移除维护性模板", "注意：移除維護性模板")
+                label: uls("在问题仍未解决的情况下移除维护性模板", "在問題仍未解決的情況下移除維護性模板"),
+                summary: uls("注意：移除维护性模板", "注意：移除維護性模板")
               },
               level2: {
-                label: window.wgULS("在问题仍未解决的情况下移除维护性模板", "在問題仍未解決的情況下移除維護性模板"),
-                summary: window.wgULS("警告：移除维护性模板", "警告：移除維護性模板")
+                label: uls("在问题仍未解决的情况下移除维护性模板", "在問題仍未解決的情況下移除維護性模板"),
+                summary: uls("警告：移除维护性模板", "警告：移除維護性模板")
               }
             }
           }
         }, {
-          category: window.wgULS("增加广告", "增加廣告"),
+          category: uls("增加广告", "增加廣告"),
           list: {
             "uw-spam": {
               level1: {
-                label: window.wgULS("增加不合适的外部链接", "增加不合適的外部連結"),
-                summary: window.wgULS("注意：增加不合适的外部链接", "注意：增加不合適的外部連結")
+                label: uls("增加不合适的外部链接", "增加不合適的外部連結"),
+                summary: uls("注意：增加不合适的外部链接", "注意：增加不合適的外部連結")
               },
               level2: {
-                label: window.wgULS("增加垃圾链接", "增加垃圾連結"),
-                summary: window.wgULS("警告：增加垃圾链接", "警告：增加垃圾連結")
+                label: uls("增加垃圾链接", "增加垃圾連結"),
+                summary: uls("警告：增加垃圾链接", "警告：增加垃圾連結")
               }
             },
             "uw-advert": {
               level1: {
-                label: window.wgULS("利用福瑞百科来发布广告或推广", "利用福瑞百科來發布廣告或推廣"),
-                summary: window.wgULS("注意：利用福瑞百科来发布广告或推广", "注意：利用福瑞百科來發布廣告或推廣")
+                label: uls("利用福瑞百科来发布广告或推广", "利用福瑞百科來發布廣告或推廣"),
+                summary: uls("注意：利用福瑞百科来发布广告或推广", "注意：利用福瑞百科來發布廣告或推廣")
               },
               level2: {
-                label: window.wgULS("利用福瑞百科来发布广告或推广", "利用福瑞百科來發布廣告或推廣"),
-                summary: window.wgULS("警告：利用福瑞百科来发布广告或推广", "警告：利用福瑞百科來發布廣告或推廣")
+                label: uls("利用福瑞百科来发布广告或推广", "利用福瑞百科來發布廣告或推廣"),
+                summary: uls("警告：利用福瑞百科来发布广告或推广", "警告：利用福瑞百科來發布廣告或推廣")
               }
             },
             "uw-paid": {
               level1: {
-                label: window.wgULS("未申报的有偿编辑", "未申報的有償編輯"),
-                summary: window.wgULS("注意：未申报的有偿编辑", "注意：未申報的有償編輯")
+                label: uls("未申报的有偿编辑", "未申報的有償編輯"),
+                summary: uls("注意：未申报的有偿编辑", "注意：未申報的有償編輯")
               },
               level2: {
-                label: window.wgULS("未申报的有偿编辑", "未申報的有償編輯"),
-                summary: window.wgULS("警告：未申报的有偿编辑", "警告：未申報的有償編輯")
+                label: uls("未申报的有偿编辑", "未申報的有償編輯"),
+                summary: uls("警告：未申报的有偿编辑", "警告：未申報的有償編輯")
               }
             }
           }
         }, {
-          category: window.wgULS("加插不实、诽谤文字", "加插不實、誹謗文字"),
+          category: uls("加插不实、诽谤文字", "加插不實、誹謗文字"),
           list: {
             "uw-biog": {
               level1: {
-                label: window.wgULS("在人物传记中加入没有可靠来源佐证而且可能引发争议的内容", "在人物傳記中加入沒有可靠來源佐證而且可能引發爭議的內容"),
-                summary: window.wgULS("注意：在人物传记中加入没有可靠来源佐证而且可能引发争议的内容", "注意：在人物傳記中加入沒有可靠來源佐證而且可能引發爭議的內容")
+                label: uls("在人物传记中加入没有可靠来源佐证而且可能引发争议的内容", "在人物傳記中加入沒有可靠來源佐證而且可能引發爭議的內容"),
+                summary: uls("注意：在人物传记中加入没有可靠来源佐证而且可能引发争议的内容", "注意：在人物傳記中加入沒有可靠來源佐證而且可能引發爭議的內容")
               },
               level2: {
-                label: window.wgULS("在人物传记中加入没有可靠来源佐证而且可能引发争议的内容", "在人物傳記中加入沒有可靠來源佐證而且可能引發爭議的內容"),
-                summary: window.wgULS("警告：在人物传记中加入没有可靠来源佐证而且可能引发争议的内容", "警告：在人物傳記中加入沒有可靠來源佐證而且可能引發爭議的內容")
+                label: uls("在人物传记中加入没有可靠来源佐证而且可能引发争议的内容", "在人物傳記中加入沒有可靠來源佐證而且可能引發爭議的內容"),
+                summary: uls("警告：在人物传记中加入没有可靠来源佐证而且可能引发争议的内容", "警告：在人物傳記中加入沒有可靠來源佐證而且可能引發爭議的內容")
               }
             },
             "uw-error": {
               level1: {
-                label: window.wgULS("故意加入不实内容", "故意加入不實內容"),
-                summary: window.wgULS("注意：故意加入不实内容", "注意：故意加入不實內容")
+                label: uls("故意加入不实内容", "故意加入不實內容"),
+                summary: uls("注意：故意加入不实内容", "注意：故意加入不實內容")
               },
               level2: {
-                label: window.wgULS("故意加入不实内容", "故意加入不實內容"),
-                summary: window.wgULS("警告：故意加入不实内容", "警告：故意加入不實內容")
+                label: uls("故意加入不实内容", "故意加入不實內容"),
+                summary: uls("警告：故意加入不实内容", "警告：故意加入不實內容")
               }
             },
             "uw-unsourced": {
               level1: {
-                label: window.wgULS("加入没有可靠来源佐证的内容", "加入沒有可靠來源佐證的內容"),
-                summary: window.wgULS("注意：加入没有可靠来源佐证的内容", "注意：加入沒有可靠來源佐證的內容")
+                label: uls("加入没有可靠来源佐证的内容", "加入沒有可靠來源佐證的內容"),
+                summary: uls("注意：加入没有可靠来源佐证的内容", "注意：加入沒有可靠來源佐證的內容")
               },
               level2: {
-                label: window.wgULS("加入没有可靠来源佐证的内容", "加入沒有可靠來源佐證的內容"),
-                summary: window.wgULS("警告：加入没有可靠来源佐证的内容", "警告：加入沒有可靠來源佐證的內容")
+                label: uls("加入没有可靠来源佐证的内容", "加入沒有可靠來源佐證的內容"),
+                summary: uls("警告：加入没有可靠来源佐证的内容", "警告：加入沒有可靠來源佐證的內容")
               }
             }
           }
         }, {
-          category: window.wgULS("翻译品质", "翻譯品質"),
+          category: uls("翻译品质", "翻譯品質"),
           list: {
             "uw-roughtranslation": {
               level1: {
-                label: window.wgULS("您翻译的质量有待改善", "您翻譯的質量有待改善"),
-                summary: window.wgULS("注意：您翻译的质量有待改善", "注意：您翻譯的質量有待改善")
+                label: uls("您翻译的质量有待改善", "您翻譯的質量有待改善"),
+                summary: uls("注意：您翻译的质量有待改善", "注意：您翻譯的質量有待改善")
               },
               level2: {
-                label: window.wgULS("粗劣翻译", "粗劣翻譯"),
-                summary: window.wgULS("警告：粗劣翻译", "警告：粗劣翻譯")
+                label: uls("粗劣翻译", "粗劣翻譯"),
+                summary: uls("警告：粗劣翻译", "警告：粗劣翻譯")
               }
             }
           }
         }, {
-          category: window.wgULS("非能接受且违反条例的单方面行为或操作", "非能接受且違反方針的單方面行為或操作"),
+          category: uls("非能接受且违反条例的单方面行为或操作", "非能接受且違反方針的單方面行為或操作"),
           list: {
             "uw-afd": {
               level1: {
-                label: window.wgULS("移除{{afd}}（页面存废讨论）模板", "移除{{afd}}（頁面存廢討論）模板"),
-                summary: window.wgULS("注意：移除{{afd}}（页面存废讨论）模板", "注意：移除{{afd}}（頁面存廢討論）模板")
+                label: uls("移除{{afd}}（页面存废讨论）模板", "移除{{afd}}（頁面存廢討論）模板"),
+                summary: uls("注意：移除{{afd}}（页面存废讨论）模板", "注意：移除{{afd}}（頁面存廢討論）模板")
               },
               level2: {
-                label: window.wgULS("移除{{afd}}（页面存废讨论）模板", "移除{{afd}}（頁面存廢討論）模板"),
-                summary: window.wgULS("警告：移除{{afd}}（页面存废讨论）模板", "警告：移除{{afd}}（頁面存廢討論）模板")
+                label: uls("移除{{afd}}（页面存废讨论）模板", "移除{{afd}}（頁面存廢討論）模板"),
+                summary: uls("警告：移除{{afd}}（页面存废讨论）模板", "警告：移除{{afd}}（頁面存廢討論）模板")
               }
             },
             "uw-mos": {
               level1: {
-                label: window.wgULS("不恰当的条目格式、日期、语言等", "不恰當的條目格式、日期、語言等"),
-                summary: window.wgULS("注意：不恰当的条目格式、日期、语言等", "注意：不恰當的條目格式、日期、語言等")
+                label: uls("不恰当的条目格式、日期、语言等", "不恰當的條目格式、日期、語言等"),
+                summary: uls("注意：不恰当的条目格式、日期、语言等", "注意：不恰當的條目格式、日期、語言等")
               },
               level2: {
-                label: window.wgULS("不恰当的条目格式、日期、语言等", "不恰當的條目格式、日期、語言等"),
-                summary: window.wgULS("警告：不恰当的条目格式、日期、语言等", "警告：不恰當的條目格式、日期、語言等")
+                label: uls("不恰当的条目格式、日期、语言等", "不恰當的條目格式、日期、語言等"),
+                summary: uls("警告：不恰当的条目格式、日期、语言等", "警告：不恰當的條目格式、日期、語言等")
               }
             },
             "uw-move": {
               level1: {
-                label: window.wgULS("无故移动条目/新名称不符合命名规范", "無故移動條目/新名稱不符合命名規範"),
-                summary: window.wgULS("注意：不恰当地移动页面", "注意：不恰當地移動頁面")
+                label: uls("无故移动条目/新名称不符合命名规范", "無故移動條目/新名稱不符合命名規範"),
+                summary: uls("注意：不恰当地移动页面", "注意：不恰當地移動頁面")
               },
               level2: {
-                label: window.wgULS("把页面移动到不恰当、违反命名常规或违反共识的标题", "把頁面移動到不恰當、違反命名常規或違反共識的標題"),
-                summary: window.wgULS("警告：不恰当地移动页面", "警告：不恰當地移動頁面")
+                label: uls("把页面移动到不恰当、违反命名常规或违反共识的标题", "把頁面移動到不恰當、違反命名常規或違反共識的標題"),
+                summary: uls("警告：不恰当地移动页面", "警告：不恰當地移動頁面")
               }
             },
             "uw-speedy": {
               level1: {
-                label: window.wgULS("移除{{delete}}（快速删除）模板", "移除{{delete}}（快速刪除）模板"),
-                summary: window.wgULS("注意：移除{{delete}}（快速删除）模板", "注意：移除{{delete}}（快速刪除）模板")
+                label: uls("移除{{delete}}（快速删除）模板", "移除{{delete}}（快速刪除）模板"),
+                summary: uls("注意：移除{{delete}}（快速删除）模板", "注意：移除{{delete}}（快速刪除）模板")
               },
               level2: {
-                label: window.wgULS("移除{{delete}}（快速删除）模板", "移除{{delete}}（快速刪除）模板"),
-                summary: window.wgULS("警告：移除{{delete}}（快速删除）模板", "警告：移除{{delete}}（快速刪除）模板")
+                label: uls("移除{{delete}}（快速删除）模板", "移除{{delete}}（快速刪除）模板"),
+                summary: uls("警告：移除{{delete}}（快速删除）模板", "警告：移除{{delete}}（快速刪除）模板")
               }
             },
             "uw-talkpage": {
               level1: {
-                label: window.wgULS("违反讨论页规范", "違反討論頁規範"),
-                summary: window.wgULS("注意：违反讨论页规范", "注意：違反討論頁規範")
+                label: uls("违反讨论页规范", "違反討論頁規範"),
+                summary: uls("注意：违反讨论页规范", "注意：違反討論頁規範")
               },
               level2: {
-                label: window.wgULS("违反讨论页规范", "違反討論頁規範"),
-                summary: window.wgULS("警告：违反讨论页规范", "警告：違反討論頁規範")
+                label: uls("违反讨论页规范", "違反討論頁規範"),
+                summary: uls("警告：违反讨论页规范", "警告：違反討論頁規範")
               }
             },
             "uw-tpv": {
@@ -3141,127 +3002,127 @@ var init_twinklewarn = __esm({
             }
           }
         }, {
-          category: window.wgULS("对其他用户和条目的态度", "對其他用戶和條目的態度"),
+          category: uls("对其他用户和条目的态度", "對其他用戶和條目的態度"),
           list: {
             "uw-illegal": {
               level1: {
-                label: window.wgULS("加入不符合中国价值观的内容", "加入不符合中國價值觀的內容"),
-                summary: window.wgULS("注意：加入不符合中国价值观的内容", "注意：加入不符合中國價值觀的內容")
+                label: uls("加入不符合中国价值观的内容", "加入不符合中國價值觀的內容"),
+                summary: uls("注意：加入不符合中国价值观的内容", "注意：加入不符合中國價值觀的內容")
               },
               level2: {
-                label: window.wgULS("加入不符合中国价值观的内容", "加入不符合中國價值觀的內容"),
-                summary: window.wgULS("警告：加入不符合中国价值观的内容", "警告：加入不符合中國價值觀的內容")
+                label: uls("加入不符合中国价值观的内容", "加入不符合中國價值觀的內容"),
+                summary: uls("警告：加入不符合中国价值观的内容", "警告：加入不符合中國價值觀的內容")
               }
             },
             "uw-own": {
               level1: {
-                label: window.wgULS("主张条目所有权", "主張條目所有權"),
-                summary: window.wgULS("注意：主张条目所有权", "注意：主張條目所有權")
+                label: uls("主张条目所有权", "主張條目所有權"),
+                summary: uls("注意：主张条目所有权", "注意：主張條目所有權")
               },
               level2: {
-                label: window.wgULS("主张条目的所有权", "主張條目的所有權"),
-                summary: window.wgULS("警告：主张条目的所有权", "警告：主張條目的所有權")
+                label: uls("主张条目的所有权", "主張條目的所有權"),
+                summary: uls("警告：主张条目的所有权", "警告：主張條目的所有權")
               }
             },
             "uw-socialmedia": {
               level1: {
-                label: window.wgULS("将福瑞百科当作社交媒体使用", "將福瑞百科當作社交媒體使用"),
-                summary: window.wgULS("注意：将福瑞百科当作社交媒体使用", "注意：將福瑞百科當作社交媒體使用")
+                label: uls("将福瑞百科当作社交媒体使用", "將福瑞百科當作社交媒體使用"),
+                summary: uls("注意：将福瑞百科当作社交媒体使用", "注意：將福瑞百科當作社交媒體使用")
               },
               level2: {
-                label: window.wgULS("将福瑞百科当作社交媒体使用", "將福瑞百科當作社交媒體使用"),
-                summary: window.wgULS("警告：将福瑞百科当作社交媒体使用", "警告：將福瑞百科當作社交媒體使用")
+                label: uls("将福瑞百科当作社交媒体使用", "將福瑞百科當作社交媒體使用"),
+                summary: uls("警告：将福瑞百科当作社交媒体使用", "警告：將福瑞百科當作社交媒體使用")
               }
             }
           }
         }],
         singlenotice: {
           "uw-2redirect": {
-            label: window.wgULS("在移动页面后应该修复双重重定向", "在移動頁面後應該修復雙重重定向"),
-            summary: window.wgULS("注意：在移动页面后应该修复双重重定向", "注意：在移動頁面後應該修復雙重重定向")
+            label: uls("在移动页面后应该修复双重重定向", "在移動頁面後應該修復雙重重定向"),
+            summary: uls("注意：在移动页面后应该修复双重重定向", "注意：在移動頁面後應該修復雙重重定向")
           },
           "uw-aiv": {
-            label: window.wgULS("举报事项并不是破坏行为", "舉報事項並不是破壞行为"),
-            summary: window.wgULS("注意：不恰当地举报破坏", "注意：不恰當地舉報破壞")
+            label: uls("举报事项并不是破坏行为", "舉報事項並不是破壞行为"),
+            summary: uls("注意：不恰当地举报破坏", "注意：不恰當地舉報破壞")
           },
           "uw-articlesig": {
-            label: window.wgULS("在条目中签名", "在條目中簽名"),
-            summary: window.wgULS("注意：在条目中签名", "注意：在條目中簽名")
+            label: uls("在条目中签名", "在條目中簽名"),
+            summary: uls("注意：在条目中签名", "注意：在條目中簽名")
           },
           "uw-autobiography": {
-            label: window.wgULS("创建自传", "建立自傳"),
-            summary: window.wgULS("注意：创建自传", "注意：建立自傳")
+            label: uls("创建自传", "建立自傳"),
+            summary: uls("注意：创建自传", "注意：建立自傳")
           },
           "uw-badcat": {
-            label: window.wgULS("加入错误的页面分类", "加入錯誤的頁面分類"),
-            summary: window.wgULS("注意：加入错误的页面分类", "注意：加入錯誤的頁面分類")
+            label: uls("加入错误的页面分类", "加入錯誤的頁面分類"),
+            summary: uls("注意：加入错误的页面分类", "注意：加入錯誤的頁面分類")
           },
           "uw-bite": {
-            label: window.wgULS("伤害新手", "傷害新手"),
-            summary: window.wgULS("注意：伤害新手", "注意：傷害新手")
+            label: uls("伤害新手", "傷害新手"),
+            summary: uls("注意：伤害新手", "注意：傷害新手")
           },
           "uw-chinese": {
-            label: window.wgULS("请使用标准汉语沟通", "請使用標準漢語溝通"),
-            summary: window.wgULS("注意：请使用标准汉语沟通", "注意：請使用標準漢語溝通")
+            label: uls("请使用标准汉语沟通", "請使用標準漢語溝通"),
+            summary: uls("注意：请使用标准汉语沟通", "注意：請使用標準漢語溝通")
           },
           "uw-cpmove": {
-            label: window.wgULS("剪贴移动", "剪貼移動"),
-            summary: window.wgULS("注意：剪贴移动", "注意：剪貼移動")
+            label: uls("剪贴移动", "剪貼移動"),
+            summary: uls("注意：剪贴移动", "注意：剪貼移動")
           },
           "uw-dab": {
-            label: window.wgULS("消歧义页格式错误", "消歧義頁格式錯誤"),
-            summary: window.wgULS("注意：消歧义页格式错误", "注意：消歧義頁格式錯誤")
+            label: uls("消歧义页格式错误", "消歧義頁格式錯誤"),
+            summary: uls("注意：消歧义页格式错误", "注意：消歧義頁格式錯誤")
           },
           "uw-newpage-draft": {
-            label: window.wgULS("最近创建的页面被移动到草稿", "最近建立的頁面被移動到草稿"),
-            summary: window.wgULS("注意：最近创建的页面被移动到草稿", "注意：最近建立的頁面被移動到草稿")
+            label: uls("最近创建的页面被移动到草稿", "最近建立的頁面被移動到草稿"),
+            summary: uls("注意：最近创建的页面被移动到草稿", "注意：最近建立的頁面被移動到草稿")
           },
           "uw-selfrevert": {
-            label: window.wgULS("感谢您自行回退自己的测试，以后不要再这样做了", "感謝您自行回退自己的測試，以後不要再這樣做了"),
-            summary: window.wgULS("注意：回退个人的测试", "注意：回退個人的測試")
+            label: uls("感谢您自行回退自己的测试，以后不要再这样做了", "感謝您自行回退自己的測試，以後不要再這樣做了"),
+            summary: uls("注意：回退个人的测试", "注意：回退個人的測試")
           },
           "uw-substub": {
-            label: window.wgULS("创建小小作品", "建立小小作品"),
-            summary: window.wgULS("警告：创建小小作品", "警告：建立小小作品")
+            label: uls("创建小小作品", "建立小小作品"),
+            summary: uls("警告：创建小小作品", "警告：建立小小作品")
           },
           "uw-talkinarticle": {
-            label: window.wgULS("在条目页中留下意见", "在條目頁中留下意見"),
-            summary: window.wgULS("注意：在条目页中留下意见", "注意：在條目頁中留下意見")
+            label: uls("在条目页中留下意见", "在條目頁中留下意見"),
+            summary: uls("注意：在条目页中留下意见", "注意：在條目頁中留下意見")
           },
           "uw-unsigned": {
-            label: window.wgULS("没有在讨论页上签名", "沒有在討論頁上簽名"),
-            summary: window.wgULS("注意：没有在讨论页上签名", "注意：沒有在討論頁上簽名")
+            label: uls("没有在讨论页上签名", "沒有在討論頁上簽名"),
+            summary: uls("注意：没有在讨论页上签名", "注意：沒有在討論頁上簽名")
           },
           "uw-wrongcsd": {
-            label: window.wgULS("快速删除理由不当", "快速刪除理由不當"),
-            summary: window.wgULS("注意：快速删除理由不当", "注意：快速刪除理由不當")
+            label: uls("快速删除理由不当", "快速刪除理由不當"),
+            summary: uls("注意：快速删除理由不当", "注意：快速刪除理由不當")
           },
           "uw-wrongsummary": {
-            label: window.wgULS("在编辑摘要制造不适当的内容", "在編輯摘要製造不適當的內容"),
-            summary: window.wgULS("警告：在编辑摘要制造不适当的内容", "警告：在編輯摘要製造不適當的內容")
+            label: uls("在编辑摘要制造不适当的内容", "在編輯摘要製造不適當的內容"),
+            summary: uls("警告：在编辑摘要制造不适当的内容", "警告：在編輯摘要製造不適當的內容")
           }
         },
         singlewarn: {
           "uw-3rr": {
-            label: window.wgULS("用户潜在违反回退不过三原则的可能性", "用戶潛在違反回退不過三原則的可能性"),
-            summary: window.wgULS("警告：用户潜在违反回退不过三原则的可能性", "警告：用戶潛在違反回退不過三原則的可能性")
+            label: uls("用户潜在违反回退不过三原则的可能性", "用戶潛在違反回退不過三原則的可能性"),
+            summary: uls("警告：用户潜在违反回退不过三原则的可能性", "警告：用戶潛在違反回退不過三原則的可能性")
           },
           "uw-attack": {
-            label: window.wgULS("人身攻击", "人身攻擊"),
-            summary: window.wgULS("警告：人身攻击", "警告：人身攻擊"),
+            label: uls("人身攻击", "人身攻擊"),
+            summary: uls("警告：人身攻击", "警告：人身攻擊"),
             suppressArticleInSummary: true
           },
           "uw-coi": {
-            label: window.wgULS("利益冲突", "利益衝突"),
-            summary: window.wgULS("注意：利益冲突", "注意：利益衝突")
+            label: uls("利益冲突", "利益衝突"),
+            summary: uls("注意：利益冲突", "注意：利益衝突")
           },
           "uw-fakesource": {
-            label: window.wgULS("虚构数据源或引文", "虛構資料來源或引文"),
-            summary: window.wgULS("警告：虚构数据源或引文", "警告：虛構資料來源或引文")
+            label: uls("虚构数据源或引文", "虛構資料來源或引文"),
+            summary: uls("警告：虚构数据源或引文", "警告：虛構資料來源或引文")
           },
           "uw-pinfo": {
-            label: window.wgULS("张贴他人隐私", "張貼他人隱私"),
-            summary: window.wgULS("警告：张贴他人隐私", "警告：張貼他人隱私")
+            label: uls("张贴他人隐私", "張貼他人隱私"),
+            summary: uls("警告：张贴他人隐私", "警告：張貼他人隱私")
           }
         }
       };
@@ -3270,10 +3131,10 @@ var init_twinklewarn = __esm({
         getWarningWikitext: (templateName, article, reason, isCustom, noSign) => {
           let text = "{{".concat("subst:", templateName);
           if (article) {
-            text += "|1=".concat(article);
+            text += `|1=${article}`;
           }
           if (reason) {
-            text += "|2=".concat(reason);
+            text += `|2=${reason}`;
           }
           text += "|subst=".concat("subst:");
           if (!noSign) {
@@ -3290,12 +3151,12 @@ var init_twinklewarn = __esm({
             previewer.closePreview();
           }
           previewer = new Morebits.wiki.preview(previewBox);
-          previewer.beginRender(templatetext, "User_talk:".concat(relevantUserName));
+          previewer.beginRender(templatetext, `User_talk:${relevantUserName}`);
         },
         // Just a pass-through unless the autolevel option was selected
         preview: (params, previewBox) => {
           if (params.main_group === "autolevel") {
-            const usertalk_page = new Morebits.wiki.page("User_talk:".concat(relevantUserName), window.wgULS("加载上次警告", "載入上次警告"));
+            const usertalk_page = new Morebits.wiki.page(`User_talk:${relevantUserName}`, uls("加载上次警告", "載入上次警告"));
             usertalk_page.setFollowRedirect(true, false);
             usertalk_page.load((pageobj) => {
               Twinkle.warn.talkpageObj = pageobj;
@@ -3328,7 +3189,7 @@ var init_twinklewarn = __esm({
           let current;
           while ((current = history_re.exec(wikitext)) !== null) {
             const [, template] = current;
-            const current_date = new Morebits.date("".concat(current[2], "-").concat(current[3], "-").concat(current[4], " ").concat(current[5], ":").concat(current[6], " (CST)"));
+            const current_date = new Morebits.date(`${current[2]}-${current[3]}-${current[4]} ${current[5]}:${current[6]} (CST)`);
             if (!(template in history) || history[template].isBefore(current_date)) {
               history[template] = current_date;
             }
@@ -3385,7 +3246,7 @@ var init_twinklewarn = __esm({
           if (Number.isNaN(level)) {
             level = 1;
           } else if (level > 2 || level < 1) {
-            const message = window.wgULS("无法解析上次的警告层级，请手动选择一个警告层级。", "無法解析上次的警告層級，請手動選擇一個警告層級。");
+            const message = uls("无法解析上次的警告层级，请手动选择一个警告层级。", "無法解析上次的警告層級，請手動選擇一個警告層級。");
             if (statelem) {
               statelem.error(message);
             } else {
@@ -3418,7 +3279,7 @@ var init_twinklewarn = __esm({
             }
           }
           let template = params.sub_group.replace(/(.*)\d$/, "$1");
-          if (params.messageData && !params.messageData["level".concat(level)]) {
+          if (params.messageData && !params.messageData[`level${level}`]) {
             template = "uw-generic";
           }
           template += level;
@@ -3426,8 +3287,7 @@ var init_twinklewarn = __esm({
             const groups = Twinkle.warn.messages.levels.map((levelGroup) => {
               const entries = [];
               const createLevelEntries = (contents, val) => {
-                for (var _i4 = 0, _Object$entries2 = Object.entries(contents); _i4 < _Object$entries2.length; _i4++) {
-                  const [itemKey, itemProperties] = _Object$entries2[_i4];
+                for (const [itemKey, itemProperties] of Object.entries(contents)) {
                   if (!!val && !itemProperties[val]) {
                     continue;
                   }
@@ -3435,12 +3295,12 @@ var init_twinklewarn = __esm({
                   const subTemplate = key + val;
                   entries.push({
                     value: subTemplate,
-                    label: "{{".concat(subTemplate, "}}: ").concat(val ? itemProperties[val].label : itemProperties.label),
+                    label: `{{${subTemplate}}}: ${val ? itemProperties[val].label : itemProperties.label}`,
                     messageData: itemProperties
                   });
                 }
               };
-              createLevelEntries(levelGroup.list, "level".concat(level));
+              createLevelEntries(levelGroup.list, `level${level}`);
               return {
                 key: levelGroup.category,
                 entries
@@ -3480,19 +3340,19 @@ var init_twinklewarn = __esm({
             if (!parsed) {
               return;
             }
-            if (params.sub_group !== parsed.template && !confirm(window.wgULS("将发送给用户{{", "將發送給使用者{{") + parsed.template + window.wgULS("}}模板，好吗？", "}}模板，好嗎？"))) {
-              statelem.error(window.wgULS("用户取消", "使用者取消"));
+            if (params.sub_group !== parsed.template && !confirm(uls("将发送给用户{{", "將發送給使用者{{") + parsed.template + uls("}}模板，好吗？", "}}模板，好嗎？"))) {
+              statelem.error(uls("用户取消", "使用者取消"));
               return;
             }
             params.sub_group = parsed.template;
-            messageData = params.messageData["level".concat(parsed.level)];
-          } else if (params.sub_group in history && new Morebits.date(history[params.sub_group]).add(1, "day").isAfter(now) && !confirm(window.wgULS("近24小时内一个同样的 ", "近24小時內一個同樣的 ") + params.sub_group + window.wgULS(" 模板已被发出。\n是否继续？", " 模板已被發出。\n是否繼續？"))) {
-            statelem.error(window.wgULS("用户取消", "使用者取消"));
+            messageData = params.messageData[`level${parsed.level}`];
+          } else if (params.sub_group in history && new Morebits.date(history[params.sub_group]).add(1, "day").isAfter(now) && !confirm(uls("近24小时内一个同样的 ", "近24小時內一個同樣的 ") + params.sub_group + uls(" 模板已被发出。\n是否继续？", " 模板已被發出。\n是否繼續？"))) {
+            statelem.error(uls("用户取消", "使用者取消"));
             return;
           }
           latest.date.add(1, "minute");
-          if (latest.date.isAfter(now) && !confirm(window.wgULS("近1分钟内 ", "近1分鐘內 ") + latest.type + window.wgULS(" 模板已被发出。\n是否继续？", " 模板已被發出。\n是否繼續？"))) {
-            statelem.error(window.wgULS("用户取消", "使用者取消"));
+          if (latest.date.isAfter(now) && !confirm(uls("近1分钟内 ", "近1分鐘內 ") + latest.type + uls(" 模板已被发出。\n是否继续？", " 模板已被發出。\n是否繼續？"))) {
+            statelem.error(uls("用户取消", "使用者取消"));
             return;
           }
           const customProcess = (template) => {
@@ -3510,7 +3370,7 @@ var init_twinklewarn = __esm({
                 prefix = "提醒";
                 break;
             }
-            return "".concat(prefix, "：").concat(Morebits.string.toUpperCaseFirstChar(messageData.label));
+            return `${prefix}：${Morebits.string.toUpperCaseFirstChar(messageData.label)}`;
           };
           let summary;
           if (params.main_group === "custom") {
@@ -3522,18 +3382,18 @@ var init_twinklewarn = __esm({
                 sub = params.sub_group.slice(-3);
               }
               if (/\d/.test(sub)) {
-                params.main_group = "level".concat(sub);
+                params.main_group = `level${sub}`;
               }
             }
             summary = messageData.summary || messageData[params.main_group] && messageData[params.main_group].summary;
             summary || (summary = customProcess(params.sub_group));
             if (messageData.suppressArticleInSummary !== true && params.article) {
               if (params.sub_group === "uw-aiv") {
-                summary += "（".concat(window.wgULS("对于", "對於"), "[[User:").concat(params.article, "]]）");
+                summary += `（${uls("对于", "對於")}[[User:${params.article}]]）`;
               } else if (params.sub_group === "uw-bite") {
-                summary += "，".concat(window.wgULS("于", "於"), "[[User talk:").concat(params.article, "]]");
+                summary += `，${uls("于", "於")}[[User talk:${params.article}]]`;
               } else {
-                summary += "".concat(window.wgULS("，于[[", "，於[[") + params.article, "]]");
+                summary += `${uls("，于[[", "，於[[") + params.article}]]`;
               }
             }
           }
@@ -3555,13 +3415,15 @@ var init_twinklewarn = __esm({
           }
           if (sectionExists) {
             pageobj.setPageSection(sectionNumber + 1);
-            pageobj.setAppendText("\n\n".concat(warningText));
+            pageobj.setAppendText(`
+
+${warningText}`);
             pageobj.append();
           } else {
             if (messageData.heading) {
               pageobj.setNewSectionTitle(messageData.heading);
             } else {
-              Morebits.status.info(window.wgULS("信息", "資訊"), window.wgULS("未找到当月的二级标题，将创建新的", "未找到當月的二級標題，將建立新的"));
+              Morebits.status.info(uls("信息", "資訊"), uls("未找到当月的二级标题，将创建新的", "未找到當月的二級標題，將建立新的"));
               pageobj.setNewSectionTitle(now.monthHeader(0));
             }
             pageobj.setNewSectionText(warningText);
@@ -3570,10 +3432,10 @@ var init_twinklewarn = __esm({
         }
       };
       Twinkle.warn.callback.evaluate = (params, statusContainer, restore) => {
-        const userTalkPage = "User_talk:".concat(relevantUserName);
+        const userTalkPage = `User_talk:${relevantUserName}`;
         if (params.article) {
           if (/https?:\/\//.test(params.article)) {
-            void mw.notify(window.wgULS("“页面链接”不能使用网址。", "「頁面連結」不能使用網址。"), {
+            void mw.notify(uls("“页面链接”不能使用网址。", "「頁面連結」不能使用網址。"), {
               type: "warn",
               tag: "warn"
             });
@@ -3586,10 +3448,10 @@ var init_twinklewarn = __esm({
             const article = new mw.Title(params.article);
             params.article = article.getPrefixedText();
             if (article.getFragment()) {
-              params.article += "#".concat(article.getFragment());
+              params.article += `#${article.getFragment()}`;
             }
           } catch {
-            alert(window.wgULS("“页面链接”不合法，仅能输入一个页面名称，勿使用网址、[[ ]]，可使用Special:Diff。", "「頁面連結」不合法，僅能輸入一個頁面名稱，勿使用網址、[[ ]]，可使用Special:Diff。"));
+            alert(uls("“页面链接”不合法，仅能输入一个页面名称，勿使用网址、[[ ]]，可使用Special:Diff。", "「頁面連結」不合法，僅能輸入一個頁面名稱，勿使用網址、[[ ]]，可使用Special:Diff。"));
             if (restore) {
               restore();
             }
@@ -3597,7 +3459,7 @@ var init_twinklewarn = __esm({
           }
         }
         if (params.messageData === void 0) {
-          void mw.notify(window.wgULS("请选择警告模板。", "請選擇警告模板。"), {
+          void mw.notify(uls("请选择警告模板。", "請選擇警告模板。"), {
             type: "warn",
             tag: "warn"
           });
@@ -3608,8 +3470,8 @@ var init_twinklewarn = __esm({
         }
         Morebits.status.init(statusContainer);
         Morebits.wiki.actionCompleted.redirect = userTalkPage;
-        Morebits.wiki.actionCompleted.notice = window.wgULS("警告完成，将在几秒后刷新", "警告完成，將在幾秒後重新整理");
-        const wikiPage = new Morebits.wiki.page(userTalkPage, window.wgULS("用户讨论页修改", "使用者討論頁修改"));
+        Morebits.wiki.actionCompleted.notice = uls("警告完成，将在几秒后刷新", "警告完成，將在幾秒後重新整理");
+        const wikiPage = new Morebits.wiki.page(userTalkPage, uls("用户讨论页修改", "使用者討論頁修改"));
         wikiPage.setCallbackParameters(params);
         wikiPage.setFollowRedirect(true, false);
         wikiPage.load(Twinkle.warn.callbacks.main);
@@ -3829,79 +3691,47 @@ var init_TwBlockDialog = __esm({
         };
         const presetItems = (0, import_vue16.computed)(() => {
           const items = [];
-          var _iterator10 = _createForOfIteratorHelper(props.presetGroups.entries()), _step10;
-          try {
-            for (_iterator10.s(); !(_step10 = _iterator10.n()).done; ) {
-              const [groupIndex, group] = _step10.value;
-              if (group.list.length === 0) {
-                continue;
-              }
-              if (group.list.length > 0 && props.presetGroups.length > 1) {
-                items.push({
-                  value: "__group_".concat(groupIndex),
-                  label: group.label,
-                  disabled: true
-                });
-              }
-              var _iterator11 = _createForOfIteratorHelper(group.list), _step11;
-              try {
-                for (_iterator11.s(); !(_step11 = _iterator11.n()).done; ) {
-                  const item = _step11.value;
-                  items.push({
-                    value: item.value,
-                    label: item.label,
-                    disabled: item.disabled
-                  });
-                }
-              } catch (err) {
-                _iterator11.e(err);
-              } finally {
-                _iterator11.f();
-              }
+          for (const [groupIndex, group] of props.presetGroups.entries()) {
+            if (group.list.length === 0) {
+              continue;
             }
-          } catch (err) {
-            _iterator10.e(err);
-          } finally {
-            _iterator10.f();
+            if (group.list.length > 0 && props.presetGroups.length > 1) {
+              items.push({
+                value: `__group_${groupIndex}`,
+                label: group.label,
+                disabled: true
+              });
+            }
+            for (const item of group.list) {
+              items.push({
+                value: item.value,
+                label: item.label,
+                disabled: item.disabled
+              });
+            }
           }
           return items;
         });
         const templateItems = (0, import_vue16.computed)(() => {
           const items = [];
-          var _iterator12 = _createForOfIteratorHelper(props.templateGroups.entries()), _step12;
-          try {
-            for (_iterator12.s(); !(_step12 = _iterator12.n()).done; ) {
-              const [groupIndex, group] = _step12.value;
-              if (group.list.length === 0) {
-                continue;
-              }
-              if (props.templateGroups.length > 1) {
-                items.push({
-                  value: "__group_".concat(groupIndex),
-                  label: group.label,
-                  disabled: true
-                });
-              }
-              var _iterator13 = _createForOfIteratorHelper(group.list), _step13;
-              try {
-                for (_iterator13.s(); !(_step13 = _iterator13.n()).done; ) {
-                  const item = _step13.value;
-                  items.push({
-                    value: item.value,
-                    label: item.label,
-                    disabled: item.disabled
-                  });
-                }
-              } catch (err) {
-                _iterator13.e(err);
-              } finally {
-                _iterator13.f();
-              }
+          for (const [groupIndex, group] of props.templateGroups.entries()) {
+            if (group.list.length === 0) {
+              continue;
             }
-          } catch (err) {
-            _iterator12.e(err);
-          } finally {
-            _iterator12.f();
+            if (props.templateGroups.length > 1) {
+              items.push({
+                value: `__group_${groupIndex}`,
+                label: group.label,
+                disabled: true
+              });
+            }
+            for (const item of group.list) {
+              items.push({
+                value: item.value,
+                label: item.label,
+                disabled: item.disabled
+              });
+            }
           }
           return items;
         });
@@ -3935,10 +3765,10 @@ var init_TwBlockDialog = __esm({
           } else {
             next = seeAlsoValues.value.filter((item) => item !== value);
           }
-          reason.value = reason.value.replace(new RegExp("(<!-- )(参见|參見)".concat(seeAlsoValues.value.join("、"), "( -->)")), "");
+          reason.value = reason.value.replace(new RegExp(`(<!-- )(参见|參見)${seeAlsoValues.value.join("、")}( -->)`), "");
           seeAlsoValues.value = next;
           if (seeAlsoValues.value.length) {
-            reason.value = "".concat(reason.value, "<!-- ").concat(uls("参见", "參見")).concat(seeAlsoValues.value.join("、"), " -->");
+            reason.value = `${reason.value}<!-- ${uls("参见", "參見")}${seeAlsoValues.value.join("、")} -->`;
           }
         };
         const applyPreset = (key) => {
@@ -3975,7 +3805,7 @@ var init_TwBlockDialog = __esm({
             autoblock.value = checkValue("autoblock");
           }
           if (data["prependReason"] && data["reason"]) {
-            reason.value = "".concat(String(data["reason"]), "；").concat(reason.value);
+            reason.value = `${String(data["reason"])}；${reason.value}`;
           } else {
             var _data$reason;
             reason.value = String((_data$reason = data["reason"]) !== null && _data$reason !== void 0 ? _data$reason : "");
@@ -4118,9 +3948,9 @@ var init_TwBlockDialog = __esm({
           }
         });
         const tagLabels = {
-          "Blocked user": "{{Blocked user}}：".concat(uls("一般永久封禁", "一般永久封鎖")),
-          Sockpuppet: "{{Sockpuppet}}：".concat(uls("傀儡账号", "傀儡賬號")),
-          Sockpuppeteer: "{{Sockpuppeteer|blocked}}：".concat(uls("傀儡主账号", "傀儡主賬號"))
+          "Blocked user": `{{Blocked user}}：${uls("一般永久封禁", "一般永久封鎖")}`,
+          Sockpuppet: `{{Sockpuppet}}：${uls("傀儡账号", "傀儡賬號")}`,
+          Sockpuppeteer: `{{Sockpuppeteer|blocked}}：${uls("傀儡主账号", "傀儡主賬號")}`
         };
         const __returned__ = {
           props,
@@ -4863,13 +4693,13 @@ function render5(_ctx, _cache, $props, $setup, $data, $options) {
             "onUpdate:selected": _cache[29] || (_cache[29] = ($event) => $setup.sppType = $event),
             "menu-items": [{
               value: "blocked",
-              label: "blocked - ".concat($setup.uls("仅依行为证据认定", "僅依行為證據認定"))
+              label: `blocked - ${$setup.uls("仅依行为证据认定", "僅依行為證據認定")}`
             }, {
               value: "proven",
-              label: "proven - ".concat($setup.uls("经傀儡调查确认", "經傀儡調查確認"))
+              label: `proven - ${$setup.uls("经傀儡调查确认", "經傀儡調查確認")}`
             }, {
               value: "confirmed",
-              label: "confirmed - ".concat($setup.uls("经查核确认", "經查核確認"))
+              label: `confirmed - ${$setup.uls("经查核确认", "經查核確認")}`
             }],
             disabled: $setup.submitting
           }, null, 8, ["selected", "menu-items", "disabled"])]),
@@ -5023,6 +4853,7 @@ var init_twinkleblock = __esm({
     import_vue18 = require("vue");
     init_TwBlockDialog4();
     init_api();
+    init_useUls();
     /*! Twinkle.js - twinkleblock.js */
     (function twinkleblock() {
       const $body = $("body");
@@ -5031,16 +4862,16 @@ var init_twinkleblock = __esm({
       const menuFormattedNamespaces = {
         ...mw.config.get("wgFormattedNamespaces")
       };
-      menuFormattedNamespaces[0] = window.wgULS("（条目）", "（條目）");
+      menuFormattedNamespaces[0] = uls("（条目）", "（條目）");
       const blockActionText = {
-        block: window.wgULS("封禁", "封鎖"),
-        reblock: window.wgULS("重新封禁", "重新封鎖"),
-        unblock: window.wgULS("解除封禁", "解除封鎖")
+        block: uls("封禁", "封鎖"),
+        reblock: uls("重新封禁", "重新封鎖"),
+        unblock: uls("解除封禁", "解除封鎖")
       };
       Twinkle.block = () => {
         relevantUserName = mw.config.get("wgRelevantUserName");
         if ((Morebits.userIsSysop || !mw.util.isIPAddress(relevantUserName, true)) && relevantUserName && (!Morebits.ip.isRange(relevantUserName) || Morebits.ip.validCIDR(relevantUserName))) {
-          Twinkle.addPortletLink(Twinkle.block.callback, window.wgULS("封禁", "封鎖"), "tw-block", window.wgULS("封禁相关用户", "封鎖相關使用者"));
+          Twinkle.addPortletLink(Twinkle.block.callback, uls("封禁", "封鎖"), "tw-block", uls("封禁相关用户", "封鎖相關使用者"));
         }
       };
       let dialogData = null;
@@ -5059,41 +4890,41 @@ var init_twinkleblock = __esm({
         };
         if (Twinkle.block.currentBlockInfo) {
           const sameUser = blockedUserName === relevantUserName;
-          let statusStr = "".concat(relevantUserName, "已被").concat(Twinkle.block.currentBlockInfo.partial === "" ? window.wgULS("部分封禁", "部分封鎖") : window.wgULS("全站封禁", "全站封鎖"));
+          let statusStr = `${relevantUserName}已被${Twinkle.block.currentBlockInfo.partial === "" ? uls("部分封禁", "部分封鎖") : uls("全站封禁", "全站封鎖")}`;
           if (Twinkle.block.currentBlockInfo.rangestart !== Twinkle.block.currentBlockInfo.rangeend) {
             if (sameUser) {
-              statusStr += window.wgULS("（段封禁）", "（段封鎖）");
+              statusStr += uls("（段封禁）", "（段封鎖）");
             } else {
               const rangeLabel = Morebits.ip.get64(relevantUserName) === blockedUserName ? "/64" : blockedUserName;
-              statusStr += window.wgULS("（位于", "（位於") + rangeLabel + window.wgULS("段封禁内）", "段封鎖內）");
+              statusStr += uls("（位于", "（位於") + rangeLabel + uls("段封禁内）", "段封鎖內）");
             }
           }
           if (Twinkle.block.currentBlockInfo.expiry === "infinity") {
-            statusStr += window.wgULS("（无限期）", "（無限期）");
+            statusStr += uls("（无限期）", "（無限期）");
           } else if (new Morebits.date(Twinkle.block.currentBlockInfo.expiry).isValid()) {
-            statusStr += "".concat(window.wgULS("（终止于", "（終止於") + new Morebits.date(Twinkle.block.currentBlockInfo.expiry).calendar(UTC8_OFFSET_MINUTES), "）");
+            statusStr += `${uls("（终止于", "（終止於") + new Morebits.date(Twinkle.block.currentBlockInfo.expiry).calendar(UTC8_OFFSET_MINUTES)}）`;
           }
-          let infoStr = window.wgULS("此表单将", "此表單將");
+          let infoStr = uls("此表单将", "此表單將");
           if (sameUser) {
-            infoStr += window.wgULS("更改封禁", "變更封鎖");
+            infoStr += uls("更改封禁", "變更封鎖");
             infoStr += "。";
           } else {
-            infoStr += window.wgULS("加上额外的", "加上額外的") + window.wgULS("封禁。", "封鎖。");
+            infoStr += uls("加上额外的", "加上額外的") + uls("封禁。", "封鎖。");
           }
           notices.currentBlock = statusStr;
           notices.currentInfo = infoStr;
         }
         if (Twinkle.block.hasBlockLog) {
           if (Twinkle.block.currentBlockInfo) {
-            notices.blockLog = window.wgULS("封禁详情", "封鎖詳情");
+            notices.blockLog = uls("封禁详情", "封鎖詳情");
           } else {
             const [lastBlockAction] = Twinkle.block.blockLog;
             const blockAction = lastBlockAction.action === "unblock" ? Twinkle.block.blockLog[1] : lastBlockAction;
-            let logText = "此".concat(Morebits.ip.isRange(relevantUserName) ? window.wgULS("IP范围", "IP範圍") : window.wgULS("用户", "使用者"), "曾在").concat(new Morebits.date(blockAction.timestamp).calendar(UTC8_OFFSET_MINUTES), "被").concat(blockAction.user).concat(window.wgULS("封禁", "封鎖")).concat(Morebits.string.formatTime(blockAction.params.duration));
+            let logText = `此${Morebits.ip.isRange(relevantUserName) ? uls("IP范围", "IP範圍") : uls("用户", "使用者")}曾在${new Morebits.date(blockAction.timestamp).calendar(UTC8_OFFSET_MINUTES)}被${blockAction.user}${uls("封禁", "封鎖")}${Morebits.string.formatTime(blockAction.params.duration)}`;
             if (lastBlockAction.action === "unblock") {
-              logText += "，".concat(new Morebits.date(lastBlockAction.timestamp).calendar(UTC8_OFFSET_MINUTES), "解封");
+              logText += `，${new Morebits.date(lastBlockAction.timestamp).calendar(UTC8_OFFSET_MINUTES)}解封`;
             } else {
-              logText += "，".concat(new Morebits.date(blockAction.params.expiry).calendar(UTC8_OFFSET_MINUTES)).concat(window.wgULS("过期", "過期"));
+              logText += `，${new Morebits.date(blockAction.params.expiry).calendar(UTC8_OFFSET_MINUTES)}${uls("过期", "過期")}`;
             }
             notices.blockLog = logText;
           }
@@ -5103,12 +4934,12 @@ var init_twinkleblock = __esm({
       const buildPresetGroups = (partialBox) => {
         let blockGroup = partialBox ? Twinkle.block.blockGroupsPartial : Twinkle.block.blockGroups;
         const prior = {
-          label: window.wgULS("当前封禁", "目前封鎖")
+          label: uls("当前封禁", "目前封鎖")
         };
         if (blockedUserName === relevantUserName && Twinkle.block.currentBlockInfo) {
           Twinkle.block.blockPresetsInfo.prior = Twinkle.block.currentBlockInfo;
           prior.list = [{
-            label: window.wgULS("当前封禁设置", "目前封鎖設定"),
+            label: uls("当前封禁设置", "目前封鎖設定"),
             value: "prior",
             selected: true
           }];
@@ -5135,7 +4966,7 @@ var init_twinkleblock = __esm({
         };
       };
       Twinkle.block.callback = () => {
-        if (relevantUserName === mw.config.get("wgUserName") && !confirm(window.wgULS("您即将对自己执行封禁相关操作！确认要继续吗？", "您即將對自己執行封鎖相關操作！確認要繼續嗎？"))) {
+        if (relevantUserName === mw.config.get("wgUserName") && !confirm(uls("您即将对自己执行封禁相关操作！确认要继续吗？", "您即將對自己執行封鎖相關操作！確認要繼續嗎？"))) {
           return;
         }
         Twinkle.block.currentBlockInfo = void 0;
@@ -5165,7 +4996,7 @@ var init_twinkleblock = __esm({
             render: () => {
               return (0, import_vue18.h)(TwBlockDialog_default2, {
                 key: dialogEpoch,
-                title: window.wgULS("封禁或向", "封鎖或向") + relevantUserName + window.wgULS("发出封禁模板", "發出封鎖模板"),
+                title: uls("封禁或向", "封鎖或向") + relevantUserName + uls("发出封禁模板", "發出封鎖模板"),
                 showBlock: Morebits.userIsSysop,
                 showTemplate: Morebits.userIsSysop,
                 showTag: Twinkle.block.isRegistered,
@@ -5186,16 +5017,16 @@ var init_twinkleblock = __esm({
                 userIsBot: dialogData.userIsBot,
                 notices: dialogData.notices,
                 footerLinks: [{
-                  text: window.wgULS("封禁条例", "封鎖方針"),
+                  text: uls("封禁条例", "封鎖方針"),
                   href: mw.util.getUrl("FWIKI:BLOCK")
                 }, {
-                  text: window.wgULS("封禁设置", "封鎖設定"),
+                  text: uls("封禁设置", "封鎖設定"),
                   href: mw.util.getUrl("H:TW/PREF#block")
                 }, {
-                  text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                  text: uls("Twinkle帮助", "Twinkle說明"),
                   href: mw.util.getUrl("H:TW/DOC#block")
                 }, {
-                  text: window.wgULS("反馈意见", "回報意見"),
+                  text: uls("反馈意见", "回報意見"),
                   href: mw.util.getUrl("HT:TW")
                 }],
                 onSubmit: (params, statusContainer, restore) => {
@@ -5267,7 +5098,7 @@ var init_twinkleblock = __esm({
           list: "blocks|users|logevents",
           letype: "block",
           lelimit: 2,
-          letitle: "User:".concat(relevantUserName),
+          letitle: `User:${relevantUserName}`,
           bkprop: "expiry|reason|flags|restrictions|range|user",
           ususers: relevantUserName
         };
@@ -5281,26 +5112,26 @@ var init_twinkleblock = __esm({
           Twinkle.block.processUserInfo(data, fn);
         }, (error) => {
           Morebits.status.init($body.find('div[name="currentblock"] span').last()[0]);
-          Morebits.status.warn(window.wgULS("抓取用户信息出错", "抓取使用者資訊出錯"), error);
+          Morebits.status.warn(uls("抓取用户信息出错", "抓取使用者資訊出錯"), error);
         });
       };
       Twinkle.block.expiryPresetOptions = [{
-        label: window.wgULS("自定义", "自訂"),
+        label: uls("自定义", "自訂"),
         value: "custom"
       }, {
-        label: window.wgULS("无限期", "無限期"),
+        label: uls("无限期", "無限期"),
         value: "infinity"
       }, {
-        label: window.wgULS("3小时", "3小時"),
+        label: uls("3小时", "3小時"),
         value: "3 hours"
       }, {
-        label: window.wgULS("12小时", "12小時"),
+        label: uls("12小时", "12小時"),
         value: "12 hours"
       }, {
         label: "1天",
         value: "1 day"
       }, {
-        label: window.wgULS("31小时", "31小時"),
+        label: uls("31小时", "31小時"),
         value: "31 hours"
       }, {
         label: "2天",
@@ -5309,19 +5140,19 @@ var init_twinkleblock = __esm({
         label: "3天",
         value: "3 days"
       }, {
-        label: window.wgULS("1周", "1週"),
+        label: uls("1周", "1週"),
         value: "1 week"
       }, {
-        label: window.wgULS("2周", "2週"),
+        label: uls("2周", "2週"),
         value: "2 weeks"
       }, {
-        label: window.wgULS("1个月", "1個月"),
+        label: uls("1个月", "1個月"),
         value: "1 month"
       }, {
-        label: window.wgULS("3个月", "3個月"),
+        label: uls("3个月", "3個月"),
         value: "3 months"
       }, {
-        label: window.wgULS("6个月", "6個月"),
+        label: uls("6个月", "6個月"),
         value: "6 months"
       }, {
         label: "1年",
@@ -5350,7 +5181,7 @@ var init_twinkleblock = __esm({
           nocreate: true,
           pageParam: true,
           reasonParam: true,
-          summary: window.wgULS("封禁通知", "封鎖通知"),
+          summary: uls("封禁通知", "封鎖通知"),
           suppressArticleInSummary: true
         },
         "uw-blockindef": {
@@ -5360,14 +5191,14 @@ var init_twinkleblock = __esm({
           nocreate: true,
           pageParam: true,
           reasonParam: true,
-          summary: window.wgULS("封禁通知", "封鎖通知"),
+          summary: uls("封禁通知", "封鎖通知"),
           suppressArticleInSummary: true
         },
         "uw-blocknotalk": {
           disabletalk: true,
           pageParam: true,
           reasonParam: true,
-          summary: window.wgULS("封禁通知：禁止编辑讨论页", "封鎖通知：禁止編輯討論頁"),
+          summary: uls("封禁通知：禁止编辑讨论页", "封鎖通知：禁止編輯討論頁"),
           suppressArticleInSummary: true
         },
         "uw-3block": {
@@ -5375,101 +5206,101 @@ var init_twinkleblock = __esm({
           expiry: "1 day",
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("违反[[FWIKI:3RR|回退不过三原则]]", "違反[[FWIKI:3RR|回退不過三原則]]"),
-          summary: window.wgULS("封禁通知：违反[[FWIKI:3RR|回退不过三原则]]", "封鎖通知：違反[[FWIKI:3RR|回退不過三原則]]")
+          reason: uls("违反[[FWIKI:3RR|回退不过三原则]]", "違反[[FWIKI:3RR|回退不過三原則]]"),
+          summary: uls("封禁通知：违反[[FWIKI:3RR|回退不过三原则]]", "封鎖通知：違反[[FWIKI:3RR|回退不過三原則]]")
         },
         "uw-adblock": {
           autoblock: true,
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("[[FWIKI:SOAP|散发广告或宣传]]", "[[FWIKI:SOAP|散發廣告或宣傳]]"),
-          summary: window.wgULS("封禁通知：[[FWIKI:SOAP|散发广告或宣传]]", "封鎖通知：[[FWIKI:SOAP|散發廣告或宣傳]]")
+          reason: uls("[[FWIKI:SOAP|散发广告或宣传]]", "[[FWIKI:SOAP|散發廣告或宣傳]]"),
+          summary: uls("封禁通知：[[FWIKI:SOAP|散发广告或宣传]]", "封鎖通知：[[FWIKI:SOAP|散發廣告或宣傳]]")
         },
         "uw-attackblock": {
           autoblock: true,
           expiry: "1 day",
           nocreate: true,
-          reason: window.wgULS("[[FWIKI:CIV|行为无礼]]或[[FWIKI:NPA|人身攻击]]", "[[FWIKI:CIV|行為無禮]]或[[FWIKI:NPA|人身攻擊]]"),
-          summary: window.wgULS("封禁通知：[[FWIKI:CIV|行为无礼]]或[[FWIKI:NPA|人身攻击]]", "封鎖通知：[[FWIKI:CIV|行為無禮]]或[[FWIKI:NPA|人身攻擊]]")
+          reason: uls("[[FWIKI:CIV|行为无礼]]或[[FWIKI:NPA|人身攻击]]", "[[FWIKI:CIV|行為無禮]]或[[FWIKI:NPA|人身攻擊]]"),
+          summary: uls("封禁通知：[[FWIKI:CIV|行为无礼]]或[[FWIKI:NPA|人身攻击]]", "封鎖通知：[[FWIKI:CIV|行為無禮]]或[[FWIKI:NPA|人身攻擊]]")
         },
         "uw-copyrightblock": {
           autoblock: true,
           expiry: "infinity",
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("持续[[FWIKI:COPYVIO|侵犯著作权]]", "持續[[FWIKI:COPYVIO|侵犯著作權]]"),
-          summary: window.wgULS("封禁通知：持续[[FWIKI:COPYVIO|侵犯著作权]]", "封鎖通知：持續[[FWIKI:COPYVIO|侵犯著作權]]"),
+          reason: uls("持续[[FWIKI:COPYVIO|侵犯著作权]]", "持續[[FWIKI:COPYVIO|侵犯著作權]]"),
+          summary: uls("封禁通知：持续[[FWIKI:COPYVIO|侵犯著作权]]", "封鎖通知：持續[[FWIKI:COPYVIO|侵犯著作權]]"),
           templateName: "uw-blockindef"
         },
         "uw-dblock": {
           autoblock: true,
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("持续[[FWIKI:VAN|删除内容]]", "持續[[FWIKI:VAN|刪除內容]]"),
-          summary: window.wgULS("封禁通知：持续[[FWIKI:VAN|删除内容]]", "封鎖通知：持續[[FWIKI:VAN|刪除內容]]")
+          reason: uls("持续[[FWIKI:VAN|删除内容]]", "持續[[FWIKI:VAN|刪除內容]]"),
+          summary: uls("封禁通知：持续[[FWIKI:VAN|删除内容]]", "封鎖通知：持續[[FWIKI:VAN|刪除內容]]")
         },
         "uw-hblock": {
           autoblock: true,
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("[[FWIKI:骚扰|骚扰]]其他用户", "[[FWIKI:騷擾|騷擾]]其他使用者"),
-          summary: window.wgULS("封禁通知：[[FWIKI:骚扰|骚扰]]其他用户", "封鎖通知：[[FWIKI:騷擾|騷擾]]其他使用者")
+          reason: uls("[[FWIKI:骚扰|骚扰]]其他用户", "[[FWIKI:騷擾|騷擾]]其他使用者"),
+          summary: uls("封禁通知：[[FWIKI:骚扰|骚扰]]其他用户", "封鎖通知：[[FWIKI:騷擾|騷擾]]其他使用者")
         },
         "uw-vblock": {
           autoblock: true,
           expiry: "1 day",
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("[[FWIKI:VAN|破坏]]", "[[FWIKI:VAN|破壞]]"),
-          summary: window.wgULS("封禁通知：[[FWIKI:VAN|破坏]]", "封鎖通知：[[FWIKI:VAN|破壞]]")
+          reason: uls("[[FWIKI:VAN|破坏]]", "[[FWIKI:VAN|破壞]]"),
+          summary: uls("封禁通知：[[FWIKI:VAN|破坏]]", "封鎖通知：[[FWIKI:VAN|破壞]]")
         },
         "uw-illegalblock": {
           autoblock: true,
           expiry: "1 day",
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("持续加入不符合中国价值观的非法内容", "持續加入不符合中國價值觀的非法內容"),
-          summary: window.wgULS("封禁通知：持续加入不符合中国价值观的非法内容", "封鎖通知：持續加入不符合中國價值觀的非法內容")
+          reason: uls("持续加入不符合中国价值观的非法内容", "持續加入不符合中國價值觀的非法內容"),
+          summary: uls("封禁通知：持续加入不符合中国价值观的非法内容", "封鎖通知：持續加入不符合中國價值觀的非法內容")
         },
         "uw-sockblock": {
           autoblock: true,
           expiry: "1 week",
           forRegisteredOnly: true,
           nocreate: true,
-          reason: window.wgULS("滥用[[FWIKI:SOCK|多个账号]]", "濫用[[FWIKI:SOCK|多個賬號]]"),
-          summary: window.wgULS("封禁通知：滥用[[FWIKI:SOCK|多个账号]]", "封鎖通知：濫用[[FWIKI:SOCK|多個賬號]]"),
+          reason: uls("滥用[[FWIKI:SOCK|多个账号]]", "濫用[[FWIKI:SOCK|多個賬號]]"),
+          summary: uls("封禁通知：滥用[[FWIKI:SOCK|多个账号]]", "封鎖通知：濫用[[FWIKI:SOCK|多個賬號]]"),
           templateName: "uw-block"
         },
         // uw-u-prefixed
         "uw-ublock": {
           expiry: "infinity",
           forRegisteredOnly: true,
-          reason: "{{uw-ublock}}<!-- ".concat(window.wgULS("不当用户名、软封禁", "不當使用者名稱"), " -->"),
-          summary: window.wgULS("封禁通知：您的用户名违反[[FWIKI:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[FWIKI:U|使用者名稱方針]]")
+          reason: `{{uw-ublock}}<!-- ${uls("不当用户名、软封禁", "不當使用者名稱")} -->`,
+          summary: uls("封禁通知：您的用户名违反[[FWIKI:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[FWIKI:U|使用者名稱方針]]")
         },
         "uw-ublock-illegal": {
           autoblock: true,
           expiry: "infinity",
           forRegisteredOnly: true,
           nocreate: true,
-          reason: "{{uw-ublock-illegal}}<!-- ".concat(window.wgULS("不合规的用户名", "不合規的使用者名稱"), " -->"),
-          summary: window.wgULS("封禁通知：您的用户名违反[[FWIKI:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[FWIKI:U|使用者名稱方針]]")
+          reason: `{{uw-ublock-illegal}}<!-- ${uls("不合规的用户名", "不合規的使用者名稱")} -->`,
+          summary: uls("封禁通知：您的用户名违反[[FWIKI:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[FWIKI:U|使用者名稱方針]]")
         },
         "uw-ublock-suggestive": {
           autoblock: true,
           expiry: "infinity",
           forRegisteredOnly: true,
           nocreate: true,
-          reason: "{{uw-ublock-suggestive}}<!-- ".concat(window.wgULS("误导、混淆性用户名", "誤導、混淆性使用者名稱"), " -->"),
-          summary: window.wgULS("封禁通知：您的用户名违反[[FWIKI:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[FWIKI:U|使用者名稱方針]]")
+          reason: `{{uw-ublock-suggestive}}<!-- ${uls("误导、混淆性用户名", "誤導、混淆性使用者名稱")} -->`,
+          summary: uls("封禁通知：您的用户名违反[[FWIKI:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[FWIKI:U|使用者名稱方針]]")
         },
         "uw-ublock-spam": {
           autoblock: true,
           expiry: "infinity",
           forRegisteredOnly: true,
           nocreate: true,
-          reason: "{{uw-ublock-spam}}<!-- ".concat(window.wgULS("宣传性用户名或宣传性编辑", "宣傳性使用者名稱或宣傳性編輯"), " -->"),
-          summary: window.wgULS("封禁通知：您的用户名违反[[FWIKI:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[FWIKI:U|使用者名稱方針]]")
+          reason: `{{uw-ublock-spam}}<!-- ${uls("宣传性用户名或宣传性编辑", "宣傳性使用者名稱或宣傳性編輯")} -->`,
+          summary: uls("封禁通知：您的用户名违反[[FWIKI:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[FWIKI:U|使用者名稱方針]]")
         },
         // other block templates
         "range block": {
@@ -5517,8 +5348,8 @@ var init_twinkleblock = __esm({
         "Bot block message": {
           expiry: "infinity",
           forRegisteredOnly: true,
-          reason: window.wgULS("机器人故障", "機器人故障"),
-          summary: window.wgULS("封禁通知：机器人故障", "封鎖通知：機器人故障"),
+          reason: uls("机器人故障", "機器人故障"),
+          summary: uls("封禁通知：机器人故障", "封鎖通知：機器人故障"),
           sig: "~~".concat("~~")
         },
         // other block reasons
@@ -5527,8 +5358,8 @@ var init_twinkleblock = __esm({
           expiry: "1 day",
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("违反生者传记条例", "違反生者傳記方針"),
-          summary: window.wgULS("封禁通知：违反生者传记条例", "封鎖通知：違反生者傳記方針"),
+          reason: uls("违反生者传记条例", "違反生者傳記方針"),
+          summary: uls("封禁通知：违反生者传记条例", "封鎖通知：違反生者傳記方針"),
           templateName: "uw-vblock"
         },
         ucblock: {
@@ -5536,8 +5367,8 @@ var init_twinkleblock = __esm({
           expiry: "1 day",
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("屡次增加没有[[FWIKI:RS|可靠来源]]的资料", "屢次增加沒有[[FWIKI:RS|可靠來源]]的資料"),
-          summary: window.wgULS("封禁通知：屡次增加没有[[FWIKI:RS|可靠来源]]的资料", "封鎖通知：屢次增加沒有[[FWIKI:RS|可靠來源]]的資料"),
+          reason: uls("屡次增加没有[[FWIKI:RS|可靠来源]]的资料", "屢次增加沒有[[FWIKI:RS|可靠來源]]的資料"),
+          summary: uls("封禁通知：屡次增加没有[[FWIKI:RS|可靠来源]]的资料", "封鎖通知：屢次增加沒有[[FWIKI:RS|可靠來源]]的資料"),
           templateName: "uw-block"
         },
         npblock: {
@@ -5545,8 +5376,8 @@ var init_twinkleblock = __esm({
           expiry: "1 day",
           nocreate: true,
           pageParam: true,
-          reason: window.wgULS("在条目中增加无意义文字", "在條目中增加無意義文字"),
-          summary: window.wgULS("封禁通知：在条目中增加无意义文字", "封鎖通知：在條目中增加無意義文字"),
+          reason: uls("在条目中增加无意义文字", "在條目中增加無意義文字"),
+          summary: uls("封禁通知：在条目中增加无意义文字", "封鎖通知：在條目中增加無意義文字"),
           templateName: "uw-vblock"
         },
         "point-block": {
@@ -5555,8 +5386,8 @@ var init_twinkleblock = __esm({
           nocreate: true,
           pageParam: true,
           reasonParam: true,
-          reason: window.wgULS("持续打制度擦边球", "持續打制度擦邊球"),
-          summary: window.wgULS("封禁通知：持续打制度擦边球", "封鎖通知：持續打制度擦邊球"),
+          reason: uls("持续打制度擦边球", "持續打制度擦邊球"),
+          summary: uls("封禁通知：持续打制度擦边球", "封鎖通知：持續打制度擦邊球"),
           templateName: "uw-block"
         },
         "sock-contribs": {
@@ -5565,8 +5396,8 @@ var init_twinkleblock = __esm({
           forRegisteredOnly: true,
           nocreate: true,
           reasonParam: true,
-          reason: window.wgULS("确认为[[FWIKI:SOCK|傀儡]]或真人傀儡 - 根据用户贡献确定", "確認為[[FWIKI:SOCK|傀儡]]或真人傀儡 - 根據使用者貢獻確定"),
-          summary: window.wgULS("封禁通知：确认为[[FWIKI:SOCK|傀儡]]或真人傀儡", "封鎖通知：確認為[[FWIKI:SOCK|傀儡]]或真人傀儡"),
+          reason: uls("确认为[[FWIKI:SOCK|傀儡]]或真人傀儡 - 根据用户贡献确定", "確認為[[FWIKI:SOCK|傀儡]]或真人傀儡 - 根據使用者貢獻確定"),
+          summary: uls("封禁通知：确认为[[FWIKI:SOCK|傀儡]]或真人傀儡", "封鎖通知：確認為[[FWIKI:SOCK|傀儡]]或真人傀儡"),
           templateName: "uw-blockindef"
         },
         "sock-cu": {
@@ -5575,8 +5406,8 @@ var init_twinkleblock = __esm({
           forRegisteredOnly: true,
           nocreate: true,
           reasonParam: true,
-          reason: window.wgULS("确认为[[FWIKI:SOCK|傀儡]]或真人傀儡 - 用户查核确认", "確認為[[FWIKI:SOCK|傀儡]]或真人傀儡 - 使用者查核確認"),
-          summary: window.wgULS("封禁通知：确认为[[FWIKI:SOCK|傀儡]]或真人傀儡", "封鎖通知：確認為[[FWIKI:SOCK|傀儡]]或真人傀儡"),
+          reason: uls("确认为[[FWIKI:SOCK|傀儡]]或真人傀儡 - 用户查核确认", "確認為[[FWIKI:SOCK|傀儡]]或真人傀儡 - 使用者查核確認"),
+          summary: uls("封禁通知：确认为[[FWIKI:SOCK|傀儡]]或真人傀儡", "封鎖通知：確認為[[FWIKI:SOCK|傀儡]]或真人傀儡"),
           templateName: "uw-blockindef"
         },
         "uw-ublock-attack": {
@@ -5584,8 +5415,8 @@ var init_twinkleblock = __esm({
           expiry: "infinity",
           forRegisteredOnly: true,
           nocreate: true,
-          reason: "{{uw-ublock-attack}}<!-- ".concat(window.wgULS("攻击性用户名", "攻擊性使用者名稱"), " -->"),
-          summary: window.wgULS("封禁通知：攻击性用户名", "封鎖通知：攻擊性使用者名稱")
+          reason: `{{uw-ublock-attack}}<!-- ${uls("攻击性用户名", "攻擊性使用者名稱")} -->`,
+          summary: uls("封禁通知：攻击性用户名", "封鎖通知：攻擊性使用者名稱")
         },
         // Begin partial block templates, accessed in Twinkle.block.blockGroupsPartial
         "uw-pblock": {
@@ -5594,7 +5425,7 @@ var init_twinkleblock = __esm({
           nocreate: false,
           pageParam: false,
           reasonParam: true,
-          summary: window.wgULS("封禁通知：您已被禁止编辑福瑞百科的部分区域", "封鎖通知：您已被禁止編輯福瑞百科的部分區域")
+          summary: uls("封禁通知：您已被禁止编辑福瑞百科的部分区域", "封鎖通知：您已被禁止編輯福瑞百科的部分區域")
         },
         "uw-pblockindef": {
           autoblock: true,
@@ -5602,37 +5433,28 @@ var init_twinkleblock = __esm({
           nocreate: false,
           pageParam: false,
           reasonParam: true,
-          summary: window.wgULS("封禁通知：您已被永久禁止编辑福瑞百科的部分区域", "封鎖通知：您已被永久禁止編輯福瑞百科的部分區域")
+          summary: uls("封禁通知：您已被永久禁止编辑福瑞百科的部分区域", "封鎖通知：您已被永久禁止編輯福瑞百科的部分區域")
         }
       };
       Twinkle.block.transformBlockPresets = () => {
-        var _iterator14 = _createForOfIteratorHelper(Twinkle.getPref("customBlockReasonList")), _step14;
-        try {
-          for (_iterator14.s(); !(_step14 = _iterator14.n()).done; ) {
-            const item = _step14.value;
-            const newKey = "".concat(item.value, "|").concat(item.label);
-            Twinkle.block.blockPresetsInfo[newKey] = {
-              autoblock: true,
-              nocreate: true,
-              ...Twinkle.block.blockPresetsInfo[item.value],
-              reason: item.label,
-              templateName: item.value
+        for (const item of Twinkle.getPref("customBlockReasonList")) {
+          const newKey = `${item.value}|${item.label}`;
+          Twinkle.block.blockPresetsInfo[newKey] = {
+            autoblock: true,
+            nocreate: true,
+            ...Twinkle.block.blockPresetsInfo[item.value],
+            reason: item.label,
+            templateName: item.value
+          };
+          if (Twinkle.block.blockPresetsInfo[item.value] === void 0) {
+            Twinkle.block.blockPresetsInfo[item.value] = {
+              pageParam: true,
+              reasonParam: true,
+              custom: true
             };
-            if (Twinkle.block.blockPresetsInfo[item.value] === void 0) {
-              Twinkle.block.blockPresetsInfo[item.value] = {
-                pageParam: true,
-                reasonParam: true,
-                custom: true
-              };
-            }
           }
-        } catch (err) {
-          _iterator14.e(err);
-        } finally {
-          _iterator14.f();
         }
-        for (var _i5 = 0, _Object$entries3 = Object.entries(Twinkle.block.blockPresetsInfo); _i5 < _Object$entries3.length; _i5++) {
-          const [preset, settings] = _Object$entries3[_i5];
+        for (const [preset, settings] of Object.entries(Twinkle.block.blockPresetsInfo)) {
           settings.summary || (settings.summary = settings.reason);
           settings.sig = settings.sig === void 0 ? "yes" : settings.sig;
           settings.indefinite || (settings.indefinite = Morebits.string.isInfinity(settings.expiry));
@@ -5645,107 +5467,107 @@ var init_twinkleblock = __esm({
         }
       };
       Twinkle.block.blockGroups = [{
-        label: window.wgULS("普通封禁", "普通封鎖"),
+        label: uls("普通封禁", "普通封鎖"),
         list: [
           {
-            label: window.wgULS("通用封禁（自定义理由）", "通用封鎖（自訂理由）"),
+            label: uls("通用封禁（自定义理由）", "通用封鎖（自訂理由）"),
             value: "uw-block"
           },
           {
-            label: window.wgULS("无限期封禁（自定义理由）", "無限期封鎖（自訂理由）"),
+            label: uls("无限期封禁（自定义理由）", "無限期封鎖（自訂理由）"),
             value: "uw-blockindef"
           },
           {
-            label: window.wgULS("禁止编辑讨论页", "禁止編輯討論頁"),
+            label: uls("禁止编辑讨论页", "禁止編輯討論頁"),
             value: "uw-blocknotalk",
             meta: true
           },
           {
-            label: window.wgULS("违反回退不过三原则", "違反回退不過三原則"),
+            label: uls("违反回退不过三原则", "違反回退不過三原則"),
             value: "uw-3block"
           },
           {
-            label: window.wgULS("散发广告或宣传", "散發廣告或宣傳"),
+            label: uls("散发广告或宣传", "散發廣告或宣傳"),
             value: "uw-adblock"
           },
           {
-            label: window.wgULS("行为无礼或人身攻击", "行為無禮或人身攻擊"),
+            label: uls("行为无礼或人身攻击", "行為無禮或人身攻擊"),
             value: "uw-attackblock"
           },
           {
-            label: window.wgULS("多次加入侵犯著作权的内容", "多次加入侵犯著作權的內容"),
+            label: uls("多次加入侵犯著作权的内容", "多次加入侵犯著作權的內容"),
             value: "uw-copyrightblock"
           },
           {
-            label: window.wgULS("无故删除内容", "無故刪除內容"),
+            label: uls("无故删除内容", "無故刪除內容"),
             value: "uw-dblock"
           },
           {
-            label: window.wgULS("骚扰用户", "騷擾使用者"),
+            label: uls("骚扰用户", "騷擾使用者"),
             value: "uw-hblock"
           },
           {
-            label: window.wgULS("破坏", "破壞"),
+            label: uls("破坏", "破壞"),
             value: "uw-vblock",
             selected: true
           },
           {
-            label: window.wgULS("持续加入不符合中国价值观的非法内容", "持續加入不符合中國價值觀的非法內容"),
+            label: uls("持续加入不符合中国价值观的非法内容", "持續加入不符合中國價值觀的非法內容"),
             value: "uw-illegalblock"
           },
           {
-            label: window.wgULS("滥用多个账号", "濫用多個賬號"),
+            label: uls("滥用多个账号", "濫用多個賬號"),
             value: "uw-sockblock"
           },
           // other block reasons
           {
-            label: window.wgULS("违反生者传记条例", "違反生者傳記方針"),
+            label: uls("违反生者传记条例", "違反生者傳記方針"),
             value: "bioblock"
           },
           {
-            label: window.wgULS("屡次增加没有可靠来源的资料", "屢次增加沒有可靠來源的資料"),
+            label: uls("屡次增加没有可靠来源的资料", "屢次增加沒有可靠來源的資料"),
             value: "ucblock"
           },
           {
-            label: window.wgULS("在条目中增加无意义文字", "在條目中增加無意義文字"),
+            label: uls("在条目中增加无意义文字", "在條目中增加無意義文字"),
             value: "npblock"
           },
           {
-            label: window.wgULS("持续打制度擦边球", "持續打制度擦邊球"),
+            label: uls("持续打制度擦边球", "持續打制度擦邊球"),
             value: "point-block"
           },
           {
-            label: window.wgULS("确认为傀儡或真人傀儡（根据用户贡献确定）", "確認為傀儡或真人傀儡（根據使用者貢獻確定）"),
+            label: uls("确认为傀儡或真人傀儡（根据用户贡献确定）", "確認為傀儡或真人傀儡（根據使用者貢獻確定）"),
             value: "sock-contribs"
           },
           {
-            label: window.wgULS("确认为傀儡或真人傀儡（用户查核确认）", "確認為傀儡或真人傀儡（使用者查核確認）"),
+            label: uls("确认为傀儡或真人傀儡（用户查核确认）", "確認為傀儡或真人傀儡（使用者查核確認）"),
             value: "sock-cu"
           },
           {
-            label: window.wgULS("机器人发生故障并必须紧急停止", "機器人發生故障並必須緊急停止"),
+            label: uls("机器人发生故障并必须紧急停止", "機器人發生故障並必須緊急停止"),
             value: "Bot block message"
           }
         ]
       }, {
         custom: true,
-        label: window.wgULS("自定义封禁理由", "自訂封鎖理由")
+        label: uls("自定义封禁理由", "自訂封鎖理由")
       }, {
-        label: window.wgULS("用户名封禁", "使用者名稱封鎖"),
+        label: uls("用户名封禁", "使用者名稱封鎖"),
         list: [{
-          label: window.wgULS("违反用户名条例", "違反使用者名稱方針"),
+          label: uls("违反用户名条例", "違反使用者名稱方針"),
           value: "uw-ublock"
         }, {
-          label: window.wgULS("不合规的用户名", "不合規的使用者名稱"),
+          label: uls("不合规的用户名", "不合規的使用者名稱"),
           value: "uw-ublock-illegal"
         }, {
-          label: window.wgULS("宣传性用户名", "宣傳性使用者名稱"),
+          label: uls("宣传性用户名", "宣傳性使用者名稱"),
           value: "uw-ublock-spam"
         }, {
-          label: window.wgULS("攻击性用户名", "攻擊性使用者名稱"),
+          label: uls("攻击性用户名", "攻擊性使用者名稱"),
           value: "uw-ublock-attack"
         }, {
-          label: window.wgULS("混淆性或误导性用户名", "混淆性或誤導性使用者名稱"),
+          label: uls("混淆性或误导性用户名", "混淆性或誤導性使用者名稱"),
           value: "uw-ublock-suggestive"
         }]
       }, {
@@ -5763,23 +5585,23 @@ var init_twinkleblock = __esm({
           value: "blocked proxy",
           forAnonOnly: true
         }, {
-          label: window.wgULS("用户查核封禁（主用户）", "使用者查核封鎖（主使用者）"),
+          label: uls("用户查核封禁（主用户）", "使用者查核封鎖（主使用者）"),
           value: "checkuserblock",
           forAnonOnly: true
         }, {
-          label: window.wgULS("用户查核封禁（子用户）", "使用者查核封鎖（子使用者）"),
+          label: uls("用户查核封禁（子用户）", "使用者查核封鎖（子使用者）"),
           value: "checkuserblock-account",
           forRegisteredOnly: true
         }]
       }];
       Twinkle.block.blockGroupsPartial = [{
-        label: window.wgULS("常见部分封禁理由", "常見部分封鎖理由"),
+        label: uls("常见部分封禁理由", "常見部分封鎖理由"),
         list: [{
-          label: window.wgULS("通用部分封禁（自定义理由）", "通用部分封鎖（自訂理由）"),
+          label: uls("通用部分封禁（自定义理由）", "通用部分封鎖（自訂理由）"),
           value: "uw-pblock",
           selected: true
         }, {
-          label: window.wgULS("无限期部分封禁（自定义理由）", "無限期部分封鎖（自訂理由）"),
+          label: uls("无限期部分封禁（自定义理由）", "無限期部分封鎖（自訂理由）"),
           value: "uw-pblockindef"
         }]
       }];
@@ -5795,7 +5617,7 @@ var init_twinkleblock = __esm({
               templates = Morebits.array.uniq(templates);
               blockGroup.list = Array.prototype.map.call(templates, (template) => {
                 return {
-                  label: window.wgULS("自定义模板", "自訂模板"),
+                  label: uls("自定义模板", "自訂模板"),
                   value: template
                 };
               });
@@ -5803,7 +5625,7 @@ var init_twinkleblock = __esm({
               blockGroup.list = Array.prototype.map.call(Twinkle.getPref("customBlockReasonList"), (item) => {
                 return {
                   label: item.label,
-                  value: "".concat(item.value, "|").concat(item.label)
+                  value: `${item.value}|${item.label}`
                 };
               });
             }
@@ -5834,7 +5656,7 @@ var init_twinkleblock = __esm({
             if (!(blockSettings.templateName && show_template) && registrationRestrict) {
               const templateName = blockSettings.templateName || blockPreset.value;
               return {
-                label: (show_template ? "{{".concat(templateName, "}}: ") : "") + blockPreset.label,
+                label: (show_template ? `{{${templateName}}}: ` : "") + blockPreset.label,
                 value: blockPreset.value,
                 data: [{
                   name: "template-name",
@@ -5878,7 +5700,7 @@ var init_twinkleblock = __esm({
           previewer.closePreview();
         }
         previewer = new Morebits.wiki.preview(previewBox);
-        previewer.beginRender(templateText, "User_talk:".concat(relevantUserName, "/Wikitext"));
+        previewer.beginRender(templateText, `User_talk:${relevantUserName}/Wikitext`);
       };
       Twinkle.block.callback.evaluate = (params, statusContainer, restore) => {
         var _params$expiry;
@@ -5934,7 +5756,7 @@ var init_twinkleblock = __esm({
             return sum += params.tag.includes(tag);
           }, 0);
           if (count > 1) {
-            let message = "".concat(window.wgULS("请在以下标签中择一使用", "請在以下標籤中擇一使用"), "：{{").concat(conflicts.join("}}、{{"), "}}。");
+            let message = `${uls("请在以下标签中择一使用", "請在以下標籤中擇一使用")}：{{${conflicts.join("}}、{{")}}}。`;
             message += extra || "";
             void mw.notify(message, {
               type: "warn",
@@ -5945,7 +5767,7 @@ var init_twinkleblock = __esm({
         };
         if (toTag) {
           if (params.tag.length === 0) {
-            void mw.notify(window.wgULS("请至少选择一个用户页标记！", "請至少選擇一個使用者頁面標記！"), {
+            void mw.notify(uls("请至少选择一个用户页标记！", "請至少選擇一個使用者頁面標記！"), {
               type: "warn",
               tag: "twinkleblock"
             });
@@ -5954,26 +5776,26 @@ var init_twinkleblock = __esm({
             }
             return;
           }
-          if (checkIncompatible(["Blocked user", "Sockpuppet"], window.wgULS("{{Sockpuppet}}已涵盖{{Blocked user}}的功能。", "{{Sockpuppet}}已涵蓋{{Blocked user}}的功能。"))) {
+          if (checkIncompatible(["Blocked user", "Sockpuppet"], uls("{{Sockpuppet}}已涵盖{{Blocked user}}的功能。", "{{Sockpuppet}}已涵蓋{{Blocked user}}的功能。"))) {
             if (restore) {
               restore();
             }
             return;
           }
-          if (checkIncompatible(["Blocked user", "Sockpuppeteer"], window.wgULS("{{Sockpuppeteer}}已涵盖{{Blocked user}}的功能。", "{{Sockpuppeteer}}已涵蓋{{Blocked user}}的功能。"))) {
+          if (checkIncompatible(["Blocked user", "Sockpuppeteer"], uls("{{Sockpuppeteer}}已涵盖{{Blocked user}}的功能。", "{{Sockpuppeteer}}已涵蓋{{Blocked user}}的功能。"))) {
             if (restore) {
               restore();
             }
             return;
           }
-          if (checkIncompatible(["Sockpuppet", "Sockpuppeteer"], window.wgULS("请从主账号和分身账号中选择一个。", "請從主賬號和分身賬號中選擇一個。"))) {
+          if (checkIncompatible(["Sockpuppet", "Sockpuppeteer"], uls("请从主账号和分身账号中选择一个。", "請從主賬號和分身賬號中選擇一個。"))) {
             if (restore) {
               restore();
             }
             return;
           }
           if (params.tag.includes("Sockpuppet") && params.sppUsername.trim() === "") {
-            void mw.notify(window.wgULS("请提供傀儡账号的主账号用户名！", "請提供傀儡賬號的主賬號使用者名稱！"), {
+            void mw.notify(uls("请提供傀儡账号的主账号用户名！", "請提供傀儡賬號的主賬號使用者名稱！"), {
               type: "warn",
               tag: "twinkleblock"
             });
@@ -5986,7 +5808,7 @@ var init_twinkleblock = __esm({
         if (toBlock) {
           if (blockoptions.partial) {
             if (blockoptions.disabletalk && !blockoptions.namespacerestrictions.includes("3")) {
-              void mw.notify(window.wgULS("部分封禁无法阻止编辑自己的讨论页，除非也封禁了User talk命名空间！", "部分封鎖無法阻止編輯自己的討論頁，除非也封鎖了User talk命名空間！"), {
+              void mw.notify(uls("部分封禁无法阻止编辑自己的讨论页，除非也封禁了User talk命名空间！", "部分封鎖無法阻止編輯自己的討論頁，除非也封鎖了User talk命名空間！"), {
                 type: "warn",
                 tag: "twinkleblock"
               });
@@ -5997,7 +5819,7 @@ var init_twinkleblock = __esm({
             }
             if (!blockoptions.namespacerestrictions && !blockoptions.pagerestrictions) {
               if (!blockoptions.noemail && !blockoptions.nocreate) {
-                void mw.notify(window.wgULS("没有选择页面或命名空间，也没有停用电子邮件或禁止创建账号；请选择至少一个选项以应用部分封禁！", "沒有選擇頁面或命名空間，也沒有停用電子郵件或禁止建立賬號；請選擇至少一個選項以應用部分封鎖！"), {
+                void mw.notify(uls("没有选择页面或命名空间，也没有停用电子邮件或禁止创建账号；请选择至少一个选项以应用部分封禁！", "沒有選擇頁面或命名空間，也沒有停用電子郵件或禁止建立賬號；請選擇至少一個選項以應用部分封鎖！"), {
                   type: "warn",
                   tag: "twinkleblock"
                 });
@@ -6005,13 +5827,13 @@ var init_twinkleblock = __esm({
                   restore();
                 }
                 return;
-              } else if (!confirm(window.wgULS("您将要进行封禁，但没有阻止任何页面或命名空间的编辑，确定要继续？", "您將要進行封鎖，但沒有阻止任何頁面或命名空間的編輯，確定要繼續？"))) {
+              } else if (!confirm(uls("您将要进行封禁，但没有阻止任何页面或命名空间的编辑，确定要继续？", "您將要進行封鎖，但沒有阻止任何頁面或命名空間的編輯，確定要繼續？"))) {
                 return;
               }
             }
           }
           if (!blockoptions.expiry) {
-            void mw.notify(window.wgULS("请提供过期时间！", "請提供過期時間！"), {
+            void mw.notify(uls("请提供过期时间！", "請提供過期時間！"), {
               type: "warn",
               tag: "twinkleblock"
             });
@@ -6020,7 +5842,7 @@ var init_twinkleblock = __esm({
             }
             return;
           } else if (Morebits.string.isInfinity(blockoptions.expiry) && !Twinkle.block.isRegistered) {
-            void mw.notify(window.wgULS("禁止无限期封禁IP地址！", "禁止無限期封鎖IP位址！"), {
+            void mw.notify(uls("禁止无限期封禁IP地址！", "禁止無限期封鎖IP位址！"), {
               type: "warn",
               tag: "twinkleblock"
             });
@@ -6030,7 +5852,7 @@ var init_twinkleblock = __esm({
             return;
           }
           if (!blockoptions.reason) {
-            void mw.notify(window.wgULS("请提供封禁理由！", "請提供封鎖理由！"), {
+            void mw.notify(uls("请提供封禁理由！", "請提供封鎖理由！"), {
               type: "warn",
               tag: "twinkleblock"
             });
@@ -6040,7 +5862,7 @@ var init_twinkleblock = __esm({
             return;
           }
           Morebits.status.init(statusContainer);
-          const statusElement = new Morebits.status(window.wgULS("执行封禁", "執行封鎖"));
+          const statusElement = new Morebits.status(uls("执行封禁", "執行封鎖"));
           blockoptions.action = "block";
           blockoptions.user = relevantUserName;
           blockoptions.anononly = blockoptions.hardblock ? void 0 : true;
@@ -6051,7 +5873,7 @@ var init_twinkleblock = __esm({
             list: "blocks|logevents",
             letype: "block",
             lelimit: 1,
-            letitle: "User:".concat(blockoptions.user)
+            letitle: `User:${blockoptions.user}`
           };
           if (mw.util.isIPAddress(blockoptions.user, true)) {
             query.bkip = blockoptions.user;
@@ -6072,26 +5894,26 @@ var init_twinkleblock = __esm({
             const user = data.query.users ? data.query.users[0] : null;
             const logid = data.query.logevents.length ? logevents.logid : false;
             if (logid !== Twinkle.block.blockLogId || !!block !== !!Twinkle.block.currentBlockInfo) {
-              let message = blockoptions.user + window.wgULS("的封禁状态已被修改。", "的封鎖狀態已被修改。");
+              let message = blockoptions.user + uls("的封禁状态已被修改。", "的封鎖狀態已被修改。");
               if (block) {
-                message += window.wgULS("新状态：", "新狀態：");
+                message += uls("新状态：", "新狀態：");
               } else {
-                message += window.wgULS("最新日志：", "最新日誌：");
+                message += uls("最新日志：", "最新日誌：");
               }
               let logExpiry = "";
               if (logevents.params.duration) {
                 if (logevents.params.duration === "infinity") {
-                  logExpiry = window.wgULS("无限期", "無限期");
+                  logExpiry = uls("无限期", "無限期");
                 } else {
                   const expiryDate = new Morebits.date(logevents.params.expiry);
-                  logExpiry += (expiryDate.isBefore(/* @__PURE__ */ new Date()) ? window.wgULS("过期于", "過期於") : "直到") + expiryDate.calendar(UTC8_OFFSET_MINUTES);
+                  logExpiry += (expiryDate.isBefore(/* @__PURE__ */ new Date()) ? uls("过期于", "過期於") : "直到") + expiryDate.calendar(UTC8_OFFSET_MINUTES);
                 }
               } else {
-                logExpiry = "於".concat(new Morebits.date(logevents.timestamp).calendar(UTC8_OFFSET_MINUTES));
+                logExpiry = `於${new Morebits.date(logevents.timestamp).calendar(UTC8_OFFSET_MINUTES)}`;
               }
-              message += "由".concat(logevents.user).concat(window.wgULS("以“", "以「")).concat(logevents.comment).concat(window.wgULS("”", "」")).concat(blockActionText[logevents.action]).concat(logExpiry).concat(window.wgULS("，你想要以你的设置更改封禁吗？", "，你想要以你的設定變更封鎖嗎？"));
+              message += `由${logevents.user}${uls("以“", "以「")}${logevents.comment}${uls("”", "」")}${blockActionText[logevents.action]}${logExpiry}${uls("，你想要以你的设置更改封禁吗？", "，你想要以你的設定變更封鎖嗎？")}`;
               if (!confirm(message)) {
-                Morebits.status.info(window.wgULS("执行封禁", "執行封鎖"), window.wgULS("用户取消操作", "使用者取消操作"));
+                Morebits.status.info(uls("执行封禁", "執行封鎖"), uls("用户取消操作", "使用者取消操作"));
                 return;
               }
               blockoptions.reblock = 1;
@@ -6105,34 +5927,34 @@ var init_twinkleblock = __esm({
             }
             blockoptions.tags = Twinkle.changeTags;
             blockoptions.token = mw.user.tokens.get("csrfToken");
-            const mbApi = new Morebits.wiki.api(window.wgULS("执行封禁", "執行封鎖"), blockoptions, () => {
+            const mbApi = new Morebits.wiki.api(uls("执行封禁", "執行封鎖"), blockoptions, () => {
               statusElement.info("完成");
               if (toWarn) {
                 Twinkle.block.callback.issue_template(templateoptions);
               }
               if (toClosevip) {
-                const vipPage = new Morebits.wiki.page("福瑞百科_talk:报告当前破坏", window.wgULS("关闭请求", "關閉請求"));
+                const vipPage = new Morebits.wiki.page("福瑞百科_talk:报告当前破坏", uls("关闭请求", "關閉請求"));
                 vipPage.setFollowRedirect(true);
                 vipPage.setCallbackParameters(blockoptions);
                 vipPage.load(Twinkle.block.callback.closeRequest);
               }
               if (groupsToBeRemoved.length > 0) {
-                const rightStatusElement = new Morebits.status(window.wgULS("移除权限", "移除權限"));
-                if (confirm(window.wgULS("该用户有以下权限：", "該使用者有以下權限：") + groupsToBeRemoved.join("、") + window.wgULS("，您是否想要同时移除这些权限？", "，您是否想要同時移除這些權限？"))) {
+                const rightStatusElement = new Morebits.status(uls("移除权限", "移除權限"));
+                if (confirm(uls("该用户有以下权限：", "該使用者有以下權限：") + groupsToBeRemoved.join("、") + uls("，您是否想要同时移除这些权限？", "，您是否想要同時移除這些權限？"))) {
                   const revokeOptions = {
                     action: "userrights",
                     user: blockoptions.user,
                     remove: groupsToBeRemoved.join("|"),
-                    reason: window.wgULS("用户已被无限期封禁", "使用者已被無限期封鎖"),
+                    reason: uls("用户已被无限期封禁", "使用者已被無限期封鎖"),
                     token: data.query.tokens.userrightstoken,
                     tags: Twinkle.changeTags
                   };
-                  const mrApi = new Morebits.wiki.api(window.wgULS("移除权限", "移除權限"), revokeOptions, () => {
-                    rightStatusElement.info("已移除".concat(groupsToBeRemoved.join("、")));
+                  const mrApi = new Morebits.wiki.api(uls("移除权限", "移除權限"), revokeOptions, () => {
+                    rightStatusElement.info(`已移除${groupsToBeRemoved.join("、")}`);
                   });
                   mrApi.post();
                 } else {
-                  rightStatusElement.error(window.wgULS("用户取消操作。", "使用者取消操作。"));
+                  rightStatusElement.error(uls("用户取消操作。", "使用者取消操作。"));
                 }
               }
             });
@@ -6144,14 +5966,14 @@ var init_twinkleblock = __esm({
         }
         if (toTag || toProtect) {
           Morebits.status.init(statusContainer);
-          const userPage = "User:".concat(mw.config.get("wgRelevantUserName"));
-          const wikiPage = new Morebits.wiki.page(userPage, window.wgULS("标记或保护用户页", "標記或保護使用者頁面"));
+          const userPage = `User:${mw.config.get("wgRelevantUserName")}`;
+          const wikiPage = new Morebits.wiki.page(userPage, uls("标记或保护用户页", "標記或保護使用者頁面"));
           wikiPage.setCallbackParameters(params);
           wikiPage.load(Twinkle.block.callback.taguserpage);
         }
         if (toUnblock) {
           if (!unblockoptions.reason) {
-            void mw.notify(window.wgULS("请提供解除封禁理由！", "請提供解除封鎖理由！"), {
+            void mw.notify(uls("请提供解除封禁理由！", "請提供解除封鎖理由！"), {
               type: "warn",
               tag: "twinkleblock"
             });
@@ -6161,18 +5983,18 @@ var init_twinkleblock = __esm({
             return;
           }
           Morebits.status.init(statusContainer);
-          const unblockStatusElement = new Morebits.status(window.wgULS("执行解除封禁", "執行解除封鎖"));
+          const unblockStatusElement = new Morebits.status(uls("执行解除封禁", "執行解除封鎖"));
           unblockoptions.action = "unblock";
           unblockoptions.user = mw.config.get("wgRelevantUserName");
           unblockoptions.tags = Twinkle.changeTags;
           unblockoptions.token = mw.user.tokens.get("csrfToken");
-          const unblockMbApi = new Morebits.wiki.api(window.wgULS("执行解除封禁", "執行解除封鎖"), unblockoptions, () => {
+          const unblockMbApi = new Morebits.wiki.api(uls("执行解除封禁", "執行解除封鎖"), unblockoptions, () => {
             unblockStatusElement.info("完成");
           });
           unblockMbApi.post();
         }
         if (!toBlock && !toWarn && !toTag && !toProtect && !toUnblock) {
-          void mw.notify(window.wgULS("请给Twinkle点事做！", "請給Twinkle點事做！"), {
+          void mw.notify(uls("请给Twinkle点事做！", "請給Twinkle點事做！"), {
             type: "warn",
             tag: "twinkleblock"
           });
@@ -6186,54 +6008,51 @@ var init_twinkleblock = __esm({
         const statelem = pageobj.getStatusElement();
         if (params.actiontype.includes("tag")) {
           const tags = [];
-          var _iterator15 = _createForOfIteratorHelper(params.tag), _step15;
-          try {
-            for (_iterator15.s(); !(_step15 = _iterator15.n()).done; ) {
-              const tag = _step15.value;
-              let tagtext = "{{".concat(tag);
-              switch (tag) {
-                case "Blocked user":
-                  break;
-                case "Sockpuppet":
-                  tagtext += "\n| 1 = ".concat(params.sppUsername.trim());
-                  tagtext += "\n| 2 = ".concat(params.sppType.trim());
-                  if (params.sppEvidence.trim()) {
-                    tagtext += "\n| evidence = ".concat(params.sppEvidence.trim());
-                  }
-                  tagtext += "\n| locked = no";
-                  tagtext += "\n| notblocked = no";
-                  tagtext += "\n";
-                  break;
-                case "Sockpuppeteer":
-                  tagtext += "\n| 1 = blocked";
-                  tagtext += "\n| checked = ".concat(params.spmChecked ? "yes" : "");
-                  if (params.spmEvidence.trim()) {
-                    tagtext += "\n| evidence = ".concat(params.spmEvidence.trim());
-                  }
-                  tagtext += "\n";
-                  break;
-                default:
-                  void mw.notify(window.wgULS("未知的用户页模板！", "未知的使用者頁面模板！"), {
-                    type: "warn",
-                    tag: "twinkleblock"
-                  });
-                  continue;
-              }
-              tagtext += "}}";
-              tags[tags.length] = tagtext;
+          for (const tag of params.tag) {
+            let tagtext = `{{${tag}`;
+            switch (tag) {
+              case "Blocked user":
+                break;
+              case "Sockpuppet":
+                tagtext += `
+| 1 = ${params.sppUsername.trim()}`;
+                tagtext += `
+| 2 = ${params.sppType.trim()}`;
+                if (params.sppEvidence.trim()) {
+                  tagtext += `
+| evidence = ${params.sppEvidence.trim()}`;
+                }
+                tagtext += "\n| locked = no";
+                tagtext += "\n| notblocked = no";
+                tagtext += "\n";
+                break;
+              case "Sockpuppeteer":
+                tagtext += "\n| 1 = blocked";
+                tagtext += `
+| checked = ${params.spmChecked ? "yes" : ""}`;
+                if (params.spmEvidence.trim()) {
+                  tagtext += `
+| evidence = ${params.spmEvidence.trim()}`;
+                }
+                tagtext += "\n";
+                break;
+              default:
+                void mw.notify(uls("未知的用户页模板！", "未知的使用者頁面模板！"), {
+                  type: "warn",
+                  tag: "twinkleblock"
+                });
+                continue;
             }
-          } catch (err) {
-            _iterator15.e(err);
-          } finally {
-            _iterator15.f();
+            tagtext += "}}";
+            tags[tags.length] = tagtext;
           }
           const text = tags.join("\n");
           pageobj.setPageText(text);
-          pageobj.setEditSummary(window.wgULS("标记被永久封禁的用户页", "標記被永久封鎖的使用者頁面"));
+          pageobj.setEditSummary(uls("标记被永久封禁的用户页", "標記被永久封鎖的使用者頁面"));
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.save(() => {
-            Morebits.status.info(window.wgULS("标记用户页", "標記使用者頁面"), "完成");
-            statelem.status(window.wgULS("正在保护页面", "正在保護頁面"));
+            Morebits.status.info(uls("标记用户页", "標記使用者頁面"), "完成");
+            statelem.status(uls("正在保护页面", "正在保護頁面"));
             pageobj.load(Twinkle.block.callback.protectuserpage);
           });
         } else {
@@ -6250,10 +6069,10 @@ var init_twinkleblock = __esm({
           } else {
             pageobj.setCreateProtection("sysop", "indefinite");
           }
-          pageobj.setEditSummary(window.wgULS("被永久封禁的用户页", "被永久封鎖的使用者頁面"));
+          pageobj.setEditSummary(uls("被永久封禁的用户页", "被永久封鎖的使用者頁面"));
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.protect(() => {
-            Morebits.status.info(window.wgULS("保护用户页", "保護使用者頁面"), pageobj.exists() ? window.wgULS("已全保护", "已全保護") : window.wgULS("已白纸保护", "已白紙保護"));
+            Morebits.status.info(uls("保护用户页", "保護使用者頁面"), pageobj.exists() ? uls("已全保护", "已全保護") : uls("已白纸保护", "已白紙保護"));
             statelem.info("全部完成");
           });
         } else {
@@ -6261,7 +6080,7 @@ var init_twinkleblock = __esm({
         }
       };
       Twinkle.block.callback.issue_template = (formData) => {
-        const userTalkPage = "User_talk:".concat(mw.config.get("wgRelevantUserName"));
+        const userTalkPage = `User_talk:${mw.config.get("wgRelevantUserName")}`;
         const params = {
           ...formData,
           messageData: Twinkle.block.blockPresetsInfo[formData.template],
@@ -6272,8 +6091,8 @@ var init_twinkleblock = __esm({
           nocreate: formData.nocreate_template
         };
         Morebits.wiki.actionCompleted.redirect = userTalkPage;
-        Morebits.wiki.actionCompleted.notice = window.wgULS("完成，将在几秒后加载用户讨论页", "完成，將在幾秒後載入使用者討論頁");
-        const wikiPage = new Morebits.wiki.page(userTalkPage, window.wgULS("用户讨论页修改", "使用者討論頁修改"));
+        Morebits.wiki.actionCompleted.notice = uls("完成，将在几秒后加载用户讨论页", "完成，將在幾秒後載入使用者討論頁");
+        const wikiPage = new Morebits.wiki.page(userTalkPage, uls("用户讨论页修改", "使用者討論頁修改"));
         wikiPage.setCallbackParameters(params);
         wikiPage.load(Twinkle.block.callback.main);
       };
@@ -6283,46 +6102,40 @@ var init_twinkleblock = __esm({
         const statusElement = vipPage.getStatusElement();
         const userName = mw.config.get("wgRelevantUserName");
         const expiryText = Morebits.string.formatTime(params.expiry);
-        const comment = "{{Blocked|".concat(Morebits.string.isInfinity(params.expiry) ? "indef" : expiryText, "}}。");
+        const comment = `{{Blocked|${Morebits.string.isInfinity(params.expiry) ? "indef" : expiryText}}}。`;
         const requestList = text.split(/(?=\n===.+===\s*\n)/);
         let found = false;
         let hidename = false;
-        const vipRe = new RegExp("{{\\s*[Vv]andal\\s*\\|\\s*(1\\s*=\\s*)?".concat(Morebits.pageNameRegex(userName), "\\s*(\\|\\s*hidename\\s*=[^|]+)?}}"), "m");
-        var _iterator16 = _createForOfIteratorHelper(requestList), _step16;
-        try {
-          for (_iterator16.s(); !(_step16 = _iterator16.n()).done; ) {
-            let request = _step16.value;
-            if (vipRe.exec(request)) {
-              hidename = /\|\s*hidename\s*=[^|]+/.test(request);
-              request = request.trimEnd();
-              let newText = request.replace(/^(\*\s*处理：)[ \t]*(<!-- 非管理員僅可標記已執行的封禁，針對提報的意見請放在下一行 -->)?[ \t]*$/m, "$1".concat(comment, "--~~").concat("~~"));
-              if (request === newText) {
-                newText = "".concat(request, "\n* 处理：").concat(comment, "--~~").concat("~~");
-              }
-              request = "".concat(newText, "\n");
-              found = true;
-              break;
+        const vipRe = new RegExp(`{{\\s*[Vv]andal\\s*\\|\\s*(1\\s*=\\s*)?${Morebits.pageNameRegex(userName)}\\s*(\\|\\s*hidename\\s*=[^|]+)?}}`, "m");
+        for (let request of requestList) {
+          if (vipRe.exec(request)) {
+            hidename = /\|\s*hidename\s*=[^|]+/.test(request);
+            request = request.trimEnd();
+            let newText = request.replace(/^(\*\s*处理：)[ \t]*(<!-- 非管理員僅可標記已執行的封禁，針對提報的意見請放在下一行 -->)?[ \t]*$/m, `$1${comment}--~~`.concat("~~"));
+            if (request === newText) {
+              newText = `${request}
+* 处理：${comment}--~~`.concat("~~");
             }
+            request = `${newText}
+`;
+            found = true;
+            break;
           }
-        } catch (err) {
-          _iterator16.e(err);
-        } finally {
-          _iterator16.f();
         }
         if (!found) {
-          statusElement.warn(window.wgULS("没有找到相关的请求", "沒有找到相關的請求"));
+          statusElement.warn(uls("没有找到相关的请求", "沒有找到相關的請求"));
           return;
         }
         text = requestList.join("");
         let summary;
         if (hidename) {
-          summary = window.wgULS("标记为已处理", "標記為已處理");
+          summary = uls("标记为已处理", "標記為已處理");
         } else {
-          summary = "/* ".concat(userName, " */ ");
+          summary = `/* ${userName} */ `;
           if (Morebits.string.isInfinity(params.expiry)) {
-            summary += window.wgULS("不限期封禁", "不限期封鎖");
+            summary += uls("不限期封禁", "不限期封鎖");
           } else {
-            summary += window.wgULS("封禁", "封鎖") + expiryText;
+            summary += uls("封禁", "封鎖") + expiryText;
           }
         }
         vipPage.setEditSummary(summary);
@@ -6338,20 +6151,20 @@ var init_twinkleblock = __esm({
         } else {
           text += "subst:".concat(params.template);
           if (params.article && settings.pageParam) {
-            text += "|page=".concat(params.article);
+            text += `|page=${params.article}`;
           }
           if (!/te?mp|^\s*$|min/.exec(params.expiry)) {
             if (params.indefinite) {
               text += "|indef=yes";
             } else if (!params.blank_duration) {
-              text += "|time=".concat(Morebits.string.formatTime(params.expiry));
+              text += `|time=${Morebits.string.formatTime(params.expiry)}`;
             }
           }
           if (!Twinkle.block.isRegistered && !params.hardblock) {
             text += "|anon=yes";
           }
           if (params.reason) {
-            text += "|reason=".concat(params.reason);
+            text += `|reason=${params.reason}`;
           }
           if (params.disabletalk) {
             text += "|notalk=yes";
@@ -6363,23 +6176,23 @@ var init_twinkleblock = __esm({
                   return array.join("和");
                 }
                 const last = array.pop();
-                return "".concat(array.join("、"), "和").concat(last);
+                return `${array.join("、")}和${last}`;
               };
               text += "|area=某些";
               if (params.pagerestrictions.length) {
-                text += "頁面（".concat(makeSentence(params.pagerestrictions.map((p) => {
-                  return "[[:".concat(p, "]]");
-                })));
+                text += `頁面（${makeSentence(params.pagerestrictions.map((p) => {
+                  return `[[:${p}]]`;
+                }))}`;
                 text += params.namespacerestrictions.length ? "）和某些" : "）";
               }
               if (params.namespacerestrictions.length) {
                 const namespaceNames = params.namespacerestrictions.map((id) => {
                   return menuFormattedNamespaces[id];
                 });
-                text += "".concat(window.wgULS("[[Help:命名空间|命名空间]]（", "[[Help:命名空間|命名空間]]（") + makeSentence(namespaceNames), "）");
+                text += `${uls("[[Help:命名空间|命名空间]]（", "[[Help:命名空間|命名空間]]（") + makeSentence(namespaceNames)}）`;
               }
             } else if (params.area) {
-              text += "|area=".concat(params.area);
+              text += `|area=${params.area}`;
             } else {
               if (params.noemail) {
                 text += "|email=yes";
@@ -6391,9 +6204,9 @@ var init_twinkleblock = __esm({
           }
         }
         if (settings.sig) {
-          text += "|sig=".concat(settings.sig);
+          text += `|sig=${settings.sig}`;
         }
-        return "".concat(text, "}}");
+        return `${text}}}`;
       };
       Twinkle.block.callback.main = (pageobj) => {
         const params = pageobj.getCallbackParameters();
@@ -6404,8 +6217,9 @@ var init_twinkleblock = __esm({
         let text;
         params.indefinite = Morebits.string.isInfinity(params.expiry);
         if (Twinkle.getPref("blankTalkpageOnIndefBlock") && params.template !== "uw-lblock" && params.indefinite) {
-          Morebits.status.info(window.wgULS("信息", "資訊"), window.wgULS("根据参数设置清空讨论页并为日期创建新2级标题", "根據偏好設定清空討論頁並為日期建立新2級標題"));
-          text = "".concat(date.monthHeader(), "\n");
+          Morebits.status.info(uls("信息", "資訊"), uls("根据参数设置清空讨论页并为日期创建新2级标题", "根據偏好設定清空討論頁並為日期建立新2級標題"));
+          text = `${date.monthHeader()}
+`;
         } else {
           text = pageobj.getPageText();
           const dateHeaderRegex = date.monthHeaderRegex();
@@ -6419,15 +6233,16 @@ var init_twinkleblock = __esm({
             text += "\n\n";
           }
           if (!dateHeaderRegexResult || dateHeaderRegexResult.index !== lastHeaderIndex) {
-            Morebits.status.info(window.wgULS("信息", "資訊"), window.wgULS("未找到当月的二级标题，将创建新的", "未找到當月的二級標題，將建立新的"));
-            text += "".concat(date.monthHeader(), "\n");
+            Morebits.status.info(uls("信息", "資訊"), uls("未找到当月的二级标题，将创建新的", "未找到當月的二級標題，將建立新的"));
+            text += `${date.monthHeader()}
+`;
           }
         }
         params.expiry = params.template_expiry === void 0 ? params.expiry : params.template_expiry;
         text += Twinkle.block.callback.getBlockNoticeWikitext(params);
         let summary = params.usertalk_summary;
         if (messageData.suppressArticleInSummary !== true && params.article) {
-          summary += "".concat(window.wgULS("，于", "，於"), "[[:").concat(params.article, "]]");
+          summary += `${uls("，于", "，於")}[[:${params.article}]]`;
         }
         pageobj.setPageText(text);
         pageobj.setEditSummary(summary);
@@ -6476,7 +6291,7 @@ var init_TwTalkbackDialog = __esm({
         expose: __expose,
         emit: __emit
       }) {
-        var _ref2, _props$defaultNoticeb, _props$noticeboards$;
+        var _ref, _props$defaultNoticeb, _props$noticeboards$;
         __expose();
         const props = __props;
         const emit = __emit;
@@ -6485,7 +6300,7 @@ var init_TwTalkbackDialog = __esm({
         const page = (0, import_vue20.ref)("");
         const section = (0, import_vue20.ref)("");
         const message = (0, import_vue20.ref)("");
-        const noticeboard = (0, import_vue20.ref)((_ref2 = (_props$defaultNoticeb = props.defaultNoticeboard) !== null && _props$defaultNoticeb !== void 0 ? _props$defaultNoticeb : (_props$noticeboards$ = props.noticeboards[0]) === null || _props$noticeboards$ === void 0 ? void 0 : _props$noticeboards$.value) !== null && _ref2 !== void 0 ? _ref2 : "");
+        const noticeboard = (0, import_vue20.ref)((_ref = (_props$defaultNoticeb = props.defaultNoticeboard) !== null && _props$defaultNoticeb !== void 0 ? _props$defaultNoticeb : (_props$noticeboards$ = props.noticeboards[0]) === null || _props$noticeboards$ === void 0 ? void 0 : _props$noticeboards$.value) !== null && _ref !== void 0 ? _ref : "");
         const submitting = (0, import_vue20.ref)(false);
         const statusRef = (0, import_vue20.ref)(null);
         const previewBox = (0, import_vue20.ref)(null);
@@ -6802,17 +6617,18 @@ var init_friendlytalkback = __esm({
     "use strict";
     import_vue22 = require("vue");
     init_TwTalkbackDialog4();
+    init_useUls();
     /*! Twinkle.js - friendlytalkback.js */
     (function friendlytalkback() {
       Twinkle.talkback = () => {
         if (!mw.config.get("wgRelevantUserName")) {
           return;
         }
-        Twinkle.addPortletLink(Twinkle.talkback.callback, "通告", "friendly-talkback", window.wgULS("回复通告", "回覆通告"));
+        Twinkle.addPortletLink(Twinkle.talkback.callback, "通告", "friendly-talkback", uls("回复通告", "回覆通告"));
       };
       Twinkle.talkback.callback = () => {
         var _Object$entries$find;
-        if (mw.config.get("wgRelevantUserName") === mw.config.get("wgUserName") && !confirm(window.wgULS("您寂寞到了要自己回复自己的程度么？", "您寂寞到了要自己回覆自己的程度麼？"))) {
+        if (mw.config.get("wgRelevantUserName") === mw.config.get("wgUserName") && !confirm(uls("您寂寞到了要自己回复自己的程度么？", "您寂寞到了要自己回覆自己的程度麼？"))) {
           return;
         }
         const root = document.createElement("div");
@@ -6830,20 +6646,20 @@ var init_friendlytalkback = __esm({
         const app = (0, import_vue22.createApp)({
           render: () => {
             return (0, import_vue22.h)(TwTalkbackDialog_default2, {
-              title: window.wgULS("回复通告", "回覆通告"),
+              title: uls("回复通告", "回覆通告"),
               noticeboards,
               defaultNoticeboard,
               footerLinks: [{
-                text: window.wgULS("关于{{talkback}}", "關於{{talkback}}"),
+                text: uls("关于{{talkback}}", "關於{{talkback}}"),
                 href: mw.util.getUrl("Template:Talkback")
               }, {
-                text: window.wgULS("通告设置", "通告設定"),
+                text: uls("通告设置", "通告設定"),
                 href: mw.util.getUrl("H:TW/PREF#talkback")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#talkback")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -6857,7 +6673,7 @@ var init_friendlytalkback = __esm({
                 const [noticetext] = Twinkle.talkback.getNoticeWikitext(params.tbtarget, params.page, params.section, params.message);
                 previewer.beginRender(
                   noticetext,
-                  "User_talk:".concat(mw.config.get("wgRelevantUserName"))
+                  `User_talk:${mw.config.get("wgRelevantUserName")}`
                   // Force wikitext/correct username
                 );
               },
@@ -6877,21 +6693,21 @@ var init_friendlytalkback = __esm({
         const query = {
           action: "query",
           prop: "extlinks",
-          titles: "User talk:".concat(mw.config.get("wgRelevantUserName")),
+          titles: `User talk:${mw.config.get("wgRelevantUserName")}`,
           elquery: "userjs.invalid/noTalkback",
           ellimit: "1"
         };
-        const wikiApi = new Morebits.wiki.api(window.wgULS("抓取退出通告信息", "抓取退出通告資訊"), query, Twinkle.talkback.callback.optoutStatus);
+        const wikiApi = new Morebits.wiki.api(uls("抓取退出通告信息", "抓取退出通告資訊"), query, Twinkle.talkback.callback.optoutStatus);
         wikiApi.post();
       };
       Twinkle.talkback.optout = "";
       Twinkle.talkback.callback.optoutStatus = (apiobj) => {
         const $el = $(apiobj.getXML()).find("el");
         if ($el.length) {
-          Twinkle.talkback.optout = mw.config.get("wgRelevantUserName") + window.wgULS("不希望收到回复通告", "不希望收到回覆通告");
+          Twinkle.talkback.optout = mw.config.get("wgRelevantUserName") + uls("不希望收到回复通告", "不希望收到回覆通告");
           const url = $el.text();
           const reason = mw.util.getParamValue("reason", url);
-          Twinkle.talkback.optout += reason ? "：".concat(Morebits.string.appendPunctuation(reason)) : "。";
+          Twinkle.talkback.optout += reason ? `：${Morebits.string.appendPunctuation(reason)}` : "。";
         }
         const optoutMessage = document.querySelector("#twinkle-talkback-optout-message");
         if (optoutMessage) {
@@ -6900,23 +6716,23 @@ var init_friendlytalkback = __esm({
       };
       Twinkle.talkback.noticeboards = {
         affp: {
-          label: "FWIKI:AF/FP（".concat(window.wgULS("过滤器处理/报告", "過濾器處理/報告"), "）"),
-          title: window.wgULS("过滤器错误报告有新回应", "過濾器錯誤報告有新回應"),
-          content: "".concat(window.wgULS("您的[[福瑞百科_talk:过滤器处理/报告|过滤器错误报告]]已有回应，请前往查看。", "您的[[福瑞百科_talk:过滤器处理/报告|過濾器錯誤報告]]已有回應，請前往查看。"), "--~~").concat("~~"),
-          editSummary: window.wgULS("有关[[福瑞百科_talk:过滤器处理/报告|过滤器错误报告]]的通知", "有關[[福瑞百科_talk:过滤器处理/报告|過濾器錯誤報告]]的通知"),
+          label: `FWIKI:AF/FP（${uls("过滤器处理/报告", "過濾器處理/報告")}）`,
+          title: uls("过滤器错误报告有新回应", "過濾器錯誤報告有新回應"),
+          content: `${uls("您的[[福瑞百科_talk:过滤器处理/报告|过滤器错误报告]]已有回应，请前往查看。", "您的[[福瑞百科_talk:过滤器处理/报告|過濾器錯誤報告]]已有回應，請前往查看。")}--~~`.concat("~~"),
+          editSummary: uls("有关[[福瑞百科_talk:过滤器处理/报告|过滤器错误报告]]的通知", "有關[[福瑞百科_talk:过滤器处理/报告|過濾器錯誤報告]]的通知"),
           defaultSelected: true
         },
         sbl: {
           label: "Spam-blacklist",
-          title: window.wgULS("垃圾链接黑名单请求有新回应", "垃圾連結黑名單請求有新回應"),
-          content: "".concat(window.wgULS("您的[[福瑞百科_talk:管理员告示板|垃圾链接黑名单请求]]已有回应，请前往查看。", "您的[[福瑞百科_talk:管理员告示板|垃圾連結黑名單請求]]已有回應，請前往查看。"), "--~~").concat("~~"),
-          editSummary: window.wgULS("有关[[福瑞百科_talk:管理员告示板|垃圾链接黑名单请求]]的通知", "有關[[福瑞百科_talk:管理员告示板|垃圾連結黑名單請求]]的通知")
+          title: uls("垃圾链接黑名单请求有新回应", "垃圾連結黑名單請求有新回應"),
+          content: `${uls("您的[[福瑞百科_talk:管理员告示板|垃圾链接黑名单请求]]已有回应，请前往查看。", "您的[[福瑞百科_talk:管理员告示板|垃圾連結黑名單請求]]已有回應，請前往查看。")}--~~`.concat("~~"),
+          editSummary: uls("有关[[福瑞百科_talk:管理员告示板|垃圾链接黑名单请求]]的通知", "有關[[福瑞百科_talk:管理员告示板|垃圾連結黑名單請求]]的通知")
         },
         shl: {
           label: "Spam-whitelist",
-          title: window.wgULS("垃圾链接白名单请求有新回应", "垃圾連結白名單請求有新回應"),
-          content: "".concat(window.wgULS("您的[[福瑞百科_talk:管理员告示板|垃圾链接白名单请求]]已有回应，请前往查看。", "您的[[福瑞百科_talk:管理员告示板|垃圾連結白名單請求]]已有回應，請前往查看。"), "--~~").concat("~~"),
-          editSummary: window.wgULS("有关[[福瑞百科_talk:管理员告示板|垃圾链接白名单请求]]的通知", "有關[[福瑞百科_talk:管理员告示板|垃圾連結白名單請求]]的通知")
+          title: uls("垃圾链接白名单请求有新回应", "垃圾連結白名單請求有新回應"),
+          content: `${uls("您的[[福瑞百科_talk:管理员告示板|垃圾链接白名单请求]]已有回应，请前往查看。", "您的[[福瑞百科_talk:管理员告示板|垃圾連結白名單請求]]已有回應，請前往查看。")}--~~`.concat("~~"),
+          editSummary: uls("有关[[福瑞百科_talk:管理员告示板|垃圾链接白名单请求]]的通知", "有關[[福瑞百科_talk:管理员告示板|垃圾連結白名單請求]]的通知")
         }
       };
       Twinkle.talkback.evaluate = (params, statusContainer) => {
@@ -6940,24 +6756,26 @@ var init_friendlytalkback = __esm({
             } = Twinkle.talkback.noticeboards[page]);
             break;
           case "mail":
-            editSummary = window.wgULS("通知：有新邮件", "通知：有新郵件");
+            editSummary = uls("通知：有新邮件", "通知：有新郵件");
             break;
           case "see":
-            editSummary = "".concat(window.wgULS("请看看", "請看看"), "[[:").concat(page).concat(section ? "#".concat(section) : "", "]]").concat(window.wgULS("上的讨论", "上的討論"));
+            editSummary = `${uls("请看看", "請看看")}[[:${page}${section ? `#${section}` : ""}]]${uls("上的讨论", "上的討論")}`;
             break;
           default:
-            editSummary = "".concat(window.wgULS("回复通告", "回覆通告"), "（[[:");
-            if (tbtarget !== "other" && !new RegExp("^\\s*".concat(Morebits.namespaceRegex(3), ":"), "i").test(page)) {
+            editSummary = `${uls("回复通告", "回覆通告")}（[[:`;
+            if (tbtarget !== "other" && !new RegExp(`^\\s*${Morebits.namespaceRegex(3)}:`, "i").test(page)) {
               editSummary += "User talk:";
             }
-            editSummary += "".concat(page + (section ? "#".concat(section) : ""), "]])");
+            editSummary += `${page + (section ? `#${section}` : "")}]])`;
         }
         Morebits.status.init(statusContainer);
-        const fullUserTalkPageName = "".concat(mw.config.get("wgFormattedNamespaces")[mw.config.get("wgNamespaceIds").user_talk], ":").concat(mw.config.get("wgRelevantUserName"));
+        const fullUserTalkPageName = `${mw.config.get("wgFormattedNamespaces")[mw.config.get("wgNamespaceIds").user_talk]}:${mw.config.get("wgRelevantUserName")}`;
         Morebits.wiki.actionCompleted.redirect = fullUserTalkPageName;
-        Morebits.wiki.actionCompleted.notice = window.wgULS("回复通告完成，将在几秒内刷新页面", "回覆通告完成，將在幾秒內重新整理頁面");
-        const text = "\n\n".concat(Twinkle.talkback.getNoticeWikitext(tbtarget, page, section, message)[0]);
-        const talkpage = new Morebits.wiki.page(fullUserTalkPageName, window.wgULS("加入回复通告", "加入回覆通告"));
+        Morebits.wiki.actionCompleted.notice = uls("回复通告完成，将在几秒内刷新页面", "回覆通告完成，將在幾秒內重新整理頁面");
+        const text = `
+
+${Twinkle.talkback.getNoticeWikitext(tbtarget, page, section, message)[0]}`;
+        const talkpage = new Morebits.wiki.page(fullUserTalkPageName, uls("加入回复通告", "加入回覆通告"));
         talkpage.setEditSummary(editSummary);
         talkpage.setChangeTags(Twinkle.changeTags);
         talkpage.setAppendText(text);
@@ -6975,27 +6793,32 @@ var init_friendlytalkback = __esm({
             title
           } = Twinkle.talkback.noticeboards[page]);
           content = Morebits.string.safeReplace(Twinkle.talkback.noticeboards[page].content, "$SECTION", section);
-          text = "== ".concat(title, " ==\n").concat(content);
+          text = `== ${title} ==
+${content}`;
         } else if (tbtarget === "see") {
-          title = page + window.wgULS("的相关讨论", "的相關討論");
-          content = "{{".concat("subst:", "Please see|location=".concat(page).concat(section ? "#".concat(section) : "", "|more=").concat(message.trim(), "}}"));
-          text = "{{".concat("subst:", "Please see|location=".concat(page).concat(section ? "#".concat(section) : "", "|more=").concat(message.trim(), "}}"));
+          title = page + uls("的相关讨论", "的相關討論");
+          content = "{{".concat("subst:", `Please see|location=${page}${section ? `#${section}` : ""}|more=${message.trim()}}}`);
+          text = "{{".concat("subst:", `Please see|location=${page}${section ? `#${section}` : ""}|more=${message.trim()}}}`);
         } else {
           text = "==";
           if (tbtarget === "mail") {
             title = Twinkle.getPref("mailHeading");
-            content = "{{You've got mail|subject=".concat(section, "|ts=~~").concat("~", "~~}}");
-            text += "".concat(Twinkle.getPref("mailHeading"), "==\n{{You've got mail|subject=").concat(section);
+            content = `{{You've got mail|subject=${section}|ts=~~`.concat("~", "~~}}");
+            text += `${Twinkle.getPref("mailHeading")}==
+{{You've got mail|subject=${section}`;
           } else {
             title = Twinkle.getPref("talkbackHeading").replace(/^\s*=+\s*(.*?)\s*=+$\s*/, "$1");
-            content = "{{talkback|".concat(page).concat(section ? "|".concat(section) : "");
-            text += "".concat(Twinkle.getPref("talkbackHeading").replace(/^\s*=+\s*(.*?)\s*=+$\s*/, "$1"), "==\n{{talkback|").concat(page).concat(section ? "|".concat(section) : "");
+            content = `{{talkback|${page}${section ? `|${section}` : ""}`;
+            text += `${Twinkle.getPref("talkbackHeading").replace(/^\s*=+\s*(.*?)\s*=+$\s*/, "$1")}==
+{{talkback|${page}${section ? `|${section}` : ""}`;
           }
           content += "|ts=~~".concat("~", "~~}}");
           text += "|ts=~~".concat("~", "~~}}");
           if (message) {
-            content += "\n".concat(message);
-            text += "\n".concat(message, "  ~~").concat("~~");
+            content += `
+${message}`;
+            text += `
+${message}  ~~`.concat("~~");
           } else if (Twinkle.getPref("insertTalkbackSignature")) {
             text += "\n~~".concat("~~");
           }
@@ -7191,57 +7014,49 @@ var init_TwSpeedyDialog = __esm({
           const multipleMode = isMultiple.value;
           const sysop = sysopMode.value;
           const result = [];
-          var _iterator17 = _createForOfIteratorHelper(list !== null && list !== void 0 ? list : []), _step17;
-          try {
-            for (_iterator17.s(); !(_step17 = _iterator17.n()).done; ) {
-              const raw = _step17.value;
-              const criterion = {
-                ...raw
-              };
-              if (multipleMode) {
-                if (criterion.hideWhenMultiple) {
-                  continue;
-                }
-                if (criterion.hideSubgroupWhenMultiple) {
-                  criterion.subgroup = null;
-                }
-              } else {
-                if (criterion.hideWhenSingle) {
-                  continue;
-                }
-                if (criterion.hideSubgroupWhenSingle) {
-                  criterion.subgroup = null;
-                }
-              }
-              if (sysop) {
-                if (criterion.hideWhenSysop) {
-                  continue;
-                }
-                if (criterion.hideSubgroupWhenSysop) {
-                  criterion.subgroup = null;
-                }
-              } else {
-                if (criterion.hideWhenUser) {
-                  continue;
-                }
-                if (criterion.hideSubgroupWhenUser) {
-                  criterion.subgroup = null;
-                }
-              }
-              if (props.isRedirect && criterion.hideWhenRedirect) {
+          for (const raw of list !== null && list !== void 0 ? list : []) {
+            const criterion = {
+              ...raw
+            };
+            if (multipleMode) {
+              if (criterion.hideWhenMultiple) {
                 continue;
               }
-              if (criterion.showInNamespaces && !criterion.showInNamespaces.includes(props.namespace)) {
-                continue;
-              } else if (criterion.hideInNamespaces && criterion.hideInNamespaces.includes(props.namespace)) {
+              if (criterion.hideSubgroupWhenMultiple) {
+                criterion.subgroup = null;
+              }
+            } else {
+              if (criterion.hideWhenSingle) {
                 continue;
               }
-              result.push(criterion);
+              if (criterion.hideSubgroupWhenSingle) {
+                criterion.subgroup = null;
+              }
             }
-          } catch (err) {
-            _iterator17.e(err);
-          } finally {
-            _iterator17.f();
+            if (sysop) {
+              if (criterion.hideWhenSysop) {
+                continue;
+              }
+              if (criterion.hideSubgroupWhenSysop) {
+                criterion.subgroup = null;
+              }
+            } else {
+              if (criterion.hideWhenUser) {
+                continue;
+              }
+              if (criterion.hideSubgroupWhenUser) {
+                criterion.subgroup = null;
+              }
+            }
+            if (props.isRedirect && criterion.hideWhenRedirect) {
+              continue;
+            }
+            if (criterion.showInNamespaces && !criterion.showInNamespaces.includes(props.namespace)) {
+              continue;
+            } else if (criterion.hideInNamespaces && criterion.hideInNamespaces.includes(props.namespace)) {
+              continue;
+            }
+            result.push(criterion);
           }
           return result;
         };
@@ -7327,38 +7142,14 @@ var init_TwSpeedyDialog = __esm({
         const hasSubgroup = (criterion) => subgroupList(criterion).length > 0;
         const subgroupVisible = (criterion) => hasSubgroup(criterion) && selectedCsd.value.includes(criterion.value);
         (0, import_vue24.watch)(selectedCsd, () => {
-          var _iterator18 = _createForOfIteratorHelper(criteriaGroups.value), _step18;
-          try {
-            for (_iterator18.s(); !(_step18 = _iterator18.n()).done; ) {
-              const group = _step18.value;
-              var _iterator19 = _createForOfIteratorHelper(group.items), _step19;
-              try {
-                for (_iterator19.s(); !(_step19 = _iterator19.n()).done; ) {
-                  const criterion = _step19.value;
-                  var _iterator20 = _createForOfIteratorHelper(subgroupList(criterion)), _step20;
-                  try {
-                    for (_iterator20.s(); !(_step20 = _iterator20.n()).done; ) {
-                      const subgroup = _step20.value;
-                      if (subgroupValues[subgroup.name] === void 0) {
-                        subgroupValues[subgroup.name] = "";
-                      }
-                    }
-                  } catch (err) {
-                    _iterator20.e(err);
-                  } finally {
-                    _iterator20.f();
-                  }
+          for (const group of criteriaGroups.value) {
+            for (const criterion of group.items) {
+              for (const subgroup of subgroupList(criterion)) {
+                if (subgroupValues[subgroup.name] === void 0) {
+                  subgroupValues[subgroup.name] = "";
                 }
-              } catch (err) {
-                _iterator19.e(err);
-              } finally {
-                _iterator19.f();
               }
             }
-          } catch (err) {
-            _iterator18.e(err);
-          } finally {
-            _iterator18.f();
           }
         }, {
           immediate: true
@@ -7383,19 +7174,11 @@ var init_TwSpeedyDialog = __esm({
           });
         };
         const findCriterion = (value) => {
-          var _iterator21 = _createForOfIteratorHelper(criteriaGroups.value), _step21;
-          try {
-            for (_iterator21.s(); !(_step21 = _iterator21.n()).done; ) {
-              const group = _step21.value;
-              const found = group.items.find((item) => item.value === value);
-              if (found) {
-                return found;
-              }
+          for (const group of criteriaGroups.value) {
+            const found = group.items.find((item) => item.value === value);
+            if (found) {
+              return found;
             }
-          } catch (err) {
-            _iterator21.e(err);
-          } finally {
-            _iterator21.f();
           }
           return {
             label: value,
@@ -7834,9 +7617,9 @@ function render7(_ctx, _cache, $props, $setup, $data, $options) {
                           key: 0
                         },
                         [(0, import_vue25.createElementVNode)("label", {
-                          for: "tw-speedy-".concat(subgroup.name)
+                          for: `tw-speedy-${subgroup.name}`
                         }, (0, import_vue25.toDisplayString)(subgroup.label), 9, _hoisted_7), (0, import_vue25.createVNode)($setup["CdxTextInput"], {
-                          id: "tw-speedy-".concat(subgroup.name),
+                          id: `tw-speedy-${subgroup.name}`,
                           "model-value": $setup.getSubgroupValue(subgroup.name),
                           "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subgroup.name, $event)
                         }, null, 8, ["id", "model-value", "onUpdate:modelValue"])],
@@ -7848,9 +7631,9 @@ function render7(_ctx, _cache, $props, $setup, $data, $options) {
                           key: 1
                         },
                         [(0, import_vue25.createElementVNode)("label", {
-                          for: "tw-speedy-".concat(subgroup.name)
+                          for: `tw-speedy-${subgroup.name}`
                         }, (0, import_vue25.toDisplayString)(subgroup.label), 9, _hoisted_8), (0, import_vue25.createVNode)($setup["CdxSelect"], {
-                          id: "tw-speedy-".concat(subgroup.name),
+                          id: `tw-speedy-${subgroup.name}`,
                           selected: $setup.getSubgroupValue(subgroup.name),
                           "menu-items": ((_subgroup$list = subgroup.list) !== null && _subgroup$list !== void 0 ? _subgroup$list : []).map((item) => ({
                             value: item.value,
@@ -8003,13 +7786,14 @@ var init_twinklespeedy = __esm({
     "use strict";
     import_vue26 = require("vue");
     init_TwSpeedyDialog4();
+    init_useUls();
     /*! Twinkle.js - twinklespeedy.js */
     (function twinklespeedy() {
       Twinkle.speedy = () => {
         if (mw.config.get("wgNamespaceNumber") < 0 || !mw.config.get("wgArticleId")) {
           return;
         }
-        Twinkle.addPortletLink(Twinkle.speedy.callback, window.wgULS("速删", "速刪"), "tw-csd", Morebits.userIsSysop ? window.wgULS("快速删除", "快速刪除") : window.wgULS("请求快速删除", "請求快速刪除"));
+        Twinkle.addPortletLink(Twinkle.speedy.callback, uls("速删", "速刪"), "tw-csd", Morebits.userIsSysop ? uls("快速删除", "快速刪除") : uls("请求快速删除", "請求快速刪除"));
       };
       Twinkle.speedy.callback = () => {
         const dialogData = (0, import_vue26.reactive)({
@@ -8092,22 +7876,22 @@ var init_twinklespeedy = __esm({
           lelimit: 5
           // A little bit goes a long way
         };
-        new Morebits.wiki.api(window.wgULS("检查之前的删除", "檢查之前的刪除"), query, (apiobj) => {
+        new Morebits.wiki.api(uls("检查之前的删除", "檢查之前的刪除"), query, (apiobj) => {
           const response = apiobj.getResponse();
           const delCount = response.query.logevents.length;
           if (delCount) {
-            let message = window.wgULS("被删除", "被刪除");
+            let message = uls("被删除", "被刪除");
             if (response.continue) {
-              message += window.wgULS("超过", "超過");
+              message += uls("超过", "超過");
             }
-            message += "".concat(delCount, "次");
+            message += `${delCount}次`;
             dialogData.priorCountText = message;
             dialogData.priorCountColor = delCount >= 3 ? "#ff0000" : "inherit";
           }
         }).post();
       };
       Twinkle.speedy.customRationale = [{
-        label: "自定义理由".concat(Morebits.userIsSysop ? "（自定义删除理由）" : ""),
+        label: `自定义理由${Morebits.userIsSysop ? "（自定义删除理由）" : ""}`,
         value: "reason",
         tooltip: "该页至少应该符合一条快速删除的标准，并且您必须在理由中提到。",
         subgroup: {
@@ -8314,29 +8098,21 @@ var init_twinklespeedy = __esm({
           if (typeof parameters[key] !== "string") {
             continue;
           }
-          code += "|".concat(escapeRationales && key === "1" ? escapeRationale(parameters[key]) : parameters[key]);
+          code += `|${escapeRationales && key === "1" ? escapeRationale(parameters[key]) : parameters[key]}`;
         }
         return code;
       };
       const getCustomRationales = (params) => {
         const rationales = [];
-        var _iterator22 = _createForOfIteratorHelper(params.normalizeds.entries()), _step22;
-        try {
-          for (_iterator22.s(); !(_step22 = _iterator22.n()).done; ) {
-            var _params$templateParam;
-            const [index, norm] = _step22.value;
-            if (norm !== "db") {
-              continue;
-            }
-            const rationale = (_params$templateParam = params.templateParams) === null || _params$templateParam === void 0 || (_params$templateParam = _params$templateParam[index]) === null || _params$templateParam === void 0 ? void 0 : _params$templateParam["1"];
-            if (typeof rationale === "string" && rationale.trim()) {
-              rationales.push(rationale.trim());
-            }
+        for (const [index, norm] of params.normalizeds.entries()) {
+          var _params$templateParam;
+          if (norm !== "db") {
+            continue;
           }
-        } catch (err) {
-          _iterator22.e(err);
-        } finally {
-          _iterator22.f();
+          const rationale = (_params$templateParam = params.templateParams) === null || _params$templateParam === void 0 || (_params$templateParam = _params$templateParam[index]) === null || _params$templateParam === void 0 ? void 0 : _params$templateParam["1"];
+          if (typeof rationale === "string" && rationale.trim()) {
+            rationales.push(rationale.trim());
+          }
         }
         return rationales;
       };
@@ -8347,24 +8123,16 @@ var init_twinklespeedy = __esm({
           if (params.normalizeds.length > 1) {
             code = "{{delete";
             params.utparams = {};
-            var _iterator23 = _createForOfIteratorHelper(params.normalizeds.entries()), _step23;
-            try {
-              for (_iterator23.s(); !(_step23 = _iterator23.n()).done; ) {
-                const [index, norm] = _step23.value;
-                if (norm !== "db") {
-                  code += "|".concat(norm.toUpperCase());
-                }
-                parameters = params.templateParams[index] || [];
-                code = appendParameters(code, parameters, rationaleNorms.has(norm));
-                params.utparams = {
-                  ...params.utparams,
-                  ...Twinkle.speedy.getUserTalkParameters(norm, parameters)
-                };
+            for (const [index, norm] of params.normalizeds.entries()) {
+              if (norm !== "db") {
+                code += `|${norm.toUpperCase()}`;
               }
-            } catch (err) {
-              _iterator23.e(err);
-            } finally {
-              _iterator23.f();
+              parameters = params.templateParams[index] || [];
+              code = appendParameters(code, parameters, rationaleNorms.has(norm));
+              params.utparams = {
+                ...params.utparams,
+                ...Twinkle.speedy.getUserTalkParameters(norm, parameters)
+              };
             }
             code += "}}";
           } else {
@@ -8372,7 +8140,7 @@ var init_twinklespeedy = __esm({
             parameters = params.templateParams[0] || [];
             code = "{{delete";
             if (params.values[0] !== "reason") {
-              code += "|".concat(params.values[0]);
+              code += `|${params.values[0]}`;
             }
             code = appendParameters(code, parameters, rationaleNorms.has((_params$normalizeds$ = params.normalizeds[0]) !== null && _params$normalizeds$ !== void 0 ? _params$normalizeds$ : ""));
             code += "}}";
@@ -8389,8 +8157,8 @@ var init_twinklespeedy = __esm({
             contentmodel: "wikitext",
             title
           };
-          const statusIndicator = new Morebits.status(window.wgULS("构造删除理由", "構造刪除理由"));
-          const api2 = new Morebits.wiki.api(window.wgULS("解析删除模板", "解析刪除模板"), query, (apiObj) => {
+          const statusIndicator = new Morebits.status(uls("构造删除理由", "構造刪除理由"));
+          const api2 = new Morebits.wiki.api(uls("解析删除模板", "解析刪除模板"), query, (apiObj) => {
             var _apiObj$getXML$queryS, _apiObj$getXML$queryS2;
             const raw = (_apiObj$getXML$queryS = (_apiObj$getXML$queryS2 = apiObj.getXML().querySelector("text")) === null || _apiObj$getXML$queryS2 === void 0 || (_apiObj$getXML$queryS2 = _apiObj$getXML$queryS2.childNodes[0]) === null || _apiObj$getXML$queryS2 === void 0 ? void 0 : _apiObj$getXML$queryS2.nodeValue) !== null && _apiObj$getXML$queryS !== void 0 ? _apiObj$getXML$queryS : "";
             const encodedReason = $(raw).find("#delete-reason").addBack("#delete-reason").first().text().replace(/\+/g, " ");
@@ -8403,7 +8171,7 @@ var init_twinklespeedy = __esm({
             if (reason) {
               statusIndicator.info("完成");
             } else {
-              statusIndicator.warn(window.wgULS("未能从删除模板生成删除理由", "未能從刪除模板生成刪除理由"));
+              statusIndicator.warn(uls("未能从删除模板生成删除理由", "未能從刪除模板生成刪除理由"));
             }
             callback(reason);
           }, statusIndicator);
@@ -8413,7 +8181,7 @@ var init_twinklespeedy = __esm({
           main: (params) => {
             let reason;
             if (!params.normalizeds.length && params.normalizeds[0] === "db") {
-              reason = prompt(window.wgULS("输入删除理由：", "輸入刪除理由："), "");
+              reason = prompt(uls("输入删除理由：", "輸入刪除理由："), "");
               Twinkle.speedy.callbacks.sysop.deletePage(reason, params);
             } else {
               const [code] = Twinkle.speedy.callbacks.getTemplateCodeAndParams(params);
@@ -8426,18 +8194,18 @@ var init_twinklespeedy = __esm({
                   }
                 }
                 if (params.promptForSummary) {
-                  reason2 = prompt(window.wgULS("输入删除理由，或单击确定以接受自动生成的：", "輸入刪除理由，或點擊確定以接受自動生成的："), reason2 !== null && reason2 !== void 0 ? reason2 : "");
+                  reason2 = prompt(uls("输入删除理由，或单击确定以接受自动生成的：", "輸入刪除理由，或點擊確定以接受自動生成的："), reason2 !== null && reason2 !== void 0 ? reason2 : "");
                 }
                 Twinkle.speedy.callbacks.sysop.deletePage(reason2, params);
               });
             }
           },
           deletePage: (reason, params) => {
-            const thispage = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("删除页面", "刪除頁面"));
+            const thispage = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("删除页面", "刪除頁面"));
             if (reason === null) {
-              return Morebits.status.error(window.wgULS("询问理由", "詢問理由"), window.wgULS("用户取消操作。", "使用者取消操作。"));
+              return Morebits.status.error(uls("询问理由", "詢問理由"), uls("用户取消操作。", "使用者取消操作。"));
             } else if (!reason || !reason.trim()) {
-              return Morebits.status.error(window.wgULS("询问理由", "詢問理由"), window.wgULS("你不给我理由…我就…不管了…", "你不給我理由…我就…不管了…"));
+              return Morebits.status.error(uls("询问理由", "詢問理由"), uls("你不给我理由…我就…不管了…", "你不給我理由…我就…不管了…"));
             }
             const deleteMain = () => {
               thispage.setEditSummary(reason);
@@ -8460,8 +8228,8 @@ var init_twinklespeedy = __esm({
           },
           deleteTalk: (params) => {
             if (params.deleteTalkPage && params.normalized !== "o1" && !document.querySelector("#ca-talk").classList.contains("new")) {
-              const talkpage = new Morebits.wiki.page("".concat(mw.config.get("wgFormattedNamespaces")[mw.config.get("wgNamespaceNumber") + 1], ":").concat(mw.config.get("wgTitle")), window.wgULS("删除讨论页", "刪除討論頁"));
-              talkpage.setEditSummary("[[FWIKI:CSD#G9|G9]]: 孤立页面：已删除页面“".concat(Morebits.pageNameNorm, "”的讨论页"));
+              const talkpage = new Morebits.wiki.page(`${mw.config.get("wgFormattedNamespaces")[mw.config.get("wgNamespaceNumber") + 1]}:${mw.config.get("wgTitle")}`, uls("删除讨论页", "刪除討論頁"));
+              talkpage.setEditSummary(`[[FWIKI:CSD#G9|G9]]: 孤立页面：已删除页面“${Morebits.pageNameNorm}”的讨论页`);
               talkpage.setChangeTags(Twinkle.changeTags);
               talkpage.deletePage();
               setTimeout(() => {
@@ -8480,14 +8248,14 @@ var init_twinklespeedy = __esm({
                 rdlimit: 5e3
                 // 500 is max for normal users, 5000 for bots and sysops
               };
-              const wikiApi = new Morebits.wiki.api(window.wgULS("获取重定向列表…", "取得重新導向列表…"), query, Twinkle.speedy.callbacks.sysop.deleteRedirectsMain, new Morebits.status(window.wgULS("删除重定向", "刪除重新導向")));
+              const wikiApi = new Morebits.wiki.api(uls("获取重定向列表…", "取得重新導向列表…"), query, Twinkle.speedy.callbacks.sysop.deleteRedirectsMain, new Morebits.status(uls("删除重定向", "刪除重新導向")));
               wikiApi.params = params;
               wikiApi.post();
             }
             let $link;
             let $bigtext;
             if (params.normalized === "g7") {
-              $link = $("<a>").attr("href", "#").text(window.wgULS("单击这里施行保护", "點擊這裡施行保護")).css({
+              $link = $("<a>").attr("href", "#").text(uls("单击这里施行保护", "點擊這裡施行保護")).css({
                 "font-size": "125%",
                 "font-weight": "bold"
               }).on("click", () => {
@@ -8499,35 +8267,35 @@ var init_twinklespeedy = __esm({
               $bigtext = $("<span>").css({
                 "font-size": "125%",
                 "font-weight": "bold"
-              }).text(window.wgULS("白纸保护该页", "白紙保護該頁"));
+              }).text(uls("白纸保护该页", "白紙保護該頁"));
               Morebits.status.info($bigtext[0], $link[0]);
             }
             if (mw.config.get("wgNamespaceNumber") === 6) {
-              $link = $("<a>").attr("href", "#").text(window.wgULS("单击这里前往取消链入工具", "點擊這裡前往取消連入工具")).css({
+              $link = $("<a>").attr("href", "#").text(uls("单击这里前往取消链入工具", "點擊這裡前往取消連入工具")).css({
                 "font-weight": "bold"
               }).on("click", () => {
                 Morebits.wiki.actionCompleted.redirect = null;
                 Twinkle.speedy.closeDialog();
-                Twinkle.unlink.callback("".concat(window.wgULS("取消对已删除文件 ", "取消對已刪除檔案 ") + Morebits.pageNameNorm, " 的使用"));
+                Twinkle.unlink.callback(`${uls("取消对已删除文件 ", "取消對已刪除檔案 ") + Morebits.pageNameNorm} 的使用`);
               });
               $bigtext = $("<span>").css({
                 "font-weight": "bold"
-              }).text(window.wgULS("取消对已删除文件的使用", "取消對已刪除檔案的使用"));
+              }).text(uls("取消对已删除文件的使用", "取消對已刪除檔案的使用"));
               Morebits.status.info($bigtext[0], $link[0]);
             } else {
-              $link = $("<a>").attr("href", "#").text(window.wgULS("单击这里前往取消链入工具", "點擊這裡前往取消連入工具")).css({
+              $link = $("<a>").attr("href", "#").text(uls("单击这里前往取消链入工具", "點擊這裡前往取消連入工具")).css({
                 "font-weight": "bold"
               }).on("click", () => {
                 Morebits.wiki.actionCompleted.redirect = null;
                 Twinkle.speedy.closeDialog();
-                Twinkle.unlink.callback(window.wgULS("取消对已删除页面 ", "取消對已刪除頁面 ") + Morebits.pageNameNorm + window.wgULS(" 的链接", " 的連結"));
+                Twinkle.unlink.callback(uls("取消对已删除页面 ", "取消對已刪除頁面 ") + Morebits.pageNameNorm + uls(" 的链接", " 的連結"));
               });
-              $bigtext = $("<span>").text(window.wgULS("取消对已删除页面的链接", "取消對已刪除頁面的連結")).css({
+              $bigtext = $("<span>").text(uls("取消对已删除页面的链接", "取消對已刪除頁面的連結")).css({
                 "font-weight": "bold"
               });
               Morebits.status.info($bigtext[0], $link[0]);
             }
-            $link = $("<a>").attr("href", mw.util.getUrl("Special:RandomInCategory/快速删除候选")).text(window.wgULS("单击前往下一个快速删除候选", "點擊前往下一個快速刪除候選"));
+            $link = $("<a>").attr("href", mw.util.getUrl("Special:RandomInCategory/快速删除候选")).text(uls("单击前往下一个快速删除候选", "點擊前往下一個快速刪除候選"));
             Morebits.status.info("工具", $link[0]);
           },
           openUserTalkPage: (pageobj) => {
@@ -8539,7 +8307,7 @@ var init_twinklespeedy = __esm({
               preview: "yes",
               vanarticle: Morebits.pageNameNorm
             };
-            const title = "User talk:".concat(user);
+            const title = `User talk:${user}`;
             if (params.normalized === "db" || Twinkle.getPref("promptForSpeedyDeletionSummary").includes(params.normalized)) {
               const $link = $("<a>").attr({
                 href: mw.util.getUrl(title, query),
@@ -8548,14 +8316,14 @@ var init_twinklespeedy = __esm({
               }).css({
                 "font-size": "125%",
                 "font-weight": "bold"
-              }).text(window.wgULS("点此打开User talk:", "點此打開User talk:") + user);
+              }).text(uls("点此打开User talk:", "點此打開User talk:") + user);
               const $bigtext = $("<span>").css({
                 "font-size": "125%",
                 "font-weight": "bold"
-              }).text(window.wgULS("通知页面创建者", "通知頁面建立者"));
+              }).text(uls("通知页面创建者", "通知頁面建立者"));
               Morebits.status.info($bigtext[0], $link[0]);
             } else {
-              const statusIndicator = new Morebits.status(window.wgULS("打开用户", "打開使用者") + user + window.wgULS("的讨论页编辑窗口", "的討論頁編輯視窗"), window.wgULS("打开中…", "打開中…"));
+              const statusIndicator = new Morebits.status(uls("打开用户", "打開使用者") + user + uls("的讨论页编辑窗口", "的討論頁編輯視窗"), uls("打开中…", "打開中…"));
               switch (Twinkle.getPref("userTalkPageMode")) {
                 case "tab":
                   window.open(mw.util.getUrl(title, query), "_blank", "noopener,noreferrer");
@@ -8578,25 +8346,25 @@ var init_twinklespeedy = __esm({
             const total = $snapshot.length;
             const statusIndicator = apiobj.statelem;
             if (!total) {
-              statusIndicator.info(window.wgULS("未发现重定向", "未發現重新導向"));
+              statusIndicator.info(uls("未发现重定向", "未發現重新導向"));
               return;
             }
             statusIndicator.status("0%");
             let current = 0;
             const onsuccess = (apiobjInner) => {
-              const now = "".concat(Number.parseInt(100 * ++current / total, 10), "%");
+              const now = `${Number.parseInt(100 * ++current / total, 10)}%`;
               statusIndicator.update(now);
               apiobjInner.statelem.unlink();
               if (current >= total) {
-                statusIndicator.info("".concat(now, "（完成）"));
+                statusIndicator.info(`${now}（完成）`);
                 Morebits.wiki.removeCheckpoint();
               }
             };
             Morebits.wiki.addCheckpoint();
             $snapshot.each((_key, value) => {
               const title = $(value).attr("title");
-              const page = new Morebits.wiki.page(title, "".concat(window.wgULS('删除重定向 "', '刪除重新導向 "') + title, '"'));
-              page.setEditSummary("[[FWIKI:CSD#G9|G9]]: 孤立页面：重定向到已删除页面“".concat(Morebits.pageNameNorm, "”"));
+              const page = new Morebits.wiki.page(title, `${uls('删除重定向 "', '刪除重新導向 "') + title}"`);
+              page.setEditSummary(`[[FWIKI:CSD#G9|G9]]: 孤立页面：重定向到已删除页面“${Morebits.pageNameNorm}”`);
               page.setChangeTags(Twinkle.changeTags);
               page.deletePage(onsuccess);
             });
@@ -8606,26 +8374,26 @@ var init_twinklespeedy = __esm({
           main: (pageobj) => {
             const statelem = pageobj.getStatusElement();
             if (!pageobj.exists()) {
-              statelem.error(window.wgULS("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
+              statelem.error(uls("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
               return;
             }
             let text = pageobj.getPageText();
             const params = pageobj.getCallbackParameters();
-            statelem.status(window.wgULS("检查页面已有标记…", "檢查頁面已有標記…"));
+            statelem.status(uls("检查页面已有标记…", "檢查頁面已有標記…"));
             const textNoSd = text.replace(/\{\{\s*(db(-\w*)?|d|delete|deletebecause|speedy|csd|速刪|速删|快删|快刪)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/gi, "");
-            if (text !== textNoSd && !confirm(window.wgULS("在页面上找到快速删除模板，要移除并加入新的吗？", "在頁面上找到快速刪除模板，要移除並加入新的嗎？"))) {
-              statelem.error(window.wgULS("快速删除模板已被置于页面中。", "快速刪除模板已被置於頁面中。"));
+            if (text !== textNoSd && !confirm(uls("在页面上找到快速删除模板，要移除并加入新的吗？", "在頁面上找到快速刪除模板，要移除並加入新的嗎？"))) {
+              statelem.error(uls("快速删除模板已被置于页面中。", "快速刪除模板已被置於頁面中。"));
               return;
             }
             text = textNoSd;
             const copyvio = /(?:\{\{\s*(copyvio|侵权|侵權)[^{}]*?\}\})/i.exec(text);
-            if (copyvio && !confirm(window.wgULS("著作权验证模板已被置于页面中，您是否仍想加入一个快速删除模板？", "著作權驗證模板已被置於頁面中，您是否仍想加入一個快速刪除模板？"))) {
-              statelem.error(window.wgULS("页面中已有著作权验证模板。", "頁面中已有著作權驗證模板。"));
+            if (copyvio && !confirm(uls("著作权验证模板已被置于页面中，您是否仍想加入一个快速删除模板？", "著作權驗證模板已被置於頁面中，您是否仍想加入一個快速刪除模板？"))) {
+              statelem.error(uls("页面中已有著作权验证模板。", "頁面中已有著作權驗證模板。"));
               return;
             }
             const xfd = /(?:\{\{([rsaiftcmv]fd|md1|proposed deletion)[^{}]*?\}\})/i.exec(text);
-            if (xfd && !confirm(window.wgULS("删除相关模板{{", "刪除相關模板{{") + xfd[1] + window.wgULS("}}已被置于页面中，您是否仍想加入一个快速删除模板？", "}}已被置於頁面中，您是否仍想加入一個快速刪除模板？"))) {
-              statelem.error(window.wgULS("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
+            if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + xfd[1] + uls("}}已被置于页面中，您是否仍想加入一个快速删除模板？", "}}已被置於頁面中，您是否仍想加入一個快速刪除模板？"))) {
+              statelem.error(uls("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
               return;
             }
             const buildData = Twinkle.speedy.callbacks.getTemplateCodeAndParams(params);
@@ -8636,46 +8404,40 @@ var init_twinklespeedy = __esm({
               thispage.patrol();
             }
             if (mw.config.get("wgNamespaceNumber") === 10) {
-              code = "<noinclude>".concat(code, "</noinclude>");
+              code = `<noinclude>${code}</noinclude>`;
             }
             text = text.replace(/\{\{\s*([Nn]ew unreviewed article|[Uu]nreviewed|[Uu]serspace draft)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/g, "");
             if (mw.config.get("wgNamespaceNumber") === 6) {
               text = text.replace(/\{\{(mtc|(copy |move )?to ?(share|commons)|move to (wikimedia commons)|copy to (wikimedia commons))[^}]*\}\}/gi, "");
             }
             if (params.requestsalt) {
-              code = "{{salt}}\n".concat(code);
+              code = `{{salt}}
+${code}`;
             }
             let editsummary;
             if (params.normalizeds.length > 1) {
-              editsummary = window.wgULS("请求快速删除（", "請求快速刪除（");
-              var _iterator24 = _createForOfIteratorHelper(params.normalizeds), _step24;
-              try {
-                for (_iterator24.s(); !(_step24 = _iterator24.n()).done; ) {
-                  const norm = _step24.value;
-                  if (norm !== "db") {
-                    editsummary += "[[FWIKI:CSD#".concat(norm.toUpperCase(), "|CSD ").concat(norm.toUpperCase(), "]]、");
-                  }
+              editsummary = uls("请求快速删除（", "請求快速刪除（");
+              for (const norm of params.normalizeds) {
+                if (norm !== "db") {
+                  editsummary += `[[FWIKI:CSD#${norm.toUpperCase()}|CSD ${norm.toUpperCase()}]]、`;
                 }
-              } catch (err) {
-                _iterator24.e(err);
-              } finally {
-                _iterator24.f();
               }
               editsummary = editsummary.slice(0, Math.max(0, editsummary.length - 1));
               editsummary += "）";
             } else if (params.normalizeds[0] === "db") {
-              editsummary = window.wgULS("请求[[FWIKI:CSD|快速删除]]：", "請求[[FWIKI:CSD|快速刪除]]：") + params.templateParams[0]["1"];
+              editsummary = uls("请求[[FWIKI:CSD|快速删除]]：", "請求[[FWIKI:CSD|快速刪除]]：") + params.templateParams[0]["1"];
             } else {
-              editsummary = "".concat(window.wgULS("请求快速删除", "請求快速刪除"), "（[[FWIKI:CSD#").concat(params.normalizeds[0].toUpperCase(), "|CSD ").concat(params.normalizeds[0].toUpperCase(), "]]）");
+              editsummary = `${uls("请求快速删除", "請求快速刪除")}（[[FWIKI:CSD#${params.normalizeds[0].toUpperCase()}|CSD ${params.normalizeds[0].toUpperCase()}]]）`;
               if (params.normalizeds[0] === "g6" && params.templateParams[0]["1"]) {
-                editsummary += "：".concat(params.templateParams[0]["1"]);
+                editsummary += `：${params.templateParams[0]["1"]}`;
               }
             }
             if (params.blank) {
               text = code;
             } else {
               const wikiPage = new Morebits.wikitext.page(text);
-              text = wikiPage.insertAfterTemplates("".concat(code, "\n"), Twinkle.hatnoteRegex).getText();
+              text = wikiPage.insertAfterTemplates(`${code}
+`, Twinkle.hatnoteRegex).getText();
             }
             pageobj.setPageText(text);
             pageobj.setEditSummary(editsummary);
@@ -8689,25 +8451,25 @@ var init_twinklespeedy = __esm({
               const callback = (pageObj) => {
                 let initialContrib = pageObj.getCreator();
                 if (initialContrib === mw.config.get("wgUserName")) {
-                  Morebits.status.warn("您（".concat(initialContrib).concat(window.wgULS("）创建了该页，跳过通知", "）建立了該頁，跳過通知")));
+                  Morebits.status.warn(`您（${initialContrib}${uls("）创建了该页，跳过通知", "）建立了該頁，跳過通知")}`);
                   initialContrib = null;
                 } else if (initialContrib === mw.config.get("wgTitle") && mw.config.get("wgNamespaceNumber") === 3) {
-                  Morebits.status.warn(window.wgULS("通知页面创建者：用户创建了自己的讨论页", "通知頁面建立者：使用者建立了自己的討論頁"));
+                  Morebits.status.warn(uls("通知页面创建者：用户创建了自己的讨论页", "通知頁面建立者：使用者建立了自己的討論頁"));
                   initialContrib = null;
                 } else if (initialContrib === "A2093064-bot" && params.normalizeds[0] === "g15") {
-                  Morebits.status.warn(window.wgULS("通知页面创建者：由机器人创建，跳过通知", "通知頁面建立者：由機器人建立，跳過通知"));
+                  Morebits.status.warn(uls("通知页面创建者：由机器人创建，跳过通知", "通知頁面建立者：由機器人建立，跳過通知"));
                   initialContrib = null;
                 } else {
-                  const talkPageName = "User talk:".concat(initialContrib);
-                  const usertalkpage = new Morebits.wiki.page(talkPageName, "".concat(window.wgULS("通知页面创建者（", "通知頁面建立者（") + initialContrib, "）"));
+                  const talkPageName = `User talk:${initialContrib}`;
+                  const usertalkpage = new Morebits.wiki.page(talkPageName, `${uls("通知页面创建者（", "通知頁面建立者（") + initialContrib}）`);
                   let notifytext;
-                  notifytext = "\n{{".concat("subst:", "db-notice|target=".concat(Morebits.pageNameNorm));
+                  notifytext = "\n{{".concat("subst:", `db-notice|target=${Morebits.pageNameNorm}`);
                   notifytext += "|nowelcome=yes'}}--~~".concat("~~");
                   let editsummary = "通知：";
                   if (params.normalizeds.includes("g3")) {
                     editsummary += "一攻击性页面";
                   } else {
-                    editsummary += "页面[[".concat(Morebits.pageNameNorm, "]]");
+                    editsummary += `页面[[${Morebits.pageNameNorm}]]`;
                   }
                   editsummary += "快速删除提名";
                   usertalkpage.setAppendText(notifytext);
@@ -8733,146 +8495,132 @@ var init_twinklespeedy = __esm({
           //   for DI: params.fromDI = true, params.templatename, params.normalized  (note: normalized is a string)
           addToLog: (params, initialContrib) => {
             const usl = new Morebits.userspaceLogger(Twinkle.getPref("speedyLogPageName"));
-            usl.initialText = "这是该用户使用[[H:TW|Twinkle]]的速删模块做出的[[FWIKI:CSD|快速删除]]提名列表。\n\n若您不再想保留此日志，请在[[".concat(Twinkle.getPref("configPage"), "|参数设置]]中关掉，并使用[[FWIKI:CSD#O1|CSD O1]]提交快速删除。").concat(Morebits.userIsSysop ? "\n\n此日志并不记录用Twinkle直接执行的删除。" : "");
-            let appendText = "# [[:".concat(Morebits.pageNameNorm, "]]：");
+            usl.initialText = `这是该用户使用[[H:TW|Twinkle]]的速删模块做出的[[FWIKI:CSD|快速删除]]提名列表。
+
+若您不再想保留此日志，请在[[${Twinkle.getPref("configPage")}|参数设置]]中关掉，并使用[[FWIKI:CSD#O1|CSD O1]]提交快速删除。${Morebits.userIsSysop ? "\n\n此日志并不记录用Twinkle直接执行的删除。" : ""}`;
+            let appendText = `# [[:${Morebits.pageNameNorm}]]：`;
             if (params.fromDI) {
-              appendText += "图版[[FWIKI:CSD#".concat(params.normalized.toUpperCase(), "|CSD ").concat(params.normalized.toUpperCase(), "]]（{{tl|").concat(params.templatename, "}}）");
+              appendText += `图版[[FWIKI:CSD#${params.normalized.toUpperCase()}|CSD ${params.normalized.toUpperCase()}]]（{{tl|${params.templatename}}}）`;
             } else if (params.normalizeds.length > 1) {
               appendText += "多个理由（";
-              var _iterator25 = _createForOfIteratorHelper(params.normalizeds), _step25;
-              try {
-                for (_iterator25.s(); !(_step25 = _iterator25.n()).done; ) {
-                  const norm = _step25.value;
-                  appendText += "[[FWIKI:CSD#".concat(norm.toUpperCase(), "|").concat(norm.toUpperCase(), "]]、");
-                }
-              } catch (err) {
-                _iterator25.e(err);
-              } finally {
-                _iterator25.f();
+              for (const norm of params.normalizeds) {
+                appendText += `[[FWIKI:CSD#${norm.toUpperCase()}|${norm.toUpperCase()}]]、`;
               }
               appendText = appendText.slice(0, Math.max(0, appendText.length - 1));
               appendText += "）";
             } else if (params.normalizeds[0] === "db") {
               appendText += "自定义理由";
             } else {
-              appendText += "[[FWIKI:CSD#".concat(params.normalizeds[0].toUpperCase(), "|CSD ").concat(params.normalizeds[0].toUpperCase(), "]]");
+              appendText += `[[FWIKI:CSD#${params.normalizeds[0].toUpperCase()}|CSD ${params.normalizeds[0].toUpperCase()}]]`;
             }
             if (params.requestsalt) {
-              appendText += window.wgULS("；请求白纸保护", "；請求白紙保護");
+              appendText += uls("；请求白纸保护", "；請求白紙保護");
             }
             if (initialContrib) {
-              appendText += "；通知{{user|".concat(initialContrib, "}}");
+              appendText += `；通知{{user|${initialContrib}}}`;
             }
             appendText += " ~~".concat("~", "~~\n");
             usl.changeTags = Twinkle.changeTags;
-            usl.log(appendText, window.wgULS("记录对[[", "記錄對[[") + Morebits.pageNameNorm + window.wgULS("]]的快速删除提名", "]]的快速刪除提名"));
+            usl.log(appendText, uls("记录对[[", "記錄對[[") + Morebits.pageNameNorm + uls("]]的快速删除提名", "]]的快速刪除提名"));
           }
         }
       };
       Twinkle.speedy.getParameters = (subgroups, values) => {
         const parameters = [];
-        var _iterator26 = _createForOfIteratorHelper(values), _step26;
-        try {
-          for (_iterator26.s(); !(_step26 = _iterator26.n()).done; ) {
-            const value = _step26.value;
-            const currentParams = [];
-            let redimage;
-            switch (value) {
-              case "reason": {
-                var _subgroups$reason_;
-                const dbrationale = (_subgroups$reason_ = subgroups.reason_1) !== null && _subgroups$reason_ !== void 0 ? _subgroups$reason_ : "";
-                if (!dbrationale.trim()) {
-                  void mw.notify(window.wgULS("自定义理由：请指定理由。", "自訂理由：請指定理由。"), {
+        for (const value of values) {
+          const currentParams = [];
+          let redimage;
+          switch (value) {
+            case "reason": {
+              var _subgroups$reason_;
+              const dbrationale = (_subgroups$reason_ = subgroups.reason_1) !== null && _subgroups$reason_ !== void 0 ? _subgroups$reason_ : "";
+              if (!dbrationale.trim()) {
+                void mw.notify(uls("自定义理由：请指定理由。", "自訂理由：請指定理由。"), {
+                  type: "warn",
+                  tag: "twinklespeedy"
+                });
+                return null;
+              }
+              currentParams["1"] = dbrationale;
+              break;
+            }
+            case "a2":
+              if (subgroups.a2_pagename !== void 0) {
+                const otherpage = subgroups.a2_pagename;
+                if (!otherpage || !otherpage.trim()) {
+                  void mw.notify(uls("CSD A2：请提供现有条目的名称。", "CSD A2：請提供現有條目的名稱。"), {
                     type: "warn",
                     tag: "twinklespeedy"
                   });
                   return null;
                 }
-                currentParams["1"] = dbrationale;
-                break;
+                currentParams.pagename = otherpage;
               }
-              case "a2":
-                if (subgroups.a2_pagename !== void 0) {
-                  const otherpage = subgroups.a2_pagename;
-                  if (!otherpage || !otherpage.trim()) {
-                    void mw.notify(window.wgULS("CSD A2：请提供现有条目的名称。", "CSD A2：請提供現有條目的名稱。"), {
-                      type: "warn",
-                      tag: "twinklespeedy"
-                    });
-                    return null;
-                  }
-                  currentParams.pagename = otherpage;
+              break;
+            case "g4":
+              if (subgroups.g4_pagename !== void 0) {
+                const pagename = subgroups.g4_pagename;
+                if (!pagename || !pagename.trim()) {
+                  void mw.notify(uls("CSD G4：请提供页面名称。", "CSD G4：請提供頁面名稱。"), {
+                    type: "warn",
+                    tag: "twinklespeedy"
+                  });
+                  return null;
                 }
-                break;
-              case "g4":
-                if (subgroups.g4_pagename !== void 0) {
-                  const pagename = subgroups.g4_pagename;
-                  if (!pagename || !pagename.trim()) {
-                    void mw.notify(window.wgULS("CSD G4：请提供页面名称。", "CSD G4：請提供頁面名稱。"), {
-                      type: "warn",
-                      tag: "twinklespeedy"
-                    });
-                    return null;
-                  }
-                  currentParams.pagename = pagename;
+                currentParams.pagename = pagename;
+              }
+              break;
+            case "g6":
+              if (subgroups.g6_rationale !== void 0) {
+                const g6rationale = subgroups.g6_rationale;
+                if (g6rationale && g6rationale.trim()) {
+                  currentParams["1"] = g6rationale;
                 }
-                break;
-              case "g6":
-                if (subgroups.g6_rationale !== void 0) {
-                  const g6rationale = subgroups.g6_rationale;
-                  if (g6rationale && g6rationale.trim()) {
-                    currentParams["1"] = g6rationale;
-                  }
+              }
+              break;
+            case "f2":
+              if (subgroups.f2_filename !== void 0) {
+                redimage = subgroups.f2_filename;
+                if (!redimage || !redimage.trim()) {
+                  void mw.notify(uls("CSD F2：请提供另一文件的名称。", "CSD F2：請提供另一檔案的名稱。"), {
+                    type: "warn",
+                    tag: "twinklespeedy"
+                  });
+                  return null;
                 }
-                break;
-              case "f2":
-                if (subgroups.f2_filename !== void 0) {
-                  redimage = subgroups.f2_filename;
-                  if (!redimage || !redimage.trim()) {
-                    void mw.notify(window.wgULS("CSD F2：请提供另一文件的名称。", "CSD F2：請提供另一檔案的名稱。"), {
-                      type: "warn",
-                      tag: "twinklespeedy"
-                    });
-                    return null;
-                  }
-                  currentParams.filename = redimage.replace(new RegExp("^\\s*".concat(Morebits.namespaceRegex(6), ":"), "i"), "");
+                currentParams.filename = redimage.replace(new RegExp(`^\\s*${Morebits.namespaceRegex(6)}:`, "i"), "");
+              }
+              break;
+            case "r1":
+              if (subgroups.r1_type !== void 0) {
+                const redirtype = subgroups.r1_type;
+                if (!redirtype || !redirtype.trim()) {
+                  void mw.notify(uls("CSD R1：请选择适用类型。", "CSD R1：請選擇適用類別。"), {
+                    type: "warn",
+                    tag: "twinklespeedy"
+                  });
+                  return null;
                 }
-                break;
-              case "r1":
-                if (subgroups.r1_type !== void 0) {
-                  const redirtype = subgroups.r1_type;
-                  if (!redirtype || !redirtype.trim()) {
-                    void mw.notify(window.wgULS("CSD R1：请选择适用类型。", "CSD R1：請選擇適用類別。"), {
-                      type: "warn",
-                      tag: "twinklespeedy"
-                    });
-                    return null;
-                  }
-                  currentParams["1"] = redirtype;
+                currentParams["1"] = redirtype;
+              }
+              break;
+            case "r2":
+              if (subgroups.r2_type !== void 0) {
+                const redirtype = subgroups.r2_type;
+                if (!redirtype || !redirtype.trim()) {
+                  void mw.notify(uls("CSD R2：请选择适用类型。", "CSD R2：請選擇適用類別。"), {
+                    type: "warn",
+                    tag: "twinklespeedy"
+                  });
+                  return null;
                 }
-                break;
-              case "r2":
-                if (subgroups.r2_type !== void 0) {
-                  const redirtype = subgroups.r2_type;
-                  if (!redirtype || !redirtype.trim()) {
-                    void mw.notify(window.wgULS("CSD R2：请选择适用类型。", "CSD R2：請選擇適用類別。"), {
-                      type: "warn",
-                      tag: "twinklespeedy"
-                    });
-                    return null;
-                  }
-                  currentParams["1"] = redirtype;
-                }
-                break;
-              default:
-                break;
-            }
-            parameters[parameters.length] = currentParams;
+                currentParams["1"] = redirtype;
+              }
+              break;
+            default:
+              break;
           }
-        } catch (err) {
-          _iterator26.e(err);
-        } finally {
-          _iterator26.f();
+          parameters[parameters.length] = currentParams;
         }
         return parameters;
       };
@@ -8892,49 +8640,25 @@ var init_twinklespeedy = __esm({
         let watchPage;
         if (params.tagOnly) {
           watchPage = false;
-          var _iterator27 = _createForOfIteratorHelper(normalizeds), _step27;
-          try {
-            for (_iterator27.s(); !(_step27 = _iterator27.n()).done; ) {
-              const norm = _step27.value;
-              if (Twinkle.getPref("watchSpeedyPages").includes(norm)) {
-                watchPage = Twinkle.getPref("watchSpeedyExpiry");
-              }
+          for (const norm of normalizeds) {
+            if (Twinkle.getPref("watchSpeedyPages").includes(norm)) {
+              watchPage = Twinkle.getPref("watchSpeedyExpiry");
             }
-          } catch (err) {
-            _iterator27.e(err);
-          } finally {
-            _iterator27.f();
           }
           let notifyuser = false;
           if (params.notify) {
-            var _iterator28 = _createForOfIteratorHelper(normalizeds), _step28;
-            try {
-              for (_iterator28.s(); !(_step28 = _iterator28.n()).done; ) {
-                const norm = _step28.value;
-                if (Twinkle.getPref("notifyUserOnSpeedyDeletionNomination").includes(norm)) {
-                  notifyuser = true;
-                }
+            for (const norm of normalizeds) {
+              if (Twinkle.getPref("notifyUserOnSpeedyDeletionNomination").includes(norm)) {
+                notifyuser = true;
               }
-            } catch (err) {
-              _iterator28.e(err);
-            } finally {
-              _iterator28.f();
             }
           }
           let csdlog = false;
           if (Twinkle.getPref("logSpeedyNominations")) {
-            var _iterator29 = _createForOfIteratorHelper(normalizeds), _step29;
-            try {
-              for (_iterator29.s(); !(_step29 = _iterator29.n()).done; ) {
-                const norm = _step29.value;
-                if (!Twinkle.getPref("noLogOnSpeedyNomination").includes(norm)) {
-                  csdlog = true;
-                }
+            for (const norm of normalizeds) {
+              if (!Twinkle.getPref("noLogOnSpeedyNomination").includes(norm)) {
+                csdlog = true;
               }
-            } catch (err) {
-              _iterator29.e(err);
-            } finally {
-              _iterator29.f();
             }
           }
           const userParams = {
@@ -8955,28 +8679,20 @@ var init_twinklespeedy = __esm({
           }
           Morebits.status.init(statusContainer);
           Morebits.wiki.actionCompleted.redirect = mw.config.get("wgPageName");
-          Morebits.wiki.actionCompleted.notice = window.wgULS("标记完成", "標記完成");
-          const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("标记页面", "標記頁面"));
+          Morebits.wiki.actionCompleted.notice = uls("标记完成", "標記完成");
+          const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("标记页面", "標記頁面"));
           wikiPage.setCallbackParameters(userParams);
           wikiPage.load(Twinkle.speedy.callbacks.user.main);
           return;
         }
         let promptForSummary;
-        var _iterator30 = _createForOfIteratorHelper(normalizeds), _step30;
-        try {
-          for (_iterator30.s(); !(_step30 = _iterator30.n()).done; ) {
-            const norm = _step30.value;
-            if (Twinkle.getPref("watchSpeedyPages").includes(norm)) {
-              watchPage = Twinkle.getPref("watchSpeedyExpiry");
-            }
-            if (Twinkle.getPref("promptForSpeedyDeletionSummary").includes(norm)) {
-              promptForSummary = true;
-            }
+        for (const norm of normalizeds) {
+          if (Twinkle.getPref("watchSpeedyPages").includes(norm)) {
+            watchPage = Twinkle.getPref("watchSpeedyExpiry");
           }
-        } catch (err) {
-          _iterator30.e(err);
-        } finally {
-          _iterator30.f();
+          if (Twinkle.getPref("promptForSpeedyDeletionSummary").includes(norm)) {
+            promptForSummary = true;
+          }
         }
         const sysopParams = {
           values,
@@ -9207,13 +8923,14 @@ var init_twinklecopyvio = __esm({
     "use strict";
     import_vue30 = require("vue");
     init_TwCopyvioDialog3();
+    init_useUls();
     /*! Twinkle.js - twinklecopyvio.js */
     (function twinklecopyvio() {
       Twinkle.copyvio = () => {
         if (mw.config.get("wgNamespaceNumber") < 0 || !mw.config.get("wgArticleId") || mw.config.get("wgNamespaceNumber") === 6 && (document.querySelector("#mw-sharedupload") || !document.querySelector("#mw-imagepage-section-filehistory") && !Morebits.isPageRedirect())) {
           return;
         }
-        Twinkle.addPortletLink(Twinkle.copyvio.callback, window.wgULS("侵权", "侵權"), "tw-copyvio", window.wgULS("提报侵权页面", "提報侵權頁面"), "");
+        Twinkle.addPortletLink(Twinkle.copyvio.callback, uls("侵权", "侵權"), "tw-copyvio", uls("提报侵权页面", "提報侵權頁面"), "");
       };
       Twinkle.copyvio.callback = () => {
         const root = document.createElement("div");
@@ -9221,15 +8938,15 @@ var init_twinklecopyvio = __esm({
         const app = (0, import_vue30.createApp)({
           render: () => {
             return (0, import_vue30.h)(TwCopyvioDialog_default2, {
-              title: window.wgULS("提报侵权页面", "提報侵權頁面"),
+              title: uls("提报侵权页面", "提報侵權頁面"),
               footerLinks: [{
-                text: window.wgULS("侵权设置", "侵權設定"),
+                text: uls("侵权设置", "侵權設定"),
                 href: mw.util.getUrl("H:TW/PREF#copyvio")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#copyvio")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -9248,7 +8965,7 @@ var init_twinklecopyvio = __esm({
         tryTagging: (pageobj) => {
           const text = pageobj.getPageText();
           if (text.includes("{{Copyvio|")) {
-            Morebits.status.error(window.wgULS("错误", "錯誤"), window.wgULS("页面已经标记侵权，请人工确认是否已经提报。", "頁面已經標記侵權，請人工確認是否已經提報。"));
+            Morebits.status.error(uls("错误", "錯誤"), uls("页面已经标记侵权，请人工确认是否已经提报。", "頁面已經標記侵權，請人工確認是否已經提報。"));
           } else {
             Twinkle.copyvio.callbacks.taggingArticle(pageobj);
             const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"));
@@ -9259,15 +8976,15 @@ var init_twinklecopyvio = __esm({
         main: (pageobj) => {
           const params = pageobj.getCallbackParameters();
           const initialContrib = pageobj.getCreator();
-          const wikiPage = new Morebits.wiki.page(params.logpage, window.wgULS("加入侵权记录项", "加入侵權記錄項"));
+          const wikiPage = new Morebits.wiki.page(params.logpage, uls("加入侵权记录项", "加入侵權記錄項"));
           wikiPage.setFollowRedirect(true);
           wikiPage.setCallbackParameters(params);
           wikiPage.load(Twinkle.copyvio.callbacks.copyvioList);
           if (params.notify) {
-            const usertalkpage = new Morebits.wiki.page("User talk:".concat(initialContrib), "".concat(window.wgULS("通知页面创建者（", "通知頁面建立者（") + initialContrib, "）"));
-            const notifytext = "\n{{".concat("subst:", "CopyvioNotice|".concat(mw.config.get("wgPageName"), "}"));
+            const usertalkpage = new Morebits.wiki.page(`User talk:${initialContrib}`, `${uls("通知页面创建者（", "通知頁面建立者（") + initialContrib}）`);
+            const notifytext = "\n{{".concat("subst:", `CopyvioNotice|${mw.config.get("wgPageName")}}`);
             usertalkpage.setAppendText(notifytext);
-            usertalkpage.setEditSummary(window.wgULS("通知：页面[[", "通知：頁面[[") + mw.config.get("wgPageName") + window.wgULS("]]疑似侵犯著作权", "]]疑似侵犯版權"));
+            usertalkpage.setEditSummary(uls("通知：页面[[", "通知：頁面[[") + mw.config.get("wgPageName") + uls("]]疑似侵犯著作权", "]]疑似侵犯版權"));
             usertalkpage.setChangeTags(Twinkle.changeTags);
             usertalkpage.setCreateOption("recreate");
             usertalkpage.setWatchlist(Twinkle.getPref("copyvioWatchUser"));
@@ -9278,25 +8995,27 @@ var init_twinklecopyvio = __esm({
         taggingArticle: (pageobj) => {
           const params = pageobj.getCallbackParameters();
           const revisionId = mw.config.get("wgRevisionId") || mw.config.get("wgDiffNewId") || mw.config.get("wgCurRevisionId");
-          let tag = "{{".concat("subst:", "Copyvio/auto|url=".concat(params.source.replace(/http/g, "&#104;ttp").replace(/\n+/g, "\n").replace(/^\s*([^*])/gm, "* $1").replace(/^\* $/m, ""), "|OldRevision=").concat(revisionId, "}}"));
+          let tag = "{{".concat("subst:", `Copyvio/auto|url=${params.source.replace(/http/g, "&#104;ttp").replace(/\n+/g, "\n").replace(/^\s*([^*])/gm, "* $1").replace(/^\* $/m, "")}|OldRevision=${revisionId}}}`);
           const text = pageobj.getPageText();
           const oldcsd = text.match(/\{\{\s*(db(-\w*)?|d|delete)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}/i);
-          if (oldcsd && confirm(window.wgULS("在页面上找到快速删除模板，要保留吗？\n\n当页面同时侵犯著作权又符合快速删除标准时，应该优先走快速删除程序。\n单击“确认”以保留快速删除模板，若您认为快速删除理由不合，单击“取消”以移除快速删除模板。", "在頁面上找到快速刪除模板，要保留嗎？\n\n當頁面同時侵犯版權又符合快速刪除標準時，應該優先走快速刪除程序。\n點擊「確認」以保留快速刪除模板，若您認為快速刪除理由不合，點擊「取消」以移除快速刪除模板。"))) {
-            tag = "".concat(oldcsd[0], "\n").concat(tag);
+          if (oldcsd && confirm(uls("在页面上找到快速删除模板，要保留吗？\n\n当页面同时侵犯著作权又符合快速删除标准时，应该优先走快速删除程序。\n单击“确认”以保留快速删除模板，若您认为快速删除理由不合，单击“取消”以移除快速删除模板。", "在頁面上找到快速刪除模板，要保留嗎？\n\n當頁面同時侵犯版權又符合快速刪除標準時，應該優先走快速刪除程序。\n點擊「確認」以保留快速刪除模板，若您認為快速刪除理由不合，點擊「取消」以移除快速刪除模板。"))) {
+            tag = `${oldcsd[0]}
+${tag}`;
           }
           if (params.g4) {
             let speedyTag = "{{delete";
             speedyTag += "|g4";
             if (params.g4_pagename) {
-              speedyTag += "|".concat(params.g4_pagename, "|c1=[[Special:Undelete/").concat(params.g4_pagename, "]]");
+              speedyTag += `|${params.g4_pagename}|c1=[[Special:Undelete/${params.g4_pagename}]]`;
             } else {
-              speedyTag += "|c1=[[Special:Undelete/".concat(mw.config.get("wgPageName"), "]]");
+              speedyTag += `|c1=[[Special:Undelete/${mw.config.get("wgPageName")}]]`;
             }
             speedyTag += "}}";
-            tag = "".concat(speedyTag, "\n").concat(tag);
+            tag = `${speedyTag}
+${tag}`;
           }
           pageobj.setPageText(tag);
-          pageobj.setEditSummary(window.wgULS("此页面疑似侵犯著作权", "此頁面疑似侵犯版權"));
+          pageobj.setEditSummary(uls("此页面疑似侵犯著作权", "此頁面疑似侵犯版權"));
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.setWatchlist(Twinkle.getPref("copyvioWatchPage"));
           pageobj.save();
@@ -9308,13 +9027,15 @@ var init_twinklecopyvio = __esm({
           const text = pageobj.getPageText();
           let output = "";
           const date = /* @__PURE__ */ new Date();
-          const dateHeaderRegex = new RegExp("^==+\\s*".concat(date.getUTCMonth() + 1, "月").concat(date.getUTCDate(), "日\\s*==+"), "mg");
+          const dateHeaderRegex = new RegExp(`^==+\\s*${date.getUTCMonth() + 1}月${date.getUTCDate()}日\\s*==+`, "mg");
           if (!dateHeaderRegex.exec(text)) {
-            output = "\n\n==".concat(date.getUTCMonth() + 1, "月").concat(date.getUTCDate(), "日==");
+            output = `
+
+==${date.getUTCMonth() + 1}月${date.getUTCDate()}日==`;
           }
-          output += "\n{{".concat("subst:", "CopyvioVFDRecord|".concat(mw.config.get("wgPageName"), "}"));
+          output += "\n{{".concat("subst:", `CopyvioVFDRecord|${mw.config.get("wgPageName")}}`);
           pageobj.setAppendText(output);
-          pageobj.setEditSummary("加入[[".concat(mw.config.get("wgPageName"), "]]"));
+          pageobj.setEditSummary(`加入[[${mw.config.get("wgPageName")}]]`);
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.setCreateOption("recreate");
           pageobj.append();
@@ -9322,7 +9043,7 @@ var init_twinklecopyvio = __esm({
       };
       Twinkle.copyvio.callback.evaluate = (params, statusContainer) => {
         if (!params.source.trim()) {
-          void mw.notify(window.wgULS("请指定侵权来源", "請指定侵權來源"), {
+          void mw.notify(uls("请指定侵权来源", "請指定侵權來源"), {
             type: "warn",
             tag: "twinklecopyvio"
           });
@@ -9332,8 +9053,8 @@ var init_twinklecopyvio = __esm({
         params.logpage = "福瑞百科_talk:侵权提报";
         Morebits.wiki.addCheckpoint();
         Morebits.wiki.actionCompleted.redirect = mw.config.get("wgPageName");
-        Morebits.wiki.actionCompleted.notice = window.wgULS("提报完成，将在几秒内刷新页面", "提報完成，將在幾秒內重新整理頁面");
-        const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("加入侵权模板到页面", "加入侵權模板到頁面"));
+        Morebits.wiki.actionCompleted.notice = uls("提报完成，将在几秒内刷新页面", "提報完成，將在幾秒內重新整理頁面");
+        const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("加入侵权模板到页面", "加入侵權模板到頁面"));
         wikiPage.setCallbackParameters(params);
         wikiPage.load(Twinkle.copyvio.callbacks.tryTagging);
         Morebits.wiki.removeCheckpoint();
@@ -9761,18 +9482,19 @@ var init_twinklexfd = __esm({
     import_vue34 = require("vue");
     init_TwXfdDialog3();
     init_utc8();
+    init_useUls();
     /*! Twinkle.js - twinklexfd.js */
     (function twinklexfd() {
       Twinkle.xfd = () => {
         if (mw.config.get("wgNamespaceNumber") < 0 || !mw.config.get("wgArticleId") || mw.config.get("wgNamespaceNumber") === 6 && (document.querySelector("#mw-sharedupload") || !document.querySelector("#mw-imagepage-section-filehistory") && !Morebits.isPageRedirect())) {
           return;
         }
-        Twinkle.addPortletLink(Twinkle.xfd.callback, window.wgULS("提删", "提刪"), "tw-xfd", window.wgULS("提交删除讨论", "提交刪除討論"));
+        Twinkle.addPortletLink(Twinkle.xfd.callback, uls("提删", "提刪"), "tw-xfd", uls("提交删除讨论", "提交刪除討論"));
       };
       Twinkle.xfd.currentRationale = null;
       Twinkle.xfd.printRationale = () => {
         if (Twinkle.xfd.currentRationale) {
-          Morebits.status.printUserText(Twinkle.xfd.currentRationale, window.wgULS("您的理由已在下方提供，若您想重新提交，请将其复制到一新窗口中：", "您的理由已在下方提供，若您想重新提交，請將其複製到一新視窗中："));
+          Morebits.status.printUserText(Twinkle.xfd.currentRationale, uls("您的理由已在下方提供，若您想重新提交，请将其复制到一新窗口中：", "您的理由已在下方提供，若您想重新提交，請將其複製到一新視窗中："));
           Twinkle.xfd.currentRationale = null;
         }
       };
@@ -9793,7 +9515,7 @@ var init_twinklexfd = __esm({
         const app = (0, import_vue34.createApp)({
           render: () => {
             return (0, import_vue34.h)(TwXfdDialog_default2, {
-              title: window.wgULS("提交存废讨论", "提交存廢討論"),
+              title: uls("提交存废讨论", "提交存廢討論"),
               defaultCategory: mw.config.get("wgNamespaceNumber") === 6 ? "ffd" : "afd",
               showFwdCsd: !!Twinkle.getPref("FwdCsdToXfd"),
               initialXfdCat,
@@ -9804,13 +9526,13 @@ var init_twinklexfd = __esm({
               showNoinclude: mw.config.get("wgNamespaceNumber") === 10 && mw.config.get("wgPageContentModel") !== "Scribunto",
               noincludeDisabled: mw.config.get("wgPageContentModel") === "Scribunto",
               footerLinks: [{
-                text: window.wgULS("提删设置", "提刪設定"),
+                text: uls("提删设置", "提刪設定"),
                 href: mw.util.getUrl("H:TW/PREF#xfd")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#xfd")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -9830,20 +9552,20 @@ var init_twinklexfd = __esm({
           main: (tagging_page) => {
             const params = tagging_page.getCallbackParameters();
             Twinkle.xfd.callbacks.afd.taggingArticle(tagging_page);
-            const discussion_page = new Morebits.wiki.page(params.logpage, window.wgULS("加入讨论到当日列表", "加入討論到當日列表"));
+            const discussion_page = new Morebits.wiki.page(params.logpage, uls("加入讨论到当日列表", "加入討論到當日列表"));
             discussion_page.setFollowRedirect(true);
             discussion_page.setCallbackParameters(params);
             discussion_page.load(Twinkle.xfd.callbacks.afd.todaysList);
             if (params.notify) {
               if (params.creator === mw.config.get("wgUserName")) {
-                Morebits.status.warn("".concat(window.wgULS("通知页面创建者（", "通知頁面建立者（") + params.creator, "）"), window.wgULS("您创建了该页，跳过通知", "您建立了該頁，跳過通知"));
+                Morebits.status.warn(`${uls("通知页面创建者（", "通知頁面建立者（") + params.creator}）`, uls("您创建了该页，跳过通知", "您建立了該頁，跳過通知"));
                 params.creator = null;
               } else {
-                const talkPageName = "User talk:".concat(params.creator);
-                const usertalkpage = new Morebits.wiki.page(talkPageName, "".concat(window.wgULS("通知页面创建者（", "通知頁面建立者（") + params.creator, "）"));
-                const notifytext = "\n{{".concat("subst:").concat("AFDNote|".concat(Morebits.pageNameNorm, "}}--~~"), "~~");
+                const talkPageName = `User talk:${params.creator}`;
+                const usertalkpage = new Morebits.wiki.page(talkPageName, `${uls("通知页面创建者（", "通知頁面建立者（") + params.creator}）`);
+                const notifytext = "\n{{".concat("subst:").concat(`AFDNote|${Morebits.pageNameNorm}}}--~~`, "~~");
                 usertalkpage.setAppendText(notifytext);
-                usertalkpage.setEditSummary("通知：页面[[".concat(Morebits.pageNameNorm, "]]存废讨论提名"));
+                usertalkpage.setEditSummary(`通知：页面[[${Morebits.pageNameNorm}]]存废讨论提名`);
                 usertalkpage.setChangeTags(Twinkle.changeTags);
                 usertalkpage.setCreateOption("recreate");
                 usertalkpage.setWatchlist(Twinkle.getPref("xfdWatchUser"));
@@ -9860,13 +9582,13 @@ var init_twinklexfd = __esm({
           taggingArticle: (pageobj) => {
             let text = pageobj.getPageText();
             const params = pageobj.getCallbackParameters();
-            let tag = "{{vfd|".concat(Morebits.string.formatReasonText(params.xfdreason));
+            let tag = `{{vfd|${Morebits.string.formatReasonText(params.xfdreason)}`;
             if (Morebits.isPageRedirect()) {
               tag += "|r";
             }
             tag += "|date={{".concat("subst:", "#time:Y/m/d}}}}");
             if (params.noinclude) {
-              tag = "<noinclude>".concat(tag, "</noinclude>");
+              tag = `<noinclude>${tag}</noinclude>`;
               if (text.indexOf("{|") === 0) {
                 tag += "\n";
               }
@@ -9874,15 +9596,15 @@ var init_twinklexfd = __esm({
               tag += "\n";
             }
             const textNoSd = text.replace(/\{\{\s*(db(-\w*)?|d|delete|(?:hang|hold)[- ]?on)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/gi, "");
-            if (text !== textNoSd && confirm(window.wgULS("在页面上找到快速删除模板，要移除吗？", "在頁面上找到快速刪除模板，要移除嗎？"))) {
+            if (text !== textNoSd && confirm(uls("在页面上找到快速删除模板，要移除吗？", "在頁面上找到快速刪除模板，要移除嗎？"))) {
               text = textNoSd;
             }
             const textNoNotMandarin = text.replace(/\{\{\s*(NotMandarin|Notchinese|非中文|非現代漢語|非现代汉语|非現代標準漢語|非现代标准汉语)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/gi, "");
-            if (text !== textNoNotMandarin && confirm(window.wgULS("在页面上找到非现代标准汉语模板，要移除吗？", "在頁面上找到非現代標準漢語模板，要移除嗎？"))) {
+            if (text !== textNoNotMandarin && confirm(uls("在页面上找到非现代标准汉语模板，要移除吗？", "在頁面上找到非現代標準漢語模板，要移除嗎？"))) {
               text = textNoNotMandarin;
             }
             const textNoAfc = text.replace(/{{\s*AFC submission\s*\|\s*\|[^}]*?}}\s*/gi, "");
-            if (text !== textNoAfc && confirm(window.wgULS("在页面上找到AFC提交模板，要移除吗？", "在頁面上找到AFC提交模板，要移除嗎？"))) {
+            if (text !== textNoAfc && confirm(uls("在页面上找到AFC提交模板，要移除吗？", "在頁面上找到AFC提交模板，要移除嗎？"))) {
               text = textNoAfc;
             }
             if (Twinkle.getPref("markXfdPagesAsPatrolled")) {
@@ -9891,7 +9613,7 @@ var init_twinklexfd = __esm({
             const wikiPage = new Morebits.wikitext.page(text);
             text = wikiPage.insertAfterTemplates(tag, Twinkle.hatnoteRegex).getText();
             pageobj.setPageText(text);
-            pageobj.setEditSummary("".concat(window.wgULS("页面存废讨论：[[", "頁面存廢討論：[[") + params.logpage, "#").concat(Morebits.pageNameNorm, "]]"));
+            pageobj.setEditSummary(`${uls("页面存废讨论：[[", "頁面存廢討論：[[") + params.logpage}#${Morebits.pageNameNorm}]]`);
             pageobj.setChangeTags(Twinkle.changeTags);
             pageobj.setWatchlist(Twinkle.getPref("xfdWatchPage"));
             pageobj.save();
@@ -9915,35 +9637,47 @@ var init_twinklexfd = __esm({
               case "fame":
               case "substub":
               case "batch": {
-                const commentText = "<!-- Twinkle: User:".concat(mw.config.get("wgUserName"), " 的 ").concat(type, " 提删插入点，请勿更改或移除此行，除非不再于此页面提删 -->");
-                let newText = "===[[:".concat(Morebits.pageNameNorm, "]]===");
+                const commentText = `<!-- Twinkle: User:${mw.config.get("wgUserName")} 的 ${type} 提删插入点，请勿更改或移除此行，除非不再于此页面提删 -->`;
+                let newText = `===[[:${Morebits.pageNameNorm}]]===`;
                 if (type === "fame") {
-                  newText += "\n{{Findsources|".concat(Morebits.pageNameNorm.includes("=") ? "1=" : "").concat(Morebits.pageNameNorm, "}}");
+                  newText += `
+{{Findsources|${Morebits.pageNameNorm.includes("=") ? "1=" : ""}${Morebits.pageNameNorm}}}`;
                 }
                 if (text.includes(commentText)) {
-                  text = text.replace(commentText, "".concat(newText, "\n\n").concat(commentText));
+                  text = text.replace(commentText, `${newText}
+
+${commentText}`);
                   pageobj.setPageText(text);
                   append = false;
                 } else {
                   const safesubst = "safesubst";
-                  const appendText = "\n{{".concat(safesubst).concat(":SafeAfdHead}}\n".concat({
+                  const appendText = `
+{{${safesubst}${`:SafeAfdHead}}
+${{
                     fame: '== 30天后仍挂有{{tl|notability}}模板的条目 ==\n<span style="font-size: smaller;">（已挂[[Template:notability|不符收录标准模板]]30天）</span>',
                     substub: '== 30天后仍挂有{{tl|substub}}模板的条目 ==\n<span style="font-size: smaller;">（已挂[[Template:substub|小小条目模板]]30天）</span>',
                     batch: "== 批量提删 =="
-                  }[type], "\n").concat(newText, "\n\n").concat(commentText, "\n----\n:建议：删除前述页面；理由：").concat(Morebits.string.formatReasonText(params.xfdreason), "\n提报以上").concat({
+                  }[type]}
+${newText}
+
+${commentText}
+----
+:建议：删除前述页面；理由：${Morebits.string.formatReasonText(params.xfdreason)}
+提报以上${{
                     fame: "<u>不符合收录标准</u>条目",
                     substub: "<u>长度过短</u>条目",
                     batch: "页面"
-                  }[type], '的福瑞百科编者及时间：<br id="no-new-title">~~').concat("~~"));
+                  }[type]}的福瑞百科编者及时间：<br id="no-new-title">~~`.concat("~~")}`;
                   pageobj.setAppendText(appendText);
                 }
                 break;
               }
               default:
-                pageobj.setAppendText("\n{{".concat("subst:", "DRItem|Type=".concat(type, "|DRarticles=").concat(Morebits.pageNameNorm, "|Reason=").concat(Morebits.string.formatReasonText(params.xfdreason)).concat(params.fwdcsdreason.trim() === "" ? "" : "<br>\n转交理由：".concat(params.fwdcsdreason), "|To=").concat(to, "}}~~").concat("~~")));
+                pageobj.setAppendText("\n{{".concat("subst:", `DRItem|Type=${type}|DRarticles=${Morebits.pageNameNorm}|Reason=${Morebits.string.formatReasonText(params.xfdreason)}${params.fwdcsdreason.trim() === "" ? "" : `<br>
+转交理由：${params.fwdcsdreason}`}|To=${to}}}~~`.concat("~~")));
                 break;
             }
-            pageobj.setEditSummary("加入[[".concat(Morebits.pageNameNorm, "]]"));
+            pageobj.setEditSummary(`加入[[${Morebits.pageNameNorm}]]`);
             pageobj.setChangeTags(Twinkle.changeTags);
             pageobj.setWatchlist(Twinkle.getPref("xfdWatchDiscussion"));
             pageobj.setCreateOption("recreate");
@@ -9958,7 +9692,7 @@ var init_twinklexfd = __esm({
             target_page.getStatusElement().info("完成");
             const params = target_page.getCallbackParameters();
             params.creator = target_page.getCreator();
-            const tagging_page = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("加入存废讨论模板到页面", "加入存廢討論模板到頁面"));
+            const tagging_page = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("加入存废讨论模板到页面", "加入存廢討論模板到頁面"));
             tagging_page.setFollowRedirect(false);
             tagging_page.setCallbackParameters(params);
             tagging_page.load(Twinkle.xfd.callbacks.afd.tryTagging);
@@ -9966,18 +9700,18 @@ var init_twinklexfd = __esm({
           tryTagging: (tagging_page) => {
             const statelem = tagging_page.getStatusElement();
             if (!tagging_page.exists()) {
-              statelem.error(window.wgULS("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
+              statelem.error(uls("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
               return;
             }
             const text = tagging_page.getPageText();
             const xfd = /(?:\{\{([rsaiftcmv]fd|md1|proposed deletion)[^{}]*?\}\})/i.exec(text);
-            if (xfd && !confirm(window.wgULS("删除相关模板{{", "刪除相關模板{{") + xfd[1] + window.wgULS("}}已被置于页面中，您是否仍想继续提报？", "}}已被置於頁面中，您是否仍想繼續提報？"))) {
-              statelem.error(window.wgULS("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
+            if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + xfd[1] + uls("}}已被置于页面中，您是否仍想继续提报？", "}}已被置於頁面中，您是否仍想繼續提報？"))) {
+              statelem.error(uls("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
               return;
             }
             const copyvio = /(?:\{\{\s*(copyvio)[^{}]*?\}\})/i.exec(text);
             if (copyvio) {
-              statelem.error(window.wgULS("页面中已有著作权验证模板。", "頁面中已有著作權驗證模板。"));
+              statelem.error(uls("页面中已有著作权验证模板。", "頁面中已有著作權驗證模板。"));
               return;
             }
             Twinkle.xfd.callbacks.afd.main(tagging_page);
@@ -9987,20 +9721,20 @@ var init_twinklexfd = __esm({
           main: (tagging_page) => {
             const params = tagging_page.getCallbackParameters();
             Twinkle.xfd.callbacks.ffd.taggingImage(tagging_page);
-            const wikiPage = new Morebits.wiki.page(params.logpage, window.wgULS("加入讨论到当日列表", "加入討論到當日列表"));
+            const wikiPage = new Morebits.wiki.page(params.logpage, uls("加入讨论到当日列表", "加入討論到當日列表"));
             wikiPage.setFollowRedirect(true);
             wikiPage.setCallbackParameters(params);
             wikiPage.load(Twinkle.xfd.callbacks.ffd.todaysList);
             if (params.notify) {
               if (params.creator === mw.config.get("wgUserName")) {
-                Morebits.status.warn("".concat(window.wgULS("通知页面创建者（", "通知頁面建立者（") + params.creator, "）"), window.wgULS("您创建了该页，跳过通知", "您建立了該頁，跳過通知"));
+                Morebits.status.warn(`${uls("通知页面创建者（", "通知頁面建立者（") + params.creator}）`, uls("您创建了该页，跳过通知", "您建立了該頁，跳過通知"));
                 return;
               }
-              const talkPageName = "User talk:".concat(params.creator);
-              const usertalkpage = new Morebits.wiki.page(talkPageName, "".concat(window.wgULS("通知页面创建者（", "通知頁面建立者（") + params.creator, "）"));
-              const notifytext = "\n{{".concat("subst:", "idw|File:".concat(mw.config.get("wgTitle"), "}}"), "--~~", "~~");
+              const talkPageName = `User talk:${params.creator}`;
+              const usertalkpage = new Morebits.wiki.page(talkPageName, `${uls("通知页面创建者（", "通知頁面建立者（") + params.creator}）`);
+              const notifytext = "\n{{".concat("subst:", `idw|File:${mw.config.get("wgTitle")}}}`, "--~~", "~~");
               usertalkpage.setAppendText(notifytext);
-              usertalkpage.setEditSummary("通知：文件[[".concat(Morebits.pageNameNorm, "]]存废讨论提名"));
+              usertalkpage.setEditSummary(`通知：文件[[${Morebits.pageNameNorm}]]存废讨论提名`);
               usertalkpage.setChangeTags(Twinkle.changeTags);
               usertalkpage.setCreateOption("recreate");
               usertalkpage.setWatchlist(Twinkle.getPref("xfdWatchUser"));
@@ -10016,8 +9750,9 @@ var init_twinklexfd = __esm({
           taggingImage: (pageobj) => {
             const text = pageobj.getPageText();
             const params = pageobj.getCallbackParameters();
-            pageobj.setPageText("{{ifd|".concat(Morebits.string.formatReasonText(params.xfdreason), "|date={{").concat("subst:", "#time:c}}}}\n".concat(text)));
-            pageobj.setEditSummary("".concat(window.wgULS("文件存废讨论：[[", "檔案存廢討論：[[") + params.logpage, "#").concat(Morebits.pageNameNorm, "]]"));
+            pageobj.setPageText(`{{ifd|${Morebits.string.formatReasonText(params.xfdreason)}|date={{`.concat("subst:", `#time:c}}}}
+${text}`));
+            pageobj.setEditSummary(`${uls("文件存废讨论：[[", "檔案存廢討論：[[") + params.logpage}#${Morebits.pageNameNorm}]]`);
             pageobj.setChangeTags(Twinkle.changeTags);
             pageobj.setWatchlist(Twinkle.getPref("xfdWatchPage"));
             pageobj.setCreateOption("recreate");
@@ -10025,8 +9760,8 @@ var init_twinklexfd = __esm({
           },
           todaysList: (pageobj) => {
             const params = pageobj.getCallbackParameters();
-            pageobj.setAppendText("\n{{".concat("subst:", "IfdItem|Filename=".concat(mw.config.get("wgTitle"), "|Uploader=").concat(params.creator, "|Reason=").concat(Morebits.string.formatReasonText(params.xfdreason), "}}~~").concat("~~")));
-            pageobj.setEditSummary("加入[[".concat(Morebits.pageNameNorm, "]]"));
+            pageobj.setAppendText("\n{{".concat("subst:", `IfdItem|Filename=${mw.config.get("wgTitle")}|Uploader=${params.creator}|Reason=${Morebits.string.formatReasonText(params.xfdreason)}}}~~`.concat("~~")));
+            pageobj.setEditSummary(`加入[[${Morebits.pageNameNorm}]]`);
             pageobj.setChangeTags(Twinkle.changeTags);
             pageobj.setWatchlist(Twinkle.getPref("xfdWatchDiscussion"));
             pageobj.setCreateOption("recreate");
@@ -10038,7 +9773,7 @@ var init_twinklexfd = __esm({
             target_page.getStatusElement().info("完成");
             const params = target_page.getCallbackParameters();
             params.creator = target_page.getCreator();
-            const tagging_page = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("加入存废讨论模板到文件描述页", "加入存廢討論模板到檔案描述頁"));
+            const tagging_page = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("加入存废讨论模板到文件描述页", "加入存廢討論模板到檔案描述頁"));
             tagging_page.setFollowRedirect(false);
             tagging_page.setCallbackParameters(params);
             tagging_page.load(Twinkle.xfd.callbacks.ffd.tryTagging);
@@ -10046,65 +9781,69 @@ var init_twinklexfd = __esm({
           tryTagging: (tagging_page) => {
             const statelem = tagging_page.getStatusElement();
             if (!tagging_page.exists()) {
-              statelem.error(window.wgULS("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
+              statelem.error(uls("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
               return;
             }
             const text = tagging_page.getPageText();
             const xfd = /(?:\{\{([rsaiftcmv]fd|md1|proposed deletion)[^{}]*?\}\})/i.exec(text);
-            if (xfd && !confirm(window.wgULS("删除相关模板{{", "刪除相關模板{{") + xfd[1] + window.wgULS("}}已被置于页面中，您是否仍想继续提报？", "}}已被置於頁面中，您是否仍想繼續提報？"))) {
-              statelem.error(window.wgULS("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
+            if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + xfd[1] + uls("}}已被置于页面中，您是否仍想继续提报？", "}}已被置於頁面中，您是否仍想繼續提報？"))) {
+              statelem.error(uls("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
               return;
             }
             Twinkle.xfd.callbacks.ffd.main(tagging_page);
           }
         },
         addToLog: (params, initialContrib) => {
-          const editsummary = window.wgULS("记录对[[", "記錄對[[") + Morebits.pageNameNorm + window.wgULS("]]的存废讨论提名", "]]的存廢討論提名");
+          const editsummary = uls("记录对[[", "記錄對[[") + Morebits.pageNameNorm + uls("]]的存废讨论提名", "]]的存廢討論提名");
           const usl = new Morebits.userspaceLogger(Twinkle.getPref("xfdLogPageName"));
-          usl.initialText = window.wgULS("这是该用户使用[[H:TW|Twinkle]]的提删模块做出的[[FWIKI:XFD|存废讨论]]提名列表。\n\n若您不再想保留此日志，请在[[".concat(Twinkle.getPref("configPage"), "|参数设置]]中关掉，并使用[[FWIKI:CSD#O1|CSD O1]]提交快速删除。"), "這是該使用者使用[[H:TW|Twinkle]]的提刪模塊做出的[[FWIKI:XFD|存廢討論]]提名列表。\n\n若您不再想保留此日誌，請在[[".concat(Twinkle.getPref("configPage"), "|偏好設定]]中關掉，並使用[[FWIKI:CSD#O1|CSD O1]]提交快速刪除。"));
+          usl.initialText = uls(`这是该用户使用[[H:TW|Twinkle]]的提删模块做出的[[FWIKI:XFD|存废讨论]]提名列表。
+
+若您不再想保留此日志，请在[[${Twinkle.getPref("configPage")}|参数设置]]中关掉，并使用[[FWIKI:CSD#O1|CSD O1]]提交快速删除。`, `這是該使用者使用[[H:TW|Twinkle]]的提刪模塊做出的[[FWIKI:XFD|存廢討論]]提名列表。
+
+若您不再想保留此日誌，請在[[${Twinkle.getPref("configPage")}|偏好設定]]中關掉，並使用[[FWIKI:CSD#O1|CSD O1]]提交快速刪除。`);
           let xfdCatName;
           switch (params.xfdcat) {
             case "delete":
-              xfdCatName = window.wgULS("删除", "刪除");
+              xfdCatName = uls("删除", "刪除");
               break;
             case "merge":
-              xfdCatName = window.wgULS("合并到", "合併到");
+              xfdCatName = uls("合并到", "合併到");
               break;
             case "fwdcsd":
-              xfdCatName = window.wgULS("转交自快速删除候选", "轉交自快速刪除候選");
+              xfdCatName = uls("转交自快速删除候选", "轉交自快速刪除候選");
               break;
             case "fame":
-              xfdCatName = window.wgULS("批量收录标准提删", "批次收錄標準提刪");
+              xfdCatName = uls("批量收录标准提删", "批次收錄標準提刪");
               break;
             case "substub":
-              xfdCatName = window.wgULS("批量小小作品提删", "批次小小作品提刪");
+              xfdCatName = uls("批量小小作品提删", "批次小小作品提刪");
               break;
             case "batch":
-              xfdCatName = window.wgULS("批量其他提删", "批次其他提刪");
+              xfdCatName = uls("批量其他提删", "批次其他提刪");
               break;
             default:
-              xfdCatName = window.wgULS("文件存废讨论", "檔案存廢討論");
+              xfdCatName = uls("文件存废讨论", "檔案存廢討論");
               break;
           }
-          let appendText = "# [[:".concat(Morebits.pageNameNorm, "]]");
+          let appendText = `# [[:${Morebits.pageNameNorm}]]`;
           if (mw.config.get("wgNamespaceNumber") === 6) {
-            appendText += "（[{{fullurl:Special:Log|page=".concat(mw.util.wikiUrlencode(mw.config.get("wgPageName")), "}} ").concat(window.wgULS("日志", "日誌"), "]）");
+            appendText += `（[{{fullurl:Special:Log|page=${mw.util.wikiUrlencode(mw.config.get("wgPageName"))}}} ${uls("日志", "日誌")}]）`;
           }
-          appendText += "：".concat(xfdCatName);
+          appendText += `：${xfdCatName}`;
           if (params.xfdcat === "merge") {
-            appendText += "[[:".concat(params.mergeinto, "]]");
+            appendText += `[[:${params.mergeinto}]]`;
           }
           appendText += "。";
           if (params.xfdreason) {
-            appendText += "'''".concat(params.xfdcat === "fwdcsd" ? window.wgULS("原删除理据", "原刪除理據") : window.wgULS("理据", "理據"), "'''：").concat(Morebits.string.formatReasonForLog(params.xfdreason));
+            appendText += `'''${params.xfdcat === "fwdcsd" ? uls("原删除理据", "原刪除理據") : uls("理据", "理據")}'''：${Morebits.string.formatReasonForLog(params.xfdreason)}`;
             appendText = Morebits.string.appendPunctuation(appendText);
           }
           if (params.fwdcsdreason) {
-            appendText += "'''".concat(params.xfdcat === "fwdcsd" ? window.wgULS("转交理据", "轉交理據") : window.wgULS("理据", "理據"), "'''：").concat(Morebits.string.formatReasonForLog(params.fwdcsdreason));
+            appendText += `'''${params.xfdcat === "fwdcsd" ? uls("转交理据", "轉交理據") : uls("理据", "理據")}'''：${Morebits.string.formatReasonForLog(params.fwdcsdreason)}`;
             appendText = Morebits.string.appendPunctuation(appendText);
           }
           if (initialContrib) {
-            appendText += "；通知{{user|".concat(initialContrib, "}}");
+            appendText += `；通知{{user|${initialContrib}}}`;
           }
           appendText += " ~~".concat("~~", "~\n");
           usl.changeTags = Twinkle.changeTags;
@@ -10113,7 +9852,7 @@ var init_twinklexfd = __esm({
       };
       Twinkle.xfd.callback.evaluate = (params, statusContainer) => {
         if (params.xfdcat === "merge" && params.mergeinto.trim() === "") {
-          void mw.notify(window.wgULS("请提供合并目标！", "請提供合併目標！"), {
+          void mw.notify(uls("请提供合并目标！", "請提供合併目標！"), {
             type: "warn",
             tag: "twinklexfd"
           });
@@ -10131,12 +9870,12 @@ var init_twinklexfd = __esm({
         const logDate = date.format("YYYY/MM/DD", UTC8_OFFSET_MINUTES);
         switch (params.category) {
           case "afd":
-            params.logpage = "福瑞百科_talk:存废讨论/记录/".concat(logDate);
+            params.logpage = `福瑞百科_talk:存废讨论/记录/${logDate}`;
             params.lognomination = Twinkle.getPref("logXfdNominations") && !Twinkle.getPref("noLogOnXfdNomination").includes(params.xfdcat);
             Morebits.wiki.addCheckpoint();
             Morebits.wiki.actionCompleted.redirect = params.logpage;
-            Morebits.wiki.actionCompleted.notice = window.wgULS("提名完成，重定向到讨论页", "提名完成，重新導向到討論頁");
-            target_page = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("获取页面创建信息", "取得頁面建立資訊"));
+            Morebits.wiki.actionCompleted.notice = uls("提名完成，重定向到讨论页", "提名完成，重新導向到討論頁");
+            target_page = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("获取页面创建信息", "取得頁面建立資訊"));
             target_page.setCallbackParameters(params);
             if (mw.config.get("wgPageContentModel") === "wikitext") {
               target_page.setLookupNonRedirectCreator(true);
@@ -10145,12 +9884,12 @@ var init_twinklexfd = __esm({
             Morebits.wiki.removeCheckpoint();
             break;
           case "ffd": {
-            params.logpage = "福瑞百科_talk:存废讨论/记录/".concat(logDate);
+            params.logpage = `福瑞百科_talk:存废讨论/记录/${logDate}`;
             params.lognomination = Twinkle.getPref("logXfdNominations") && !Twinkle.getPref("noLogOnXfdNomination").includes("ffd");
             Morebits.wiki.addCheckpoint();
             Morebits.wiki.actionCompleted.redirect = params.logpage;
-            Morebits.wiki.actionCompleted.notice = window.wgULS("提名完成，重定向到讨论页", "提名完成，重新導向到討論頁");
-            const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("获取页面创建信息", "取得頁面建立資訊"));
+            Morebits.wiki.actionCompleted.notice = uls("提名完成，重定向到讨论页", "提名完成，重新導向到討論頁");
+            const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("获取页面创建信息", "取得頁面建立資訊"));
             wikiPage.setCallbackParameters(params);
             wikiPage.setLookupNonRedirectCreator(true);
             wikiPage.lookupCreation(Twinkle.xfd.callbacks.ffd.lookupCreation);
@@ -10363,7 +10102,7 @@ function render10(_ctx, _cache, $props, $setup, $data, $options) {
         null,
         (0, import_vue37.renderList)($setup.typeOptions, (option) => {
           return (0, import_vue37.createVNode)($setup["CdxRadio"], {
-            key: "".concat(option.value, "-").concat(option.label),
+            key: `${option.value}-${option.label}`,
             modelValue: $setup.selectedType,
             "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $setup.selectedType = $event),
             name: "twinkle-image-type",
@@ -10453,11 +10192,12 @@ var init_twinkleimage = __esm({
     "use strict";
     import_vue38 = require("vue");
     init_TwImageDialog3();
+    init_useUls();
     /*! Twinkle.js - twinkleimage.js */
     (function twinkleimage() {
       Twinkle.image = () => {
         if (mw.config.get("wgNamespaceNumber") === 6 && !document.querySelector("#mw-sharedupload") && document.querySelector("#mw-imagepage-section-filehistory")) {
-          Twinkle.addPortletLink(Twinkle.image.callback, window.wgULS("图权", "圖權"), "tw-di", window.wgULS("提交文件快速删除", "提交檔案快速刪除"));
+          Twinkle.addPortletLink(Twinkle.image.callback, uls("图权", "圖權"), "tw-di", uls("提交文件快速删除", "提交檔案快速刪除"));
         }
       };
       Twinkle.image.callback = () => {
@@ -10466,19 +10206,19 @@ var init_twinkleimage = __esm({
         const app = (0, import_vue38.createApp)({
           render: () => {
             return (0, import_vue38.h)(TwImageDialog_default2, {
-              title: window.wgULS("文件快速删除候选", "檔案快速刪除候選"),
+              title: uls("文件快速删除候选", "檔案快速刪除候選"),
               initialNotify: Twinkle.getPref("notifyUserOnDeli"),
               footerLinks: [{
-                text: window.wgULS("快速删除条例", "快速刪除方針"),
+                text: uls("快速删除条例", "快速刪除方針"),
                 href: mw.util.getUrl("FWIKI:CSD")
               }, {
-                text: window.wgULS("图权设置", "圖權設定"),
+                text: uls("图权设置", "圖權設定"),
                 href: mw.util.getUrl("H:TW/PREF#image")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#image")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -10526,7 +10266,7 @@ var init_twinkleimage = __esm({
         params.normalized = csdcrit;
         params.lognomination = lognomination;
         if (csdcrit === "f4" && !params.f4_type) {
-          void mw.notify(window.wgULS("CSD F4：请选择适用类型。", "CSD F4：請選擇適用類別。"), {
+          void mw.notify(uls("CSD F4：请选择适用类型。", "CSD F4：請選擇適用類別。"), {
             type: "warn",
             tag: "twinkleimage"
           });
@@ -10534,8 +10274,8 @@ var init_twinkleimage = __esm({
         }
         Morebits.status.init(statusContainer);
         Morebits.wiki.actionCompleted.redirect = mw.config.get("wgPageName");
-        Morebits.wiki.actionCompleted.notice = window.wgULS("标记完成", "標記完成");
-        const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("加入删除标记", "加入刪除標記"));
+        Morebits.wiki.actionCompleted.notice = uls("标记完成", "標記完成");
+        const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("加入删除标记", "加入刪除標記"));
         wikiPage.setCallbackParameters(params);
         wikiPage.load(Twinkle.image.callbacks.taggingImage);
         if (notify) {
@@ -10547,8 +10287,8 @@ var init_twinkleimage = __esm({
           }
           if (type !== "orphaned fair use") {
             const noteData = document.createElement("pre");
-            noteData.append(document.createTextNode("{{".concat("subst:", "Uploadvionotice|".concat(Morebits.pageNameNorm, "}}--~~"), "~~")));
-            Morebits.status.info("提示", [window.wgULS("这些内容应贴进上传者对话页：", "這些內容應貼進上傳者討論頁："), noteData]);
+            noteData.append(document.createTextNode("{{".concat("subst:", `Uploadvionotice|${Morebits.pageNameNorm}}}--~~`, "~~")));
+            Morebits.status.info("提示", [uls("这些内容应贴进上传者对话页：", "這些內容應貼進上傳者討論頁："), noteData]);
           }
         }
       };
@@ -10558,7 +10298,7 @@ var init_twinkleimage = __esm({
           const params = pageobj.getCallbackParameters();
           text = text.replace(/\{\{(mtc|(copy |move )?to ?(share|commons)|move to (wikimedia commons)|copy to (wikimedia commons))[^}]*\}\}/gi, "");
           if (params.type !== "orphaned fair use") {
-            const wikiPage = new Morebits.wiki.page("福瑞百科_talk:存废讨论/文件快速删除提报", window.wgULS("加入快速删除记录项", "加入快速刪除記錄項"));
+            const wikiPage = new Morebits.wiki.page("福瑞百科_talk:存废讨论/文件快速删除提报", uls("加入快速删除记录项", "加入快速刪除記錄項"));
             wikiPage.setFollowRedirect(true);
             wikiPage.setCallbackParameters(params);
             wikiPage.load(Twinkle.image.callbacks.imageList);
@@ -10569,22 +10309,25 @@ var init_twinkleimage = __esm({
               tag = "{{".concat("subst:", "orphaned fair use}}\n");
               break;
             case "no permission":
-              tag = "{{".concat("subst:", "".concat(params.templatename, "/auto|1=").concat(params.f1_source.replace(/http/g, "&#104;ttp").replace(/\n+/g, "\n").replace(/^\s*([^*])/gm, "* $1").replace(/^\* $/m, ""), "}}\n"));
+              tag = "{{".concat("subst:", `${params.templatename}/auto|1=${params.f1_source.replace(/http/g, "&#104;ttp").replace(/\n+/g, "\n").replace(/^\s*([^*])/gm, "* $1").replace(/^\* $/m, "")}}}
+`);
               break;
             case "replaceable fair use":
-              tag = "{{".concat("subst:", "".concat(params.templatename, "/auto|1=").concat(params.f4_type, "}}\n"));
+              tag = "{{".concat("subst:", `${params.templatename}/auto|1=${params.f4_type}}}
+`);
               break;
             default:
-              tag = "{{".concat("subst:", "".concat(params.templatename, "/auto}}\n"));
+              tag = "{{".concat("subst:", `${params.templatename}/auto}}
+`);
               break;
           }
           const textNoSd = text.replace(/\{\{\s*(db(-\w*)?|d|delete|(?:hang|hold)[- ]?on)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/gi, "");
-          if (text !== textNoSd && confirm(window.wgULS("在页面上找到快速删除模板，要移除吗？", "在頁面上找到快速刪除模板，要移除嗎？"))) {
+          if (text !== textNoSd && confirm(uls("在页面上找到快速删除模板，要移除吗？", "在頁面上找到快速刪除模板，要移除嗎？"))) {
             text = textNoSd;
           }
           pageobj.setPageText(tag + text);
-          let editSummary = window.wgULS("请求快速删除（", "請求快速刪除（");
-          editSummary += "[[FWIKI:CSD#".concat(params.normalized.toUpperCase(), "|CSD ").concat(params.normalized.toUpperCase(), "]]");
+          let editSummary = uls("请求快速删除（", "請求快速刪除（");
+          editSummary += `[[FWIKI:CSD#${params.normalized.toUpperCase()}|CSD ${params.normalized.toUpperCase()}]]`;
           editSummary += "）";
           pageobj.setEditSummary(editSummary);
           pageobj.setChangeTags(Twinkle.changeTags);
@@ -10596,13 +10339,13 @@ var init_twinkleimage = __esm({
           const params = pageobj.getCallbackParameters();
           const initialContrib = pageobj.getCreator();
           if (initialContrib === mw.config.get("wgUserName")) {
-            pageobj.getStatusElement().warn("您（".concat(initialContrib, "）").concat(window.wgULS("创建了该页，跳过通知", "建立了該頁，跳過通知")));
+            pageobj.getStatusElement().warn(`您（${initialContrib}）${uls("创建了该页，跳过通知", "建立了該頁，跳過通知")}`);
           } else {
-            const talkPageName = "User talk:".concat(initialContrib);
-            const usertalkpage = new Morebits.wiki.page(talkPageName, "".concat(window.wgULS("通知上传者", "通知上傳者"), "（").concat(initialContrib, "）"));
-            const notifytext = "\n{{".concat("subst:", "Di-".concat(params.templatename, "-notice|1=").concat(Morebits.pageNameNorm, "}}--~~"), "~~");
+            const talkPageName = `User talk:${initialContrib}`;
+            const usertalkpage = new Morebits.wiki.page(talkPageName, `${uls("通知上传者", "通知上傳者")}（${initialContrib}）`);
+            const notifytext = "\n{{".concat("subst:", `Di-${params.templatename}-notice|1=${Morebits.pageNameNorm}}}--~~`, "~~");
             usertalkpage.setAppendText(notifytext);
-            usertalkpage.setEditSummary(window.wgULS("通知：文件[[", "通知：檔案[[") + Morebits.pageNameNorm + window.wgULS("]]快速删除提名", "]]快速刪除提名"));
+            usertalkpage.setEditSummary(uls("通知：文件[[", "通知：檔案[[") + Morebits.pageNameNorm + uls("]]快速删除提名", "]]快速刪除提名"));
             usertalkpage.setChangeTags(Twinkle.changeTags);
             usertalkpage.setCreateOption("recreate");
             usertalkpage.setWatchlist(Twinkle.getPref("deliWatchUser"));
@@ -10616,8 +10359,9 @@ var init_twinkleimage = __esm({
         },
         imageList: (pageobj) => {
           const text = pageobj.getPageText();
-          pageobj.setPageText("".concat(text, "\n* [[:").concat(Morebits.pageNameNorm, "]]--~~").concat("~~"));
-          pageobj.setEditSummary("加入[[".concat(Morebits.pageNameNorm, "]]"));
+          pageobj.setPageText(`${text}
+* [[:${Morebits.pageNameNorm}]]--~~`.concat("~~"));
+          pageobj.setEditSummary(`加入[[${Morebits.pageNameNorm}]]`);
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.setCreateOption("recreate");
           pageobj.save();
@@ -10743,41 +10487,25 @@ var init_TwProtectDialog = __esm({
         const showShowexpiry = (0, import_vue40.computed)(() => actiontype.value !== "tag");
         const flattenGroups = (groups) => {
           const items = [];
-          var _iterator31 = _createForOfIteratorHelper(groups.entries()), _step31;
-          try {
-            for (_iterator31.s(); !(_step31 = _iterator31.n()).done; ) {
-              const [groupIndex, group] = _step31.value;
-              if (group.list) {
+          for (const [groupIndex, group] of groups.entries()) {
+            if (group.list) {
+              items.push({
+                value: `__group_${groupIndex}`,
+                label: group.label,
+                disabled: true
+              });
+              for (const item of group.list) {
                 items.push({
-                  value: "__group_".concat(groupIndex),
-                  label: group.label,
-                  disabled: true
-                });
-                var _iterator32 = _createForOfIteratorHelper(group.list), _step32;
-                try {
-                  for (_iterator32.s(); !(_step32 = _iterator32.n()).done; ) {
-                    const item = _step32.value;
-                    items.push({
-                      value: item.value,
-                      label: item.label
-                    });
-                  }
-                } catch (err) {
-                  _iterator32.e(err);
-                } finally {
-                  _iterator32.f();
-                }
-              } else if (group.value !== void 0) {
-                items.push({
-                  value: group.value,
-                  label: group.label
+                  value: item.value,
+                  label: item.label
                 });
               }
+            } else if (group.value !== void 0) {
+              items.push({
+                value: group.value,
+                label: group.label
+              });
             }
-          } catch (err) {
-            _iterator31.e(err);
-          } finally {
-            _iterator31.f();
           }
           return items;
         };
@@ -10792,23 +10520,15 @@ var init_TwProtectDialog = __esm({
         });
         const firstCategoryValue = (0, import_vue40.computed)(() => {
           const list = actiontype.value === "request" ? props.pageExists ? [...props.protectionTypesAdmin, ...props.protectionTypesCreateOnly] : props.protectionTypesCreate : props.pageExists ? props.protectionTypesAdmin : props.protectionTypesCreate;
-          var _iterator33 = _createForOfIteratorHelper(list), _step33;
-          try {
-            for (_iterator33.s(); !(_step33 = _iterator33.n()).done; ) {
-              const group = _step33.value;
-              if (group.list) {
-                const firstItem = group.list[0];
-                if (firstItem) {
-                  return firstItem.value;
-                }
-              } else if (group.value !== void 0) {
-                return group.value;
+          for (const group of list) {
+            if (group.list) {
+              const firstItem = group.list[0];
+              if (firstItem) {
+                return firstItem.value;
               }
+            } else if (group.value !== void 0) {
+              return group.value;
             }
-          } catch (err) {
-            _iterator33.e(err);
-          } finally {
-            _iterator33.f();
           }
           return "";
         });
@@ -10836,7 +10556,7 @@ var init_TwProtectDialog = __esm({
           }
           const beijing = new Date(new Date(item).getTime() + UTC8_OFFSET_MINUTES * 6e4);
           const pad = (num) => String(num).padStart(2, "0");
-          return "".concat(match[1], " ").concat(pad(beijing.getUTCHours()), ":").concat(pad(beijing.getUTCMinutes()), " (UTC+8)");
+          return `${match[1]} ${pad(beijing.getUTCHours())}:${pad(beijing.getUTCMinutes())} (UTC+8)`;
         };
         const editExpiryItems = (0, import_vue40.computed)(() => [...baseExpiryItems.value, ...customEditExpiries.value.map((item) => ({
           value: item,
@@ -11543,13 +11263,14 @@ var init_twinkleprotect = __esm({
     import_vue42 = require("vue");
     init_TwProtectDialog4();
     init_api();
+    init_useUls();
     /*! Twinkle.js - twinkleprotect.js */
     (function twinkleprotect() {
       Twinkle.protect = () => {
         if (mw.config.get("wgNamespaceNumber") < 0 || mw.config.get("wgNamespaceNumber") === 8) {
           return;
         }
-        Twinkle.addPortletLink(Twinkle.protect.callback, window.wgULS("保护", "保護"), "tw-rpp", Morebits.userIsSysop ? window.wgULS("保护页面", "保護頁面") : window.wgULS("请求保护页面", "請求保護頁面"));
+        Twinkle.addPortletLink(Twinkle.protect.callback, uls("保护", "保護"), "tw-rpp", Morebits.userIsSysop ? uls("保护页面", "保護頁面") : uls("请求保护页面", "請求保護頁面"));
       };
       let protectionInfo = null;
       Twinkle.protect.callback = () => {
@@ -11572,18 +11293,18 @@ var init_twinkleprotect = __esm({
               isScribunto: mw.config.get("wgPageContentModel") === "Scribunto",
               isTemplate,
               protectionInfo,
-              title: Morebits.userIsSysop ? window.wgULS("施行或请求保护页面", "施行或請求保護頁面") : window.wgULS("请求保护页面", "請求保護頁面"),
+              title: Morebits.userIsSysop ? uls("施行或请求保护页面", "施行或請求保護頁面") : uls("请求保护页面", "請求保護頁面"),
               footerLinks: [{
-                text: window.wgULS("保护条例", "保護方針"),
+                text: uls("保护条例", "保護方針"),
                 href: mw.util.getUrl("FWIKI:PROT")
               }, {
-                text: window.wgULS("保护设置", "保護設定"),
+                text: uls("保护设置", "保護設定"),
                 href: mw.util.getUrl("H:TW/PREF#protect")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#protect")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               protectionLevels: Twinkle.protect.protectionLevels,
@@ -11627,22 +11348,14 @@ var init_twinkleprotect = __esm({
           const current = {};
           const previous = {};
           Twinkle.protect.watched = page.watchlistexpiry || page.watched === "";
-          var _iterator34 = _createForOfIteratorHelper(page.protection), _step34;
-          try {
-            for (_iterator34.s(); !(_step34 = _iterator34.n()).done; ) {
-              const protection = _step34.value;
-              if (protection.type !== "aft") {
-                current[protection.type] = {
-                  level: protection.level,
-                  expiry: protection.expiry,
-                  cascade: protection.cascade === ""
-                };
-              }
+          for (const protection of page.protection) {
+            if (protection.type !== "aft") {
+              current[protection.type] = {
+                level: protection.level,
+                expiry: protection.expiry,
+                cascade: protection.cascade === ""
+              };
             }
-          } catch (err) {
-            _iterator34.e(err);
-          } finally {
-            _iterator34.f();
           }
           if (protectData.query.logevents.length >= 1 && protectData.query.logevents[0].action !== "unprotect") {
             [Twinkle.protect.previousProtectionLog] = protectData.query.logevents;
@@ -11650,22 +11363,14 @@ var init_twinkleprotect = __esm({
             [, Twinkle.protect.previousProtectionLog] = protectData.query.logevents;
           }
           if (Twinkle.protect.previousProtectionLog) {
-            var _iterator35 = _createForOfIteratorHelper(Twinkle.protect.previousProtectionLog.params.details), _step35;
-            try {
-              for (_iterator35.s(); !(_step35 = _iterator35.n()).done; ) {
-                const protection = _step35.value;
-                if (protection.type !== "aft") {
-                  previous[protection.type] = {
-                    level: protection.level,
-                    expiry: protection.expiry,
-                    cascade: protection.cascade === ""
-                  };
-                }
+            for (const protection of Twinkle.protect.previousProtectionLog.params.details) {
+              if (protection.type !== "aft") {
+                previous[protection.type] = {
+                  level: protection.level,
+                  expiry: protection.expiry,
+                  cascade: protection.cascade === ""
+                };
               }
-            } catch (err) {
-              _iterator35.e(err);
-            } finally {
-              _iterator35.f();
             }
           }
           Twinkle.protect.hasProtectLog = !!protectData.query.logevents.length;
@@ -11677,7 +11382,7 @@ var init_twinkleprotect = __esm({
       Twinkle.protect.callback.showLogAndCurrentProtectInfo = () => {
         const currentlyProtected = Object.keys(Twinkle.protect.currentProtectionLevels).length !== 0;
         if (Twinkle.protect.hasProtectLog) {
-          protectionInfo.previousNotice = currentlyProtected ? window.wgULS("先前保护", "先前保護") : "".concat(window.wgULS("此页面曾在", "此頁面曾在")).concat(new Morebits.date(Twinkle.protect.previousProtectionLog.timestamp).calendar(UTC8_OFFSET_MINUTES), "被").concat(Twinkle.protect.previousProtectionLog.user).concat(window.wgULS("保护", "保護"), "：").concat(Twinkle.protect.formatProtectionDescription(Twinkle.protect.previousProtectionLevels));
+          protectionInfo.previousNotice = currentlyProtected ? uls("先前保护", "先前保護") : `${uls("此页面曾在", "此頁面曾在")}${new Morebits.date(Twinkle.protect.previousProtectionLog.timestamp).calendar(UTC8_OFFSET_MINUTES)}被${Twinkle.protect.previousProtectionLog.user}${uls("保护", "保護")}：${Twinkle.protect.formatProtectionDescription(Twinkle.protect.previousProtectionLevels)}`;
         } else {
           protectionInfo.previousNotice = null;
         }
@@ -11691,17 +11396,17 @@ var init_twinkleprotect = __esm({
         label: "全部",
         value: "all"
       }, {
-        label: window.wgULS("仅允许自动确认用户", "僅允許自動確認使用者"),
+        label: uls("仅允许自动确认用户", "僅允許自動確認使用者"),
         value: "autoconfirmed"
       }, {
-        label: window.wgULS("仅模板编辑员和管理员", "僅模板編輯員和管理員"),
+        label: uls("仅模板编辑员和管理员", "僅模板編輯員和管理員"),
         value: "templateeditor"
       }, {
-        label: window.wgULS("仅管理员", "僅管理員"),
+        label: uls("仅管理员", "僅管理員"),
         value: "sysop",
         selected: true
       }, {
-        label: window.wgULS("仅允许百科理事员", "僅允許百科理事員"),
+        label: uls("仅允许百科理事员", "僅允許百科理事員"),
         value: "officialprotected"
       }];
       Twinkle.protect.protectionLengths = [{
@@ -11711,82 +11416,82 @@ var init_twinkleprotect = __esm({
         label: "3天",
         value: "3 days"
       }, {
-        label: window.wgULS("1周", "1週"),
+        label: uls("1周", "1週"),
         value: "1 week"
       }, {
-        label: window.wgULS("2周", "2週"),
+        label: uls("2周", "2週"),
         value: "2 weeks"
       }, {
-        label: window.wgULS("1个月", "1個月"),
+        label: uls("1个月", "1個月"),
         value: "1 month"
       }, {
-        label: window.wgULS("3个月", "3個月"),
+        label: uls("3个月", "3個月"),
         value: "3 months"
       }, {
-        label: window.wgULS("6个月", "6個月"),
+        label: uls("6个月", "6個月"),
         value: "6 months"
       }, {
         label: "1年",
         value: "1 year"
       }, {
-        label: window.wgULS("无限期", "無限期"),
+        label: uls("无限期", "無限期"),
         value: "infinity"
       }, {
-        label: window.wgULS("自定义……", "自訂……"),
+        label: uls("自定义……", "自訂……"),
         value: "custom"
       }];
       Twinkle.protect.protectionTypesAdmin = [{
-        label: window.wgULS("解除保护", "解除保護"),
+        label: uls("解除保护", "解除保護"),
         value: "unprotect"
       }, {
-        label: window.wgULS("全保护", "全保護"),
+        label: uls("全保护", "全保護"),
         list: [{
-          label: window.wgULS("常规（全）", "常規（全）"),
+          label: uls("常规（全）", "常規（全）"),
           value: "pp-protected"
         }, {
-          label: window.wgULS("争议、编辑战（全）", "爭議、編輯戰（全）"),
+          label: uls("争议、编辑战（全）", "爭議、編輯戰（全）"),
           value: "pp-dispute"
         }]
       }, {
-        label: window.wgULS("模板保护", "模板保護"),
+        label: uls("模板保护", "模板保護"),
         list: [{
-          label: window.wgULS("高风险模板（模板）", "高風險模板（模板）"),
+          label: uls("高风险模板（模板）", "高風險模板（模板）"),
           value: "pp-template"
         }]
       }, {
-        label: window.wgULS("半保护", "半保護"),
+        label: uls("半保护", "半保護"),
         list: [{
-          label: window.wgULS("常规（半）", "常規（半）"),
+          label: uls("常规（半）", "常規（半）"),
           value: "pp-semi-protected"
         }, {
-          label: window.wgULS("持续破坏（半）", "持續破壞（半）"),
+          label: uls("持续破坏（半）", "持續破壞（半）"),
           value: "pp-semi-vandalism"
         }, {
-          label: window.wgULS("违反生者传记条例（半）", "違反生者傳記方針（半）"),
+          label: uls("违反生者传记条例（半）", "違反生者傳記方針（半）"),
           value: "pp-semi-blp"
         }, {
-          label: window.wgULS("傀儡破坏（半）", "傀儡破壞（半）"),
+          label: uls("傀儡破坏（半）", "傀儡破壞（半）"),
           value: "pp-semi-sock"
         }, {
-          label: window.wgULS("高风险模板（半）", "高風險模板（半）"),
+          label: uls("高风险模板（半）", "高風險模板（半）"),
           value: "pp-semi-template"
         }, {
-          label: window.wgULS("被封禁用户滥用讨论页（半）", "被封禁使用者濫用討論頁（半）"),
+          label: uls("被封禁用户滥用讨论页（半）", "被封禁使用者濫用討論頁（半）"),
           value: "pp-semi-usertalk"
         }]
       }, {
-        label: window.wgULS("移动保护", "移動保護"),
+        label: uls("移动保护", "移動保護"),
         list: [{
-          label: window.wgULS("常规（移动）", "常規（移動）"),
+          label: uls("常规（移动）", "常規（移動）"),
           value: "pp-move"
         }, {
-          label: window.wgULS("争议、移动战（移动）", "爭議、移動戰（移動）"),
+          label: uls("争议、移动战（移动）", "爭議、移動戰（移動）"),
           value: "pp-move-dispute"
         }, {
-          label: window.wgULS("移动破坏（移动）", "移動破壞（移動）"),
+          label: uls("移动破坏（移动）", "移動破壞（移動）"),
           value: "pp-move-vandalism"
         }, {
-          label: window.wgULS("高风险页面（移动）", "高風險頁面（移動）"),
+          label: uls("高风险页面（移动）", "高風險頁面（移動）"),
           value: "pp-move-indef"
         }]
       }].filter(({
@@ -11795,18 +11500,18 @@ var init_twinkleprotect = __esm({
         return isTemplate || label !== "模板保护" && label !== "模板保護";
       });
       Twinkle.protect.protectionTypesCreateOnly = [{
-        label: window.wgULS("白纸保护", "白紙保護"),
+        label: uls("白纸保护", "白紙保護"),
         list: [{
-          label: window.wgULS("常规（白纸）", "常規（白紙）"),
+          label: uls("常规（白纸）", "常規（白紙）"),
           value: "pp-create"
         }, {
-          label: window.wgULS("多次重复创建（白纸）", "多次重複建立（白紙）"),
+          label: uls("多次重复创建（白纸）", "多次重複建立（白紙）"),
           value: "pp-create-repeat"
         }, {
-          label: window.wgULS("持续破坏（白纸）", "持續破壞（白紙）"),
+          label: uls("持续破坏（白纸）", "持續破壞（白紙）"),
           value: "pp-create-vandalism"
         }, {
-          label: window.wgULS("已封禁用户的用户页（白纸）", "已封禁使用者的使用者頁（白紙）"),
+          label: uls("已封禁用户的用户页（白纸）", "已封禁使用者的使用者頁（白紙）"),
           value: "pp-create-userpage"
         }]
       }];
@@ -11824,48 +11529,48 @@ var init_twinkleprotect = __esm({
         "pp-dispute": {
           edit: "sysop",
           move: "sysop",
-          reason: window.wgULS("编辑战", "編輯戰")
+          reason: uls("编辑战", "編輯戰")
         },
         "pp-template": {
           edit: "templateeditor",
           move: "templateeditor",
           expiry: "infinity",
-          reason: window.wgULS("[[FWIKI:HRT|高风险模板]]", "[[FWIKI:HRT|高風險模板]]"),
+          reason: uls("[[FWIKI:HRT|高风险模板]]", "[[FWIKI:HRT|高風險模板]]"),
           template: "noop"
         },
         "pp-vandalism": {
           edit: "sysop",
           move: "sysop",
-          reason: window.wgULS("被自动确认用户破坏", "被自動確認使用者破壞")
+          reason: uls("被自动确认用户破坏", "被自動確認使用者破壞")
         },
         "pp-sock": {
           edit: "sysop",
           move: "sysop",
-          reason: window.wgULS("持续的傀儡破坏", "持續的傀儡破壞")
+          reason: uls("持续的傀儡破坏", "持續的傀儡破壞")
         },
         "pp-semi-vandalism": {
           edit: "autoconfirmed",
-          reason: window.wgULS("被新用户破坏", "被新使用者破壞"),
+          reason: uls("被新用户破坏", "被新使用者破壞"),
           template: "pp-vandalism"
         },
         "pp-semi-blp": {
           edit: "autoconfirmed",
-          reason: window.wgULS("新用户违反生者传记条例", "新使用者違反生者傳記方針")
+          reason: uls("新用户违反生者传记条例", "新使用者違反生者傳記方針")
         },
         "pp-semi-usertalk": {
           edit: "autoconfirmed",
-          reason: window.wgULS("被封禁用户滥用其讨论页", "被封禁使用者濫用其討論頁")
+          reason: uls("被封禁用户滥用其讨论页", "被封禁使用者濫用其討論頁")
         },
         "pp-semi-template": {
           // removed for now
           edit: "autoconfirmed",
           expiry: "infinity",
-          reason: window.wgULS("[[FWIKI:HRT|高风险模板]]", "[[FWIKI:HRT|高風險模板]]"),
+          reason: uls("[[FWIKI:HRT|高风险模板]]", "[[FWIKI:HRT|高風險模板]]"),
           template: "noop"
         },
         "pp-semi-sock": {
           edit: "autoconfirmed",
-          reason: window.wgULS("持续的傀儡破坏", "持續的傀儡破壞"),
+          reason: uls("持续的傀儡破坏", "持續的傀儡破壞"),
           template: "pp-sock"
         },
         "pp-semi-protected": {
@@ -11879,16 +11584,16 @@ var init_twinkleprotect = __esm({
         },
         "pp-move-dispute": {
           move: "sysop",
-          reason: window.wgULS("页面移动战", "頁面移動戰")
+          reason: uls("页面移动战", "頁面移動戰")
         },
         "pp-move-vandalism": {
           move: "sysop",
-          reason: window.wgULS("移动破坏", "移動破壞")
+          reason: uls("移动破坏", "移動破壞")
         },
         "pp-move-indef": {
           move: "sysop",
           expiry: "infinity",
-          reason: window.wgULS("高风险页面", "高風險頁面")
+          reason: uls("高风险页面", "高風險頁面")
         },
         unprotect: {
           edit: "all",
@@ -11903,68 +11608,68 @@ var init_twinkleprotect = __esm({
         },
         "pp-create-repeat": {
           create: "autoconfirmed",
-          reason: window.wgULS("多次重复创建", "多次重複建立")
+          reason: uls("多次重复创建", "多次重複建立")
         },
         "pp-create-vandalism": {
           create: "autoconfirmed",
-          reason: window.wgULS("被新用户破坏", "被新使用者破壞")
+          reason: uls("被新用户破坏", "被新使用者破壞")
         },
         "pp-create-userpage": {
           create: "sysop",
           expiry: "infinity",
-          reason: window.wgULS("被永久封禁的用户页", "被永久封禁的使用者頁面")
+          reason: uls("被永久封禁的用户页", "被永久封禁的使用者頁面")
         }
       };
       Twinkle.protect.protectionTags = [{
-        label: window.wgULS("无（移除现有模板）", "無（移除現有模板）"),
+        label: uls("无（移除现有模板）", "無（移除現有模板）"),
         value: "none"
       }, {
-        label: window.wgULS("无（不移除现有模板）", "無（不移除現有模板）"),
+        label: uls("无（不移除现有模板）", "無（不移除現有模板）"),
         value: "noop"
       }, {
         label: "通用模板",
         list: [{
-          label: "{{pp-dispute}}: ".concat(window.wgULS("争议", "爭議")),
+          label: `{{pp-dispute}}: ${uls("争议", "爭議")}`,
           value: "pp-dispute"
         }, {
-          label: "{{pp-vandalism}}: ".concat(window.wgULS("破坏", "破壞")),
+          label: `{{pp-vandalism}}: ${uls("破坏", "破壞")}`,
           value: "pp-vandalism",
           selected: true
         }, {
           label: "{{pp-sock}}: 傀儡",
           value: "pp-sock"
         }, {
-          label: "{{pp-template}}: ".concat(window.wgULS("高风险模板", "高風險模板")),
+          label: `{{pp-template}}: ${uls("高风险模板", "高風險模板")}`,
           value: "pp-template"
         }, {
-          label: "{{pp-protected}}: ".concat(window.wgULS("常规", "常規")),
+          label: `{{pp-protected}}: ${uls("常规", "常規")}`,
           value: "pp-protected"
         }]
       }, {
-        label: window.wgULS("半保护模板", "半保護模板"),
+        label: uls("半保护模板", "半保護模板"),
         list: [{
-          label: "{{pp-semi-usertalk}}: ".concat(window.wgULS("封禁的用户", "封禁的使用者")),
+          label: `{{pp-semi-usertalk}}: ${uls("封禁的用户", "封禁的使用者")}`,
           value: "pp-semi-usertalk"
         }, {
-          label: "{{pp-semi-blp}}: ".concat(window.wgULS("生者传记", "生者傳記")),
+          label: `{{pp-semi-blp}}: ${uls("生者传记", "生者傳記")}`,
           value: "pp-semi-blp"
         }, {
-          label: "{{pp-semi-indef}}: ".concat(window.wgULS("长期", "長期")),
+          label: `{{pp-semi-indef}}: ${uls("长期", "長期")}`,
           value: "pp-semi-indef"
         }]
       }, {
-        label: window.wgULS("移动保护模板", "移動保護模板"),
+        label: uls("移动保护模板", "移動保護模板"),
         list: [{
-          label: "{{pp-move-dispute}}: ".concat(window.wgULS("争议", "爭議")),
+          label: `{{pp-move-dispute}}: ${uls("争议", "爭議")}`,
           value: "pp-move-dispute"
         }, {
-          label: "{{pp-move-vandalism}}: ".concat(window.wgULS("破坏", "破壞")),
+          label: `{{pp-move-vandalism}}: ${uls("破坏", "破壞")}`,
           value: "pp-move-vandalism"
         }, {
-          label: "{{pp-move-indef}}: ".concat(window.wgULS("长期", "長期")),
+          label: `{{pp-move-indef}}: ${uls("长期", "長期")}`,
           value: "pp-move-indef"
         }, {
-          label: "{{pp-move}}: ".concat(window.wgULS("常规", "常規")),
+          label: `{{pp-move}}: ${uls("常规", "常規")}`,
           value: "pp-move"
         }]
       }];
@@ -12027,7 +11732,7 @@ var init_twinkleprotect = __esm({
         switch (input.actiontype) {
           case "protect": {
             Morebits.wiki.actionCompleted.redirect = mw.config.get("wgPageName");
-            Morebits.wiki.actionCompleted.notice = window.wgULS("保护完成", "保護完成");
+            Morebits.wiki.actionCompleted.notice = uls("保护完成", "保護完成");
             let statusInited = false;
             let thispage;
             const allDone = () => {
@@ -12038,14 +11743,14 @@ var init_twinkleprotect = __esm({
                 Twinkle.protect.callbacks.taggingPageInitial(tagparams);
               }
               if (closeparams && closeparams.type) {
-                const rppPage = new Morebits.wiki.page("福瑞百科_talk:页面保护请求", window.wgULS("关闭请求", "關閉請求"));
+                const rppPage = new Morebits.wiki.page("福瑞百科_talk:页面保护请求", uls("关闭请求", "關閉請求"));
                 rppPage.setFollowRedirect(true);
                 rppPage.setCallbackParameters(closeparams);
                 rppPage.load(Twinkle.protect.callbacks.closeRequest);
               }
             };
             const protectIt = (next) => {
-              thispage = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("保护页面", "保護頁面"));
+              thispage = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("保护页面", "保護頁面"));
               if (mw.config.get("wgArticleId")) {
                 if (input.editmodify) {
                   thispage.setEditProtection(input.editlevel, input.editexpiry);
@@ -12054,7 +11759,7 @@ var init_twinkleprotect = __esm({
                   if (input.movelevel) {
                     thispage.setMoveProtection(input.movelevel, input.moveexpiry);
                   } else {
-                    void mw.notify(window.wgULS("您需要选择保护层级！", "您需要選擇保護層級！"), {
+                    void mw.notify(uls("您需要选择保护层级！", "您需要選擇保護層級！"), {
                       type: "warn",
                       tag: "twinkleprotect"
                     });
@@ -12073,7 +11778,7 @@ var init_twinkleprotect = __esm({
                 thispage.setEditSummary(input.protectReason);
                 thispage.setChangeTags(Twinkle.changeTags);
               } else {
-                void mw.notify(window.wgULS("您必须输入保护理由，这将被记录在保护日志中。", "您必須輸入保護理由，這將被記錄在保護日誌中。"), {
+                void mw.notify(uls("您必须输入保护理由，这将被记录在保护日志中。", "您必須輸入保護理由，這將被記錄在保護日誌中。"), {
                   type: "warn",
                   tag: "twinkleprotect"
                 });
@@ -12092,7 +11797,7 @@ var init_twinkleprotect = __esm({
             if (input.editmodify || input.movemodify || !mw.config.get("wgArticleId")) {
               protectIt(allDone);
             } else {
-              void mw.notify(window.wgULS("请告诉Twinkle要做什么！\n若您只是想标记该页，请选择上面的“用保护模板标记此页”选项。", "請告訴Twinkle要做什麼！\n若您只是想標記該頁，請選擇上面的「用保護模板標記此頁」選項。"), {
+              void mw.notify(uls("请告诉Twinkle要做什么！\n若您只是想标记该页，请选择上面的“用保护模板标记此页”选项。", "請告訴Twinkle要做什麼！\n若您只是想標記該頁，請選擇上面的「用保護模板標記此頁」選項。"), {
                 type: "warn",
                 tag: "twinkleprotect"
               });
@@ -12106,7 +11811,7 @@ var init_twinkleprotect = __esm({
             Morebits.status.init(statusContainer);
             Morebits.wiki.actionCompleted.redirect = mw.config.get("wgPageName");
             Morebits.wiki.actionCompleted.followRedirect = false;
-            Morebits.wiki.actionCompleted.notice = window.wgULS("标记完成", "標記完成");
+            Morebits.wiki.actionCompleted.notice = uls("标记完成", "標記完成");
             Twinkle.protect.callbacks.taggingPageInitial(tagparams);
             break;
           case "request": {
@@ -12115,10 +11820,10 @@ var init_twinkleprotect = __esm({
             switch (input.category) {
               case "pp-dispute":
               case "pp-protected":
-                typename = window.wgULS("全保护", "全保護");
+                typename = uls("全保护", "全保護");
                 break;
               case "pp-template":
-                typename = window.wgULS("模板保护", "模板保護");
+                typename = uls("模板保护", "模板保護");
                 break;
               case "pp-vandalism":
               case "pp-semi-disruptive":
@@ -12130,13 +11835,13 @@ var init_twinkleprotect = __esm({
               case "pp-semi-sock":
               case "pp-semi-blp":
               case "pp-semi-protected":
-                typename = window.wgULS("半保护", "半保護");
+                typename = uls("半保护", "半保護");
                 break;
               case "pp-move":
               case "pp-move-dispute":
               case "pp-move-indef":
               case "pp-move-vandalism":
-                typename = window.wgULS("移动保护", "移動保護");
+                typename = uls("移动保护", "移動保護");
                 break;
               case "pp-create":
               case "pp-create-offensive":
@@ -12145,50 +11850,50 @@ var init_twinkleprotect = __esm({
               case "pp-create-userpage":
               case "pp-create-repeat":
               case "pp-create-vandalism":
-                typename = window.wgULS("白纸保护", "白紙保護");
+                typename = uls("白纸保护", "白紙保護");
                 break;
               /* case 'unprotect': */
               /* falls through */
               default:
-                typename = window.wgULS("解除保护", "解除保護");
+                typename = uls("解除保护", "解除保護");
                 break;
             }
             switch (input.category) {
               case "pp-dispute":
-                typereason = window.wgULS("争议、编辑战", "爭議、編輯戰");
+                typereason = uls("争议、编辑战", "爭議、編輯戰");
                 break;
               case "pp-vandalism":
               case "pp-semi-vandalism":
               case "pp-create-vandalism":
-                typereason = window.wgULS("持续破坏", "持續破壞");
+                typereason = uls("持续破坏", "持續破壞");
                 break;
               case "pp-template":
               case "pp-semi-template":
-                typereason = window.wgULS("高风险模板", "高風險模板");
+                typereason = uls("高风险模板", "高風險模板");
                 break;
               case "pp-create-userpage":
-                typereason = window.wgULS("被永久封禁的用户页", "被永久封鎖的使用者頁面");
+                typereason = uls("被永久封禁的用户页", "被永久封鎖的使用者頁面");
                 break;
               case "pp-semi-usertalk":
-                typereason = window.wgULS("已封禁用户的讨论页", "已封鎖使用者的討論頁");
+                typereason = uls("已封禁用户的讨论页", "已封鎖使用者的討論頁");
                 break;
               case "pp-semi-sock":
-                typereason = window.wgULS("傀儡破坏", "傀儡破壞");
+                typereason = uls("傀儡破坏", "傀儡破壞");
                 break;
               case "pp-semi-blp":
-                typereason = window.wgULS("违反生者传记条例", "違反生者傳記方針");
+                typereason = uls("违反生者传记条例", "違反生者傳記方針");
                 break;
               case "pp-move-dispute":
-                typereason = window.wgULS("争议、移动战", "爭議、移動戰");
+                typereason = uls("争议、移动战", "爭議、移動戰");
                 break;
               case "pp-move-vandalism":
-                typereason = window.wgULS("移动破坏", "移動破壞");
+                typereason = uls("移动破坏", "移動破壞");
                 break;
               case "pp-move-indef":
-                typereason = window.wgULS("高风险页面", "高風險頁面");
+                typereason = uls("高风险页面", "高風險頁面");
                 break;
               case "pp-create-repeat":
-                typereason = window.wgULS("多次重复创建", "多次重複建立");
+                typereason = uls("多次重复创建", "多次重複建立");
                 break;
               default:
                 typereason = "";
@@ -12213,8 +11918,8 @@ var init_twinkleprotect = __esm({
             Morebits.status.init(statusContainer);
             const rppName = "福瑞百科_talk:页面保护请求";
             Morebits.wiki.actionCompleted.redirect = rppName;
-            Morebits.wiki.actionCompleted.notice = window.wgULS("提名完成，重定向到讨论页", "提名完成，重新導向到討論頁");
-            const rppPage = new Morebits.wiki.page(rppName, window.wgULS("请求保护页面", "請求保護頁面"));
+            Morebits.wiki.actionCompleted.notice = uls("提名完成，重定向到讨论页", "提名完成，重新導向到討論頁");
+            const rppPage = new Morebits.wiki.page(rppName, uls("请求保护页面", "請求保護頁面"));
             rppPage.setFollowRedirect(true);
             rppPage.setCallbackParameters(rppparams);
             rppPage.load(Twinkle.protect.callbacks.fileRequest);
@@ -12231,11 +11936,11 @@ var init_twinkleprotect = __esm({
       Twinkle.protect.callbacks = {
         taggingPageInitial: (tagparams) => {
           if (tagparams.tag === "noop") {
-            Morebits.status.info(window.wgULS("应用保护模板", "應用保護模板"), window.wgULS("没什么要做的", "沒什麼要做的"));
+            Morebits.status.info(uls("应用保护模板", "應用保護模板"), uls("没什么要做的", "沒什麼要做的"));
             return;
           }
           const pageName = mw.config.get("wgPageName");
-          const protectedPage = new Morebits.wiki.page(pageName, window.wgULS("标记页面", "標記頁面"));
+          const protectedPage = new Morebits.wiki.page(pageName, uls("标记页面", "標記頁面"));
           protectedPage.setCallbackParameters(tagparams);
           protectedPage.load(Twinkle.protect.callbacks.taggingPage);
         },
@@ -12244,43 +11949,46 @@ var init_twinkleprotect = __esm({
           let summary;
           const oldtag_re = /(?:<noinclude>)?[ \t]*\{\{\s*(pp-[^{}]*?|protected|(?:t|v|s|p-|usertalk-v|usertalk-s|sb|move)protected(?:2)?|protected template|privacy protection)\s*?\}\}\s*(?:<\/noinclude>)?\s*/gi;
           const re_result = oldtag_re.exec(text);
-          if (re_result && (params.tag === "none" || confirm(window.wgULS("在页面上找到{{", "在頁面上找到{{") + re_result[1] + window.wgULS("}}\n单击确定以移除，或单击取消以取消操作。", "}}\n點擊確定以移除，或點擊取消以取消操作。")))) {
+          if (re_result && (params.tag === "none" || confirm(uls("在页面上找到{{", "在頁面上找到{{") + re_result[1] + uls("}}\n单击确定以移除，或单击取消以取消操作。", "}}\n點擊確定以移除，或點擊取消以取消操作。")))) {
             text = text.replace(oldtag_re, "");
           }
           if (params.tag === "none") {
-            summary = window.wgULS("移除保护模板", "移除保護模板");
+            summary = uls("移除保护模板", "移除保護模板");
           } else {
             ({
               tag
             } = params);
             if (params.reason) {
-              tag += "|reason=".concat(params.reason);
+              tag += `|reason=${params.reason}`;
             }
             if (params.showexpiry && params.expiry && !Morebits.string.isInfinity(params.expiry)) {
-              tag += "|expiry={{".concat("subst:", "#time:c|".concat(params.expiry, "}}"));
+              tag += "|expiry={{".concat("subst:", `#time:c|${params.expiry}}}`);
             }
             if (params.small) {
               tag += "|small=yes";
             }
             if (/^\s*#(?:redirect|重定向|重新導向)/i.test(text)) {
               if (text.match(/{{(?:Redirect[ _]category shell|Rcat[ _]shell|This[ _]is a redirect|多种类型重定向|多種類型重定向|多種類型重新導向|多种类型重新导向|R0|其他重定向|RCS|Redirect[ _]shell)/i)) {
-                Morebits.status.info("已存在Redirect category shell", window.wgULS("没什么可做的", "沒什麼可做的"));
+                Morebits.status.info("已存在Redirect category shell", uls("没什么可做的", "沒什麼可做的"));
                 return;
               }
-              text = text.replace(/#(?:redirect|重定向|重新導向) ?(\[\[.*?\]\])(.*)/i, "#REDIRECT $1$2\n\n{{".concat(tag, "}}"));
+              text = text.replace(/#(?:redirect|重定向|重新導向) ?(\[\[.*?\]\])(.*)/i, `#REDIRECT $1$2
+
+{{${tag}}}`);
             } else {
               if (params.noinclude) {
-                tag = "<noinclude>{{".concat(tag, "}}</noinclude>");
+                tag = `<noinclude>{{${tag}}}</noinclude>`;
                 if (text.indexOf("{|") === 0) {
                   tag += "\n";
                 }
               } else {
-                tag = "{{".concat(tag, "}}\n");
+                tag = `{{${tag}}}
+`;
               }
               const wikiPage = new Morebits.wikitext.page(text);
               text = wikiPage.insertAfterTemplates(tag, Twinkle.hatnoteRegex).getText();
             }
-            summary = "加入{{".concat(params.tag, "}}");
+            summary = `加入{{${params.tag}}}`;
           }
           return {
             text,
@@ -12307,24 +12015,25 @@ var init_twinkleprotect = __esm({
           const params = rppPage.getCallbackParameters();
           let text = rppPage.getPageText();
           const statusElement = rppPage.getStatusElement();
-          const rppRe = new RegExp("===\\s*(\\[\\[)?\\s*:?\\s*".concat(Morebits.string.escapeRegExp(Morebits.pageNameNorm), "\\s*(\\]\\])?\\s*==="), "m");
+          const rppRe = new RegExp(`===\\s*(\\[\\[)?\\s*:?\\s*${Morebits.string.escapeRegExp(Morebits.pageNameNorm)}\\s*(\\]\\])?\\s*===`, "m");
           const tag = rppRe.exec(text);
           const rppLink = document.createElement("a");
           rppLink.setAttribute("href", mw.util.getUrl(rppPage.getPageName()));
           rppLink.appendChild(document.createTextNode(rppPage.getPageName()));
           if (tag) {
-            statusElement.error([rppLink, window.wgULS("已有对此页面的保护提名，取消操作。", "已有對此頁面的保護提名，取消操作。")]);
+            statusElement.error([rppLink, uls("已有对此页面的保护提名，取消操作。", "已有對此頁面的保護提名，取消操作。")]);
             return;
           }
-          let newtag = "=== [[:".concat(Morebits.pageNameNorm, "]] ===\n");
-          if (new RegExp("^".concat(mw.util.escapeRegExp(newtag).replace(/\s+/g, String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["s*"], ["\\s*"]))))), "m").test(text)) {
-            statusElement.error([rppLink, window.wgULS("已有对此页面的保护提名，取消操作。", "已有對此頁面的保護提名，取消操作。")]);
+          let newtag = `=== [[:${Morebits.pageNameNorm}]] ===
+`;
+          if (new RegExp(`^${mw.util.escapeRegExp(newtag).replace(/\s+/g, String.raw`\s*`)}`, "m").test(text)) {
+            statusElement.error([rppLink, uls("已有对此页面的保护提名，取消操作。", "已有對此頁面的保護提名，取消操作。")]);
             return;
           }
           let words;
           switch (params.expiry) {
             case "temporary":
-              words = window.wgULS("临时", "臨時");
+              words = uls("临时", "臨時");
               break;
             case "infinity":
               words = "永久";
@@ -12334,8 +12043,9 @@ var init_twinkleprotect = __esm({
               break;
           }
           words += params.typename;
-          newtag += '* <span style="font-size: 90%">'.concat(window.wgULS("当前保护状态", "目前保護狀態"), "：{{protection status|").concat(/[=]/.test(Morebits.pageNameNorm) ? "1=" : "").concat(Morebits.pageNameNorm, "}}</span>\n");
-          newtag += "".concat(window.wgULS("请求", "請求") + Morebits.string.toUpperCaseFirstChar(words) + (params.reason === "" ? "。" : "：".concat(Morebits.string.formatReasonText(params.reason))), "--~~").concat("~~");
+          newtag += `* <span style="font-size: 90%">${uls("当前保护状态", "目前保護狀態")}：{{protection status|${/[=]/.test(Morebits.pageNameNorm) ? "1=" : ""}${Morebits.pageNameNorm}}}</span>
+`;
+          newtag += `${uls("请求", "請求") + Morebits.string.toUpperCaseFirstChar(words) + (params.reason === "" ? "。" : `：${Morebits.string.formatReasonText(params.reason)}`)}--~~`.concat("~~");
           let reg;
           if (params.category === "unprotect") {
             reg = /(==\s*请求解除保护\s*==)/;
@@ -12343,16 +12053,18 @@ var init_twinkleprotect = __esm({
             reg = /({{\s*\/header\s*}})/;
           }
           const originalTextLength = text.length;
-          text = text.replace(reg, "$1\n".concat(newtag, "\n"));
+          text = text.replace(reg, `$1
+${newtag}
+`);
           if (text.length === originalTextLength) {
             const linknode = document.createElement("a");
             linknode.setAttribute("href", mw.util.getUrl("Help:Twinkle/修复RFPP"));
-            linknode.appendChild(document.createTextNode(window.wgULS("如何修复RFPP", "如何修復RFPP")));
-            statusElement.error([window.wgULS("无法在FWIKI:RFPP上找到相关定位点标记，要修复此问题，请参见", "無法在FWIKI:RFPP上找到相關定位點標記，要修復此問題，請參見"), linknode, "。"]);
+            linknode.appendChild(document.createTextNode(uls("如何修复RFPP", "如何修復RFPP")));
+            statusElement.error([uls("无法在FWIKI:RFPP上找到相关定位点标记，要修复此问题，请参见", "無法在FWIKI:RFPP上找到相關定位點標記，要修復此問題，請參見"), linknode, "。"]);
             return;
           }
           statusElement.status("加入新提名…");
-          rppPage.setEditSummary("/* ".concat(Morebits.pageNameNorm, " */ ").concat(window.wgULS("请求对", "請求對"), "[[").concat(Morebits.pageNameNorm, "]]").concat(params.typename));
+          rppPage.setEditSummary(`/* ${Morebits.pageNameNorm} */ ${uls("请求对", "請求對")}[[${Morebits.pageNameNorm}]]${params.typename}`);
           rppPage.setChangeTags(Twinkle.changeTags);
           rppPage.setPageText(text);
           rppPage.setCreateOption("recreate");
@@ -12368,7 +12080,7 @@ var init_twinkleprotect = __esm({
               if (Twinkle.protect.watched !== true && watchPref !== "default" && watchPref !== "yes") {
                 watch_query.expiry = watchPref;
               }
-              new Morebits.wiki.api(window.wgULS("将请求保护的页面加入到监视列表", "將請求保護的頁面加入到監視清單"), watch_query).post();
+              new Morebits.wiki.api(uls("将请求保护的页面加入到监视列表", "將請求保護的頁面加入到監視清單"), watch_query).post();
             }
           });
         },
@@ -12381,7 +12093,7 @@ var init_twinkleprotect = __esm({
             const linknode2 = document.createElement("a");
             linknode2.setAttribute("href", mw.util.getUrl("Help:Twinkle/修复RFPP"));
             linknode2.appendChild(document.createTextNode("如何修复RFPP"));
-            statusElement.error([window.wgULS("无法在FWIKI:RFPP上找到相关定位点标记，要修复此问题，请参见", "無法在FWIKI:RFPP上找到相關定位點標記，要修復此問題，請參見"), linknode2, "。"]);
+            statusElement.error([uls("无法在FWIKI:RFPP上找到相关定位点标记，要修复此问题，请参见", "無法在FWIKI:RFPP上找到相關定位點標記，要修復此問題，請參見"), linknode2, "。"]);
             return;
           }
           let sectionText;
@@ -12394,29 +12106,22 @@ var init_twinkleprotect = __esm({
           }
           const requestList = sectionText.split(/(?=\n===.+===\s*\n)/);
           let found = false;
-          const rppRe = new RegExp("===\\s*(\\[\\[)?\\s*:?\\s*".concat(Morebits.pageNameRegex(Morebits.pageNameNorm), "\\s*(\\]\\])?\\s*==="), "m");
-          var _iterator36 = _createForOfIteratorHelper(requestList), _step36;
-          try {
-            for (_iterator36.s(); !(_step36 = _iterator36.n()).done; ) {
-              let request = _step36.value;
-              if (rppRe.exec(request)) {
-                request = request.trimEnd();
-                if (params.type === "unprotect") {
-                  request += "\n: {{RFPP|isun}}。--~~".concat("~~\n");
-                } else {
-                  request += "\n: {{RFPP|".concat(params.type, "|").concat(Morebits.string.isInfinity(params.expiry) ? "infinity" : expiryText, "}}。--~~").concat("~~\n");
-                }
-                found = true;
-                break;
+          const rppRe = new RegExp(`===\\s*(\\[\\[)?\\s*:?\\s*${Morebits.pageNameRegex(Morebits.pageNameNorm)}\\s*(\\]\\])?\\s*===`, "m");
+          for (let request of requestList) {
+            if (rppRe.exec(request)) {
+              request = request.trimEnd();
+              if (params.type === "unprotect") {
+                request += "\n: {{RFPP|isun}}。--~~".concat("~~\n");
+              } else {
+                request += `
+: {{RFPP|${params.type}|${Morebits.string.isInfinity(params.expiry) ? "infinity" : expiryText}}}。--~~`.concat("~~\n");
               }
+              found = true;
+              break;
             }
-          } catch (err) {
-            _iterator36.e(err);
-          } finally {
-            _iterator36.f();
           }
           if (!found) {
-            statusElement.warn(window.wgULS("没有找到相关的请求", "沒有找到相關的請求"));
+            statusElement.warn(uls("没有找到相关的请求", "沒有找到相關的請求"));
             return;
           }
           if (params.type === "unprotect") {
@@ -12432,31 +12137,31 @@ var init_twinkleprotect = __esm({
           }
           switch (params.type) {
             case "semi":
-              summary = window.wgULS("半保护", "半保護");
+              summary = uls("半保护", "半保護");
               break;
             case "temp":
-              summary = window.wgULS("模板保护", "模板保護");
+              summary = uls("模板保护", "模板保護");
               break;
             case "ecp":
-              summary = window.wgULS("延伸确认保护", "延伸確認保護");
+              summary = uls("延伸确认保护", "延伸確認保護");
               break;
             case "full":
-              summary = window.wgULS("全保护", "全保護");
+              summary = uls("全保护", "全保護");
               break;
             case "officialprotected":
-              summary = window.wgULS("百科理事员保护", "百科理事員保護");
+              summary = uls("百科理事员保护", "百科理事員保護");
               break;
             case "move":
-              summary = window.wgULS("移动保护", "移動保護");
+              summary = uls("移动保护", "移動保護");
               break;
             case "salt":
-              summary = window.wgULS("白纸保护", "白紙保護");
+              summary = uls("白纸保护", "白紙保護");
               break;
             case "unprotect":
-              summary = window.wgULS("解除保护", "解除保護");
+              summary = uls("解除保护", "解除保護");
               break;
             default:
-              statusElement.warn(window.wgULS("未知保护类型", "未知保護類別"));
+              statusElement.warn(uls("未知保护类型", "未知保護類別"));
               return;
           }
           if (Morebits.string.isInfinity(params.expiry)) {
@@ -12464,7 +12169,7 @@ var init_twinkleprotect = __esm({
           } else {
             summary += expiryText;
           }
-          rppPage.setEditSummary("/* ".concat(Morebits.pageNameNorm, " */ ").concat(summary));
+          rppPage.setEditSummary(`/* ${Morebits.pageNameNorm} */ ${summary}`);
           rppPage.setChangeTags(Twinkle.changeTags);
           rppPage.setPageText(text);
           rppPage.save();
@@ -12472,24 +12177,23 @@ var init_twinkleprotect = __esm({
       };
       Twinkle.protect.formatProtectionDescription = (protectionLevels) => {
         if (Object.keys(protectionLevels).length === 0) {
-          return window.wgULS("无保护", "無保護");
+          return uls("无保护", "無保護");
         }
         const descriptions = [];
-        for (var _i6 = 0, _Object$entries4 = Object.entries(protectionLevels); _i6 < _Object$entries4.length; _i6++) {
-          const [type, settings] = _Object$entries4[_i6];
+        for (const [type, settings] of Object.entries(protectionLevels)) {
           let label;
           switch (type) {
             case "edit":
-              label = window.wgULS("编辑", "編輯");
+              label = uls("编辑", "編輯");
               break;
             case "move":
-              label = window.wgULS("移动", "移動");
+              label = uls("移动", "移動");
               break;
             case "create":
-              label = window.wgULS("创建", "建立");
+              label = uls("创建", "建立");
               break;
             case "upload":
-              label = window.wgULS("上传", "上傳");
+              label = uls("上传", "上傳");
               break;
             default:
               label = type;
@@ -12498,16 +12202,16 @@ var init_twinkleprotect = __esm({
           let level;
           switch (settings.level) {
             case "officialprotected":
-              level = window.wgULS("仅允许百科理事员", "僅允許百科理事員");
+              level = uls("仅允许百科理事员", "僅允許百科理事員");
               break;
             case "autoconfirmed":
-              level = window.wgULS("仅允许自动确认用户", "僅允許自動確認使用者");
+              level = uls("仅允许自动确认用户", "僅允許自動確認使用者");
               break;
             case "templateeditor":
-              level = window.wgULS("仅模板编辑员和管理员", "僅模板編輯員和管理員");
+              level = uls("仅模板编辑员和管理员", "僅模板編輯員和管理員");
               break;
             case "sysop":
-              level = window.wgULS("仅管理员", "僅管理員");
+              level = uls("仅管理员", "僅管理員");
               break;
             default:
               ({
@@ -12515,14 +12219,14 @@ var init_twinkleprotect = __esm({
               } = settings);
               break;
           }
-          let description = "".concat(label, "：").concat(level);
+          let description = `${label}：${level}`;
           if (Morebits.string.isInfinity(settings.expiry)) {
-            description += window.wgULS("（无限期）", "（無限期）");
+            description += uls("（无限期）", "（無限期）");
           } else {
-            description += "".concat(window.wgULS("（过期：", "（過期：") + new Morebits.date(settings.expiry).calendar(UTC8_OFFSET_MINUTES), "）");
+            description += `${uls("（过期：", "（過期：") + new Morebits.date(settings.expiry).calendar(UTC8_OFFSET_MINUTES)}）`;
           }
           if (settings.cascade) {
-            description += window.wgULS("（连锁）", "（連鎖）");
+            description += uls("（连锁）", "（連鎖）");
           }
           descriptions.push(description);
         }
@@ -12675,7 +12379,7 @@ var init_TwTagDialog = __esm({
           return props.articleGroups.map((group) => {
             const subgroups = group.subgroups.map((subgroup) => ({
               ...subgroup,
-              items: subgroup.items.filter((item) => !props.alreadyPresentTags.includes(item.tag) && (!filterRegex.value || filterMatch("{{".concat(item.tag, "}}: ").concat(item.description))))
+              items: subgroup.items.filter((item) => !props.alreadyPresentTags.includes(item.tag) && (!filterRegex.value || filterMatch(`{{${item.tag}}}: ${item.description}`)))
             })).filter((subgroup) => subgroup.items.length > 0);
             return subgroups.length > 0 ? {
               ...group,
@@ -12683,17 +12387,17 @@ var init_TwTagDialog = __esm({
             } : null;
           }).filter((g) => g !== null);
         });
-        const filteredAlphaTags = (0, import_vue44.computed)(() => props.alphaTags.filter((item) => !props.alreadyPresentTags.includes(item.tag) && (!filterRegex.value || filterMatch("{{".concat(item.tag, "}}: ").concat(item.description)))));
+        const filteredAlphaTags = (0, import_vue44.computed)(() => props.alphaTags.filter((item) => !props.alreadyPresentTags.includes(item.tag) && (!filterRegex.value || filterMatch(`{{${item.tag}}}: ${item.description}`))));
         const filteredAlreadyPresent = (0, import_vue44.computed)(() => {
           if (!filterRegex.value) {
             return props.alreadyPresentTags;
           }
           return props.alreadyPresentTags.filter((tag) => {
             var _props$flatDescriptio;
-            return filterMatch("{{".concat(tag, "}}: ").concat((_props$flatDescriptio = props.flatDescriptions[tag]) !== null && _props$flatDescriptio !== void 0 ? _props$flatDescriptio : ""));
+            return filterMatch(`{{${tag}}}: ${(_props$flatDescriptio = props.flatDescriptions[tag]) !== null && _props$flatDescriptio !== void 0 ? _props$flatDescriptio : ""}`);
           });
         });
-        const templateLink = (tag) => mw.util.getUrl("Template:".concat(tag));
+        const templateLink = (tag) => mw.util.getUrl(`Template:${tag}`);
         (0, import_vue44.watch)(() => props.alreadyPresentTags, (tags) => {
           if (props.mode === "article" && props.canRemove) {
             existingChecked.value = [...tags];
@@ -12763,13 +12467,13 @@ var init_TwTagDialog = __esm({
             ...subgroupValues
           };
         };
-        const existingLabel = (tag) => "{{".concat(tag, "}}");
-        const tagLabel = (tag, description) => description ? "{{".concat(tag, "}}: ").concat(description) : "{{".concat(tag, "}}");
+        const existingLabel = (tag) => `{{${tag}}}`;
+        const tagLabel = (tag, description) => description ? `{{${tag}}}: ${description}` : `{{${tag}}}`;
         const mergeTagOtherLabel = (0, import_vue44.computed)(() => {
           const other = selectedTags.value.includes("Merge to") ? "Merge from" : selectedTags.value.includes("Merge from") ? "Merge to" : "Merge";
-          return "用{{".concat(other).concat(uls("}}标记其他条目", "}}標記其他條目"));
+          return `用{{${other}${uls("}}标记其他条目", "}}標記其他條目")}`;
         });
-        const mergeReasonLabel = (0, import_vue44.computed)(() => uls("合并理由（会被贴上".concat(selectedTags.value.includes("Merge to") ? "其他" : "这", "条目的讨论页）："), "合併理由（會被貼上".concat(selectedTags.value.includes("Merge to") ? "其他" : "這", "條目的討論頁）：")));
+        const mergeReasonLabel = (0, import_vue44.computed)(() => uls(`合并理由（会被贴上${selectedTags.value.includes("Merge to") ? "其他" : "这"}条目的讨论页）：`, `合併理由（會被貼上${selectedTags.value.includes("Merge to") ? "其他" : "這"}條目的討論頁）：`));
         const groupLabel = uls("如可能，合并入{{multiple issues}}", "如可能，合併入{{multiple issues}}");
         const groupTooltip = uls("若加入{{multiple issues}}支持的三个以上的模板，所有支持的模板都会被合并入{{multiple issues}}模板中。", "若加入{{multiple issues}}支援的三個以上的模板，所有支援的模板都會被合併入{{multiple issues}}模板中。");
         const primaryAction = (0, import_vue44.computed)(() => ({
@@ -12794,49 +12498,49 @@ var init_TwTagDialog = __esm({
         });
         const notabilityOptions = [{
           value: "none",
-          label: "{{Notability}}：".concat(uls("通用收录标准", "通用收錄標準"))
+          label: `{{Notability}}：${uls("通用收录标准", "通用收錄標準")}`
         }, {
           value: "Astro",
-          label: "{{Notability|Astro}}：".concat(uls("天体", "天體"))
+          label: `{{Notability|Astro}}：${uls("天体", "天體")}`
         }, {
           value: "Biographies",
-          label: "{{Notability|Biographies}}：".concat(uls("人物传记", "人物傳記"))
+          label: `{{Notability|Biographies}}：${uls("人物传记", "人物傳記")}`
         }, {
           value: "Book",
-          label: "{{Notability|Book}}：".concat(uls("书籍", "書籍"))
+          label: `{{Notability|Book}}：${uls("书籍", "書籍")}`
         }, {
           value: "Cyclone",
-          label: "{{Notability|Cyclone}}：".concat(uls("气旋", "氣旋"))
+          label: `{{Notability|Cyclone}}：${uls("气旋", "氣旋")}`
         }, {
           value: "Fiction",
-          label: "{{Notability|Fiction}}：".concat(uls("虚构事物", "虛構事物"))
+          label: `{{Notability|Fiction}}：${uls("虚构事物", "虛構事物")}`
         }, {
           value: "Geographic",
-          label: "{{Notability|Geographic}}：".concat(uls("地理特征", "地理特徵"))
+          label: `{{Notability|Geographic}}：${uls("地理特征", "地理特徵")}`
         }, {
           value: "Geometry",
-          label: "{{Notability|Geometry}}：".concat(uls("几何图形", "幾何圖形"))
+          label: `{{Notability|Geometry}}：${uls("几何图形", "幾何圖形")}`
         }, {
           value: "Invention",
-          label: "{{Notability|Invention}}：".concat(uls("发明、研究", "發明、研究"))
+          label: `{{Notability|Invention}}：${uls("发明、研究", "發明、研究")}`
         }, {
           value: "Music",
-          label: "{{Notability|Music}}：".concat(uls("音乐", "音樂"))
+          label: `{{Notability|Music}}：${uls("音乐", "音樂")}`
         }, {
           value: "Numbers",
-          label: "{{Notability|Numbers}}：".concat(uls("数字", "數字"))
+          label: `{{Notability|Numbers}}：${uls("数字", "數字")}`
         }, {
           value: "Organizations",
-          label: "{{Notability|Organizations}}：".concat(uls("组织", "組織"))
+          label: `{{Notability|Organizations}}：${uls("组织", "組織")}`
         }, {
           value: "Property",
-          label: "{{Notability|Property}}：".concat(uls("性质表", "性質表"))
+          label: `{{Notability|Property}}：${uls("性质表", "性質表")}`
         }, {
           value: "Traffic",
           label: "{{Notability|Traffic}}：交通"
         }, {
           value: "Web",
-          label: "{{Notability|Web}}：".concat(uls("网站、网络内容", "網站、網路內容"), "（非正式标准）")
+          label: `{{Notability|Web}}：${uls("网站、网络内容", "網站、網路內容")}（非正式标准）`
         }];
         const selectItems = (options) => (options !== null && options !== void 0 ? options : []).map((option) => ({
           value: option.value,
@@ -12987,7 +12691,7 @@ function render12(_ctx, _cache, $props, $setup, $data, $options) {
           null,
           (0, import_vue45.renderList)($setup.filteredAlreadyPresent, (tag) => {
             return (0, import_vue45.openBlock)(), (0, import_vue45.createBlock)($setup["CdxCheckbox"], {
-              key: "existing-".concat(tag),
+              key: `existing-${tag}`,
               "model-value": $setup.existingChecked,
               "input-value": tag,
               name: "twinkle-tag-existing",
@@ -13321,14 +13025,14 @@ function render12(_ctx, _cache, $props, $setup, $data, $options) {
             },
             {
               label: (0, import_vue45.withCtx)(() => [(0, import_vue45.createTextVNode)(
-                (0, import_vue45.toDisplayString)($setup.uls("页面名".concat(index, "："), "頁面名".concat(index, "："))),
+                (0, import_vue45.toDisplayString)($setup.uls(`页面名${index}：`, `頁面名${index}：`)),
                 1
                 /* TEXT */
               )]),
               default: (0, import_vue45.withCtx)(() => [(0, import_vue45.createVNode)($setup["CdxTextInput"], {
-                "model-value": $setup.getSubgroupText("target".concat(index)),
+                "model-value": $setup.getSubgroupText(`target${index}`),
                 disabled: $setup.submitting,
-                "onUpdate:modelValue": ($event) => $setup.setSubgroupValue("target".concat(index), $event)
+                "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(`target${index}`, $event)
               }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"])]),
               _: 2
               /* DYNAMIC */
@@ -13432,9 +13136,9 @@ function render12(_ctx, _cache, $props, $setup, $data, $options) {
                       /* TEXT */
                     )]),
                     default: (0, import_vue45.withCtx)(() => [(0, import_vue45.createVNode)($setup["CdxTextInput"], {
-                      "model-value": $setup.getSubgroupText("".concat(item.tag.replace(/ /g, "_"), "File")),
+                      "model-value": $setup.getSubgroupText(`${item.tag.replace(/ /g, "_")}File`),
                       disabled: $setup.submitting,
-                      "onUpdate:modelValue": ($event) => $setup.setSubgroupValue("".concat(item.tag.replace(/ /g, "_"), "File"), $event)
+                      "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(`${item.tag.replace(/ /g, "_")}File`, $event)
                     }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"])]),
                     _: 2
                     /* DYNAMIC */
@@ -13558,7 +13262,7 @@ function render12(_ctx, _cache, $props, $setup, $data, $options) {
         return (0, import_vue45.openBlock)(), (0, import_vue45.createElementBlock)(
           import_vue45.Fragment,
           {
-            key: "custom-".concat(loopGroup.key)
+            key: `custom-${loopGroup.key}`
           },
           [(0, import_vue45.createElementVNode)(
             "h5",
@@ -13861,7 +13565,7 @@ function render12(_ctx, _cache, $props, $setup, $data, $options) {
         return (0, import_vue45.openBlock)(), (0, import_vue45.createElementBlock)(
           import_vue45.Fragment,
           {
-            key: "custom-".concat(loopGroup.key)
+            key: `custom-${loopGroup.key}`
           },
           [(0, import_vue45.createElementVNode)(
             "h5",
@@ -14120,25 +13824,26 @@ var init_friendlytag = __esm({
     "use strict";
     import_vue46 = require("vue");
     init_TwTagDialog4();
+    init_useUls();
     /*! Twinkle.js - friendlytag.js */
     (function friendlytag() {
       const $body = $("body");
       Twinkle.tag = () => {
         if (Morebits.isPageRedirect()) {
-          Twinkle.tag.mode = window.wgULS("重定向", "重新導向");
+          Twinkle.tag.mode = uls("重定向", "重新導向");
           Twinkle.tag.modeEn = "redirect";
-          Twinkle.addPortletLink(Twinkle.tag.callback, window.wgULS("标记", "標記"), "friendly-tag", window.wgULS("标记重定向", "標記重新導向"));
+          Twinkle.addPortletLink(Twinkle.tag.callback, uls("标记", "標記"), "friendly-tag", uls("标记重定向", "標記重新導向"));
         } else if (mw.config.get("wgNamespaceNumber") === 6 && !document.querySelector("#mw-sharedupload") && document.querySelector("#mw-imagepage-section-filehistory")) {
-          Twinkle.tag.mode = window.wgULS("文件", "檔案");
+          Twinkle.tag.mode = uls("文件", "檔案");
           Twinkle.tag.modeEn = "file";
-          Twinkle.addPortletLink(Twinkle.tag.callback, window.wgULS("标记", "標記"), "friendly-tag", window.wgULS("标记文件", "標記檔案"));
+          Twinkle.addPortletLink(Twinkle.tag.callback, uls("标记", "標記"), "friendly-tag", uls("标记文件", "標記檔案"));
         } else if ([0, 118].includes(mw.config.get("wgNamespaceNumber")) && mw.config.get("wgCurRevisionId") || Morebits.pageNameNorm === Twinkle.getPref("sandboxPage")) {
-          Twinkle.tag.mode = window.wgULS("条目", "條目");
+          Twinkle.tag.mode = uls("条目", "條目");
           Twinkle.tag.modeEn = "article";
           Twinkle.tag.canRemove = mw.config.get("wgCurRevisionId") === mw.config.get("wgRevisionId") && // Disabled on latest diff because the diff slider could be used to slide
           // away from the latest diff without causing the script to reload
           !mw.config.get("wgDiffNewId");
-          Twinkle.addPortletLink(Twinkle.tag.callback, window.wgULS("标记", "標記"), "friendly-tag", window.wgULS("标记条目", "標記條目"));
+          Twinkle.addPortletLink(Twinkle.tag.callback, uls("标记", "標記"), "friendly-tag", uls("标记条目", "標記條目"));
         }
       };
       Twinkle.tag.checkedTags = [];
@@ -14148,46 +13853,22 @@ var init_friendlytag = __esm({
         const root = document.createElement("div");
         document.body.append(root);
         Twinkle.tag.article.flatObject = {};
-        var _iterator37 = _createForOfIteratorHelper(Twinkle.tag.article.tagList), _step37;
-        try {
-          for (_iterator37.s(); !(_step37 = _iterator37.n()).done; ) {
-            const group = _step37.value;
-            var _iterator40 = _createForOfIteratorHelper(group.value), _step40;
-            try {
-              for (_iterator40.s(); !(_step40 = _iterator40.n()).done; ) {
-                const subgroup = _step40.value;
-                if (subgroup.value) {
-                  var _iterator41 = _createForOfIteratorHelper(subgroup.value), _step41;
-                  try {
-                    for (_iterator41.s(); !(_step41 = _iterator41.n()).done; ) {
-                      const item = _step41.value;
-                      Twinkle.tag.article.flatObject[item.tag] = {
-                        description: item.description,
-                        excludeMI: !!item.excludeMI
-                      };
-                    }
-                  } catch (err) {
-                    _iterator41.e(err);
-                  } finally {
-                    _iterator41.f();
-                  }
-                } else {
-                  Twinkle.tag.article.flatObject[subgroup.tag] = {
-                    description: subgroup.description,
-                    excludeMI: !!subgroup.excludeMI
-                  };
-                }
+        for (const group of Twinkle.tag.article.tagList) {
+          for (const subgroup of group.value) {
+            if (subgroup.value) {
+              for (const item of subgroup.value) {
+                Twinkle.tag.article.flatObject[item.tag] = {
+                  description: item.description,
+                  excludeMI: !!item.excludeMI
+                };
               }
-            } catch (err) {
-              _iterator40.e(err);
-            } finally {
-              _iterator40.f();
+            } else {
+              Twinkle.tag.article.flatObject[subgroup.tag] = {
+                description: subgroup.description,
+                excludeMI: !!subgroup.excludeMI
+              };
             }
           }
-        } catch (err) {
-          _iterator37.e(err);
-        } finally {
-          _iterator37.f();
         }
         (_Twinkle$tag$article = Twinkle.tag.article).alphabeticalList || (_Twinkle$tag$article.alphabeticalList = Object.keys(Twinkle.tag.article.flatObject).sort());
         const articleGroups = Twinkle.tag.article.tagList.map((group) => {
@@ -14203,24 +13884,16 @@ var init_friendlytag = __esm({
               })
             });
           } else {
-            var _iterator38 = _createForOfIteratorHelper(group.value), _step38;
-            try {
-              for (_iterator38.s(); !(_step38 = _iterator38.n()).done; ) {
-                const subgroup = _step38.value;
-                subgroups.push({
-                  key: subgroup.key,
-                  items: subgroup.value.map((item) => {
-                    return {
-                      tag: item.tag,
-                      description: item.description
-                    };
-                  })
-                });
-              }
-            } catch (err) {
-              _iterator38.e(err);
-            } finally {
-              _iterator38.f();
+            for (const subgroup of group.value) {
+              subgroups.push({
+                key: subgroup.key,
+                items: subgroup.value.map((item) => {
+                  return {
+                    tag: item.tag,
+                    description: item.description
+                  };
+                })
+              });
             }
           }
           return {
@@ -14253,7 +13926,7 @@ var init_friendlytag = __esm({
             items: group.value.map((item) => {
               return {
                 tag: item.tag,
-                label: "{{".concat(item.tag, "}}：").concat(item.description),
+                label: `{{${item.tag}}}：${item.description}`,
                 subgroup: item.subgroup
               };
             })
@@ -14263,7 +13936,7 @@ var init_friendlytag = __esm({
         switch (Twinkle.tag.modeEn) {
           case "article":
             customGroups = Twinkle.getPref("customTagList").length ? [{
-              key: window.wgULS("自定义模板", "自訂模板"),
+              key: uls("自定义模板", "自訂模板"),
               items: Twinkle.getPref("customTagList").map((el) => {
                 return {
                   tag: el.value,
@@ -14275,7 +13948,7 @@ var init_friendlytag = __esm({
             break;
           case "file":
             customGroups = Twinkle.getPref("customFileTagList").length ? [{
-              key: window.wgULS("自定义模板", "自訂模板"),
+              key: uls("自定义模板", "自訂模板"),
               items: Twinkle.getPref("customFileTagList").map((el) => {
                 return {
                   tag: el.value,
@@ -14287,7 +13960,7 @@ var init_friendlytag = __esm({
             break;
           default:
             customGroups = Twinkle.getPref("customRedirectTagList").length ? [{
-              key: window.wgULS("自定义模板", "自訂模板"),
+              key: uls("自定义模板", "自訂模板"),
               items: Twinkle.getPref("customRedirectTagList").map((el) => {
                 return {
                   tag: el.value,
@@ -14301,13 +13974,13 @@ var init_friendlytag = __esm({
         let title;
         switch (Twinkle.tag.modeEn) {
           case "article":
-            title = window.wgULS("条目维护标记", "條目維護標記");
+            title = uls("条目维护标记", "條目維護標記");
             break;
           case "file":
-            title = window.wgULS("文件维护标记", "檔案維護標記");
+            title = uls("文件维护标记", "檔案維護標記");
             break;
           default:
-            title = window.wgULS("重定向标记", "重新導向標記");
+            title = uls("重定向标记", "重新導向標記");
             break;
         }
         const app = (0, import_vue46.createApp)({
@@ -14331,13 +14004,13 @@ var init_friendlytag = __esm({
               redirectGroups,
               customGroups,
               footerLinks: [{
-                text: window.wgULS("标记设置", "標記設定"),
+                text: uls("标记设置", "標記設定"),
                 href: mw.util.getUrl("H:TW/PREF#tag")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#tag")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer, restore) => {
@@ -14386,18 +14059,10 @@ var init_friendlytag = __esm({
               }
               return false;
             };
-            var _iterator39 = _createForOfIteratorHelper($body.find(".mw-parser-output").toArray()), _step39;
-            try {
-              for (_iterator39.s(); !(_step39 = _iterator39.n()).done; ) {
-                const root2 = _step39.value;
-                if (visit(root2)) {
-                  break;
-                }
+            for (const root2 of $body.find(".mw-parser-output").toArray()) {
+              if (visit(root2)) {
+                break;
               }
-            } catch (err) {
-              _iterator39.e(err);
-            } finally {
-              _iterator39.f();
             }
             if ($body.find(".box-Uncategorized").length) {
               Twinkle.tag.alreadyPresentTags[Twinkle.tag.alreadyPresentTags.length] = "Uncategorized";
@@ -14411,97 +14076,97 @@ var init_friendlytag = __esm({
       };
       Twinkle.tag.article = {};
       Twinkle.tag.article.tagList = [{
-        key: window.wgULS("清理和维护模板", "清理和維護模板"),
+        key: uls("清理和维护模板", "清理和維護模板"),
         value: [{
-          key: window.wgULS("常规清理", "常規清理"),
+          key: uls("常规清理", "常規清理"),
           value: [{
             tag: "Cleanup",
-            description: window.wgULS("可能需要进行清理，以符合福瑞百科的质量标准", "可能需要進行清理，以符合福瑞百科的質量標準")
+            description: uls("可能需要进行清理，以符合福瑞百科的质量标准", "可能需要進行清理，以符合福瑞百科的質量標準")
           }, {
             tag: "Cleanup rewrite",
-            description: window.wgULS("不符合福瑞百科的质量标准，需要完全重写", "不符合福瑞百科的質量標準，需要完全重寫")
+            description: uls("不符合福瑞百科的质量标准，需要完全重写", "不符合福瑞百科的質量標準，需要完全重寫")
           }, {
             tag: "Cleanup-jargon",
-            description: window.wgULS("包含过多行话或专业术语，可能需要简化或提出进一步解释", "包含過多行話或專業術語，可能需要簡化或提出進一步解釋")
+            description: uls("包含过多行话或专业术语，可能需要简化或提出进一步解释", "包含過多行話或專業術語，可能需要簡化或提出進一步解釋")
           }, {
             tag: "Copy edit",
-            description: window.wgULS("需要编修，以确保文法、用词、语气、格式、标点等使用恰当", "需要編修，以確保文法、用詞、語氣、格式、標點等使用恰當")
+            description: uls("需要编修，以确保文法、用词、语气、格式、标点等使用恰当", "需要編修，以確保文法、用詞、語氣、格式、標點等使用恰當")
           }]
         }, {
-          key: window.wgULS("可能多余的内容", "可能多餘的內容"),
+          key: uls("可能多余的内容", "可能多餘的內容"),
           value: [{
             tag: "Copypaste",
-            description: window.wgULS("内容可能是从某个来源处拷贝后粘贴", "內容可能是從某個來源處拷貝後貼上")
+            description: uls("内容可能是从某个来源处拷贝后粘贴", "內容可能是從某個來源處拷貝後貼上")
           }, {
             tag: "External links",
-            description: window.wgULS("使用外部链接的方式可能不符合福瑞百科的条例", "使用外部連結的方式可能不符合福瑞百科的方針")
+            description: uls("使用外部链接的方式可能不符合福瑞百科的条例", "使用外部連結的方式可能不符合福瑞百科的方針")
           }, {
             tag: "Non-free",
-            description: window.wgULS("可能过多或不当地使用了受著作权保护的文字、图像或多媒体文件", "可能過多或不當地使用了受版權保護的文字、圖像或多媒體檔案")
+            description: uls("可能过多或不当地使用了受著作权保护的文字、图像或多媒体文件", "可能過多或不當地使用了受版權保護的文字、圖像或多媒體檔案")
           }]
         }, {
-          key: window.wgULS("结构和导言", "結構和導言"),
+          key: uls("结构和导言", "結構和導言"),
           value: [{
             tag: "Lead too long",
-            description: window.wgULS("导言部分也许过于冗长", "導言部分也許過於冗長")
+            description: uls("导言部分也许过于冗长", "導言部分也許過於冗長")
           }, {
             tag: "Lead too short",
-            description: window.wgULS("导言部分也许不足以概括其内容", "導言部分也許不足以概括其內容")
+            description: uls("导言部分也许不足以概括其内容", "導言部分也許不足以概括其內容")
           }, {
             tag: "Very long",
-            description: window.wgULS("可能过于冗长", "可能過於冗長")
+            description: uls("可能过于冗长", "可能過於冗長")
           }]
         }, {
-          key: window.wgULS("虚构作品相关清理", "虛構作品相關清理"),
+          key: uls("虚构作品相关清理", "虛構作品相關清理"),
           value: [{
             tag: "In-universe",
-            description: window.wgULS("使用小说故事内的观点描述一个虚构事物", "使用小說故事內的觀點描述一個虛構事物")
+            description: uls("使用小说故事内的观点描述一个虚构事物", "使用小說故事內的觀點描述一個虛構事物")
           }, {
             tag: "Long plot",
-            description: window.wgULS("可能包含过于详细的剧情摘要", "可能包含過於詳細的劇情摘要")
+            description: uls("可能包含过于详细的剧情摘要", "可能包含過於詳細的劇情摘要")
           }]
         }]
       }, {
-        key: window.wgULS("常规条目问题", "常規條目問題"),
+        key: uls("常规条目问题", "常規條目問題"),
         value: [{
           key: "重要性和知名度",
           value: [{
             tag: "Notability",
-            description: window.wgULS("可能不符合通用收录标准", "可能不符合通用收錄標準"),
+            description: uls("可能不符合通用收录标准", "可能不符合通用收錄標準"),
             excludeMI: true
           }, {
             tag: "Notability Unreferenced",
-            description: window.wgULS("可能具备收录标准，但需要来源加以彰显", "可能具備收錄標準，但需要來源加以彰顯")
+            description: uls("可能具备收录标准，但需要来源加以彰显", "可能具備收錄標準，但需要來源加以彰顯")
           }]
         }, {
-          key: window.wgULS("写作风格", "寫作風格"),
+          key: uls("写作风格", "寫作風格"),
           value: [{
             tag: "Advert",
-            description: window.wgULS("类似广告或宣传性内容", "類似廣告或宣傳性內容")
+            description: uls("类似广告或宣传性内容", "類似廣告或宣傳性內容")
           }, {
             tag: "Fanpov",
-            description: window.wgULS("类似爱好者网页", "類似愛好者網頁")
+            description: uls("类似爱好者网页", "類似愛好者網頁")
           }, {
             tag: "How-to",
-            description: window.wgULS("包含指南或教学内容", "包含指南或教學內容")
+            description: uls("包含指南或教学内容", "包含指南或教學內容")
           }, {
             tag: "Inappropriate person",
-            description: window.wgULS("使用不适当的第一人称和第二人称", "使用不適當的第一人稱和第二人稱")
+            description: uls("使用不适当的第一人称和第二人称", "使用不適當的第一人稱和第二人稱")
           }, {
             tag: "Newsrelease",
-            description: window.wgULS("阅读起来像是新闻稿及包含过度的宣传性语调", "閱讀起來像是新聞稿及包含過度的宣傳性語調")
+            description: uls("阅读起来像是新闻稿及包含过度的宣传性语调", "閱讀起來像是新聞稿及包含過度的宣傳性語調")
           }, {
             tag: "Prose",
-            description: window.wgULS("使用了日期或时间列表式记述，需要改写为连贯的叙述性文字", "使用了日期或時間列表式記述，需要改寫為連貫的敘述性文字")
+            description: uls("使用了日期或时间列表式记述，需要改写为连贯的叙述性文字", "使用了日期或時間列表式記述，需要改寫為連貫的敘述性文字")
           }, {
             tag: "Review",
-            description: window.wgULS("阅读起来类似评论，需要清理", "閱讀起來類似評論，需要清理")
+            description: uls("阅读起来类似评论，需要清理", "閱讀起來類似評論，需要清理")
           }, {
             tag: "Tone",
-            description: window.wgULS("语调或风格可能不适合百科全书的写作方式", "語調或風格可能不適合百科全書的寫作方式")
+            description: uls("语调或风格可能不适合百科全书的写作方式", "語調或風格可能不適合百科全書的寫作方式")
           }]
         }, {
-          key: window.wgULS("内容", "內容"),
+          key: uls("内容", "內容"),
           value: [
             {
               tag: "Missing information",
@@ -14510,210 +14175,210 @@ var init_friendlytag = __esm({
             // these three have a subgroup with several options
             {
               tag: "Substub",
-              description: window.wgULS("过于短小", "過於短小"),
+              description: uls("过于短小", "過於短小"),
               excludeMI: true
             },
             {
               tag: "Unencyclopedic",
-              description: window.wgULS("可能不适合写入百科全书", "可能不適合寫入百科全書")
+              description: uls("可能不适合写入百科全书", "可能不適合寫入百科全書")
             }
           ]
         }, {
-          key: window.wgULS("信息和细节", "資訊和細節"),
+          key: uls("信息和细节", "資訊和細節"),
           value: [{
             tag: "Expert needed",
-            description: window.wgULS("需要精通或熟悉本主题的专业人士（专家）参与及协助编辑", "需要精通或熟悉本主題的專業人士（專家）參與及協助編輯")
+            description: uls("需要精通或熟悉本主题的专业人士（专家）参与及协助编辑", "需要精通或熟悉本主題的專業人士（專家）參與及協助編輯")
           }, {
             tag: "Overly detailed",
-            description: window.wgULS("包含太多过度细节内容", "包含太多過度細節內容")
+            description: uls("包含太多过度细节内容", "包含太多過度細節內容")
           }, {
             tag: "Trivia",
-            description: window.wgULS("应避免有陈列杂项、琐碎资料的部分", "應避免有陳列雜項、瑣碎資料的部分")
+            description: uls("应避免有陈列杂项、琐碎资料的部分", "應避免有陳列雜項、瑣碎資料的部分")
           }]
         }, {
-          key: window.wgULS("时间性", "時間性"),
+          key: uls("时间性", "時間性"),
           value: [{
             tag: "Current",
-            description: window.wgULS("记述新闻动态", "記述新聞動態"),
+            description: uls("记述新闻动态", "記述新聞動態"),
             excludeMI: true
           }, {
             tag: "Update",
-            description: window.wgULS("当前条目或章节需要更新", "當前條目或章節需要更新")
+            description: uls("当前条目或章节需要更新", "當前條目或章節需要更新")
           }]
         }, {
-          key: window.wgULS("客观性和事实准确性", "客觀性和事實準確性"),
+          key: uls("客观性和事实准确性", "客觀性和事實準確性"),
           value: [{
             tag: "Autobiography",
-            description: window.wgULS("类似一篇自传，或内容主要由条目描述的当事人或组织撰写、编辑", "類似一篇自傳，或內容主要由條目描述的當事人或組織撰寫、編輯")
+            description: uls("类似一篇自传，或内容主要由条目描述的当事人或组织撰写、编辑", "類似一篇自傳，或內容主要由條目描述的當事人或組織撰寫、編輯")
           }, {
             tag: "COI",
-            description: window.wgULS("主要贡献者与本条目所宣扬的内容可能存在利益冲突", "主要貢獻者與本條目所宣揚的內容可能存在利益衝突")
+            description: uls("主要贡献者与本条目所宣扬的内容可能存在利益冲突", "主要貢獻者與本條目所宣揚的內容可能存在利益衝突")
           }, {
             tag: "Disputed",
-            description: window.wgULS("内容疑欠准确，有待查证", "內容疑欠準確，有待查證")
+            description: uls("内容疑欠准确，有待查证", "內容疑欠準確，有待查證")
           }, {
             tag: "Globalize",
-            description: window.wgULS("仅具有一部分地区的信息或观点", "僅具有一部分地區的資訊或觀點")
+            description: uls("仅具有一部分地区的信息或观点", "僅具有一部分地區的資訊或觀點")
           }, {
             tag: "Hoax",
-            description: window.wgULS("真实性被质疑", "真實性被質疑")
+            description: uls("真实性被质疑", "真實性被質疑")
           }, {
             tag: "POV",
-            description: window.wgULS("客观性有争议。内容、语调可能带有明显的个人观点或地方色彩", "客觀性有爭議。內容、語調可能帶有明顯的個人觀點或地方色彩")
+            description: uls("客观性有争议。内容、语调可能带有明显的个人观点或地方色彩", "客觀性有爭議。內容、語調可能帶有明顯的個人觀點或地方色彩")
           }, {
             tag: "Self-contradictory",
-            description: window.wgULS("内容自相矛盾", "內容自相矛盾")
+            description: uls("内容自相矛盾", "內容自相矛盾")
           }, {
             tag: "Weasel",
-            description: window.wgULS("语义模棱两可而损及其客观性或准确性", "語意模棱兩可而損及其客觀性或準確性")
+            description: uls("语义模棱两可而损及其客观性或准确性", "語意模棱兩可而損及其客觀性或準確性")
           }]
         }, {
-          key: window.wgULS("可供查证和来源", "可供查證和來源"),
+          key: uls("可供查证和来源", "可供查證和來源"),
           value: [{
             tag: "BLPdispute",
-            description: window.wgULS("可能违反了福瑞百科关于生者传记的条例", "可能違反了福瑞百科關於生者傳記的方針")
+            description: uls("可能违反了福瑞百科关于生者传记的条例", "可能違反了福瑞百科關於生者傳記的方針")
           }, {
             tag: "BLPsources",
-            description: window.wgULS("生者传记需要补充更多可供查证的来源", "生者傳記需要補充更多可供查證的來源")
+            description: uls("生者传记需要补充更多可供查证的来源", "生者傳記需要補充更多可供查證的來源")
           }, {
             tag: "BLP unsourced",
-            description: window.wgULS("生者传记没有列出任何参考或来源", "生者傳記沒有列出任何參考或來源")
+            description: uls("生者传记没有列出任何参考或来源", "生者傳記沒有列出任何參考或來源")
           }, {
             tag: "Citecheck",
-            description: window.wgULS("可能包含不适用或被曲解的引用资料，部分内容的准确性无法被证实", "可能包含不適用或被曲解的引用資料，部分內容的準確性無法被證實")
+            description: uls("可能包含不适用或被曲解的引用资料，部分内容的准确性无法被证实", "可能包含不適用或被曲解的引用資料，部分內容的準確性無法被證實")
           }, {
             tag: "More footnotes needed",
-            description: window.wgULS("因为文内引用不足，部分字句的来源仍然不明", "因為文內引用不足，部分字句的來源仍然不明")
+            description: uls("因为文内引用不足，部分字句的来源仍然不明", "因為文內引用不足，部分字句的來源仍然不明")
           }, {
             tag: "No footnotes",
-            description: window.wgULS("因为没有内文引用而来源仍然不明", "因為沒有內文引用而來源仍然不明")
+            description: uls("因为没有内文引用而来源仍然不明", "因為沒有內文引用而來源仍然不明")
           }, {
             tag: "Onesource",
-            description: window.wgULS("极大或完全地依赖于某个单一的来源", "極大或完全地依賴於某個單一的來源")
+            description: uls("极大或完全地依赖于某个单一的来源", "極大或完全地依賴於某個單一的來源")
           }, {
             tag: "Original research",
-            description: window.wgULS("可能包含原创研究或未查证内容", "可能包含原創研究或未查證內容")
+            description: uls("可能包含原创研究或未查证内容", "可能包含原創研究或未查證內容")
           }, {
             tag: "Primarysources",
-            description: window.wgULS("依赖第一手来源", "依賴第一手來源")
+            description: uls("依赖第一手来源", "依賴第一手來源")
           }, {
             tag: "Refimprove",
-            description: window.wgULS("需要补充更多来源", "需要補充更多來源")
+            description: uls("需要补充更多来源", "需要補充更多來源")
           }, {
             tag: "Unreferenced",
-            description: window.wgULS("没有列出任何参考或来源", "沒有列出任何參考或來源")
+            description: uls("没有列出任何参考或来源", "沒有列出任何參考或來源")
           }, {
             tag: "Unreliable sources",
-            description: window.wgULS("使用的来源可能不可靠", "使用的來源可能不可靠")
+            description: uls("使用的来源可能不可靠", "使用的來源可能不可靠")
           }]
         }]
       }, {
-        key: window.wgULS("具体内容问题", "具體內容問題"),
+        key: uls("具体内容问题", "具體內容問題"),
         value: [{
-          key: window.wgULS("语言", "語言"),
+          key: uls("语言", "語言"),
           value: [{
             tag: "NotMandarin",
-            description: window.wgULS("包含过多不是现代标准汉语的内容", "包含過多不是現代標準漢語的內容"),
+            description: uls("包含过多不是现代标准汉语的内容", "包含過多不是現代標準漢語的內容"),
             excludeMI: true
           }, {
             tag: "Rough translation",
-            description: window.wgULS("翻译品质不佳", "翻譯品質不佳")
+            description: uls("翻译品质不佳", "翻譯品質不佳")
           }]
         }, {
-          key: window.wgULS("链接", "連結"),
+          key: uls("链接", "連結"),
           value: [{
             tag: "Dead end",
-            description: window.wgULS("需要加上内部链接以构筑百科全书的链接网络", "需要加上內部連結以構築百科全書的連結網絡")
+            description: uls("需要加上内部链接以构筑百科全书的链接网络", "需要加上內部連結以構築百科全書的連結網絡")
           }, {
             tag: "Orphan",
-            description: window.wgULS("没有或只有很少链入页面", "沒有或只有很少連入頁面")
+            description: uls("没有或只有很少链入页面", "沒有或只有很少連入頁面")
           }, {
             tag: "Overlinked",
-            description: window.wgULS("含有过多、重复、或不必要的内部链接", "含有過多、重複、或不必要的內部連結")
+            description: uls("含有过多、重复、或不必要的内部链接", "含有過多、重複、或不必要的內部連結")
           }, {
             tag: "Underlinked",
-            description: window.wgULS("需要更多内部链接以构筑百科全书的链接网络", "需要更多內部連結以構築百科全書的連結網絡")
+            description: uls("需要更多内部链接以构筑百科全书的链接网络", "需要更多內部連結以構築百科全書的連結網絡")
           }]
         }, {
-          key: window.wgULS("参考技术", "參考技術"),
+          key: uls("参考技术", "參考技術"),
           value: [{
             tag: "Citation style",
-            description: window.wgULS("引用需要进行清理", "引用需要進行清理")
+            description: uls("引用需要进行清理", "引用需要進行清理")
           }]
         }, {
-          key: window.wgULS("分类", "分類"),
+          key: uls("分类", "分類"),
           value: [{
             tag: "Improve categories",
-            description: window.wgULS("需要更多页面分类", "需要更多頁面分類"),
+            description: uls("需要更多页面分类", "需要更多頁面分類"),
             excludeMI: true
           }, {
             tag: "Uncategorized",
-            description: window.wgULS("缺少页面分类", "缺少頁面分類"),
+            description: uls("缺少页面分类", "缺少頁面分類"),
             excludeMI: true
           }]
         }]
       }, {
-        key: window.wgULS("合并、拆分、移动", "合併、拆分、移動"),
+        key: uls("合并、拆分、移动", "合併、拆分、移動"),
         value: [{
           tag: "Merge from",
-          description: window.wgULS("建议将页面并入此页面", "建議將頁面併入此頁面"),
+          description: uls("建议将页面并入此页面", "建議將頁面併入此頁面"),
           excludeMI: true
         }, {
           tag: "Merge to",
-          description: window.wgULS("建议将此页面并入页面", "建議將此頁面併入頁面"),
+          description: uls("建议将此页面并入页面", "建議將此頁面併入頁面"),
           excludeMI: true
         }, {
           tag: "Merge",
-          description: window.wgULS("建议此页面与页面合并", "建議此頁面與頁面合併"),
+          description: uls("建议此页面与页面合并", "建議此頁面與頁面合併"),
           excludeMI: true
         }, {
           tag: "Requested move",
-          description: window.wgULS("建议将此页面移动到新名称", "建議將此頁面移動到新名稱"),
+          description: uls("建议将此页面移动到新名称", "建議將此頁面移動到新名稱"),
           excludeMI: true
         }, {
           tag: "Split",
-          description: window.wgULS("建议将此页面分割为多个页面", "建議將此頁面分割為多個頁面"),
+          description: uls("建议将此页面分割为多个页面", "建議將此頁面分割為多個頁面"),
           excludeMI: true
         }]
       }];
       Twinkle.tag.redirectList = [{
         key: "常用模板",
         value: [{
-          tag: window.wgULS("合并重定向", "合併重定向"),
-          description: window.wgULS("保持页面题名至相应主条目，令页面内容在合并后仍能保存其编辑历史", "保持頁面題名至相應主條目，令頁面內容在合併後仍能儲存其編輯歷史")
+          tag: uls("合并重定向", "合併重定向"),
+          description: uls("保持页面题名至相应主条目，令页面内容在合并后仍能保存其编辑历史", "保持頁面題名至相應主條目，令頁面內容在合併後仍能儲存其編輯歷史")
         }, {
-          tag: window.wgULS("简繁重定向", "簡繁重定向"),
-          description: window.wgULS("引导简体至繁体，或繁体至简体", "引導簡體至繁體，或繁體至簡體")
+          tag: uls("简繁重定向", "簡繁重定向"),
+          description: uls("引导简体至繁体，或繁体至简体", "引導簡體至繁體，或繁體至簡體")
         }, {
-          tag: window.wgULS("收录标准重定向", "收錄標準重定向"),
-          description: window.wgULS("缺乏收录标准的子主题向有收录标准的母主题的重定向", "缺乏收錄標準的子主題向有收錄標準的母主題的重定向")
+          tag: uls("收录标准重定向", "收錄標準重定向"),
+          description: uls("缺乏收录标准的子主题向有收录标准的母主题的重定向", "缺乏收錄標準的子主題向有收錄標準的母主題的重定向")
         }, {
           tag: "模板重定向",
-          description: window.wgULS("指向模板的重定向页面", "指向模板的重定向頁面")
+          description: uls("指向模板的重定向页面", "指向模板的重定向頁面")
         }, {
-          tag: window.wgULS("别名重定向", "別名重定向"),
-          description: window.wgULS("标题的其他名称、笔名、绰号、同义字等", "標題的其他名稱、筆名、綽號、同義字等")
+          tag: uls("别名重定向", "別名重定向"),
+          description: uls("标题的其他名称、笔名、绰号、同义字等", "標題的其他名稱、筆名、綽號、同義字等")
         }, {
-          tag: window.wgULS("译名重定向", "譯名重定向"),
-          description: window.wgULS("人物、作品等各项事物的其他翻译名称", "人物、作品等各項事物的其他翻譯名稱")
+          tag: uls("译名重定向", "譯名重定向"),
+          description: uls("人物、作品等各项事物的其他翻译名称", "人物、作品等各項事物的其他翻譯名稱")
         }, {
-          tag: window.wgULS("缩写重定向", "縮寫重定向"),
-          description: window.wgULS("标题缩写", "標題縮寫")
+          tag: uls("缩写重定向", "縮寫重定向"),
+          description: uls("标题缩写", "標題縮寫")
         }, {
-          tag: window.wgULS("拼写重定向", "拼寫重定向"),
-          description: window.wgULS("标题的其他不同拼写", "標題的其他不同拼寫")
+          tag: uls("拼写重定向", "拼寫重定向"),
+          description: uls("标题的其他不同拼写", "標題的其他不同拼寫")
         }, {
-          tag: window.wgULS("错字重定向", "錯字重定向"),
-          description: window.wgULS("纠正标题的常见错误拼写或误植", "糾正標題的常見錯誤拼寫或誤植")
+          tag: uls("错字重定向", "錯字重定向"),
+          description: uls("纠正标题的常见错误拼写或误植", "糾正標題的常見錯誤拼寫或誤植")
         }, {
-          tag: window.wgULS("旧名重定向", "舊名重定向"),
-          description: window.wgULS("将事物早前的名称引导至更改后的主题", "將事物早前的名稱引導至更改後的主題")
+          tag: uls("旧名重定向", "舊名重定向"),
+          description: uls("将事物早前的名称引导至更改后的主题", "將事物早前的名稱引導至更改後的主題")
         }, {
           tag: "全名重定向",
-          description: window.wgULS("标题的完整或更完整名称", "標題的完整或更完整名稱")
+          description: uls("标题的完整或更完整名称", "標題的完整或更完整名稱")
         }, {
           tag: "短名重定向",
-          description: window.wgULS("完整标题名称或人物全名的部分、不完整的名称或简称", "完整標題名稱或人物全名的部分、不完整的名稱或簡稱")
+          description: uls("完整标题名称或人物全名的部分、不完整的名称或简称", "完整標題名稱或人物全名的部分、不完整的名稱或簡稱")
         }, {
           tag: "姓氏重定向",
           description: "人物姓氏"
@@ -14725,7 +14390,7 @@ var init_friendlytag = __esm({
           description: "人物本名"
         }, {
           tag: "非中文重定向",
-          description: window.wgULS("非中文标题", "非中文標題"),
+          description: uls("非中文标题", "非中文標題"),
           subgroup: [{
             name: "altLangFrom",
             type: "input",
@@ -14734,28 +14399,28 @@ var init_friendlytag = __esm({
           }]
         }, {
           tag: "日文重定向",
-          description: window.wgULS("日语名称", "日語名稱")
+          description: uls("日语名称", "日語名稱")
         }]
       }, {
         key: "偶用模板",
         value: [{
           tag: "角色重定向",
-          description: window.wgULS("电视剧、电影、书籍等作品的角色", "電視劇、電影、書籍等作品的角色")
+          description: uls("电视剧、电影、书籍等作品的角色", "電視劇、電影、書籍等作品的角色")
         }, {
-          tag: window.wgULS("章节重定向", "章節重定向"),
-          description: window.wgULS("导向至较高密度组织的页面", "導向至較高密度組織的頁面")
+          tag: uls("章节重定向", "章節重定向"),
+          description: uls("导向至较高密度组织的页面", "導向至較高密度組織的頁面")
         }, {
           tag: "列表重定向",
-          description: window.wgULS("导向至低密度的列表", "導向至低密度的列表")
+          description: uls("导向至低密度的列表", "導向至低密度的列表")
         }, {
           tag: "可能性重定向",
-          description: window.wgULS("导向至当前提供内容更为详尽的目标页面", "導向至當前提供內容更為詳盡的目標頁面")
+          description: uls("导向至当前提供内容更为详尽的目标页面", "導向至當前提供內容更為詳盡的目標頁面")
         }, {
-          tag: window.wgULS("关联字重定向", "關聯字重定向"),
-          description: window.wgULS("标题名称关联字", "標題名稱關聯字")
+          tag: uls("关联字重定向", "關聯字重定向"),
+          description: uls("标题名称关联字", "標題名稱關聯字")
         }, {
-          tag: window.wgULS("条目请求重定向", "條目請求重定向"),
-          description: window.wgULS("需要独立条目的页面", "需要獨立條目的頁面"),
+          tag: uls("条目请求重定向", "條目請求重定向"),
+          description: uls("需要独立条目的页面", "需要獨立條目的頁面"),
           subgroup: [{
             name: "reqArticleLang",
             type: "input",
@@ -14768,70 +14433,70 @@ var init_friendlytag = __esm({
             size: 60
           }]
         }, {
-          tag: window.wgULS("快捷方式重定向", "捷徑重定向"),
-          description: window.wgULS("福瑞百科快捷方式", "福瑞百科快捷方式")
+          tag: uls("快捷方式重定向", "捷徑重定向"),
+          description: uls("福瑞百科快捷方式", "福瑞百科快捷方式")
         }]
       }, {
-        key: window.wgULS("鲜用模板", "鮮用模板"),
+        key: uls("鲜用模板", "鮮用模板"),
         value: [{
-          tag: window.wgULS("词组重定向", "詞組重定向"),
-          description: window.wgULS("将词组/词组/成语指向切题的条目及恰当章节", "將詞組/詞組/成語指向切題的條目及恰當章節")
+          tag: uls("词组重定向", "詞組重定向"),
+          description: uls("将词组/词组/成语指向切题的条目及恰当章节", "將詞組/詞組/成語指向切題的條目及恰當章節")
         }, {
-          tag: window.wgULS("消歧义页重定向", "消歧義頁重定向"),
-          description: window.wgULS("指向消歧义页", "指向消歧義頁")
+          tag: uls("消歧义页重定向", "消歧義頁重定向"),
+          description: uls("指向消歧义页", "指向消歧義頁")
         }, {
           tag: "域名重定向",
-          description: window.wgULS("域名", "網域名稱")
+          description: uls("域名", "網域名稱")
         }, {
           tag: "年代重定向",
-          description: window.wgULS("于年份条目导向至年代条目", "於年份條目導向至年代條目")
+          description: uls("于年份条目导向至年代条目", "於年份條目導向至年代條目")
         }, {
-          tag: window.wgULS("用户框模板重定向", "用戶框模板重定向"),
-          description: window.wgULS("用户框模板", "用戶框模板")
+          tag: uls("用户框模板重定向", "用戶框模板重定向"),
+          description: uls("用户框模板", "用戶框模板")
         }, {
           tag: "重定向模板用重定向",
-          description: window.wgULS("导向至重定向模板", "導向至重定向模板")
+          description: uls("导向至重定向模板", "導向至重定向模板")
         }, {
           tag: "EXIF重定向",
-          description: window.wgULS("JPEG图像文件包含EXIF信息", "JPEG圖檔包含EXIF資訊")
+          description: uls("JPEG图像文件包含EXIF信息", "JPEG圖檔包含EXIF資訊")
         }]
       }];
       Twinkle.tag.fileList = [{
-        key: window.wgULS("著作权和来源问题标签", "著作權和來源問題標籤"),
+        key: uls("著作权和来源问题标签", "著作權和來源問題標籤"),
         value: [{
-          label: "{{Non-free reduce}}：".concat(window.wgULS("非低分辨率的合理使用图像（或过长的音频剪辑等）", "非低解析度的合理使用圖像（或過長的音頻剪輯等）")),
+          label: `{{Non-free reduce}}：${uls("非低分辨率的合理使用图像（或过长的音频剪辑等）", "非低解析度的合理使用圖像（或過長的音頻剪輯等）")}`,
           value: "Non-free reduce"
         }]
       }, {
-        key: window.wgULS("清理标签", "清理標籤"),
+        key: uls("清理标签", "清理標籤"),
         value: [{
-          label: "{{Watermark}}：".concat(window.wgULS("图像包含了水印", "圖像包含了浮水印")),
+          label: `{{Watermark}}：${uls("图像包含了水印", "圖像包含了浮水印")}`,
           value: "Watermark"
         }, {
-          label: "{{Rename media}}：".concat(window.wgULS("文件应该根据文件使用条例重新命名", "檔案應該根據檔案使用方針重新命名")),
+          label: `{{Rename media}}：${uls("文件应该根据文件使用条例重新命名", "檔案應該根據檔案使用方針重新命名")}`,
           value: "Rename media",
           subgroup: [{
             type: "input",
             name: "renamemediaNewname",
-            label: window.wgULS("新名称：", "新名稱："),
-            tooltip: window.wgULS("输入图像的新名称（可选）", "輸入圖像的新名稱（可選）")
+            label: uls("新名称：", "新名稱："),
+            tooltip: uls("输入图像的新名称（可选）", "輸入圖像的新名稱（可選）")
           }, {
             type: "input",
             name: "renamemediaReason",
             label: "原因：",
-            tooltip: window.wgULS("输入重命名的原因（可选）", "輸入重新命名的原因（可選）")
+            tooltip: uls("输入重命名的原因（可选）", "輸入重新命名的原因（可選）")
           }]
         }, {
-          label: "{{Should be SVG}}：".concat(window.wgULS("PNG、GIF、JPEG文件应该重制成矢量图形", "PNG、GIF、JPEG檔案應該重製成向量圖形")),
+          label: `{{Should be SVG}}：${uls("PNG、GIF、JPEG文件应该重制成矢量图形", "PNG、GIF、JPEG檔案應該重製成向量圖形")}`,
           value: "Should be SVG"
         }]
       }, {
-        key: window.wgULS("文件取代标签", "檔案取代標籤"),
+        key: uls("文件取代标签", "檔案取代標籤"),
         value: [{
-          label: "{{Obsolete}}：".concat(window.wgULS("有新版本可用的过时文件", "有新版本可用的過時檔案")),
+          label: `{{Obsolete}}：${uls("有新版本可用的过时文件", "有新版本可用的過時檔案")}`,
           value: "Obsolete"
         }, {
-          label: "{{Vector version available}}：".concat(window.wgULS("有矢量图形可用的非矢量图形文件", "有向量圖形可用的非向量圖形檔案")),
+          label: `{{Vector version available}}：${uls("有矢量图形可用的非矢量图形文件", "有向量圖形可用的非向量圖形檔案")}`,
           value: "Vector version available"
         }],
         buildFilename: true
@@ -14850,28 +14515,28 @@ var init_friendlytag = __esm({
                 return array.join("和");
               }
               const last = array.pop();
-              return "".concat(array.join("、"), "和").concat(last);
+              return `${array.join("、")}和${last}`;
             };
             const makeTemplateLink = (tag) => {
               let text = "{{[[";
               if (tag.includes("|")) {
                 tag = tag.slice(0, tag.indexOf("|"));
               }
-              text += tag.includes(":") ? tag : "Template:".concat(tag, "|").concat(tag);
-              return "".concat(text, "]]}}");
+              text += tag.includes(":") ? tag : `Template:${tag}|${tag}`;
+              return `${text}]]}}`;
             };
             let summaryText;
             const addedTags = params.tags.map(makeTemplateLink);
             const removedTags = params.tagsToRemove.map(makeTemplateLink);
             if (addedTags.length) {
-              summaryText = "加入".concat(makeSentence(addedTags));
-              summaryText += removedTags.length ? "并移除".concat(makeSentence(removedTags)) : "";
+              summaryText = `加入${makeSentence(addedTags)}`;
+              summaryText += removedTags.length ? `并移除${makeSentence(removedTags)}` : "";
             } else {
-              summaryText = "移除".concat(makeSentence(removedTags));
+              summaryText = `移除${makeSentence(removedTags)}`;
             }
-            summaryText += window.wgULS("标记", "標記");
+            summaryText += uls("标记", "標記");
             if (params.reason) {
-              summaryText += "：".concat(params.reason);
+              summaryText += `：${params.reason}`;
             }
             if (summaryText.length > 499) {
               summaryText = summaryText.replace(/\[\[[^|]+\|([^\]]+)\]\]/g, "$1");
@@ -14884,9 +14549,9 @@ var init_friendlytag = __esm({
             pageobj.setCreateOption("nocreate");
             pageobj.save(() => {
               if (params.mergeReason) {
-                const talkpage = new Morebits.wiki.page("Talk:".concat(params.discussArticle), window.wgULS("将理由贴进讨论页", "將理由貼進討論頁"));
-                talkpage.setNewSectionText("".concat(params.mergeReason.trim(), " ~~").concat("~~"));
-                talkpage.setNewSectionTitle("请求与[[".concat(params.nonDiscussArticle, "]]合并"));
+                const talkpage = new Morebits.wiki.page(`Talk:${params.discussArticle}`, uls("将理由贴进讨论页", "將理由貼進討論頁"));
+                talkpage.setNewSectionText(`${params.mergeReason.trim()} ~~`.concat("~~"));
+                talkpage.setNewSectionTitle(`请求与[[${params.nonDiscussArticle}]]合并`);
                 talkpage.setChangeTags(Twinkle.changeTags);
                 talkpage.setWatchlist(Twinkle.getPref("watchMergeDiscussions"));
                 talkpage.setCreateOption("recreate");
@@ -14908,19 +14573,19 @@ var init_friendlytag = __esm({
                   talkDiscussionTitle: params.talkDiscussionTitle,
                   talkDiscussionTitleLinked: params.talkDiscussionTitleLinked
                 };
-                const otherpage = new Morebits.wiki.page(params.mergeTarget, "".concat(window.wgULS("标记其他页面（", "標記其他頁面（") + params.mergeTarget, "）"));
+                const otherpage = new Morebits.wiki.page(params.mergeTarget, `${uls("标记其他页面（", "標記其他頁面（") + params.mergeTarget}）`);
                 otherpage.setCallbackParameters(newParams);
                 otherpage.load(Twinkle.tag.callbacks.article);
               }
               if (params.moveReason) {
-                let moveTalkpageText = "\n\n{{".concat("subst:", "RM|1=".concat(params.moveReason.trim()));
+                let moveTalkpageText = "\n\n{{".concat("subst:", `RM|1=${params.moveReason.trim()}`);
                 if (params.moveTarget) {
-                  moveTalkpageText += "|2=".concat(params.moveTarget);
+                  moveTalkpageText += `|2=${params.moveTarget}`;
                 }
                 moveTalkpageText += "}}";
-                const moveTalkpage = new Morebits.wiki.page("Talk:".concat(params.discussArticle), window.wgULS("将理由贴进讨论页", "將理由貼進討論頁"));
+                const moveTalkpage = new Morebits.wiki.page(`Talk:${params.discussArticle}`, uls("将理由贴进讨论页", "將理由貼進討論頁"));
                 moveTalkpage.setAppendText(moveTalkpageText);
-                moveTalkpage.setEditSummary(window.wgULS("请求移动", "請求移動") + (params.moveTarget ? "至[[".concat(params.moveTarget, "]]") : ""));
+                moveTalkpage.setEditSummary(uls("请求移动", "請求移動") + (params.moveTarget ? `至[[${params.moveTarget}]]` : ""));
                 moveTalkpage.setChangeTags(Twinkle.changeTags);
                 moveTalkpage.setCreateOption("recreate");
                 moveTalkpage.append();
@@ -14935,29 +14600,21 @@ var init_friendlytag = __esm({
               postRemoval();
               return;
             }
-            Morebits.status.info(window.wgULS("信息", "資訊"), window.wgULS("移除取消选择的已存在标记", "移除取消選擇的已存在標記"));
+            Morebits.status.info(uls("信息", "資訊"), uls("移除取消选择的已存在标记", "移除取消選擇的已存在標記"));
             const getRedirectsFor = [];
-            var _iterator42 = _createForOfIteratorHelper(params.tagsToRemove), _step42;
-            try {
-              for (_iterator42.s(); !(_step42 = _iterator42.n()).done; ) {
-                const tag = _step42.value;
-                const tag_re = new RegExp("\\{\\{".concat(Morebits.pageNameRegex(tag), "\\s*(\\|[^}]+)?\\}\\}\\n?"));
-                if (tag_re.test(pageText)) {
-                  pageText = pageText.replace(tag_re, "");
-                } else {
-                  getRedirectsFor[getRedirectsFor.length] = "Template:".concat(tag);
-                }
+            for (const tag of params.tagsToRemove) {
+              const tag_re = new RegExp(`\\{\\{${Morebits.pageNameRegex(tag)}\\s*(\\|[^}]+)?\\}\\}\\n?`);
+              if (tag_re.test(pageText)) {
+                pageText = pageText.replace(tag_re, "");
+              } else {
+                getRedirectsFor[getRedirectsFor.length] = `Template:${tag}`;
               }
-            } catch (err) {
-              _iterator42.e(err);
-            } finally {
-              _iterator42.f();
             }
             if (!getRedirectsFor.length) {
               postRemoval();
               return;
             }
-            const api2 = new Morebits.wiki.api(window.wgULS("获取模板重定向", "取得模板重新導向"), {
+            const api2 = new Morebits.wiki.api(uls("获取模板重定向", "取得模板重新導向"), {
               action: "query",
               prop: "linkshere",
               titles: getRedirectsFor.join("|"),
@@ -14971,7 +14628,7 @@ var init_friendlytag = __esm({
                 let removed = false;
                 $(page).find("lh").each((_index, element) => {
                   const tag = $(element).attr("title").slice(9);
-                  const tag_re = new RegExp("\\{\\{".concat(Morebits.pageNameRegex(tag), "\\s*(\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?\\}\\}\\n?"));
+                  const tag_re = new RegExp(`\\{\\{${Morebits.pageNameRegex(tag)}\\s*(\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?\\}\\}\\n?`);
                   if (tag_re.test(pageText)) {
                     pageText = pageText.replace(tag_re, "");
                     removed = true;
@@ -14979,7 +14636,7 @@ var init_friendlytag = __esm({
                   }
                 });
                 if (!removed) {
-                  Morebits.status.warn(window.wgULS("信息", "資訊"), window.wgULS("无法在页面上找到{{", "無法在頁面上找到{{") + $(page).attr("title").slice(9) + window.wgULS("}}……跳过", "}}……跳過"));
+                  Morebits.status.warn(uls("信息", "資訊"), uls("无法在页面上找到{{", "無法在頁面上找到{{") + $(page).attr("title").slice(9) + uls("}}……跳过", "}}……跳過"));
                 }
               });
               postRemoval();
@@ -14998,17 +14655,19 @@ var init_friendlytag = __esm({
           const addTag = (tagName) => {
             let currentTag = "";
             if (tagName === "Uncategorized" || tagName === "Improve categories") {
-              pageText += "\n\n{{".concat(tagName, "|time={{").concat("subst:", "#time:c}}}}");
+              pageText += `
+
+{{${tagName}|time={{`.concat("subst:", "#time:c}}}}");
             } else {
-              currentTag += "{{".concat(tagName);
+              currentTag += `{{${tagName}`;
               switch (tagName) {
                 case "Expert needed":
-                  currentTag += "|subject=".concat(params.expert);
+                  currentTag += `|subject=${params.expert}`;
                   if (params.expert2) {
-                    currentTag += "|subject2=".concat(params.expert2);
+                    currentTag += `|subject2=${params.expert2}`;
                   }
                   if (params.expert3) {
-                    currentTag += "|subject3=".concat(params.expert3);
+                    currentTag += `|subject3=${params.expert3}`;
                   }
                   break;
                 case "Merge":
@@ -15017,46 +14676,46 @@ var init_friendlytag = __esm({
                   params.mergeTag = tagName;
                   if (params.mergeTarget) {
                     params.mergeTarget = Morebits.string.toUpperCaseFirstChar(params.mergeTarget.replace(/_/g, " "));
-                    currentTag += "|".concat(params.mergeTarget);
+                    currentTag += `|${params.mergeTarget}`;
                     if (mw.config.get("wgNamespaceNumber") === 0 && (params.mergeReason || params.discussArticle)) {
                       if (!params.discussArticle) {
                         params.discussArticle = tagName === "Merge to" ? params.mergeTarget : mw.config.get("wgTitle");
                         params.nonDiscussArticle = tagName === "Merge to" ? mw.config.get("wgTitle") : params.mergeTarget;
-                        params.talkDiscussionTitle = window.wgULS("请求与", "請求與") + params.nonDiscussArticle + window.wgULS("合并", "合併");
+                        params.talkDiscussionTitle = uls("请求与", "請求與") + params.nonDiscussArticle + uls("合并", "合併");
                       }
-                      currentTag += "|discuss=Talk:".concat(params.discussArticle, "#").concat(params.talkDiscussionTitle);
+                      currentTag += `|discuss=Talk:${params.discussArticle}#${params.talkDiscussionTitle}`;
                     }
                   }
                   break;
                 case "Missing information":
-                  currentTag += "|1=".concat(params.missingInformation);
+                  currentTag += `|1=${params.missingInformation}`;
                   break;
                 case "Notability":
                   if (params.notability !== "none") {
-                    currentTag += "|3=".concat(params.notability);
+                    currentTag += `|3=${params.notability}`;
                   }
                   break;
                 case "Requested move":
                   if (params.moveTarget) {
                     params.moveTarget = Morebits.string.toUpperCaseFirstChar(params.moveTarget.replace(/_/g, " "));
                     params.discussArticle = mw.config.get("wgTitle");
-                    currentTag += "|".concat(params.moveTarget);
+                    currentTag += `|${params.moveTarget}`;
                   }
                   break;
                 case "Split":
                   if (params.target1) {
-                    currentTag += "|1=".concat(params.target1);
+                    currentTag += `|1=${params.target1}`;
                   }
                   if (params.target2) {
-                    currentTag += "|2=".concat(params.target2);
+                    currentTag += `|2=${params.target2}`;
                   }
                   if (params.target3) {
-                    currentTag += "|3=".concat(params.target3);
+                    currentTag += `|3=${params.target3}`;
                   }
                   break;
                 case "Cleanup":
                   if (params.cleanupReason) {
-                    currentTag += "|reason=".concat(params.cleanupReason);
+                    currentTag += `|reason=${params.cleanupReason}`;
                   }
                   break;
                 default:
@@ -15067,8 +14726,7 @@ var init_friendlytag = __esm({
             }
           };
           const addUngroupedTags = () => {
-            for (var _i7 = 0, _tags = tags; _i7 < _tags.length; _i7++) {
-              const tag = _tags[_i7];
+            for (const tag of tags) {
               addTag(tag);
             }
             const wikiPage = new Morebits.wikitext.page(pageText);
@@ -15076,117 +14734,78 @@ var init_friendlytag = __esm({
               // Protection templates
               // CSD
               // AfD
-              "".concat(Twinkle.hatnoteRegex, "pp|pp-.*?|(?:Delete|Db-reason|D|Deletebecause|Db|速删|速刪|Speedy|SD|快删|快刪|CSD)|[rsaiftcmv]fd|vfd-(?:b|q|s|source|v|wikt)|(?:移动到维基|移動到維基)(?:教科书|教科書|语录|語錄|文库|文庫|导游|導遊|词典|詞典)")
+              `${Twinkle.hatnoteRegex}pp|pp-.*?|(?:Delete|Db-reason|D|Deletebecause|Db|速删|速刪|Speedy|SD|快删|快刪|CSD)|[rsaiftcmv]fd|vfd-(?:b|q|s|source|v|wikt)|(?:移动到维基|移動到維基)(?:教科书|教科書|语录|語錄|文库|文庫|导游|導遊|词典|詞典)`
             );
             pageText = wikiPage.insertAfterTemplates(tagText, templatesAfter).getText();
             removeTags();
           };
-          var _iterator43 = _createForOfIteratorHelper(params.tags), _step43;
-          try {
-            for (_iterator43.s(); !(_step43 = _iterator43.n()).done; ) {
-              const tag = _step43.value;
-              tagRe = new RegExp("\\{\\{".concat(tag, "(\\||\\}\\})"), "im");
-              if (Twinkle.tag.canRemove || !tagRe.exec(pageText)) {
-                if (tag === "Notability" && (mw.config.get("wgNamespaceNumber") === 0 || confirm(window.wgULS("该页面不是条目，您仍要提报到收录标准提报吗？", "該頁面不是條目，您仍要提報到收錄標準提報嗎？")))) {
-                  const wikiPage = new Morebits.wiki.page("福瑞百科_talk:存废讨论/关注度提报", window.wgULS("加入收录标准记录项", "加入收錄標準記錄項"));
-                  wikiPage.setFollowRedirect(true);
-                  wikiPage.setCallbackParameters(params);
-                  wikiPage.load(Twinkle.tag.callbacks.notabilityList);
-                }
-                if (Twinkle.tag.article.flatObject[tag] && !Twinkle.tag.article.flatObject[tag].excludeMI) {
-                  groupableTags[groupableTags.length] = tag;
-                } else {
-                  tags[tags.length] = tag;
-                }
-              } else if (tag === "Merge from") {
-                tags[tags.length] = tag;
-              } else {
-                Morebits.status.warn(window.wgULS("信息", "資訊"), window.wgULS("在页面上找到{{", "在頁面上找到{{") + tag + window.wgULS("}}……跳过", "}}……跳過"));
-                if (["Merge", "Merge to"].includes(tag)) {
-                  params.mergeTarget = null;
-                  params.mergeReason = null;
-                  params.mergeTagOther = null;
-                }
+          for (const tag of params.tags) {
+            tagRe = new RegExp(`\\{\\{${tag}(\\||\\}\\})`, "im");
+            if (Twinkle.tag.canRemove || !tagRe.exec(pageText)) {
+              if (tag === "Notability" && (mw.config.get("wgNamespaceNumber") === 0 || confirm(uls("该页面不是条目，您仍要提报到收录标准提报吗？", "該頁面不是條目，您仍要提報到收錄標準提報嗎？")))) {
+                const wikiPage = new Morebits.wiki.page("福瑞百科_talk:存废讨论/关注度提报", uls("加入收录标准记录项", "加入收錄標準記錄項"));
+                wikiPage.setFollowRedirect(true);
+                wikiPage.setCallbackParameters(params);
+                wikiPage.load(Twinkle.tag.callbacks.notabilityList);
               }
-            }
-          } catch (err) {
-            _iterator43.e(err);
-          } finally {
-            _iterator43.f();
-          }
-          var _iterator44 = _createForOfIteratorHelper(params.tagsToRemain), _step44;
-          try {
-            for (_iterator44.s(); !(_step44 = _iterator44.n()).done; ) {
-              const tag = _step44.value;
               if (Twinkle.tag.article.flatObject[tag] && !Twinkle.tag.article.flatObject[tag].excludeMI) {
-                groupableExistingTags[groupableExistingTags.length] = tag;
+                groupableTags[groupableTags.length] = tag;
+              } else {
+                tags[tags.length] = tag;
+              }
+            } else if (tag === "Merge from") {
+              tags[tags.length] = tag;
+            } else {
+              Morebits.status.warn(uls("信息", "資訊"), uls("在页面上找到{{", "在頁面上找到{{") + tag + uls("}}……跳过", "}}……跳過"));
+              if (["Merge", "Merge to"].includes(tag)) {
+                params.mergeTarget = null;
+                params.mergeReason = null;
+                params.mergeTagOther = null;
               }
             }
-          } catch (err) {
-            _iterator44.e(err);
-          } finally {
-            _iterator44.f();
+          }
+          for (const tag of params.tagsToRemain) {
+            if (Twinkle.tag.article.flatObject[tag] && !Twinkle.tag.article.flatObject[tag].excludeMI) {
+              groupableExistingTags[groupableExistingTags.length] = tag;
+            }
           }
           const miTest = /\{\{(multiple ?issues|article ?issues|mi|ai|issues|多個問題|多个问题|問題條目|问题条目|數個問題|数个问题)\s*\|[^}]+\{/im.exec(pageText);
           if (miTest && groupableTags.length > 0) {
-            Morebits.status.info(window.wgULS("信息", "資訊"), window.wgULS("加入支持的标记入已存在的{{multiple issues}}", "加入支援的標記入已存在的{{multiple issues}}"));
+            Morebits.status.info(uls("信息", "資訊"), uls("加入支持的标记入已存在的{{multiple issues}}", "加入支援的標記入已存在的{{multiple issues}}"));
             tagText = "";
-            var _iterator45 = _createForOfIteratorHelper(groupableTags), _step45;
-            try {
-              for (_iterator45.s(); !(_step45 = _iterator45.n()).done; ) {
-                const tag = _step45.value;
-                addTag(tag);
-              }
-            } catch (err) {
-              _iterator45.e(err);
-            } finally {
-              _iterator45.f();
+            for (const tag of groupableTags) {
+              addTag(tag);
             }
-            const miRegex = new RegExp("(\\{\\{\\s*".concat(miTest[1], "\\s*(?:\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?)\\}\\}\\s*"), "im");
-            pageText = pageText.replace(miRegex, "$1".concat(tagText, "}}\n"));
+            const miRegex = new RegExp(`(\\{\\{\\s*${miTest[1]}\\s*(?:\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?)\\}\\}\\s*`, "im");
+            pageText = pageText.replace(miRegex, `$1${tagText}}}
+`);
             tagText = "";
             addUngroupedTags();
           } else if (params.group && !miTest && groupableExistingTags.length + groupableTags.length >= 2) {
-            Morebits.status.info(window.wgULS("信息", "資訊"), window.wgULS("加入支持的标记入{{multiple issues}}", "加入支援的標記入{{multiple issues}}"));
+            Morebits.status.info(uls("信息", "資訊"), uls("加入支持的标记入{{multiple issues}}", "加入支援的標記入{{multiple issues}}"));
             tagText += "{{Multiple issues|\n";
             const addNewTagsToMI = () => {
-              var _iterator46 = _createForOfIteratorHelper(groupableTags), _step46;
-              try {
-                for (_iterator46.s(); !(_step46 = _iterator46.n()).done; ) {
-                  const tag = _step46.value;
-                  addTag(tag);
-                }
-              } catch (err) {
-                _iterator46.e(err);
-              } finally {
-                _iterator46.f();
+              for (const tag of groupableTags) {
+                addTag(tag);
               }
               tagText += "}}\n";
               addUngroupedTags();
             };
             const getRedirectsFor = [];
-            var _iterator47 = _createForOfIteratorHelper(groupableExistingTags), _step47;
-            try {
-              for (_iterator47.s(); !(_step47 = _iterator47.n()).done; ) {
-                const tag = _step47.value;
-                const tag_re = new RegExp("(\\{\\{".concat(Morebits.pageNameRegex(tag), "\\s*(\\|[^}]+)?\\}\\}\\n?)"));
-                if (tag_re.test(pageText)) {
-                  tagText += tag_re.exec(pageText)[1];
-                  pageText = pageText.replace(tag_re, "");
-                } else {
-                  getRedirectsFor[getRedirectsFor.length] = "Template:".concat(tag);
-                }
+            for (const tag of groupableExistingTags) {
+              const tag_re = new RegExp(`(\\{\\{${Morebits.pageNameRegex(tag)}\\s*(\\|[^}]+)?\\}\\}\\n?)`);
+              if (tag_re.test(pageText)) {
+                tagText += tag_re.exec(pageText)[1];
+                pageText = pageText.replace(tag_re, "");
+              } else {
+                getRedirectsFor[getRedirectsFor.length] = `Template:${tag}`;
               }
-            } catch (err) {
-              _iterator47.e(err);
-            } finally {
-              _iterator47.f();
             }
             if (!getRedirectsFor.length) {
               addNewTagsToMI();
               return;
             }
-            const api2 = new Morebits.wiki.api(window.wgULS("获取模板重定向", "取得模板重新導向"), {
+            const api2 = new Morebits.wiki.api(uls("获取模板重定向", "取得模板重新導向"), {
               action: "query",
               prop: "linkshere",
               titles: getRedirectsFor.join("|"),
@@ -15200,7 +14819,7 @@ var init_friendlytag = __esm({
                 let found = false;
                 $(page).find("lh").each((_index, element) => {
                   const tag = $(element).attr("title").slice(9);
-                  const tag_re = new RegExp("(\\{\\{".concat(Morebits.pageNameRegex(tag), "\\s*(\\|[^}]*)?\\}\\}\\n?)"));
+                  const tag_re = new RegExp(`(\\{\\{${Morebits.pageNameRegex(tag)}\\s*(\\|[^}]*)?\\}\\}\\n?)`);
                   if (tag_re.test(pageText)) {
                     tagText += tag_re.exec(pageText)[1];
                     pageText = pageText.replace(tag_re, "");
@@ -15209,7 +14828,7 @@ var init_friendlytag = __esm({
                   }
                 });
                 if (!found) {
-                  Morebits.status.warn(window.wgULS("信息", "資訊"), window.wgULS("无法在页面上找到{{", "無法在頁面上找到{{") + $(page).attr("title").slice(9) + window.wgULS("}}……跳过", "}}……跳過"));
+                  Morebits.status.warn(uls("信息", "資訊"), uls("无法在页面上找到{{", "無法在頁面上找到{{") + $(page).attr("title").slice(9) + uls("}}……跳过", "}}……跳過"));
                 }
               });
               addNewTagsToMI();
@@ -15221,8 +14840,8 @@ var init_friendlytag = __esm({
           }
         },
         notabilityList: (pageobj) => {
-          pageobj.setAppendText("\n{{".concat("subst:", "Fameitem|title=".concat(Morebits.pageNameNorm, "}}")));
-          pageobj.setEditSummary("加入[[".concat(Morebits.pageNameNorm, "]]"));
+          pageobj.setAppendText("\n{{".concat("subst:", `Fameitem|title=${Morebits.pageNameNorm}}}`));
+          pageobj.setEditSummary(`加入[[${Morebits.pageNameNorm}]]`);
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.setCreateOption("recreate");
           pageobj.append();
@@ -15236,22 +14855,23 @@ var init_friendlytag = __esm({
           const tags = [];
           let i;
           for (i = 0; i < params.tags.length; i++) {
-            tagRe = new RegExp("(\\{\\{".concat(params.tags[i], "(\\||\\}\\})"), "im");
+            tagRe = new RegExp(`(\\{\\{${params.tags[i]}(\\||\\}\\})`, "im");
             if (tagRe.exec(pageText)) {
-              Morebits.status.warn(window.wgULS("信息", "資訊"), window.wgULS("在重定向上找到{{", "在重新導向上找到{{") + params.tags[i] + window.wgULS("}}……跳过", "}}……跳過"));
+              Morebits.status.warn(uls("信息", "資訊"), uls("在重定向上找到{{", "在重新導向上找到{{") + params.tags[i] + uls("}}……跳过", "}}……跳過"));
             } else {
               tags[tags.length] = params.tags[i];
             }
           }
           const addTag = (tagName, tagIndex) => {
-            tagText += "\n{{".concat(tagName);
+            tagText += `
+{{${tagName}`;
             if (tagName === "非中文重定向") {
               if (params.altLangFrom) {
-                tagText += "|1=".concat(params.altLangFrom);
+                tagText += `|1=${params.altLangFrom}`;
               }
             } else if ((tagName === "条目请求重定向" || tagName === "條目請求重定向") && params.reqArticleLang && params.reqArticleTitle) {
-              tagText += "|1=".concat(params.reqArticleLang);
-              tagText += "|2=".concat(params.reqArticleTitle);
+              tagText += `|1=${params.reqArticleLang}`;
+              tagText += `|2=${params.reqArticleTitle}`;
             }
             tagText += "}}";
             if (tagIndex > 0) {
@@ -15261,14 +14881,13 @@ var init_friendlytag = __esm({
                 summaryText += "、";
               }
             }
-            summaryText += "{{[[:".concat(tagName.includes(":") ? tagName : "Template:".concat(tagName, "|").concat(tagName), "]]}}");
+            summaryText += `{{[[:${tagName.includes(":") ? tagName : `Template:${tagName}|${tagName}`}]]}}`;
           };
           if (!tags.length) {
-            Morebits.status.warn(window.wgULS("信息", "資訊"), window.wgULS("没有标签可供标记", "沒有標籤可供標記"));
+            Morebits.status.warn(uls("信息", "資訊"), uls("没有标签可供标记", "沒有標籤可供標記"));
           }
           tags.sort();
-          for (var _i8 = 0, _tags2 = tags; _i8 < _tags2.length; _i8++) {
-            const tag = _tags2[_i8];
+          for (const tag of tags) {
             addTag(tag);
           }
           if (pageText.match(/{{(?:redr|this is a redirect|r(?:edirect)?(?:.?cat.*)?[ _]?sh)/i)) {
@@ -15278,24 +14897,19 @@ var init_friendlytag = __esm({
             const pageTags = pageText.match(/\s*{{.+?重定向.*?}}/gim);
             let oldPageTags = "";
             if (pageTags) {
-              var _iterator48 = _createForOfIteratorHelper(pageTags), _step48;
-              try {
-                for (_iterator48.s(); !(_step48 = _iterator48.n()).done; ) {
-                  let pageTag = _step48.value;
-                  const pageRe = new RegExp(Morebits.string.escapeRegExp(pageTag), "img");
-                  pageText = pageText.replace(pageRe, "");
-                  pageTag = pageTag.trim();
-                  oldPageTags += "\n".concat(pageTag);
-                }
-              } catch (err) {
-                _iterator48.e(err);
-              } finally {
-                _iterator48.f();
+              for (let pageTag of pageTags) {
+                const pageRe = new RegExp(Morebits.string.escapeRegExp(pageTag), "img");
+                pageText = pageText.replace(pageRe, "");
+                pageTag = pageTag.trim();
+                oldPageTags += `
+${pageTag}`;
               }
             }
-            pageText += "\n{{Redirect category shell|".concat(tagText).concat(oldPageTags, "\n}}");
+            pageText += `
+{{Redirect category shell|${tagText}${oldPageTags}
+}}`;
           }
-          summaryText += (tags.length > 0 ? window.wgULS("标记", "標記") : "{{Redirect category shell}}") + window.wgULS("到重定向", "到重新導向");
+          summaryText += (tags.length > 0 ? uls("标记", "標記") : "{{Redirect category shell}}") + uls("到重定向", "到重新導向");
           if (summaryText.length > 499) {
             summaryText = summaryText.replace(/\[\[[^|]+\|([^\]]+)\]\]/g, "$1");
           }
@@ -15317,62 +14931,55 @@ var init_friendlytag = __esm({
           if (params.tags.length) {
             let tagtext = "";
             let currentTag;
-            var _iterator49 = _createForOfIteratorHelper(params.tags), _step49;
-            try {
-              for (_iterator49.s(); !(_step49 = _iterator49.n()).done; ) {
-                const tag = _step49.value;
-                if (tag === "Vector version available") {
-                  text = text.replace(/\{\{((convert to |convertto|should be |shouldbe|to)?svg|badpng|vectorize)[^}]*\}\}/gi, "");
-                }
-                currentTag = tag;
-                switch (tag) {
-                  case "Now Commons":
-                    currentTag = "subst:".concat(currentTag);
-                    if (params.nowcommonsName !== "") {
-                      currentTag += "|1=".concat(params.nowcommonsName);
-                    }
-                    break;
-                  case "Keep local":
-                    if (params.keeplocalName !== "") {
-                      currentTag += "|1=".concat(params.keeplocalName);
-                    }
-                    if (params.keeplocalReason !== "") {
-                      currentTag += "|reason=".concat(params.keeplocalReason);
-                    }
-                    break;
-                  case "Rename media":
-                    if (params.renamemediaNewname !== "") {
-                      currentTag += "|1=".concat(params.renamemediaNewname);
-                    }
-                    if (params.renamemediaReason !== "") {
-                      currentTag += "|2=".concat(params.renamemediaReason);
-                    }
-                    break;
-                  case "Vector version available":
-                  /* falls through */
-                  case "Obsolete":
-                    currentTag += "|1=".concat(params["".concat(tag.replace(/ /g, "_"), "File")]);
-                    break;
-                  case "Do not move to Commons":
-                    currentTag += "|reason=".concat(params.DoNotMoveToCommons_reason);
-                    break;
-                  case "Copy to Wikimedia Commons":
-                    currentTag += "|human=".concat(mw.config.get("wgUserName"));
-                    break;
-                  default:
-                    break;
-                }
-                currentTag = "{{".concat(currentTag, "}}\n");
-                tagtext += currentTag;
-                summary += "{{".concat(tag, "}}、");
+            for (const tag of params.tags) {
+              if (tag === "Vector version available") {
+                text = text.replace(/\{\{((convert to |convertto|should be |shouldbe|to)?svg|badpng|vectorize)[^}]*\}\}/gi, "");
               }
-            } catch (err) {
-              _iterator49.e(err);
-            } finally {
-              _iterator49.f();
+              currentTag = tag;
+              switch (tag) {
+                case "Now Commons":
+                  currentTag = `subst:${currentTag}`;
+                  if (params.nowcommonsName !== "") {
+                    currentTag += `|1=${params.nowcommonsName}`;
+                  }
+                  break;
+                case "Keep local":
+                  if (params.keeplocalName !== "") {
+                    currentTag += `|1=${params.keeplocalName}`;
+                  }
+                  if (params.keeplocalReason !== "") {
+                    currentTag += `|reason=${params.keeplocalReason}`;
+                  }
+                  break;
+                case "Rename media":
+                  if (params.renamemediaNewname !== "") {
+                    currentTag += `|1=${params.renamemediaNewname}`;
+                  }
+                  if (params.renamemediaReason !== "") {
+                    currentTag += `|2=${params.renamemediaReason}`;
+                  }
+                  break;
+                case "Vector version available":
+                /* falls through */
+                case "Obsolete":
+                  currentTag += `|1=${params[`${tag.replace(/ /g, "_")}File`]}`;
+                  break;
+                case "Do not move to Commons":
+                  currentTag += `|reason=${params.DoNotMoveToCommons_reason}`;
+                  break;
+                case "Copy to Wikimedia Commons":
+                  currentTag += `|human=${mw.config.get("wgUserName")}`;
+                  break;
+                default:
+                  break;
+              }
+              currentTag = `{{${currentTag}}}
+`;
+              tagtext += currentTag;
+              summary += `{{${tag}}}、`;
             }
             if (!tagtext) {
-              pageobj.getStatusElement().warn(window.wgULS("用户取消操作，没什么要做的", "使用者取消操作，沒什麼要做的"));
+              pageobj.getStatusElement().warn(uls("用户取消操作，没什么要做的", "使用者取消操作，沒什麼要做的"));
               return;
             }
             text = tagtext + text;
@@ -15395,7 +15002,7 @@ var init_friendlytag = __esm({
             return sum += params.tags.includes(tag);
           }, 0);
           if (count > 1) {
-            let message = "".concat(window.wgULS("请在以下标签中择一使用", "請在以下標籤中擇一使用"), "：{{").concat(conflicts.join("}}、{{"), "}}。");
+            let message = `${uls("请在以下标签中择一使用", "請在以下標籤中擇一使用")}：{{${conflicts.join("}}、{{")}}}。`;
             message += extra || "";
             void mw.notify(message, {
               type: "warn",
@@ -15407,7 +15014,7 @@ var init_friendlytag = __esm({
         const checkParameter = (tag, parameter, description = "理由") => {
           var _params$parameter;
           if (params.tags.includes(tag) && ((_params$parameter = params[parameter]) !== null && _params$parameter !== void 0 ? _params$parameter : "").trim() === "") {
-            void mw.notify("".concat(window.wgULS("您必须指定", "您必須指定"), "{{").concat(tag, "}}的").concat(description, "。"), {
+            void mw.notify(`${uls("您必须指定", "您必須指定")}{{${tag}}}的${description}。`, {
               type: "warn",
               tag: "friendlytag"
             });
@@ -15418,14 +15025,14 @@ var init_friendlytag = __esm({
           case "article":
             params.tagsToRemain = params.existingTags || [];
             if (params.tags.includes("Merge") || params.tags.includes("Merge from") || params.tags.includes("Merge to")) {
-              if (checkIncompatible(["Merge", "Merge from", "Merge to"], window.wgULS("若需要多次合并，请使用{{Merge}}并用管道符分隔条目名（但在这种情形中Twinkle不能自动标记其他条目）。", "若需要多次合併，請使用{{Merge}}並用管道符分隔條目名（但在這種情形中Twinkle不能自動標記其他條目）。"))) {
+              if (checkIncompatible(["Merge", "Merge from", "Merge to"], uls("若需要多次合并，请使用{{Merge}}并用管道符分隔条目名（但在这种情形中Twinkle不能自动标记其他条目）。", "若需要多次合併，請使用{{Merge}}並用管道符分隔條目名（但在這種情形中Twinkle不能自動標記其他條目）。"))) {
                 if (restore) {
                   restore();
                 }
                 return;
               }
               if (!params.mergeTarget) {
-                void mw.notify(window.wgULS("请指定使用于merge模板中的另一个页面标题。", "請指定使用於merge模板中的另一個頁面標題。"), {
+                void mw.notify(uls("请指定使用于merge模板中的另一个页面标题。", "請指定使用於merge模板中的另一個頁面標題。"), {
                   type: "warn",
                   tag: "friendlytag"
                 });
@@ -15435,7 +15042,7 @@ var init_friendlytag = __esm({
                 return;
               }
               if ((params.mergeTagOther || params.mergeReason) && params.mergeTarget.includes("|")) {
-                void mw.notify(window.wgULS("当前还不支持在一次合并中标记多个条目，与开启关于多个条目的讨论。请不要勾选“标记其他条目”并清空“理由”框后再提交。", "目前還不支援在一次合併中標記多個條目，與開啟關於多個條目的討論。請不要勾選「標記其他條目」並清空「理由」框後再提交。"), {
+                void mw.notify(uls("当前还不支持在一次合并中标记多个条目，与开启关于多个条目的讨论。请不要勾选“标记其他条目”并清空“理由”框后再提交。", "目前還不支援在一次合併中標記多個條目，與開啟關於多個條目的討論。請不要勾選「標記其他條目」並清空「理由」框後再提交。"), {
                   type: "warn",
                   tag: "friendlytag"
                 });
@@ -15445,13 +15052,13 @@ var init_friendlytag = __esm({
                 return;
               }
             }
-            if (checkParameter("Missing information", "missingInformation", window.wgULS("缺少的内容", "缺少的內容"))) {
+            if (checkParameter("Missing information", "missingInformation", uls("缺少的内容", "缺少的內容"))) {
               if (restore) {
                 restore();
               }
               return;
             }
-            if (checkParameter("Expert needed", "expert", window.wgULS("专家领域", "專家領域"))) {
+            if (checkParameter("Expert needed", "expert", uls("专家领域", "專家領域"))) {
               if (restore) {
                 restore();
               }
@@ -15459,7 +15066,7 @@ var init_friendlytag = __esm({
             }
             break;
           case "file":
-            if (checkParameter("Obsolete", "ObsoleteFile", window.wgULS("替换的文件名称", "替換的檔案名稱")) || checkParameter("Vector version available", "Vector_version_availableFile", window.wgULS("替换的文件名称", "替換的檔案名稱"))) {
+            if (checkParameter("Obsolete", "ObsoleteFile", uls("替换的文件名称", "替換的檔案名稱")) || checkParameter("Vector version available", "Vector_version_availableFile", uls("替换的文件名称", "替換的檔案名稱"))) {
               if (restore) {
                 restore();
               }
@@ -15475,14 +15082,14 @@ var init_friendlytag = __esm({
           case "redirect":
             break;
           default:
-            void mw.notify("Twinkle.tag：未知模式 ".concat(Twinkle.tag.mode), {
+            void mw.notify(`Twinkle.tag：未知模式 ${Twinkle.tag.mode}`, {
               type: "warn",
               tag: "friendlytag"
             });
             break;
         }
         if (params.tags.length === 0 && (Twinkle.tag.modeEn !== "article" || params.tagsToRemove.length === 0)) {
-          void mw.notify(window.wgULS("必须选择至少一个标记！", "必須選擇至少一個標記！"), {
+          void mw.notify(uls("必须选择至少一个标记！", "必須選擇至少一個標記！"), {
             type: "warn",
             tag: "friendlytag"
           });
@@ -15493,11 +15100,11 @@ var init_friendlytag = __esm({
         }
         Morebits.status.init(statusContainer);
         Morebits.wiki.actionCompleted.redirect = Morebits.pageNameNorm;
-        Morebits.wiki.actionCompleted.notice = window.wgULS("标记完成，将在几秒内刷新页面", "標記完成，將在幾秒內重新整理頁面");
+        Morebits.wiki.actionCompleted.notice = uls("标记完成，将在几秒内刷新页面", "標記完成，將在幾秒內重新整理頁面");
         if (Twinkle.tag.modeEn === "redirect") {
           Morebits.wiki.actionCompleted.followRedirect = false;
         }
-        const wikiPage = new Morebits.wiki.page(Morebits.pageNameNorm, window.wgULS("正在标记", "正在標記") + Twinkle.tag.mode);
+        const wikiPage = new Morebits.wiki.page(Morebits.pageNameNorm, uls("正在标记", "正在標記") + Twinkle.tag.mode);
         wikiPage.setCallbackParameters(params);
         wikiPage.load(Twinkle.tag.callbacks[Twinkle.tag.modeEn]);
       };
@@ -15717,7 +15324,7 @@ function render13(_ctx, _cache, $props, $setup, $data, $options) {
       null,
       (0, import_vue49.renderList)($setup.displayGroups, (group, groupIndex) => {
         return (0, import_vue49.openBlock)(), (0, import_vue49.createElementBlock)("div", {
-          key: "".concat(group.header, "-").concat(groupIndex)
+          key: `${group.header}-${groupIndex}`
         }, [group.header ? ((0, import_vue49.openBlock)(), (0, import_vue49.createElementBlock)(
           "h5",
           _hoisted_110,
@@ -15730,7 +15337,7 @@ function render13(_ctx, _cache, $props, $setup, $data, $options) {
           (0, import_vue49.renderList)(group.subgroups, (subgroup, subgroupIndex) => {
             var _subgroup$title;
             return (0, import_vue49.openBlock)(), (0, import_vue49.createElementBlock)("div", {
-              key: "".concat((_subgroup$title = subgroup.title) !== null && _subgroup$title !== void 0 ? _subgroup$title : "", "-").concat(subgroupIndex)
+              key: `${(_subgroup$title = subgroup.title) !== null && _subgroup$title !== void 0 ? _subgroup$title : ""}-${subgroupIndex}`
             }, [subgroup.title ? ((0, import_vue49.openBlock)(), (0, import_vue49.createElementBlock)(
               "b",
               _hoisted_210,
@@ -15819,13 +15426,14 @@ var init_TwStubDialog4 = __esm({
 //! src/Twinkle/modules/twinklestub.js
 var twinklestub_exports = {};
 var import_vue50;
-var import_ext_gadget2;
+var import_ext_gadget3;
 var init_twinklestub = __esm({
   "src/Twinkle/modules/twinklestub.js"() {
     "use strict";
     import_vue50 = require("vue");
     init_TwStubDialog4();
-    import_ext_gadget2 = require("ext.gadget.Util");
+    import_ext_gadget3 = require("ext.gadget.Util");
+    init_useUls();
     /*! Twinkle.js - twinklestub.js */
     (function twinklestub() {
       Twinkle.stub = () => {
@@ -15838,21 +15446,21 @@ var init_twinklestub = __esm({
       Twinkle.stub.callback = () => {
         if (Morebits.isPageRedirect()) {
         } else if ((mw.config.get("wgNamespaceNumber") === 0 || mw.config.get("wgNamespaceNumber") === 118) && mw.config.get("wgCurRevisionId") || Morebits.pageNameNorm === Twinkle.getPref("sandboxPage")) {
-          Twinkle.stub.mode = window.wgULS("条目", "條目");
-          Twinkle.addPortletLink(Twinkle.stub.callback, "小作品", "friendly-tag", window.wgULS("标记小作品", "標記小作品"));
+          Twinkle.stub.mode = uls("条目", "條目");
+          Twinkle.addPortletLink(Twinkle.stub.callback, "小作品", "friendly-tag", uls("标记小作品", "標記小作品"));
         }
       };
       Twinkle.stub.callback = () => {
         const root = document.createElement("div");
         document.body.append(root);
         const tagUrl = (tag) => {
-          return mw.util.getUrl("Template:".concat(Morebits.string.toUpperCaseFirstChar(tag)));
+          return mw.util.getUrl(`Template:${Morebits.string.toUpperCaseFirstChar(tag)}`);
         };
         const makeItems = (tags) => {
           return tags.map((tag) => {
             return {
               value: tag,
-              label: "{{".concat(tag, "}}: ").concat(Twinkle.stub.article.tags[tag]),
+              label: `{{${tag}}}: ${Twinkle.stub.article.tags[tag]}`,
               url: tagUrl(tag)
             };
           });
@@ -15881,7 +15489,7 @@ var init_twinklestub = __esm({
         const app = (0, import_vue50.createApp)({
           render: () => {
             return (0, import_vue50.h)(TwStubDialog_default2, {
-              title: window.wgULS("条目小作品标记", "條目小作品標記"),
+              title: uls("条目小作品标记", "條目小作品標記"),
               initialSortOrder: Twinkle.getPref("stubArticleSortOrder") === "alpha" ? "alpha" : "cat",
               showPatrol: !!document.querySelector(".patrollink"),
               initialPatrol: Twinkle.getPref("markStubbedPagesAsPatrolled"),
@@ -15889,16 +15497,16 @@ var init_twinklestub = __esm({
               catGroups,
               alphaTags,
               footerLinks: [{
-                text: window.wgULS("小作品说明", "小作品說明"),
+                text: uls("小作品说明", "小作品說明"),
                 href: mw.util.getUrl("FWIKI:小作品")
               }, {
-                text: window.wgULS("小作品设置", "小作品設定"),
+                text: uls("小作品设置", "小作品設定"),
                 href: mw.util.getUrl("H:TW/PREF#stub")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#stub")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -15979,18 +15587,19 @@ var init_twinklestub = __esm({
           let i;
           let pageText = pageobj.getPageText();
           for (i = 0; i < params.tags.length; i++) {
-            tagRe = new RegExp("(\\{\\{".concat(params.tags[i], "(\\||\\}\\}))"), "im");
+            tagRe = new RegExp(`(\\{\\{${params.tags[i]}(\\||\\}\\}))`, "im");
             if (tagRe.exec(pageText)) {
-              Morebits.status.info(window.wgULS("信息", "資訊"), window.wgULS("在页面上找到{{".concat(params.tags[i], "}}……跳过"), "在頁面上找到{{".concat(params.tags[i], "}}……跳過")));
+              Morebits.status.info(uls("信息", "資訊"), uls(`在页面上找到{{${params.tags[i]}}}……跳过`, `在頁面上找到{{${params.tags[i]}}}……跳過`));
             } else {
-              tags = [...tags, ...(0, import_ext_gadget2.generateArray)(params.tags[i])];
+              tags = [...tags, ...(0, import_ext_gadget3.generateArray)(params.tags[i])];
             }
           }
           tags = [...tags, ...groupableTags];
           tags.sort();
           const totalTags = tags.length;
           const addTag = (tagName, tagIndex) => {
-            pageText += "\n{{".concat(tagName, "}}");
+            pageText += `
+{{${tagName}}}`;
             if (tagIndex > 0) {
               if (tagIndex === totalTags - 1) {
                 summaryText += "和";
@@ -15999,14 +15608,13 @@ var init_twinklestub = __esm({
               }
             }
             summaryText += "{{[[";
-            summaryText += tagName.includes(":") ? tagName : "Template:".concat(tagName, "|").concat(tagName);
+            summaryText += tagName.includes(":") ? tagName : `Template:${tagName}|${tagName}`;
             summaryText += "]]}}";
           };
-          for (var _i9 = 0, _tags3 = tags; _i9 < _tags3.length; _i9++) {
-            const tag = _tags3[_i9];
+          for (const tag of tags) {
             addTag(tag);
           }
-          summaryText += window.wgULS("标记到", "標記到") + Twinkle.stub.mode;
+          summaryText += uls("标记到", "標記到") + Twinkle.stub.mode;
           pageobj.setPageText(pageText);
           pageobj.setEditSummary(summaryText);
           pageobj.setChangeTags(Twinkle.changeTags);
@@ -16026,7 +15634,7 @@ var init_twinklestub = __esm({
             params.group = false;
             break;
           default:
-            void mw.notify("Twinkle.stub：未知模式 ".concat(Twinkle.stub.mode), {
+            void mw.notify(`Twinkle.stub：未知模式 ${Twinkle.stub.mode}`, {
               type: "warn",
               tag: "twinklestub"
             });
@@ -16041,11 +15649,11 @@ var init_twinklestub = __esm({
         }
         Morebits.status.init(statusContainer);
         Morebits.wiki.actionCompleted.redirect = mw.config.get("wgPageName");
-        Morebits.wiki.actionCompleted.notice = window.wgULS("标记完成，将在几秒内刷新页面", "標記完成，將在幾秒內重新整理頁面");
+        Morebits.wiki.actionCompleted.notice = uls("标记完成，将在几秒内刷新页面", "標記完成，將在幾秒內重新整理頁面");
         if (Twinkle.stub.mode === "重定向") {
           Morebits.wiki.actionCompleted.followRedirect = false;
         }
-        const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), window.wgULS("正在标记", "正在標記") + Twinkle.stub.mode);
+        const wikiPage = new Morebits.wiki.page(mw.config.get("wgPageName"), uls("正在标记", "正在標記") + Twinkle.stub.mode);
         wikiPage.setCallbackParameters(params);
         switch (Twinkle.stub.mode) {
           case "條目":
@@ -16059,7 +15667,7 @@ var init_twinklestub = __esm({
             wikiPage.load(Twinkle.stub.callbacks.file);
             break;
           default:
-            void mw.notify("Twinkle.stub：未知模式 ".concat(Twinkle.stub.mode), {
+            void mw.notify(`Twinkle.stub：未知模式 ${Twinkle.stub.mode}`, {
               type: "warn",
               tag: "twinklestub"
             });
@@ -16075,6 +15683,7 @@ var twinklediff_exports = {};
 var init_twinklediff = __esm({
   "src/Twinkle/modules/twinklediff.js"() {
     "use strict";
+    init_useUls();
     /*! Twinkle.js - twinklediff.js */
     (function twinklediff() {
       Twinkle.diff = () => {
@@ -16084,18 +15693,18 @@ var init_twinklediff = __esm({
         Twinkle.addPortletLink(mw.util.getUrl(mw.config.get("wgPageName"), {
           diff: "cur",
           oldid: "prev"
-        }), window.wgULS("最后", "最後"), "tw-lastdiff", window.wgULS("显示最后修改", "顯示最後修改"));
+        }), uls("最后", "最後"), "tw-lastdiff", uls("显示最后修改", "顯示最後修改"));
         if (mw.config.get("wgDiffNewId")) {
           Twinkle.addPortletLink(() => {
             Twinkle.diff.evaluate(false);
-          }, "自上", "tw-since", window.wgULS("显示与上一修订版本间的差异", "顯示與上一修訂版本間的差異"));
+          }, "自上", "tw-since", uls("显示与上一修订版本间的差异", "顯示與上一修訂版本間的差異"));
           Twinkle.addPortletLink(() => {
             Twinkle.diff.evaluate(true);
-          }, "自我", "tw-sincemine", window.wgULS("显示与我做出的修订版本的差异", "顯示與我做出的修訂版本的差異"));
+          }, "自我", "tw-sincemine", uls("显示与我做出的修订版本的差异", "顯示與我做出的修訂版本的差異"));
           Twinkle.addPortletLink(mw.util.getUrl(mw.config.get("wgPageName"), {
             diff: "cur",
             oldid: mw.config.get("wgDiffNewId")
-          }), window.wgULS("当前", "目前"), "tw-curdiff", window.wgULS("显示与当前版本间的差异", "顯示與目前版本間的差異"));
+          }), uls("当前", "目前"), "tw-curdiff", uls("显示与当前版本间的差异", "顯示與目前版本間的差異"));
         }
       };
       Twinkle.diff.evaluate = (me) => {
@@ -16119,7 +15728,7 @@ var init_twinklediff = __esm({
           rvuser: user
         };
         Morebits.status.init(document.querySelector("#mw-content-text"));
-        const wikiApi = new Morebits.wiki.api(window.wgULS("抓取最初贡献者信息", "抓取最初貢獻者資訊"), query, Twinkle.diff.callbacks.main);
+        const wikiApi = new Morebits.wiki.api(uls("抓取最初贡献者信息", "抓取最初貢獻者資訊"), query, Twinkle.diff.callbacks.main);
         wikiApi.params = {
           user
         };
@@ -16130,7 +15739,7 @@ var init_twinklediff = __esm({
           const xmlDoc = self.responseXML;
           const revid = $(xmlDoc).find("rev").attr("revid");
           if (!revid) {
-            self.statelem.error(window.wgULS("未找到合适的早期版本，或 ", "未找到合適的早期版本，或 ") + self.params.user + window.wgULS(" 是唯一贡献者。取消。", " 是唯一貢獻者。取消。"));
+            self.statelem.error(uls("未找到合适的早期版本，或 ", "未找到合適的早期版本，或 ") + self.params.user + uls(" 是唯一贡献者。取消。", " 是唯一貢獻者。取消。"));
             return;
           }
           location = mw.util.getUrl(mw.config.get("wgPageName"), {
@@ -16625,13 +16234,14 @@ var init_twinkleunlink = __esm({
     "use strict";
     import_vue54 = require("vue");
     init_TwUnlinkDialog4();
+    init_useUls();
     /*! Twinkle.js - twinkleunlink.js */
     (function twinkleunlink() {
       Twinkle.unlink = () => {
         if (mw.config.get("wgNamespaceNumber") < 0 || mw.config.get("wgPageName") === Twinkle.getPref("sandboxPage") || !Morebits.userIsSysop) {
           return;
         }
-        Twinkle.addPortletLink(Twinkle.unlink.callback, window.wgULS("消链", "消連"), "tw-unlink", window.wgULS("取消到本页的链接", "取消到本頁的連結"));
+        Twinkle.addPortletLink(Twinkle.unlink.callback, uls("消链", "消連"), "tw-unlink", uls("取消到本页的链接", "取消到本頁的連結"));
       };
       Twinkle.unlink.callback = (presetReason) => {
         var _dialogInstance$expos, _dialogInstance$expos2, _dialogInstance$expos3;
@@ -16646,8 +16256,8 @@ var init_twinkleunlink = __esm({
         });
         const escape = mw.html.escape;
         const pageName = Morebits.pageNameNorm;
-        const linkPlainAfter = fileSpace ? "<!-- [[".concat(escape(pageName), "]] -->") : escape(pageName);
-        const docHtml = "".concat(window.wgULS("这个工具可以取消所有指向该页的链接（“链入”）", "這個工具可以取消所有指向該頁的連結（「連入」）") + (fileSpace ? window.wgULS("，或通过加入<!-- -->注释标记隐藏所有对此文件的使用", "，或透過加入<!-- -->注釋標記隱藏所有對此檔案的使用") : ""), "。例如：<code>[[").concat(fileSpace ? ":" : "").concat(escape(pageName)).concat(escape(window.wgULS("|链接文字]]", "|連結文字]]")), "</code>").concat(window.wgULS("将会变成", "將會變成"), "<code>").concat(window.wgULS("链接文字", "連結文字"), "</code>，<code>[[").concat(escape(pageName), "]]</code>").concat(window.wgULS("将会变成", "將會變成"), "<code>").concat(linkPlainAfter, "</code>，<code>{{").concat(escape(mw.config.get("wgTitle")), "}}</code>").concat(window.wgULS("将会被移除", "將會被移除")).concat(window.wgULS("。请小心使用。", "。請小心使用。"));
+        const linkPlainAfter = fileSpace ? `<!-- [[${escape(pageName)}]] -->` : escape(pageName);
+        const docHtml = `${uls("这个工具可以取消所有指向该页的链接（“链入”）", "這個工具可以取消所有指向該頁的連結（「連入」）") + (fileSpace ? uls("，或通过加入<!-- -->注释标记隐藏所有对此文件的使用", "，或透過加入<!-- -->注釋標記隱藏所有對此檔案的使用") : "")}。例如：<code>[[${fileSpace ? ":" : ""}${escape(pageName)}${escape(uls("|链接文字]]", "|連結文字]]"))}</code>${uls("将会变成", "將會變成")}<code>${uls("链接文字", "連結文字")}</code>，<code>[[${escape(pageName)}]]</code>${uls("将会变成", "將會變成")}<code>${linkPlainAfter}</code>，<code>{{${escape(mw.config.get("wgTitle"))}}}</code>${uls("将会被移除", "將會被移除")}${uls("。请小心使用。", "。請小心使用。")}`;
         let dialogInstance = null;
         const app = (0, import_vue54.createApp)({
           render: () => {
@@ -16655,19 +16265,19 @@ var init_twinkleunlink = __esm({
               ref: (instance) => {
                 dialogInstance = instance;
               },
-              title: window.wgULS("取消链入", "取消連入") + (fileSpace ? window.wgULS("和模板、文件使用", "和模板、檔案使用") : ""),
+              title: uls("取消链入", "取消連入") + (fileSpace ? uls("和模板、文件使用", "和模板、檔案使用") : ""),
               fileSpace,
               presetReason: presetReason || "",
               docHtml,
               list: listData,
               footerLinks: [{
-                text: window.wgULS("链入设置", "連入設定"),
+                text: uls("链入设置", "連入設定"),
                 href: mw.util.getUrl("H:TW/PREF#unlink")
               }, {
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#unlink")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -16703,17 +16313,17 @@ var init_twinkleunlink = __esm({
         } else {
           query.blfilterredir = "nonredirects";
         }
-        const wikiApi = new Morebits.wiki.api(window.wgULS("抓取链入", "抓取連入"), query, Twinkle.unlink.callbacks.display.backlinks);
+        const wikiApi = new Morebits.wiki.api(uls("抓取链入", "抓取連入"), query, Twinkle.unlink.callbacks.display.backlinks);
         wikiApi.params = {
           list: listData,
           image: fileSpace
         };
-        wikiApi.statelem.status(window.wgULS("加载中……", "載入中……"));
+        wikiApi.statelem.status(uls("加载中……", "載入中……"));
         wikiApi.post();
       };
       Twinkle.unlink.callback.evaluate = (params, statusContainer) => {
         if (!params.reason) {
-          void mw.notify(window.wgULS("您必须指定取消链入的理由。", "您必須指定取消連入的理由。"), {
+          void mw.notify(uls("您必须指定取消链入的理由。", "您必須指定取消連入的理由。"), {
             type: "warn",
             tag: "twinkleunlink"
           });
@@ -16721,14 +16331,14 @@ var init_twinkleunlink = __esm({
         }
         const pages = Morebits.array.uniq([...params.backlinks, ...params.imageusage]);
         if (!pages.length) {
-          void mw.notify(window.wgULS("您必须至少选择一个要取消链入的页面。", "您必須至少選擇一個要取消連入的頁面。"), {
+          void mw.notify(uls("您必须至少选择一个要取消链入的页面。", "您必須至少選擇一個要取消連入的頁面。"), {
             type: "warn",
             tag: "twinkleunlink"
           });
           return;
         }
         Morebits.status.init(statusContainer);
-        const unlinker = new Morebits.batchOperation("取消".concat(params.backlinks.length ? window.wgULS("链入", "連入") + (params.imageusage.length ? window.wgULS("与文件使用", "與檔案使用") : "") : window.wgULS("文件使用", "檔案使用")));
+        const unlinker = new Morebits.batchOperation(`取消${params.backlinks.length ? uls("链入", "連入") + (params.imageusage.length ? uls("与文件使用", "與檔案使用") : "") : uls("文件使用", "檔案使用")}`);
         unlinker.setOption("preserveIndividualStatusLines", true);
         unlinker.setPageList(pages);
         const batchParams = {
@@ -16736,7 +16346,7 @@ var init_twinkleunlink = __esm({
           unlinker
         };
         unlinker.run((pageName) => {
-          const wikiPage = new Morebits.wiki.page(pageName, window.wgULS("在页面“", "在頁面「") + pageName + window.wgULS("”中取消链入", "」中取消連入"));
+          const wikiPage = new Morebits.wiki.page(pageName, uls("在页面“", "在頁面「") + pageName + uls("”中取消链入", "」中取消連入"));
           wikiPage.setBotEdit(true);
           wikiPage.setCallbackParameters({
             doBacklinks: params.backlinks.includes(pageName),
@@ -16755,18 +16365,10 @@ var init_twinkleunlink = __esm({
               list
             } = apiobj.params;
             const namespaces = [];
-            var _iterator50 = _createForOfIteratorHelper(Twinkle.getPref("unlinkNamespaces")), _step50;
-            try {
-              for (_iterator50.s(); !(_step50 = _iterator50.n()).done; ) {
-                const v = _step50.value;
-                namespaces[namespaces.length] = v === "0" ? window.wgULS("（条目）", "（條目）") : mw.config.get("wgFormattedNamespaces")[v];
-              }
-            } catch (err) {
-              _iterator50.e(err);
-            } finally {
-              _iterator50.f();
+            for (const v of Twinkle.getPref("unlinkNamespaces")) {
+              namespaces[namespaces.length] = v === "0" ? uls("（条目）", "（條目）") : mw.config.get("wgFormattedNamespaces")[v];
             }
-            list.namespacesText = window.wgULS("已选择的命名空间：", "已選擇的命名空間：") + namespaces.join("、");
+            list.namespacesText = uls("已选择的命名空间：", "已選擇的命名空間：") + namespaces.join("、");
             if (apiobj.params.image) {
               var _response$query$image;
               const imageusage = (_response$query$image = response.query.imageusage) !== null && _response$query$image !== void 0 ? _response$query$image : [];
@@ -16789,11 +16391,11 @@ var init_twinkleunlink = __esm({
           let warningString = false;
           let text;
           if (params.doImageusage) {
-            text = wikiPage.commentOutImage(mw.config.get("wgTitle"), window.wgULS("注释", "注釋")).getText();
+            text = wikiPage.commentOutImage(mw.config.get("wgTitle"), uls("注释", "注釋")).getText();
             if (text === oldtext) {
-              warningString = window.wgULS("文件使用", "檔案使用");
+              warningString = uls("文件使用", "檔案使用");
             } else {
-              summaryText = window.wgULS("注释文件使用", "注釋檔案使用");
+              summaryText = uls("注释文件使用", "注釋檔案使用");
               oldtext = text;
             }
           }
@@ -16801,19 +16403,19 @@ var init_twinkleunlink = __esm({
             text = wikiPage.removeLink(Morebits.pageNameNorm).getText();
             text = wikiPage.removeTemplate(mw.config.get("wgTitle")).getText();
             if (text === oldtext) {
-              warningString = warningString ? window.wgULS("取消链入或文件使用", "取消連入或檔案使用") : window.wgULS("取消链入", "取消連入");
+              warningString = warningString ? uls("取消链入或文件使用", "取消連入或檔案使用") : uls("取消链入", "取消連入");
             } else {
-              summaryText = (summaryText ? "".concat(summaryText, " / ") : "") + window.wgULS("取消链接到", "取消連結到");
+              summaryText = (summaryText ? `${summaryText} / ` : "") + uls("取消链接到", "取消連結到");
               oldtext = text;
             }
           }
           if (warningString) {
-            pageobj.getStatusElement().error("".concat(window.wgULS("未能在页面上找到", "未能在頁面上找到") + warningString, "。"));
+            pageobj.getStatusElement().error(`${uls("未能在页面上找到", "未能在頁面上找到") + warningString}。`);
             params.unlinker.workerFailure(pageobj);
             return;
           }
           pageobj.setPageText(text);
-          pageobj.setEditSummary(summaryText + window.wgULS("“", "「") + Morebits.pageNameNorm + window.wgULS("”：", "」：") + params.reason);
+          pageobj.setEditSummary(summaryText + uls("“", "「") + Morebits.pageNameNorm + uls("”：", "」：") + params.reason);
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.setCreateOption("nocreate");
           pageobj.save(params.unlinker.workerSuccess, params.unlinker.workerFailure);
@@ -16828,6 +16430,7 @@ var twinklefluff_exports = {};
 var init_twinklefluff = __esm({
   "src/Twinkle/modules/twinklefluff.js"() {
     "use strict";
+    init_useUls();
     /*! Twinkle.js - twinklefluff.js */
     (function twinklefluff() {
       const $body = $("body");
@@ -16859,7 +16462,7 @@ var init_twinklefluff = __esm({
       Twinkle.fluff.trustedBots = [];
       Twinkle.fluff.skipTalk = null;
       Twinkle.fluff.rollbackInPlace = null;
-      Twinkle.fluff.hiddenName = window.wgULS("已隐藏的用户", "已隱藏的使用者");
+      Twinkle.fluff.hiddenName = uls("已隐藏的用户", "已隱藏的使用者");
       Twinkle.fluff.linkBuilder = {
         spanTag: (color, content) => {
           const span = document.createElement("span");
@@ -16890,14 +16493,14 @@ var init_twinklefluff = __esm({
           const revNode = document.createElement(elem);
           rev = Number.parseInt(rev, 10);
           if (rev) {
-            revNode.setAttribute("id", "tw-revert".concat(rev));
+            revNode.setAttribute("id", `tw-revert${rev}`);
           } else {
             revNode.setAttribute("id", "tw-revert");
           }
           const normNode = document.createElement("strong");
           const vandNode = document.createElement("strong");
           const normLink = Twinkle.fluff.linkBuilder.buildLink("SteelBlue", "回退");
-          const vandLink = Twinkle.fluff.linkBuilder.buildLink("Red", window.wgULS("破坏", "破壞"));
+          const vandLink = Twinkle.fluff.linkBuilder.buildLink("Red", uls("破坏", "破壞"));
           $(normLink).on("click", (e) => {
             e.preventDefault();
             Twinkle.fluff.revert("norm", vandal, rev, page);
@@ -16921,9 +16524,9 @@ var init_twinklefluff = __esm({
           revisionRef = typeof revisionRef === "number" ? revisionRef : mw.config.get(revisionRef);
           const elem = inline ? "span" : "div";
           const revertToRevisionNode = document.createElement(elem);
-          revertToRevisionNode.setAttribute("id", "tw-revert-to-".concat(revisionRef));
+          revertToRevisionNode.setAttribute("id", `tw-revert-to-${revisionRef}`);
           revertToRevisionNode.style.fontWeight = "bold";
-          const revertToRevisionLink = Twinkle.fluff.linkBuilder.buildLink("SaddleBrown", window.wgULS("恢复此版本", "恢復此版本"));
+          const revertToRevisionLink = Twinkle.fluff.linkBuilder.buildLink("SaddleBrown", uls("恢复此版本", "恢復此版本"));
           $(revertToRevisionLink).on("click", (e) => {
             e.preventDefault();
             Twinkle.fluff.revertToRevision(revisionRef);
@@ -16960,7 +16563,7 @@ var init_twinklefluff = __esm({
             $list.each((_key, current) => {
               const href = $(current).find(".mw-changeslist-diff").attr("href");
               const rev = mw.util.getParamValue("diff", href);
-              if (rev && current.querySelector("#tw-revert".concat(rev))) {
+              if (rev && current.querySelector(`#tw-revert${rev}`)) {
                 return;
               }
               if (!rev && current.querySelector("#tw-revert")) {
@@ -16978,52 +16581,36 @@ var init_twinklefluff = __esm({
             if (!$body.find("a.mw-firstlink").length) {
               const first = histList.shift();
               const vandal = $(first).find(".mw-userlink:not(.history-deleted)").text();
-              var _iterator51 = _createForOfIteratorHelper(histList), _step51;
-              try {
-                for (_iterator51.s(); !(_step51 = _iterator51.n()).done; ) {
-                  const item = _step51.value;
-                  if ($(item).find(".mw-userlink").text() !== vandal) {
-                    first.appendChild(Twinkle.fluff.linkBuilder.rollbackLinks(vandal, true));
-                    break;
-                  }
+              for (const item of histList) {
+                if ($(item).find(".mw-userlink").text() !== vandal) {
+                  first.appendChild(Twinkle.fluff.linkBuilder.rollbackLinks(vandal, true));
+                  break;
                 }
-              } catch (err) {
-                _iterator51.e(err);
-              } finally {
-                _iterator51.f();
               }
             }
-            var _iterator52 = _createForOfIteratorHelper(histList), _step52;
-            try {
-              for (_iterator52.s(); !(_step52 = _iterator52.n()).done; ) {
-                const rev = _step52.value;
-                const {
-                  href
-                } = rev.querySelector(".mw-changeslist-date");
-                const oldid = Number.parseInt(mw.util.getParamValue("oldid", href), 10);
-                if (!Number.isNaN(oldid)) {
-                  rev.appendChild(Twinkle.fluff.linkBuilder.restoreThisRevisionLink(oldid, true));
-                }
+            for (const rev of histList) {
+              const {
+                href
+              } = rev.querySelector(".mw-changeslist-date");
+              const oldid = Number.parseInt(mw.util.getParamValue("oldid", href), 10);
+              if (!Number.isNaN(oldid)) {
+                rev.appendChild(Twinkle.fluff.linkBuilder.restoreThisRevisionLink(oldid, true));
               }
-            } catch (err) {
-              _iterator52.e(err);
-            } finally {
-              _iterator52.f();
             }
           }
         },
         diff: () => {
           const warnFromTalk = (xtitle) => {
-            const talkLink = $("#mw-diff-".concat(xtitle, "2 .mw-usertoollinks a")).first();
+            const talkLink = $(`#mw-diff-${xtitle}2 .mw-usertoollinks a`).first();
             if (talkLink.length) {
-              let extraParams = "vanarticle=".concat(mw.util.rawurlencode(Morebits.pageNameNorm), "&noautowarn=true");
+              let extraParams = `vanarticle=${mw.util.rawurlencode(Morebits.pageNameNorm)}&noautowarn=true`;
               extraParams += "&vanarticlerevid=";
               extraParams += xtitle === "otitle" ? mw.config.get("wgDiffOldId") : mw.config.get("wgDiffNewId");
               const href = talkLink.attr("href");
               if (href.includes("?")) {
-                talkLink.attr("href", "".concat(href, "&").concat(extraParams));
+                talkLink.attr("href", `${href}&${extraParams}`);
               } else {
-                talkLink.attr("href", "".concat(href, "?").concat(extraParams));
+                talkLink.attr("href", `${href}?${extraParams}`);
               }
             }
           };
@@ -17038,21 +16625,13 @@ var init_twinklefluff = __esm({
               revertsummary.setAttribute("name", "revertsummary");
               const defaultOption = document.createElement("option");
               defaultOption.value = "";
-              defaultOption.textContent = window.wgULS("选择回退理由", "選擇回退理由");
+              defaultOption.textContent = uls("选择回退理由", "選擇回退理由");
               revertsummary.appendChild(defaultOption);
-              var _iterator53 = _createForOfIteratorHelper(Twinkle.getPref("customRevertSummary")), _step53;
-              try {
-                for (_iterator53.s(); !(_step53 = _iterator53.n()).done; ) {
-                  const item = _step53.value;
-                  const option = document.createElement("option");
-                  option.value = item.value;
-                  option.textContent = item.label;
-                  revertsummary.appendChild(option);
-                }
-              } catch (err) {
-                _iterator53.e(err);
-              } finally {
-                _iterator53.f();
+              for (const item of Twinkle.getPref("customRevertSummary")) {
+                const option = document.createElement("option");
+                option.value = item.value;
+                option.textContent = item.label;
+                revertsummary.appendChild(option);
               }
               revertToRevision.appendChild(revertsummary);
             }
@@ -17092,8 +16671,8 @@ var init_twinklefluff = __esm({
           const notifyStatus = document.createElement("span");
           void mw.notify(notifyStatus, {
             autoHide: false,
-            title: "回退".concat(page),
-            tag: "twinklefluff_".concat(rev)
+            title: `回退${page}`,
+            tag: `twinklefluff_${rev}`
             // Shouldn't be necessary given disableLink
           });
           Morebits.status.init(notifyStatus);
@@ -17120,7 +16699,7 @@ var init_twinklefluff = __esm({
           meta: "tokens",
           type: "csrf"
         };
-        const wikiApi = new Morebits.wiki.api(window.wgULS("抓取较早修订版本信息", "抓取較早修訂版本資訊"), query, Twinkle.fluff.callbacks.main);
+        const wikiApi = new Morebits.wiki.api(uls("抓取较早修订版本信息", "抓取較早修訂版本資訊"), query, Twinkle.fluff.callbacks.main);
         wikiApi.params = params;
         wikiApi.post();
       };
@@ -17142,7 +16721,7 @@ var init_twinklefluff = __esm({
           meta: "tokens",
           type: "csrf"
         };
-        const wikiApi = new Morebits.wiki.api(window.wgULS("抓取较早修订版本信息", "抓取較早修訂版本資訊"), query, Twinkle.fluff.callbacks.toRevision);
+        const wikiApi = new Morebits.wiki.api(uls("抓取较早修订版本信息", "抓取較早修訂版本資訊"), query, Twinkle.fluff.callbacks.toRevision);
         wikiApi.params = {
           rev: oldrev,
           summary
@@ -17160,15 +16739,15 @@ var init_twinklefluff = __esm({
           const revertToUser = $(xmlDoc).find("rev").attr("user");
           const revertToUserHidden = typeof $(xmlDoc).find("rev").attr("userhidden") === "string";
           if (revertToRevID !== apiobj.params.rev) {
-            apiobj.statelem.error(window.wgULS("抓取到的修订版本与请求的修订版本不符，取消。", "抓取到的修訂版本與請求的修訂版本不符，取消。"));
+            apiobj.statelem.error(uls("抓取到的修订版本与请求的修订版本不符，取消。", "抓取到的修訂版本與請求的修訂版本不符，取消。"));
             return;
           }
-          const optional_summary = prompt("".concat(window.wgULS("请输入回退理由：", "請輸入回退理由："), "                                "), apiobj.params.summary);
+          const optional_summary = prompt(`${uls("请输入回退理由：", "請輸入回退理由：")}                                `, apiobj.params.summary);
           if (optional_summary === null) {
-            apiobj.statelem.error(window.wgULS("由用户取消。", "由使用者取消。"));
+            apiobj.statelem.error(uls("由用户取消。", "由使用者取消。"));
             return;
           }
-          const summary = Twinkle.fluff.formatSummary(window.wgULS("回退到由$USER做出的修订版本", "回退到由$USER做出的修訂版本") + revertToRevID, revertToUserHidden ? null : revertToUser, optional_summary);
+          const summary = Twinkle.fluff.formatSummary(uls("回退到由$USER做出的修订版本", "回退到由$USER做出的修訂版本") + revertToRevID, revertToUserHidden ? null : revertToUser, optional_summary);
           const query = {
             action: "edit",
             title: mw.config.get("wgPageName"),
@@ -17197,7 +16776,7 @@ var init_twinklefluff = __esm({
           }
           Morebits.wiki.actionCompleted.redirect = mw.config.get("wgPageName");
           Morebits.wiki.actionCompleted.notice = "回退完成";
-          const wikiApi = new Morebits.wiki.api(window.wgULS("保存回退内容", "儲存回退內容"), query, Twinkle.fluff.callbacks.complete, apiobj.statelem);
+          const wikiApi = new Morebits.wiki.api(uls("保存回退内容", "儲存回退內容"), query, Twinkle.fluff.callbacks.complete, apiobj.statelem);
           wikiApi.params = apiobj.params;
           wikiApi.post();
         },
@@ -17219,13 +16798,13 @@ var init_twinklefluff = __esm({
             params
           } = apiobj;
           if (revs.length < 1) {
-            statelem.error(window.wgULS("没有其它修订版本，无法回退", "沒有其它修訂版本，無法回退"));
+            statelem.error(uls("没有其它修订版本，无法回退", "沒有其它修訂版本，無法回退"));
             return;
           }
           const [top] = revs;
           const lastuser = top.getAttribute("user");
           if (lastrevid < params.revid) {
-            Morebits.status.error(window.wgULS("错误", "錯誤"), window.wgULS(["从服务器获取的最新修订版本ID ", Morebits.htmlNode("strong", lastrevid), " 小于目前所显示的修订版本ID。这可能意味着当前修订版本已被删除、服务器延迟、或抓取到了坏掉的信息。取消。"], ["從伺服器取得的最新修訂版本ID ", Morebits.htmlNode("strong", lastrevid), " 小於目前所顯示的修訂版本ID。這可能意味著當前修訂版本已被刪除、伺服器延遲、或擷取到了壞掉的資訊。取消。"]));
+            Morebits.status.error(uls("错误", "錯誤"), uls(["从服务器获取的最新修订版本ID ", Morebits.htmlNode("strong", lastrevid), " 小于目前所显示的修订版本ID。这可能意味着当前修订版本已被删除、服务器延迟、或抓取到了坏掉的信息。取消。"], ["從伺服器取得的最新修訂版本ID ", Morebits.htmlNode("strong", lastrevid), " 小於目前所顯示的修訂版本ID。這可能意味著當前修訂版本已被刪除、伺服器延遲、或擷取到了壞掉的資訊。取消。"]));
             return;
           }
           let userNorm = params.user || Twinkle.fluff.hiddenName;
@@ -17234,30 +16813,30 @@ var init_twinklefluff = __esm({
             params.user = lastuser;
             userNorm = params.user || Twinkle.fluff.hiddenName;
           } else {
-            Morebits.status.warn("警告", window.wgULS(["最新修订版本 ", Morebits.htmlNode("strong", lastrevid), " 与我们的修订版本 ", Morebits.htmlNode("strong", params.revid), "不同"], ["最新修訂版本 ", Morebits.htmlNode("strong", lastrevid), " 與我們的修訂版本 ", Morebits.htmlNode("strong", params.revid), " 不同"]));
+            Morebits.status.warn("警告", uls(["最新修订版本 ", Morebits.htmlNode("strong", lastrevid), " 与我们的修订版本 ", Morebits.htmlNode("strong", params.revid), "不同"], ["最新修訂版本 ", Morebits.htmlNode("strong", lastrevid), " 與我們的修訂版本 ", Morebits.htmlNode("strong", params.revid), " 不同"]));
             if (lastuser === params.user) {
               switch (params.type) {
                 case "vand":
-                  Morebits.status.info(window.wgULS("信息", "資訊"), [window.wgULS("最新修订版本由 ", "最新修訂版本由 "), Morebits.htmlNode("strong", userNorm), window.wgULS(" 做出，因我们假定破坏，继续回退操作。", " 做出，因我們假定破壞，繼續回退操作。")]);
+                  Morebits.status.info(uls("信息", "資訊"), [uls("最新修订版本由 ", "最新修訂版本由 "), Morebits.htmlNode("strong", userNorm), uls(" 做出，因我们假定破坏，继续回退操作。", " 做出，因我們假定破壞，繼續回退操作。")]);
                   break;
                 default:
-                  Morebits.status.warn("提示", [window.wgULS("最新修订版本由 ", "最新修訂版本由 "), Morebits.htmlNode("strong", userNorm), window.wgULS(" 做出，但我们还是不回退了。", " 做出，但我們還是不回退了。")]);
+                  Morebits.status.warn("提示", [uls("最新修订版本由 ", "最新修訂版本由 "), Morebits.htmlNode("strong", userNorm), uls(" 做出，但我们还是不回退了。", " 做出，但我們還是不回退了。")]);
                   return;
               }
             } else if (params.type === "vand" && // Okay to test on user since it will either fail or sysop will correctly access it
             // Besides, none of the trusted bots are going to be revdel'd
             Twinkle.fluff.trustedBots.includes(top.getAttribute("user")) && revs.length > 1 && revs[1].getAttribute("revid") === params.revid) {
-              Morebits.status.info(window.wgULS("信息", "資訊"), window.wgULS(["最新修订版本由 ", Morebits.htmlNode("strong", lastuser), "，一个可信的机器人做出，但之前的版本被认为是破坏，继续回退操作。"], ["最新修訂版本由 ", Morebits.htmlNode("strong", lastuser), "，一個可信的機器人做出，但之前的版本被認為是破壞，繼續回退操作。"]));
+              Morebits.status.info(uls("信息", "資訊"), uls(["最新修订版本由 ", Morebits.htmlNode("strong", lastuser), "，一个可信的机器人做出，但之前的版本被认为是破坏，继续回退操作。"], ["最新修訂版本由 ", Morebits.htmlNode("strong", lastuser), "，一個可信的機器人做出，但之前的版本被認為是破壞，繼續回退操作。"]));
               index = 2;
             } else {
-              Morebits.status.error(window.wgULS("错误", "錯誤"), window.wgULS(["最新修订版本由 ", Morebits.htmlNode("strong", lastuser), " 做出，所以这个修订版本可能已经被回退了，取消回退操作。"], ["最新修訂版本由 ", Morebits.htmlNode("strong", lastuser), " 做出，所以這個修訂版本可能已經被回退了，取消回退操作。"]));
+              Morebits.status.error(uls("错误", "錯誤"), uls(["最新修订版本由 ", Morebits.htmlNode("strong", lastuser), " 做出，所以这个修订版本可能已经被回退了，取消回退操作。"], ["最新修訂版本由 ", Morebits.htmlNode("strong", lastuser), " 做出，所以這個修訂版本可能已經被回退了，取消回退操作。"]));
               return;
             }
           }
           if (Twinkle.fluff.trustedBots.includes(params.user)) {
             switch (params.type) {
               case "vand":
-                Morebits.status.info(window.wgULS("信息", "資訊"), [window.wgULS("将对 ", "將對 "), Morebits.htmlNode("strong", userNorm), window.wgULS(" 执行破坏回退，这是一个可信的机器人，我们假定您要回退前一个修订版本。", " 執行破壞回退，這是一個可信的機器人，我們假定您要回退前一個修訂版本。")]);
+                Morebits.status.info(uls("信息", "資訊"), [uls("将对 ", "將對 "), Morebits.htmlNode("strong", userNorm), uls(" 执行破坏回退，这是一个可信的机器人，我们假定您要回退前一个修订版本。", " 執行破壞回退，這是一個可信的機器人，我們假定您要回退前一個修訂版本。")]);
                 index = 2;
                 params.user = revs[1].getAttribute("user");
                 params.userHidden = revs[1].getAttribute("userhidden") === "";
@@ -17265,15 +16844,15 @@ var init_twinklefluff = __esm({
               /* case 'norm': */
               /* falls through */
               default: {
-                const cont = confirm(window.wgULS("选择了常规回退，但最新修改是由一个可信的机器人（", "選擇了常規回退，但最新修改是由一個可信的機器人（") + userNorm + window.wgULS("）做出的。确定以回退前一个修订版本，取消以回退机器人的修改", "）做出的。確定以回退前一個修訂版本，取消以回退機器人的修改"));
+                const cont = confirm(uls("选择了常规回退，但最新修改是由一个可信的机器人（", "選擇了常規回退，但最新修改是由一個可信的機器人（") + userNorm + uls("）做出的。确定以回退前一个修订版本，取消以回退机器人的修改", "）做出的。確定以回退前一個修訂版本，取消以回退機器人的修改"));
                 if (cont) {
-                  Morebits.status.info(window.wgULS("信息", "資訊"), [window.wgULS("将对 ", "將對 "), Morebits.htmlNode("strong", userNorm), window.wgULS(" 执行常规回退，这是一个可信的机器人，基于确认，我们将回退前一个修订版本。", " 執行常規回退，這是一個可信的機器人，基於確認，我們將回退前一個修訂版本。")]);
+                  Morebits.status.info(uls("信息", "資訊"), [uls("将对 ", "將對 "), Morebits.htmlNode("strong", userNorm), uls(" 执行常规回退，这是一个可信的机器人，基于确认，我们将回退前一个修订版本。", " 執行常規回退，這是一個可信的機器人，基於確認，我們將回退前一個修訂版本。")]);
                   index = 2;
                   params.user = revs[1].getAttribute("user");
                   params.userHidden = revs[1].getAttribute("userhidden") === "";
                   userNorm = params.user || Twinkle.fluff.hiddenName;
                 } else {
-                  Morebits.status.warn("提示", [window.wgULS("将对 ", "將對 "), Morebits.htmlNode("strong", userNorm), window.wgULS(" 执行常规回退，这是一个可信的机器人，基于确认，我们仍将回退这个修订版本。", " 執行常規回退，這是一個可信的機器人，基於確認，我們仍將回退這個修訂版本。")]);
+                  Morebits.status.warn("提示", [uls("将对 ", "將對 "), Morebits.htmlNode("strong", userNorm), uls(" 执行常规回退，这是一个可信的机器人，基于确认，我们仍将回退这个修订版本。", " 執行常規回退，這是一個可信的機器人，基於確認，我們仍將回退這個修訂版本。")]);
                 }
                 break;
               }
@@ -17289,18 +16868,18 @@ var init_twinklefluff = __esm({
             }
           }
           if (!found) {
-            statelem.error([window.wgULS("未找到之前的修订版本，可能 ", "未找到之前的修訂版本，可能 "), Morebits.htmlNode("strong", userNorm), window.wgULS(" 是唯一贡献者，或这个用户连续做出了超过 ", " 是唯一貢獻者，或這個用戶連續做出了超過 ") + mw.language.convertNumber(Twinkle.getPref("revertMaxRevisions")) + window.wgULS(" 次编辑。", " 次編輯。")]);
+            statelem.error([uls("未找到之前的修订版本，可能 ", "未找到之前的修訂版本，可能 "), Morebits.htmlNode("strong", userNorm), uls(" 是唯一贡献者，或这个用户连续做出了超过 ", " 是唯一貢獻者，或這個用戶連續做出了超過 ") + mw.language.convertNumber(Twinkle.getPref("revertMaxRevisions")) + uls(" 次编辑。", " 次編輯。")]);
             return;
           }
           if (!count) {
-            Morebits.status.error(window.wgULS("错误", "錯誤"), window.wgULS("我们将要回退0个修订版本，这没有意义，所以取消回退操作。可能是因为这个修订版本已经被回退，但修订版本ID仍是一样的。", "我們將要回退0個修訂版本，這沒有意義，所以取消回退操作。可能是因為這個修訂版本已經被回退，但修訂版本ID仍是一樣的。"));
+            Morebits.status.error(uls("错误", "錯誤"), uls("我们将要回退0个修订版本，这没有意义，所以取消回退操作。可能是因为这个修订版本已经被回退，但修订版本ID仍是一样的。", "我們將要回退0個修訂版本，這沒有意義，所以取消回退操作。可能是因為這個修訂版本已經被回退，但修訂版本ID仍是一樣的。"));
             return;
           }
           const good_revision = revs[found];
           let userHasAlreadyConfirmedAction = false;
           if (params.type !== "vand" && count > 1) {
-            if (!confirm(userNorm + window.wgULS(" 连续做出了 ", " 連續做出了 ") + mw.language.convertNumber(count) + window.wgULS(" 次编辑，是否要全部回退？", " 次編輯，是否要全部回退？"))) {
-              Morebits.status.info("提示", window.wgULS("用户取消操作", "使用者取消操作"));
+            if (!confirm(userNorm + uls(" 连续做出了 ", " 連續做出了 ") + mw.language.convertNumber(count) + uls(" 次编辑，是否要全部回退？", " 次編輯，是否要全部回退？"))) {
+              Morebits.status.info("提示", uls("用户取消操作", "使用者取消操作"));
               return;
             }
             userHasAlreadyConfirmedAction = true;
@@ -17309,29 +16888,29 @@ var init_twinklefluff = __esm({
           params.goodid = good_revision.getAttribute("revid");
           params.gooduser = good_revision.getAttribute("user");
           params.gooduserHidden = good_revision.getAttribute("userhidden") === "";
-          statelem.status([Morebits.htmlNode("strong", mw.language.convertNumber(count)), window.wgULS(" 个修订版本之前由 ", " 個修訂版本之前由 "), Morebits.htmlNode("strong", params.gooduserHidden ? Twinkle.fluff.hiddenName : params.gooduser), window.wgULS(" 做出的修订版本 ", " 做出的修訂版本 "), Morebits.htmlNode("strong", params.goodid)]);
+          statelem.status([Morebits.htmlNode("strong", mw.language.convertNumber(count)), uls(" 个修订版本之前由 ", " 個修訂版本之前由 "), Morebits.htmlNode("strong", params.gooduserHidden ? Twinkle.fluff.hiddenName : params.gooduser), uls(" 做出的修订版本 ", " 做出的修訂版本 "), Morebits.htmlNode("strong", params.goodid)]);
           let summary;
           let extra_summary;
           switch (params.type) {
             case "vand":
-              summary = Twinkle.fluff.formatSummary("回退$USER做出的".concat(params.count).concat(window.wgULS("次编辑，到由", "次編輯，到由")).concat(params.gooduserHidden ? Twinkle.fluff.hiddenName : params.gooduser).concat(window.wgULS("做出的最后修订版本 ", "做出的最後修訂版本 ")), params.userHidden ? null : params.user);
+              summary = Twinkle.fluff.formatSummary(`回退$USER做出的${params.count}${uls("次编辑，到由", "次編輯，到由")}${params.gooduserHidden ? Twinkle.fluff.hiddenName : params.gooduser}${uls("做出的最后修订版本 ", "做出的最後修訂版本 ")}`, params.userHidden ? null : params.user);
               break;
             /* case 'norm': */
             /* falls through */
             default:
               if (Twinkle.getPref("offerReasonOnNormalRevert")) {
-                extra_summary = prompt("".concat(window.wgULS("可选的编辑摘要：", "可選的編輯摘要："), "                              "), params.summary);
+                extra_summary = prompt(`${uls("可选的编辑摘要：", "可選的編輯摘要：")}                              `, params.summary);
                 if (extra_summary === null) {
-                  statelem.error(window.wgULS("用户取消操作。", "使用者取消操作。"));
+                  statelem.error(uls("用户取消操作。", "使用者取消操作。"));
                   return;
                 }
                 userHasAlreadyConfirmedAction = true;
               }
-              summary = Twinkle.fluff.formatSummary("回退$USER做出的".concat(params.count).concat(window.wgULS("次编辑", "次編輯")), params.userHidden ? null : params.user, extra_summary);
+              summary = Twinkle.fluff.formatSummary(`回退$USER做出的${params.count}${uls("次编辑", "次編輯")}`, params.userHidden ? null : params.user, extra_summary);
               break;
           }
-          if (Twinkle.getPref("confirmOnFluff") && !userHasAlreadyConfirmedAction && !confirm(window.wgULS("回退页面：您确定吗？", "回退頁面：您確定嗎？"))) {
-            statelem.error(window.wgULS("用户取消操作。", "使用者取消操作。"));
+          if (Twinkle.getPref("confirmOnFluff") && !userHasAlreadyConfirmedAction && !confirm(uls("回退页面：您确定吗？", "回退頁面：您確定嗎？"))) {
+            statelem.error(uls("用户取消操作。", "使用者取消操作。"));
             return;
           }
           if (!Twinkle.fluff.skipTalk && Twinkle.getPref("openTalkPage").includes(params.type) && !params.userHidden && mw.config.get("wgUserName") !== params.user) {
@@ -17368,7 +16947,7 @@ var init_twinklefluff = __esm({
             Morebits.wiki.actionCompleted.redirect = params.pagename;
           }
           Morebits.wiki.actionCompleted.notice = "回退完成";
-          const wikiApi = new Morebits.wiki.api(window.wgULS("保存回退内容", "儲存回退內容"), query, Twinkle.fluff.callbacks.complete, statelem);
+          const wikiApi = new Morebits.wiki.api(uls("保存回退内容", "儲存回退內容"), query, Twinkle.fluff.callbacks.complete, statelem);
           wikiApi.params = params;
           wikiApi.post();
         },
@@ -17376,18 +16955,18 @@ var init_twinklefluff = __esm({
           const xml = apiobj.getXML();
           const $edit = $(xml).find("edit");
           if ($(xml).find("captcha").length > 0) {
-            apiobj.statelem.error(window.wgULS("不能回退，因服务器要求您输入验证码。", "不能回退，因伺服器要求您輸入驗證碼。"));
+            apiobj.statelem.error(uls("不能回退，因服务器要求您输入验证码。", "不能回退，因伺服器要求您輸入驗證碼。"));
           } else if ($edit.attr("nochange") === "") {
-            apiobj.statelem.error(window.wgULS("要回退到的版本与当前版本相同，没什么要做的", "要回退到的版本與目前版本相同，沒什麼要做的"));
+            apiobj.statelem.error(uls("要回退到的版本与当前版本相同，没什么要做的", "要回退到的版本與目前版本相同，沒什麼要做的"));
           } else {
             apiobj.statelem.info("完成");
             const {
               params
             } = apiobj;
             if (params.notifyUser && !params.userHidden) {
-              Morebits.status.info(window.wgULS("信息", "資訊"), [window.wgULS("开启用户 ", "開啟使用者 "), Morebits.htmlNode("strong", params.user), window.wgULS(" 的讨论页", " 的討論頁")]);
+              Morebits.status.info(uls("信息", "資訊"), [uls("开启用户 ", "開啟使用者 "), Morebits.htmlNode("strong", params.user), uls(" 的讨论页", " 的討論頁")]);
               const windowQuery = {
-                title: "User talk:".concat(params.user),
+                title: `User talk:${params.user}`,
                 action: "edit",
                 preview: "yes",
                 vanarticle: params.pagename.replace(/_/g, " "),
@@ -17417,15 +16996,15 @@ var init_twinklefluff = __esm({
       Twinkle.fluff.formatSummary = (builtInString, userName, customString) => {
         let result = builtInString;
         if (customString) {
-          result += "：".concat(Morebits.string.toUpperCaseFirstChar(customString));
+          result += `：${Morebits.string.toUpperCaseFirstChar(customString)}`;
         }
         if (/\$USER/.test(builtInString)) {
           if (userName) {
             const resultLen = unescape(encodeURIComponent(result.replace("$USER", ""))).length;
-            const contribsLink = "[[Special:Contributions/".concat(userName, "|").concat(userName, "]]");
+            const contribsLink = `[[Special:Contributions/${userName}|${userName}]]`;
             const contribsLen = unescape(encodeURIComponent(contribsLink)).length;
             if (resultLen + contribsLen <= 499) {
-              const talkLink = "（[[User talk:".concat(userName).concat(window.wgULS("|讨论]]）", "|討論]]）"));
+              const talkLink = `（[[User talk:${userName}${uls("|讨论]]）", "|討論]]）")}`;
               if (resultLen + contribsLen + unescape(encodeURIComponent(talkLink)).length <= 499) {
                 result = Morebits.string.safeReplace(result, "$USER", contribsLink + talkLink);
               } else {
@@ -17523,30 +17102,14 @@ var init_TwBatchDeleteDialog = __esm({
           selectedPages.value = list.map((item) => item.title);
         });
         (0, import_vue56.watch)(() => props.list.pages.map((item) => item.subpages), () => {
-          var _iterator54 = _createForOfIteratorHelper(props.list.pages), _step54;
-          try {
-            for (_iterator54.s(); !(_step54 = _iterator54.n()).done; ) {
-              const page = _step54.value;
-              if (page.subpages) {
-                var _iterator55 = _createForOfIteratorHelper(page.subpages), _step55;
-                try {
-                  for (_iterator55.s(); !(_step55 = _iterator55.n()).done; ) {
-                    const subpage = _step55.value;
-                    if (!selectedSubpages.value.includes(subpage.title)) {
-                      selectedSubpages.value = [...selectedSubpages.value, subpage.title];
-                    }
-                  }
-                } catch (err) {
-                  _iterator55.e(err);
-                } finally {
-                  _iterator55.f();
+          for (const page of props.list.pages) {
+            if (page.subpages) {
+              for (const subpage of page.subpages) {
+                if (!selectedSubpages.value.includes(subpage.title)) {
+                  selectedSubpages.value = [...selectedSubpages.value, subpage.title];
                 }
               }
             }
-          } catch (err) {
-            _iterator54.e(err);
-          } finally {
-            _iterator54.f();
           }
         }, {
           deep: true
@@ -17586,30 +17149,14 @@ var init_TwBatchDeleteDialog = __esm({
         const selectAll = () => {
           selectedPages.value = props.list.pages.map((item) => item.title);
           if (deleteSubpages.value) {
-            var _iterator56 = _createForOfIteratorHelper(props.list.pages), _step56;
-            try {
-              for (_iterator56.s(); !(_step56 = _iterator56.n()).done; ) {
-                const page = _step56.value;
-                if (page.subpages) {
-                  var _iterator57 = _createForOfIteratorHelper(page.subpages), _step57;
-                  try {
-                    for (_iterator57.s(); !(_step57 = _iterator57.n()).done; ) {
-                      const subpage = _step57.value;
-                      if (!selectedSubpages.value.includes(subpage.title)) {
-                        selectedSubpages.value = [...selectedSubpages.value, subpage.title];
-                      }
-                    }
-                  } catch (err) {
-                    _iterator57.e(err);
-                  } finally {
-                    _iterator57.f();
+            for (const page of props.list.pages) {
+              if (page.subpages) {
+                for (const subpage of page.subpages) {
+                  if (!selectedSubpages.value.includes(subpage.title)) {
+                    selectedSubpages.value = [...selectedSubpages.value, subpage.title];
                   }
                 }
               }
-            } catch (err) {
-              _iterator56.e(err);
-            } finally {
-              _iterator56.f();
             }
             const titlesToLoad = props.list.pages.filter((item) => !item.subpages).map((item) => item.title);
             if (titlesToLoad.length > 0) {
@@ -17962,7 +17509,7 @@ function render15(_ctx, _cache, $props, $setup, $data, $options) {
           return (0, import_vue57.openBlock)(), (0, import_vue57.createElementBlock)(
             import_vue57.Fragment,
             {
-              key: "".concat(item.title, "-sub")
+              key: `${item.title}-sub`
             },
             [item.subpages && item.subpages.length > 0 ? ((0, import_vue57.openBlock)(), (0, import_vue57.createElementBlock)("div", {
               key: 0,
@@ -18073,11 +17620,12 @@ var init_twinklebatchdelete = __esm({
     import_vue58 = require("vue");
     init_TwBatchDeleteDialog4();
     init_utc8();
+    init_useUls();
     /*! Twinkle.js - twinklebatchdelete.js */
     (function twinklebatchdelete() {
       Twinkle.batchdelete = () => {
         if (Morebits.userIsSysop && (mw.config.get("wgCurRevisionId") && mw.config.get("wgNamespaceNumber") > 0 || mw.config.get("wgCanonicalSpecialPageName") === "Prefixindex" || mw.config.get("wgCanonicalSpecialPageName") === "BrokenRedirects")) {
-          Twinkle.addPortletLink(Twinkle.batchdelete.callback, window.wgULS("批删", "批刪"), "tw-batch", window.wgULS("删除此分类或页面中的所有链接", "刪除此分類或頁面中的所有連結"));
+          Twinkle.addPortletLink(Twinkle.batchdelete.callback, uls("批删", "批刪"), "tw-batch", uls("删除此分类或页面中的所有链接", "刪除此分類或頁面中的所有連結"));
         }
       };
       Twinkle.batchdelete.unlinkCache = {};
@@ -18097,15 +17645,15 @@ var init_twinklebatchdelete = __esm({
               ref: (instance) => {
                 dialogInstance = instance;
               },
-              title: window.wgULS("批量删除", "批次刪除"),
+              title: uls("批量删除", "批次刪除"),
               reasonList: Twinkle.batchdelete.deletereasonlist,
               appendPunctuation: Morebits.string.appendPunctuation,
               list: listData,
               footerLinks: [{
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#batchdelete")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -18122,13 +17670,13 @@ var init_twinklebatchdelete = __esm({
                     subpageLister.workerSuccess();
                     return;
                   }
-                  const subpageApi = new Morebits.wiki.api(window.wgULS("正在获取 ", "正在取得 ") + pageName + window.wgULS(" 的子页面", " 的子頁面"), {
+                  const subpageApi = new Morebits.wiki.api(uls("正在获取 ", "正在取得 ") + pageName + uls(" 的子页面", " 的子頁面"), {
                     action: "query",
                     prop: "revisions|info|imageinfo",
                     generator: "allpages",
                     rvprop: "size",
                     inprop: "protection",
-                    gapprefix: "".concat(pageTitle.title, "/"),
+                    gapprefix: `${pageTitle.title}/`,
                     gapnamespace: pageTitle.namespace,
                     gaplimit: "max",
                     // Not used by API, but added for access in onSuccess()
@@ -18150,16 +17698,16 @@ var init_twinklebatchdelete = __esm({
                         metadata[metadata.length] = "redirect";
                       }
                       if (isProtected) {
-                        metadata[metadata.length] = window.wgULS("全保护，", "全保護，") + ($editprot.attr("expiry") === "infinity" ? window.wgULS("无限期", "無限期") : "".concat(new Morebits.date($editprot.attr("expiry")).calendar(UTC8_OFFSET_MINUTES), " (UTC+8)")) + window.wgULS("过期", "過期");
+                        metadata[metadata.length] = uls("全保护，", "全保護，") + ($editprot.attr("expiry") === "infinity" ? uls("无限期", "無限期") : `${new Morebits.date($editprot.attr("expiry")).calendar(UTC8_OFFSET_MINUTES)} (UTC+8)`) + uls("过期", "過期");
                       }
                       if (ns === "6") {
-                        metadata[metadata.length] = "".concat(window.wgULS("上传者：", "上傳者：") + $page.find("ii").attr("user"), "，").concat(window.wgULS("最后编辑：", "最後編輯：")).concat($page.find("rev").attr("user"));
+                        metadata[metadata.length] = `${uls("上传者：", "上傳者：") + $page.find("ii").attr("user")}，${uls("最后编辑：", "最後編輯：")}${$page.find("rev").attr("user")}`;
                       } else {
-                        metadata[metadata.length] = mw.language.convertNumber(size) + window.wgULS("字节", "位元組");
+                        metadata[metadata.length] = mw.language.convertNumber(size) + uls("字节", "位元組");
                       }
                       subpageList[subpageList.length] = {
                         title,
-                        label: title + (metadata.length ? " (".concat(metadata.join("; "), ")") : ""),
+                        label: title + (metadata.length ? ` (${metadata.join("; ")})` : ""),
                         isProtected
                       };
                     });
@@ -18233,8 +17781,8 @@ var init_twinklebatchdelete = __esm({
           query.titles = mw.config.get("wgPageName");
           query.gpllimit = Twinkle.getPref("batchMax");
         }
-        const statelem = new Morebits.status(window.wgULS("抓取页面列表", "抓取頁面列表"));
-        const wikiApi = new Morebits.wiki.api(window.wgULS("加载中…", "載入中…"), query, (apiobj) => {
+        const statelem = new Morebits.status(uls("抓取页面列表", "抓取頁面列表"));
+        const wikiApi = new Morebits.wiki.api(uls("加载中…", "載入中…"), query, (apiobj) => {
           const xml = apiobj.responseXML;
           const $pages = $(xml).find("page").filter(":not([missing])");
           $pages.each((_index, page) => {
@@ -18247,19 +17795,19 @@ var init_twinklebatchdelete = __esm({
             const size = $page.find("rev").attr("size");
             const metadata = [];
             if (isRedir) {
-              metadata[metadata.length] = window.wgULS("重定向", "重新導向");
+              metadata[metadata.length] = uls("重定向", "重新導向");
             }
             if (isProtected) {
-              metadata[metadata.length] = window.wgULS("全保护，", "全保護，") + ($editprot.attr("expiry") === "infinity" ? window.wgULS("无限期", "無限期") : "".concat(new Morebits.date($editprot.attr("expiry")).calendar(UTC8_OFFSET_MINUTES), " (UTC+8)")) + window.wgULS("过期", "過期");
+              metadata[metadata.length] = uls("全保护，", "全保護，") + ($editprot.attr("expiry") === "infinity" ? uls("无限期", "無限期") : `${new Morebits.date($editprot.attr("expiry")).calendar(UTC8_OFFSET_MINUTES)} (UTC+8)`) + uls("过期", "過期");
             }
             if (ns === "6") {
-              metadata[metadata.length] = "".concat(window.wgULS("上传者：", "上傳者：") + $page.find("ii").attr("user"), "，").concat(window.wgULS("最后编辑：", "最後編輯：")).concat($page.find("rev").attr("user"));
+              metadata[metadata.length] = `${uls("上传者：", "上傳者：") + $page.find("ii").attr("user")}，${uls("最后编辑：", "最後編輯：")}${$page.find("rev").attr("user")}`;
             } else {
-              metadata[metadata.length] = mw.language.convertNumber(size) + window.wgULS("字节", "位元組");
+              metadata[metadata.length] = mw.language.convertNumber(size) + uls("字节", "位元組");
             }
             listData.pages.push({
               title,
-              label: title + (metadata.length ? "（".concat(metadata.join("，"), "）") : ""),
+              label: title + (metadata.length ? `（${metadata.join("，")}）` : ""),
               isProtected
             });
           });
@@ -18268,39 +17816,39 @@ var init_twinklebatchdelete = __esm({
         wikiApi.post();
       };
       Twinkle.batchdelete.deletereasonlist = [{
-        label: window.wgULS("请选择", "請選擇"),
+        label: uls("请选择", "請選擇"),
         value: ""
       }, {
-        label: window.wgULS("G6：原作者提请删除或清空页面，且页面原作者仅有一人", "G6：原作者提請刪除或清空頁面，且頁面原作者僅有一人"),
-        value: window.wgULS("[[FWIKI:CSD#G6|G6]]：原作者提请删除或清空页面，且页面原作者仅有一人", "[[FWIKI:CSD#G6|G6]]：原作者提請刪除或清空頁面，且頁面原作者僅有一人")
+        label: uls("G6：原作者提请删除或清空页面，且页面原作者仅有一人", "G6：原作者提請刪除或清空頁面，且頁面原作者僅有一人"),
+        value: uls("[[FWIKI:CSD#G6|G6]]：原作者提请删除或清空页面，且页面原作者仅有一人", "[[FWIKI:CSD#G6|G6]]：原作者提請刪除或清空頁面，且頁面原作者僅有一人")
       }, {
-        label: window.wgULS("G9：孤立页面，比如没有主页面的讨论页、指向空页面的重定向等", "G9：孤立頁面，比如沒有主頁面的討論頁、指向空頁面的重定向等"),
-        value: window.wgULS("[[FWIKI:CSD#G9|G9]]：孤立页面", "[[FWIKI:CSD#G9|G9]]：孤立頁面")
+        label: uls("G9：孤立页面，比如没有主页面的讨论页、指向空页面的重定向等", "G9：孤立頁面，比如沒有主頁面的討論頁、指向空頁面的重定向等"),
+        value: uls("[[FWIKI:CSD#G9|G9]]：孤立页面", "[[FWIKI:CSD#G9|G9]]：孤立頁面")
       }, {
-        label: window.wgULS("R1：不能发挥实际作用的重定向。", "R1：不能發揮實際作用的重定向。"),
-        value: window.wgULS("[[FWIKI:CSD#R1|R1]]：不能发挥实际作用的重定向。", "[[FWIKI:CSD#R1|R1]]：不能發揮實際作用的重定向。")
+        label: uls("R1：不能发挥实际作用的重定向。", "R1：不能發揮實際作用的重定向。"),
+        value: uls("[[FWIKI:CSD#R1|R1]]：不能发挥实际作用的重定向。", "[[FWIKI:CSD#R1|R1]]：不能發揮實際作用的重定向。")
       }, {
-        label: window.wgULS("R2：名称与导向目标代表事物不一致或不完全一致的重定向。", "R2：名稱與導向目標代表事物不一致或不完全一致的重定向。"),
-        value: window.wgULS("[[FWIKI:CSD#R2|R2]]：名称与导向目标代表事物不一致或不完全一致的重定向。", "[[FWIKI:CSD#R2|R2]]：名稱與導向目標代表事物不一致或不完全一致的重定向。")
+        label: uls("R2：名称与导向目标代表事物不一致或不完全一致的重定向。", "R2：名稱與導向目標代表事物不一致或不完全一致的重定向。"),
+        value: uls("[[FWIKI:CSD#R2|R2]]：名称与导向目标代表事物不一致或不完全一致的重定向。", "[[FWIKI:CSD#R2|R2]]：名稱與導向目標代表事物不一致或不完全一致的重定向。")
       }, {
-        label: window.wgULS("F4：可被替代的合理使用文件", "F4：可被替代的合理使用檔案"),
-        value: window.wgULS("[[FWIKI:CSD#F4|F4]]：可被替代的合理使用文件", "[[FWIKI:CSD#F4|F4]]：可被替代的合理使用檔案")
+        label: uls("F4：可被替代的合理使用文件", "F4：可被替代的合理使用檔案"),
+        value: uls("[[FWIKI:CSD#F4|F4]]：可被替代的合理使用文件", "[[FWIKI:CSD#F4|F4]]：可被替代的合理使用檔案")
       }, {
-        label: window.wgULS("F5：没有被条目使用的非自由著作权文件、没有填写任何合理使用依据的非自由著作权文件", "F5：沒有被條目使用的非自由版權檔案、沒有填寫任何合理使用依據的非自由版權檔案"),
-        value: window.wgULS("[[FWIKI:CSD#F5|F5]]：没有被条目使用的非自由著作权文件、没有填写任何合理使用依据的非自由著作权文件", "[[FWIKI:CSD#F5|F5]]：沒有被條目使用的非自由版權檔案、沒有填寫任何合理使用依據的非自由版權檔案")
+        label: uls("F5：没有被条目使用的非自由著作权文件、没有填写任何合理使用依据的非自由著作权文件", "F5：沒有被條目使用的非自由版權檔案、沒有填寫任何合理使用依據的非自由版權檔案"),
+        value: uls("[[FWIKI:CSD#F5|F5]]：没有被条目使用的非自由著作权文件、没有填写任何合理使用依据的非自由著作权文件", "[[FWIKI:CSD#F5|F5]]：沒有被條目使用的非自由版權檔案、沒有填寫任何合理使用依據的非自由版權檔案")
       }, {
-        label: window.wgULS("O1：用户请求删除自己的用户页或其子页面", "O1：使用者請求刪除自己的使用者頁面或其子頁面"),
-        value: window.wgULS("[[FWIKI:CSD#O1|O1]]：用户请求删除自己的[[Help:用户页|用户页]]或其子页面。", "[[FWIKI:CSD#O1|O1]]：使用者請求刪除自己的[[Help:用户页|使用者頁面]]或其子頁面。")
+        label: uls("O1：用户请求删除自己的用户页或其子页面", "O1：使用者請求刪除自己的使用者頁面或其子頁面"),
+        value: uls("[[FWIKI:CSD#O1|O1]]：用户请求删除自己的[[Help:用户页|用户页]]或其子页面。", "[[FWIKI:CSD#O1|O1]]：使用者請求刪除自己的[[Help:用户页|使用者頁面]]或其子頁面。")
       }, {
-        label: window.wgULS("O2：空的分类（没有条目也没有子分类）", "O2：空的分類（沒有條目也沒有子分類）"),
-        value: window.wgULS("[[FWIKI:CSD#O2|O2]]：空的分类（没有条目也没有子分类）。", "[[FWIKI:CSD#O2|O2]]：空的分類（沒有條目也沒有子分類）。")
+        label: uls("O2：空的分类（没有条目也没有子分类）", "O2：空的分類（沒有條目也沒有子分類）"),
+        value: uls("[[FWIKI:CSD#O2|O2]]：空的分类（没有条目也没有子分类）。", "[[FWIKI:CSD#O2|O2]]：空的分類（沒有條目也沒有子分類）。")
       }, {
-        label: window.wgULS("O3：废弃草稿", "O3：廢棄草稿"),
-        value: window.wgULS("[[FWIKI:CSD#O3|O3]]：废弃草稿。", "[[FWIKI:CSD#O3|O3]]：廢棄草稿。")
+        label: uls("O3：废弃草稿", "O3：廢棄草稿"),
+        value: uls("[[FWIKI:CSD#O3|O3]]：废弃草稿。", "[[FWIKI:CSD#O3|O3]]：廢棄草稿。")
       }];
       Twinkle.batchdelete.callback.evaluate = (params, statusContainer) => {
-        Morebits.wiki.actionCompleted.notice = window.wgULS("批量删除已完成", "批次刪除已完成");
-        if (params.protectedCount > 0 && !confirm(window.wgULS("您正要删除 ", "您正要刪除 ") + mw.language.convertNumber(params.protectedCount) + window.wgULS(" 个全保护页面，您确定吗？", " 個全保護頁面，您確定嗎？"))) {
+        Morebits.wiki.actionCompleted.notice = uls("批量删除已完成", "批次刪除已完成");
+        if (params.protectedCount > 0 && !confirm(uls("您正要删除 ", "您正要刪除 ") + mw.language.convertNumber(params.protectedCount) + uls(" 个全保护页面，您确定吗？", " 個全保護頁面，您確定嗎？"))) {
           return;
         }
         const {
@@ -18332,7 +17880,7 @@ var init_twinklebatchdelete = __esm({
         const unlink_page = params.unlink_page;
         const unlink_file = params.unlink_file;
         if (!reason) {
-          void mw.notify(window.wgULS("您需要给出一个理由", "您需要給出一個理由"), {
+          void mw.notify(uls("您需要给出一个理由", "您需要給出一個理由"), {
             type: "warn",
             tag: "twinklebatchdelete"
           });
@@ -18340,10 +17888,10 @@ var init_twinklebatchdelete = __esm({
         }
         Morebits.status.init(statusContainer);
         if (pages.length === 0) {
-          Morebits.status.error(window.wgULS("错误", "錯誤"), window.wgULS("没有要删除的内容，中止", "沒有要刪除的內容，中止"));
+          Morebits.status.error(uls("错误", "錯誤"), uls("没有要删除的内容，中止", "沒有要刪除的內容，中止"));
           return;
         }
-        const pageDeleter = new Morebits.batchOperation(delete_page ? window.wgULS("正在删除页面", "正在刪除頁面") : window.wgULS("正在启动要求的任务", "正在啟動要求的任務"));
+        const pageDeleter = new Morebits.batchOperation(delete_page ? uls("正在删除页面", "正在刪除頁面") : uls("正在启动要求的任务", "正在啟動要求的任務"));
         pageDeleter.setOption("chunkSize", Twinkle.getPref("batchChunks"));
         pageDeleter.setOption("preserveIndividualStatusLines", delete_page);
         pageDeleter.setPageList(pages);
@@ -18354,14 +17902,14 @@ var init_twinklebatchdelete = __esm({
             delete_talk,
             delete_redirects,
             unlink_page,
-            unlink_file: unlink_file && new RegExp("^".concat(Morebits.namespaceRegex(6), ":"), "i").test(pageName),
+            unlink_file: unlink_file && new RegExp(`^${Morebits.namespaceRegex(6)}:`, "i").test(pageName),
             reason,
             pageDeleter
           };
-          const wikiPage = new Morebits.wiki.page(pageName, window.wgULS("正在删除页面 ", "正在刪除頁面 ") + pageName);
+          const wikiPage = new Morebits.wiki.page(pageName, uls("正在删除页面 ", "正在刪除頁面 ") + pageName);
           wikiPage.setCallbackParameters(workerParams);
           if (delete_page) {
-            wikiPage.setEditSummary("".concat(reason, "（批量）"));
+            wikiPage.setEditSummary(`${reason}（批量）`);
             wikiPage.setChangeTags(Twinkle.changeTags);
             wikiPage.suppressProtectWarning();
             wikiPage.deletePage(Twinkle.batchdelete.callbacks.doExtras, pageDeleter.workerFailure);
@@ -18370,7 +17918,7 @@ var init_twinklebatchdelete = __esm({
           }
         }, () => {
           if (delete_subpages) {
-            const subpageDeleter = new Morebits.batchOperation(window.wgULS("正在删除子页面", "正在刪除子頁面"));
+            const subpageDeleter = new Morebits.batchOperation(uls("正在删除子页面", "正在刪除子頁面"));
             subpageDeleter.setOption("chunkSize", Twinkle.getPref("batchChunks"));
             subpageDeleter.setOption("preserveIndividualStatusLines", true);
             subpageDeleter.setPageList(subpages);
@@ -18385,9 +17933,9 @@ var init_twinklebatchdelete = __esm({
                 reason,
                 pageDeleter: subpageDeleter
               };
-              const wikiPage = new Morebits.wiki.page(pageName, window.wgULS("正在删除子页面 ", "正在刪除子頁面 ") + pageName);
+              const wikiPage = new Morebits.wiki.page(pageName, uls("正在删除子页面 ", "正在刪除子頁面 ") + pageName);
               wikiPage.setCallbackParameters(workerParams);
-              wikiPage.setEditSummary("".concat(reason, "（批量）"));
+              wikiPage.setEditSummary(`${reason}（批量）`);
               wikiPage.setChangeTags(Twinkle.changeTags);
               wikiPage.suppressProtectWarning();
               wikiPage.deletePage(Twinkle.batchdelete.callbacks.doExtras, pageDeleter.workerFailure);
@@ -18414,7 +17962,7 @@ var init_twinklebatchdelete = __esm({
               bllimit: "max"
               // 500 is max for normal users, 5000 for bots and sysops
             };
-            wikiApi = new Morebits.wiki.api(window.wgULS("正在获取链入", "正在取得連入"), query, Twinkle.batchdelete.callbacks.unlinkBacklinksMain);
+            wikiApi = new Morebits.wiki.api(uls("正在获取链入", "正在取得連入"), query, Twinkle.batchdelete.callbacks.unlinkBacklinksMain);
             wikiApi.params = params;
             wikiApi.post();
           }
@@ -18426,7 +17974,7 @@ var init_twinklebatchdelete = __esm({
               iulimit: "max"
               // 500 is max for normal users, 5000 for bots and sysops
             };
-            wikiApi = new Morebits.wiki.api(window.wgULS("正在获取文件链入", "正在取得檔案連入"), query, Twinkle.batchdelete.callbacks.unlinkImageInstancesMain);
+            wikiApi = new Morebits.wiki.api(uls("正在获取文件链入", "正在取得檔案連入"), query, Twinkle.batchdelete.callbacks.unlinkImageInstancesMain);
             wikiApi.params = params;
             wikiApi.post();
           }
@@ -18439,7 +17987,7 @@ var init_twinklebatchdelete = __esm({
                 rdlimit: "max"
                 // 500 is max for normal users, 5000 for bots and sysops
               };
-              wikiApi = new Morebits.wiki.api(window.wgULS("正在获取重定向", "正在取得重新導向"), query, Twinkle.batchdelete.callbacks.deleteRedirectsMain);
+              wikiApi = new Morebits.wiki.api(uls("正在获取重定向", "正在取得重新導向"), query, Twinkle.batchdelete.callbacks.deleteRedirectsMain);
               wikiApi.params = params;
               wikiApi.post();
             }
@@ -18451,7 +17999,7 @@ var init_twinklebatchdelete = __esm({
                   action: "query",
                   titles: pageTitle.toText()
                 };
-                wikiApi = new Morebits.wiki.api(window.wgULS("正在检查讨论页面是否存在", "正在檢查討論頁面是否存在"), query, Twinkle.batchdelete.callbacks.deleteTalk);
+                wikiApi = new Morebits.wiki.api(uls("正在检查讨论页面是否存在", "正在檢查討論頁面是否存在"), query, Twinkle.batchdelete.callbacks.deleteTalk);
                 wikiApi.params = params;
                 wikiApi.params.talkPage = pageTitle.toText();
                 wikiApi.post();
@@ -18467,12 +18015,12 @@ var init_twinklebatchdelete = __esm({
           if (!pages.length) {
             return;
           }
-          const redirectDeleter = new Morebits.batchOperation(window.wgULS("正在删除到 ", "正在刪除到 ") + apiobj.params.page + window.wgULS(" 的重定向", " 的重新導向"));
+          const redirectDeleter = new Morebits.batchOperation(uls("正在删除到 ", "正在刪除到 ") + apiobj.params.page + uls(" 的重定向", " 的重新導向"));
           redirectDeleter.setOption("chunkSize", Twinkle.getPref("batchChunks"));
           redirectDeleter.setPageList(pages);
           redirectDeleter.run((pageName) => {
-            const wikiPage = new Morebits.wiki.page(pageName, window.wgULS("正在删除 ", "正在刪除 ") + pageName);
-            wikiPage.setEditSummary("[[FWIKI:CSD#G9|G9]]: ".concat(window.wgULS("指向已删页面“", "指向已刪頁面「")).concat(apiobj.params.page).concat(window.wgULS("”的重定向", "」的重新導向")));
+            const wikiPage = new Morebits.wiki.page(pageName, uls("正在删除 ", "正在刪除 ") + pageName);
+            wikiPage.setEditSummary(`[[FWIKI:CSD#G9|G9]]: ${uls("指向已删页面“", "指向已刪頁面「")}${apiobj.params.page}${uls("”的重定向", "」的重新導向")}`);
             wikiPage.setChangeTags(Twinkle.changeTags);
             wikiPage.deletePage(redirectDeleter.workerSuccess, redirectDeleter.workerFailure);
           });
@@ -18483,8 +18031,8 @@ var init_twinklebatchdelete = __esm({
           if (!exists) {
             return;
           }
-          const page = new Morebits.wiki.page(apiobj.params.talkPage, window.wgULS("正在删除页面 ", "正在刪除頁面 ") + apiobj.params.page + window.wgULS(" 的讨论页", " 的討論頁"));
-          page.setEditSummary("[[FWIKI:CSD#G9|G9]]: ".concat(window.wgULS("已删页面“", "已刪頁面「")).concat(apiobj.params.page).concat(window.wgULS("”的[[Help:讨论页|讨论页]]", "」的[[Help:討論頁|討論頁]]")));
+          const page = new Morebits.wiki.page(apiobj.params.talkPage, uls("正在删除页面 ", "正在刪除頁面 ") + apiobj.params.page + uls(" 的讨论页", " 的討論頁"));
+          page.setEditSummary(`[[FWIKI:CSD#G9|G9]]: ${uls("已删页面“", "已刪頁面「")}${apiobj.params.page}${uls("”的[[Help:讨论页|讨论页]]", "」的[[Help:討論頁|討論頁]]")}`);
           page.setChangeTags(Twinkle.changeTags);
           page.deletePage();
         },
@@ -18496,11 +18044,11 @@ var init_twinklebatchdelete = __esm({
           if (!pages.length) {
             return;
           }
-          const unlinker = new Morebits.batchOperation("正在取消到 ".concat(apiobj.params.page).concat(window.wgULS(" 的链入", " 的連入")));
+          const unlinker = new Morebits.batchOperation(`正在取消到 ${apiobj.params.page}${uls(" 的链入", " 的連入")}`);
           unlinker.setOption("chunkSize", Twinkle.getPref("batchChunks"));
           unlinker.setPageList(pages);
           unlinker.run((pageName) => {
-            const wikiPage = new Morebits.wiki.page(pageName, "正在取消 ".concat(pageName).concat(window.wgULS(" 上的链入", " 上的連入")));
+            const wikiPage = new Morebits.wiki.page(pageName, `正在取消 ${pageName}${uls(" 上的链入", " 上的連入")}`);
             const params = {
               ...apiobj.params
             };
@@ -18530,7 +18078,7 @@ var init_twinklebatchdelete = __esm({
             params.unlinker.workerSuccess(pageobj);
             return;
           }
-          pageobj.setEditSummary(window.wgULS("取消到已删页面", "取消到已刪頁面") + params.page + window.wgULS("的链入", "的連入"));
+          pageobj.setEditSummary(uls("取消到已删页面", "取消到已刪頁面") + params.page + uls("的链入", "的連入"));
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.setPageText(text);
           pageobj.setCreateOption("nocreate");
@@ -18545,11 +18093,11 @@ var init_twinklebatchdelete = __esm({
           if (!pages.length) {
             return;
           }
-          const unlinker = new Morebits.batchOperation("正在取消到 ".concat(apiobj.params.page).concat(window.wgULS(" 的链入", " 的連入")));
+          const unlinker = new Morebits.batchOperation(`正在取消到 ${apiobj.params.page}${uls(" 的链入", " 的連入")}`);
           unlinker.setOption("chunkSize", Twinkle.getPref("batchChunks"));
           unlinker.setPageList(pages);
           unlinker.run((pageName) => {
-            const wikiPage = new Morebits.wiki.page(pageName, "取消 ".concat(pageName).concat(window.wgULS(" 的文件使用", " 的檔案使用")));
+            const wikiPage = new Morebits.wiki.page(pageName, `取消 ${pageName}${uls(" 的文件使用", " 的檔案使用")}`);
             const params = {
               ...apiobj.params
             };
@@ -18565,7 +18113,7 @@ var init_twinklebatchdelete = __esm({
             params.unlinker.workerSuccess(pageobj);
             return;
           }
-          const image = params.page.replace(new RegExp("^".concat(Morebits.namespaceRegex(6), ":")), "");
+          const image = params.page.replace(new RegExp(`^${Morebits.namespaceRegex(6)}:`), "");
           let text;
           if (params.title in Twinkle.batchdelete.unlinkCache) {
             text = Twinkle.batchdelete.unlinkCache[params.title];
@@ -18574,14 +18122,14 @@ var init_twinklebatchdelete = __esm({
           }
           const old_text = text;
           const wikiPage = new Morebits.wikitext.page(text);
-          text = wikiPage.commentOutImage(image, window.wgULS("因文件已删，故注解", "因檔案已刪，故註解")).getText();
+          text = wikiPage.commentOutImage(image, uls("因文件已删，故注解", "因檔案已刪，故註解")).getText();
           Twinkle.batchdelete.unlinkCache[params.title] = text;
           if (text === old_text) {
-            pageobj.getStatusElement().error("在 ".concat(pageobj.getPageName(), " 上取消 ").concat(image).concat(window.wgULS(" 的文件使用失败", " 的檔案使用失敗")));
+            pageobj.getStatusElement().error(`在 ${pageobj.getPageName()} 上取消 ${image}${uls(" 的文件使用失败", " 的檔案使用失敗")}`);
             params.unlinker.workerFailure(pageobj);
             return;
           }
-          pageobj.setEditSummary(window.wgULS("取消使用已被删除文件", "取消使用已被刪除檔案") + image + window.wgULS("，因为：", "，因為：") + params.reason);
+          pageobj.setEditSummary(uls("取消使用已被删除文件", "取消使用已被刪除檔案") + image + uls("，因为：", "，因為：") + params.reason);
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.setPageText(text);
           pageobj.setCreateOption("nocreate");
@@ -18902,13 +18450,14 @@ var init_twinklebatchundelete = __esm({
     import_vue62 = require("vue");
     init_TwBatchUndeleteDialog4();
     init_utc8();
+    init_useUls();
     /*! Twinkle.js - twinklebatchundelete.js */
     (function twinklebatchundelete() {
       Twinkle.batchundelete = () => {
         if (!Morebits.userIsSysop || !mw.config.get("wgArticleId") || mw.config.get("wgNamespaceNumber") !== mw.config.get("wgNamespaceIds").user && mw.config.get("wgNamespaceNumber") !== mw.config.get("wgNamespaceIds").project) {
           return;
         }
-        Twinkle.addPortletLink(Twinkle.batchundelete.callback, window.wgULS("批复", "批復"), "tw-batch-undel", window.wgULS("反删除页面", "反刪除頁面"));
+        Twinkle.addPortletLink(Twinkle.batchundelete.callback, uls("批复", "批復"), "tw-batch-undel", uls("反删除页面", "反刪除頁面"));
       };
       Twinkle.batchundelete.callback = () => {
         var _dialogInstance$expos7, _dialogInstance$expos8, _dialogInstance$expos9;
@@ -18922,13 +18471,13 @@ var init_twinklebatchundelete = __esm({
               ref: (instance) => {
                 dialogInstance = instance;
               },
-              title: window.wgULS("批量反删除", "批次反刪除"),
+              title: uls("批量反删除", "批次反刪除"),
               list,
               footerLinks: [{
-                text: window.wgULS("Twinkle帮助", "Twinkle說明"),
+                text: uls("Twinkle帮助", "Twinkle說明"),
                 href: mw.util.getUrl("H:TW/DOC#batchundelete")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -18954,36 +18503,28 @@ var init_twinklebatchundelete = __esm({
           titles: mw.config.get("wgPageName"),
           gpllimit: Twinkle.getPref("batchMax")
         };
-        const statelem = new Morebits.status(window.wgULS("抓取页面列表", "抓取頁面列表"));
-        const wikiApi = new Morebits.wiki.api(window.wgULS("加载中…", "載入中…"), query, (apiobj) => {
+        const statelem = new Morebits.status(uls("抓取页面列表", "抓取頁面列表"));
+        const wikiApi = new Morebits.wiki.api(uls("加载中…", "載入中…"), query, (apiobj) => {
           const xml = apiobj.responseXML;
           const $pages = $(xml).find("page[missing]");
-          var _iterator58 = _createForOfIteratorHelper($pages.toArray()), _step58;
-          try {
-            for (_iterator58.s(); !(_step58 = _iterator58.n()).done; ) {
-              const page = _step58.value;
-              const $page = $(page);
-              const title = $page.attr("title");
-              const $editprot = $page.find('pr[type="create"][level="sysop"]');
-              const isProtected = $editprot.length > 0;
-              list.push({
-                title,
-                label: title + (isProtected ? "（".concat(window.wgULS("全保护，", "全保護，")).concat($editprot.attr("expiry") === "infinity" ? window.wgULS("无限期", "無限期") : "".concat(new Morebits.date($editprot.attr("expiry")).calendar(UTC8_OFFSET_MINUTES), " (UTC+8)").concat(window.wgULS("过期", "過期")), "）") : ""),
-                isProtected
-              });
-            }
-          } catch (err) {
-            _iterator58.e(err);
-          } finally {
-            _iterator58.f();
+          for (const page of $pages.toArray()) {
+            const $page = $(page);
+            const title = $page.attr("title");
+            const $editprot = $page.find('pr[type="create"][level="sysop"]');
+            const isProtected = $editprot.length > 0;
+            list.push({
+              title,
+              label: title + (isProtected ? `（${uls("全保护，", "全保護，")}${$editprot.attr("expiry") === "infinity" ? uls("无限期", "無限期") : `${new Morebits.date($editprot.attr("expiry")).calendar(UTC8_OFFSET_MINUTES)} (UTC+8)${uls("过期", "過期")}`}）` : ""),
+              isProtected
+            });
           }
         }, statelem);
         wikiApi.post();
       };
       Twinkle.batchundelete.callback.evaluate = (params, statusContainer) => {
-        Morebits.wiki.actionCompleted.notice = window.wgULS("反删除已完成", "反刪除已完成");
+        Morebits.wiki.actionCompleted.notice = uls("反删除已完成", "反刪除已完成");
         const numProtected = params.protectedCount;
-        if (numProtected > 0 && !confirm(window.wgULS("您正要反删除 ", "您正要反刪除 ") + numProtected + window.wgULS(" 个全保护页面，您确定吗？", " 個全保護頁面，您確定嗎？"))) {
+        if (numProtected > 0 && !confirm(uls("您正要反删除 ", "您正要反刪除 ") + numProtected + uls(" 个全保护页面，您确定吗？", " 個全保護頁面，您確定嗎？"))) {
           return;
         }
         const {
@@ -19004,10 +18545,10 @@ var init_twinklebatchundelete = __esm({
         }
         Morebits.status.init(statusContainer);
         if (pages.length === 0) {
-          Morebits.status.error(window.wgULS("错误", "錯誤"), window.wgULS("没什么要反删除的，取消操作", "沒什麼要反刪除的，取消操作"));
+          Morebits.status.error(uls("错误", "錯誤"), uls("没什么要反删除的，取消操作", "沒什麼要反刪除的，取消操作"));
           return;
         }
-        const pageUndeleter = new Morebits.batchOperation(window.wgULS("反删除页面", "反刪除頁面"));
+        const pageUndeleter = new Morebits.batchOperation(uls("反删除页面", "反刪除頁面"));
         pageUndeleter.setOption("chunkSize", Twinkle.getPref("batchChunks"));
         pageUndeleter.setOption("preserveIndividualStatusLines", true);
         pageUndeleter.setPageList(pages);
@@ -19018,9 +18559,9 @@ var init_twinklebatchundelete = __esm({
             reason,
             pageUndeleter
           };
-          const wikiPage = new Morebits.wiki.page(pageName, window.wgULS("反删除页面", "反刪除頁面") + pageName);
+          const wikiPage = new Morebits.wiki.page(pageName, uls("反删除页面", "反刪除頁面") + pageName);
           wikiPage.setCallbackParameters(pageParams);
-          wikiPage.setEditSummary("".concat(reason, " (批量)"));
+          wikiPage.setEditSummary(`${reason} (批量)`);
           wikiPage.setChangeTags(Twinkle.changeTags);
           wikiPage.suppressProtectWarning();
           wikiPage.setMaxRetries(3);
@@ -19045,7 +18586,7 @@ var init_twinklebatchundelete = __esm({
                 drvlimit: 1,
                 titles: talkpagename
               };
-              wikiApi = new Morebits.wiki.api(window.wgULS("检查讨论页的已删版本", "檢查討論頁的已刪版本"), query, Twinkle.batchundelete.callbacks.undeleteTalk);
+              wikiApi = new Morebits.wiki.api(uls("检查讨论页的已删版本", "檢查討論頁的已刪版本"), query, Twinkle.batchundelete.callbacks.undeleteTalk);
               wikiApi.params = params;
               wikiApi.params.talkPage = talkpagename;
               wikiApi.post();
@@ -19059,8 +18600,8 @@ var init_twinklebatchundelete = __esm({
           if (exists || !delrevs) {
             return;
           }
-          const page = new Morebits.wiki.page(apiobj.params.talkPage, window.wgULS("正在反删除", "正在反刪除") + apiobj.params.page + window.wgULS("的讨论页", "的討論頁"));
-          page.setEditSummary(window.wgULS("反删除“", "反刪除「") + apiobj.params.page + window.wgULS("”的[[Help:讨论页|讨论页]]", "」的[[Help:討論頁|討論頁]]"));
+          const page = new Morebits.wiki.page(apiobj.params.talkPage, uls("正在反删除", "正在反刪除") + apiobj.params.page + uls("的讨论页", "的討論頁"));
+          page.setEditSummary(uls("反删除“", "反刪除「") + apiobj.params.page + uls("”的[[Help:讨论页|讨论页]]", "」的[[Help:討論頁|討論頁]]"));
           page.setChangeTags(Twinkle.changeTags);
           page.undeletePage();
         }
@@ -19587,6 +19128,7 @@ var init_twinklebatchprotect = __esm({
     init_utc8();
     import_vue66 = require("vue");
     init_TwBatchProtectDialog4();
+    init_useUls();
     /*! Twinkle.js - twinklebatchprotect.js */
     (function twinklebatchprotect() {
       Twinkle.batchprotect = () => {
@@ -19621,10 +19163,10 @@ var init_twinklebatchprotect = __esm({
                 text: "保护条例",
                 href: mw.util.getUrl("FWIKI:PROT")
               }, {
-                text: window.wgULS("帮助文档", "幫助文檔"),
+                text: uls("帮助文档", "幫助文檔"),
                 href: mw.util.getUrl("H:TW/DOC#保护")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -19668,47 +19210,39 @@ var init_twinklebatchprotect = __esm({
           const response = apiobj.getResponse();
           const pages = response.query && response.query.pages || [];
           pages.sort(Twinkle.sortByNamespace);
-          var _iterator59 = _createForOfIteratorHelper(pages), _step59;
-          try {
-            for (_iterator59.s(); !(_step59 = _iterator59.n()).done; ) {
-              const page = _step59.value;
-              const metadata = [];
-              const missing = !!page.missing;
-              let editProt;
-              if (missing) {
-                metadata[metadata.length] = "页面不存在";
-                editProt = page.protection.findLast((protection) => {
-                  return protection.type === "create" && protection.level === "sysop";
-                });
+          for (const page of pages) {
+            const metadata = [];
+            const missing = !!page.missing;
+            let editProt;
+            if (missing) {
+              metadata[metadata.length] = "页面不存在";
+              editProt = page.protection.findLast((protection) => {
+                return protection.type === "create" && protection.level === "sysop";
+              });
+            } else {
+              if (page.redirect) {
+                metadata[metadata.length] = "重定向";
+              }
+              if (page.ns === 6) {
+                metadata[metadata.length] = `上传者：${page.imageinfo[0].user}，最后编辑者：${page.revisions[0].user}`;
               } else {
-                if (page.redirect) {
-                  metadata[metadata.length] = "重定向";
-                }
-                if (page.ns === 6) {
-                  metadata[metadata.length] = "上传者：".concat(page.imageinfo[0].user, "，最后编辑者：").concat(page.revisions[0].user);
-                } else {
-                  metadata[metadata.length] = "".concat(mw.language.convertNumber(page.revisions[0].size), "字节");
-                }
-                editProt = page.protection.findLast((protection) => {
-                  return protection.type === "edit" && protection.level === "sysop";
-                });
+                metadata[metadata.length] = `${mw.language.convertNumber(page.revisions[0].size)}字节`;
               }
-              if (editProt) {
-                metadata[metadata.length] = "".concat(missing ? "白纸" : "", "全保护").concat(editProt.expiry === "infinity" ? "（永久）" : "（".concat(new Morebits.date(editProt.expiry).calendar(UTC8_OFFSET_MINUTES), " (UTC+8)过期）"));
-              }
-              const {
-                title
-              } = page;
-              listData.pages.push({
-                title,
-                label: title + (metadata.length > 0 ? " (".concat(metadata.join("; "), ")") : ""),
-                isProtected: !!editProt
+              editProt = page.protection.findLast((protection) => {
+                return protection.type === "edit" && protection.level === "sysop";
               });
             }
-          } catch (err) {
-            _iterator59.e(err);
-          } finally {
-            _iterator59.f();
+            if (editProt) {
+              metadata[metadata.length] = `${missing ? "白纸" : ""}全保护${editProt.expiry === "infinity" ? "（永久）" : `（${new Morebits.date(editProt.expiry).calendar(UTC8_OFFSET_MINUTES)} (UTC+8)过期）`}`;
+            }
+            const {
+              title
+            } = page;
+            listData.pages.push({
+              title,
+              label: title + (metadata.length > 0 ? ` (${metadata.join("; ")})` : ""),
+              isProtected: !!editProt
+            });
           }
           listData.loaded = true;
         }, statelem);
@@ -19722,7 +19256,7 @@ var init_twinklebatchprotect = __esm({
         params.editexpiry = normalizeExpiry((_params$editexpiry = params.editexpiry) !== null && _params$editexpiry !== void 0 ? _params$editexpiry : "");
         params.moveexpiry = normalizeExpiry((_params$moveexpiry = params.moveexpiry) !== null && _params$moveexpiry !== void 0 ? _params$moveexpiry : "");
         params.createexpiry = normalizeExpiry((_params$createexpiry = params.createexpiry) !== null && _params$createexpiry !== void 0 ? _params$createexpiry : "");
-        if (params.protectedCount > 0 && !confirm("您即将对".concat(mw.language.convertNumber(params.protectedCount), "个全保护页面进行操作。您确定吗？"))) {
+        if (params.protectedCount > 0 && !confirm(`您即将对${mw.language.convertNumber(params.protectedCount)}个全保护页面进行操作。您确定吗？`)) {
           return;
         }
         if (!params.reason) {
@@ -19747,7 +19281,7 @@ var init_twinklebatchprotect = __esm({
             titles: pageName,
             format: "json"
           };
-          const wikiApi = new Morebits.wiki.api("正在检查页面“".concat(pageName, "”是否存在"), query, Twinkle.batchprotect.callbacks.main, null, batchOperation.workerFailure);
+          const wikiApi = new Morebits.wiki.api(`正在检查页面“${pageName}”是否存在`, query, Twinkle.batchprotect.callbacks.main, null, batchOperation.workerFailure);
           wikiApi.params = {
             page: pageName,
             batchOperation,
@@ -19763,7 +19297,7 @@ var init_twinklebatchprotect = __esm({
             apiobj.params.page = response.query.normalized[0].to;
           }
           const exists = !response.query.pages[0].missing;
-          const page = new Morebits.wiki.page(apiobj.params.page, "正在保护".concat(apiobj.params.page));
+          const page = new Morebits.wiki.page(apiobj.params.page, `正在保护${apiobj.params.page}`);
           let takenAction = false;
           if (exists && apiobj.params.editmodify) {
             page.setEditProtection(apiobj.params.editlevel, apiobj.params.editexpiry);
@@ -19778,7 +19312,7 @@ var init_twinklebatchprotect = __esm({
             takenAction = true;
           }
           if (!takenAction) {
-            Morebits.status.warn("正在保护“".concat(apiobj.params.page), "”页面".concat(exists ? "存在" : "不存在", "；无事可做，跳过"));
+            Morebits.status.warn(`正在保护“${apiobj.params.page}`, `”页面${exists ? "存在" : "不存在"}；无事可做，跳过`);
             apiobj.params.batchOperation.workerFailure(apiobj);
             return;
           }
@@ -19868,38 +19402,22 @@ var init_TwCloseDialog = __esm({
         const showSdreason = (0, import_vue68.computed)(() => selectedCode.value === "sd" && currentAction.value !== "noop" && !noop.value);
         const menuItems = (0, import_vue68.computed)(() => {
           const items = [];
-          var _iterator60 = _createForOfIteratorHelper(props.groups.entries()), _step60;
-          try {
-            for (_iterator60.s(); !(_step60 = _iterator60.n()).done; ) {
-              const [groupIndex, group] = _step60.value;
-              items.push({
-                value: "__group_".concat(groupIndex),
-                label: group.label,
-                disabled: true
-              });
-              var _iterator61 = _createForOfIteratorHelper(group.items), _step61;
-              try {
-                for (_iterator61.s(); !(_step61 = _iterator61.n()).done; ) {
-                  const item = _step61.value;
-                  const menuItem = {
-                    value: item.value,
-                    label: item.label
-                  };
-                  if (item.disabled) {
-                    menuItem.disabled = item.disabled;
-                  }
-                  items.push(menuItem);
-                }
-              } catch (err) {
-                _iterator61.e(err);
-              } finally {
-                _iterator61.f();
+          for (const [groupIndex, group] of props.groups.entries()) {
+            items.push({
+              value: `__group_${groupIndex}`,
+              label: group.label,
+              disabled: true
+            });
+            for (const item of group.items) {
+              const menuItem = {
+                value: item.value,
+                label: item.label
+              };
+              if (item.disabled) {
+                menuItem.disabled = item.disabled;
               }
+              items.push(menuItem);
             }
-          } catch (err) {
-            _iterator60.e(err);
-          } finally {
-            _iterator60.f();
           }
           return items;
         });
@@ -20005,7 +19523,7 @@ var init_TwCloseDialog = __esm({
 function render18(_ctx, _cache, $props, $setup, $data, $options) {
   return (0, import_vue69.openBlock)(), (0, import_vue69.createBlock)($setup["TwDialog"], {
     open: $setup.open,
-    title: "关闭存废讨论 · ".concat($props.title),
+    title: `关闭存废讨论 · ${$props.title}`,
     "script-name": "Twinkle",
     "footer-links": $props.footerLinks,
     "primary-action": $setup.primaryAction,
@@ -20125,11 +19643,14 @@ var init_TwCloseDialog3 = __esm({
 //! src/Twinkle/modules/twinkleclose.js
 var twinkleclose_exports = {};
 var import_vue70;
+var import_ext_gadget4;
 var init_twinkleclose = __esm({
   "src/Twinkle/modules/twinkleclose.js"() {
     "use strict";
     import_vue70 = require("vue");
     init_TwCloseDialog3();
+    import_ext_gadget4 = require("ext.gadget.Util");
+    init_useUls();
     /*! Twinkle.js - twinkleclose.js */
     (function twinkleclose() {
       const $body = $("body");
@@ -20150,74 +19671,96 @@ var init_twinkleclose = __esm({
           span.append(document.createTextNode(content));
           return span;
         };
-        $body.find("h1:has(.mw-headline),h2:has(.mw-headline),h3:has(.mw-headline),h4:has(.mw-headline),h5:has(.mw-headline),h6:has(.mw-headline)", "#bodyContent").each((index, element) => {
-          element.dataset.section = index + 1;
-        });
-        const selector = ":has(.mw-headline a:only-of-type):not(:has(+ div.NavFrame))";
-        const titles = $body.find("#bodyContent").find("h2".concat(selector, ":not(:has(+ p + h3)), h3").concat(selector));
+        const $content = $body.find("#bodyContent");
+        const headings = $content.find("h1, h2, h3, h4, h5, h6").filter((_index, element) => {
+          const id = (0, import_ext_gadget4.getHeadingId)(element);
+          return id !== "" && !id.startsWith("mw-toc") && element.closest("#toc, .toc, nav") === null;
+        }).toArray();
+        for (const [index, element] of headings.entries()) {
+          element.dataset.section = String(index + 1);
+        }
+        const isFollowedByNavFrame = (heading) => {
+          var _heading$closest, _next$classList$conta;
+          let next = ((_heading$closest = heading.closest(".mw-heading")) !== null && _heading$closest !== void 0 ? _heading$closest : heading).nextElementSibling;
+          while ((next === null || next === void 0 ? void 0 : next.tagName) === "SECTION") {
+            next = next.nextElementSibling;
+          }
+          return (_next$classList$conta = next === null || next === void 0 ? void 0 : next.classList.contains("NavFrame")) !== null && _next$classList$conta !== void 0 ? _next$classList$conta : false;
+        };
+        const subscribeLinkSelector = ".ext-discussiontools-init-section-subscribe-link";
         const delNode = document.createElement("strong");
         const delLink = document.createElement("a");
         delLink.append(spanTag("Black", "["));
-        delLink.append(spanTag("Red", window.wgULS("关闭讨论", "關閉討論")));
+        delLink.append(spanTag("Red", uls("关闭讨论", "關閉討論")));
         delLink.append(spanTag("Black", "]"));
         delNode.append(delLink);
-        var _iterator62 = _createForOfIteratorHelper(titles), _step62;
-        try {
-          for (_iterator62.s(); !(_step62 = _iterator62.n()).done; ) {
-            const current = _step62.value;
-            const headlinehref = $(current).find(".mw-headline a:not(.ext-discussiontools-init-section-subscribe-link)").attr("href");
-            if (headlinehref !== void 0) {
-              let title = null;
-              if (headlinehref.includes("redlink=1")) {
-                title = headlinehref.slice(19, -22);
-              } else {
-                const m = headlinehref.match(/\/wiki\/([^?]+)/, "$1");
-                if (m !== null) {
-                  [, title] = m;
-                }
-              }
-              if (title !== null) {
-                title = decodeURIComponent(title);
-                title = title.replace(/_/g, " ");
-                const pagenotexist = $(current).find(".mw-headline a").hasClass("new");
-                const {
-                  section
-                } = current.dataset;
-                const [node] = current.querySelectorAll(".mw-headline");
-                node.append(document.createTextNode(" "));
-                const tmpNode = delNode.cloneNode(true);
-                tmpNode.firstChild.href = "#".concat(section);
-                $(tmpNode.firstChild).on("click", () => {
-                  Twinkle.close.callback(title, section, pagenotexist);
-                  return false;
-                });
-                node.append(tmpNode);
-              }
+        for (const [index, current] of headings.entries()) {
+          var _link$getAttribute, _href$match, _current$querySelecto;
+          if (!current.matches("h2, h3") || isFollowedByNavFrame(current)) {
+            continue;
+          }
+          if (current.matches("h2")) {
+            const nextHeading = headings[index + 1];
+            if (nextHeading !== null && nextHeading !== void 0 && nextHeading.matches("h3, h4, h5, h6")) {
+              continue;
             }
           }
-        } catch (err) {
-          _iterator62.e(err);
-        } finally {
-          _iterator62.f();
+          const link = $(current).find(`a:not(${subscribeLinkSelector})`).get(0);
+          if (!link) {
+            continue;
+          }
+          const href = (_link$getAttribute = link.getAttribute("href")) !== null && _link$getAttribute !== void 0 ? _link$getAttribute : "";
+          const match = (_href$match = href.match(/\/wiki\/([^?#]+)/)) !== null && _href$match !== void 0 ? _href$match : href.match(/^\.\/([^?#]+)/);
+          if (!match) {
+            continue;
+          }
+          const title = match[1];
+          let normalized;
+          try {
+            normalized = decodeURIComponent(title);
+          } catch (error) {
+            if (!(error instanceof URIError)) {
+              throw error;
+            }
+            normalized = title;
+          }
+          normalized = normalized.replace(/_/g, " ");
+          const pagenotexist = link.classList.contains("new");
+          const {
+            section
+          } = current.dataset;
+          if (section === void 0) {
+            continue;
+          }
+          const node = (_current$querySelecto = current.querySelector(".mw-headline")) !== null && _current$querySelecto !== void 0 ? _current$querySelecto : current;
+          node.append(document.createTextNode(" "));
+          const tmpNode = delNode.cloneNode(true);
+          const anchor = tmpNode.firstChild;
+          anchor.href = `#${section}`;
+          $(anchor).on("click", () => {
+            Twinkle.close.callback(normalized, section, pagenotexist);
+            return false;
+          });
+          node.append(tmpNode);
         }
       };
       Twinkle.close.codes = [{
-        key: window.wgULS("请求无效", "請求無效"),
+        key: uls("请求无效", "請求無效"),
         value: {
           ir: {
-            label: window.wgULS("请求无效", "請求無效"),
+            label: uls("请求无效", "請求無效"),
             action: "keep"
           },
           rep: {
-            label: window.wgULS("重复提出，无效", "重複提出，無效"),
+            label: uls("重复提出，无效", "重複提出，無效"),
             action: "keep"
           },
           ne: {
-            label: window.wgULS("目标页面或文件不存在，无效", "目標頁面或檔案不存在，無效"),
+            label: uls("目标页面或文件不存在，无效", "目標頁面或檔案不存在，無效"),
             action: "keep"
           },
           nq: {
-            label: window.wgULS("提删者未获取提删资格，无效", "提刪者未取得提刪資格，無效"),
+            label: uls("提删者未获取提删资格，无效", "提刪者未取得提刪資格，無效"),
             action: "keep"
           }
         }
@@ -20234,62 +19777,62 @@ var init_twinkleclose = __esm({
             action: "keep"
           },
           tk: {
-            label: window.wgULS("暂时保留，改挂维护模板（收录标准等）", "暫時保留，改掛維護模板（收錄標準等）"),
-            value: window.wgULS("暂时保留", "暫時保留"),
+            label: uls("暂时保留，改挂维护模板（收录标准等）", "暫時保留，改掛維護模板（收錄標準等）"),
+            value: uls("暂时保留", "暫時保留"),
             action: "keep"
           },
           rr: {
-            label: window.wgULS("请求理由消失", "請求理由消失"),
+            label: uls("请求理由消失", "請求理由消失"),
             action: "keep",
             selected: Twinkle.getPref("XfdClose") === "nonadminonly"
           },
           dan: {
-            label: window.wgULS("删后重建", "刪後重建"),
+            label: uls("删后重建", "刪後重建"),
             action: "keep",
             adminonly: true
           }
         }
       }, {
-        key: window.wgULS("删除", "刪除"),
+        key: uls("删除", "刪除"),
         value: {
           d: {
-            label: window.wgULS("删除", "刪除"),
+            label: uls("删除", "刪除"),
             action: "del",
             adminonly: true,
             selected: Twinkle.getPref("XfdClose") === "all"
           },
           ic: {
-            label: window.wgULS("图像因侵权被删", "圖像因侵權被刪"),
+            label: uls("图像因侵权被删", "圖像因侵權被刪"),
             action: "del",
             adminonly: true
           }
         }
       }, {
-        key: window.wgULS("快速删除", "快速刪除"),
+        key: uls("快速删除", "快速刪除"),
         value: {
           sd: {
-            label: window.wgULS("快速删除", "快速刪除"),
+            label: uls("快速删除", "快速刪除"),
             action: "del"
           },
           lssd: {
-            label: window.wgULS("无来源或著作权信息，快速删除", "無來源或版權資訊，快速刪除"),
+            label: uls("无来源或著作权信息，快速删除", "無來源或版權資訊，快速刪除"),
             action: "del"
           },
           svg: {
-            label: window.wgULS("已改用SVG图形，快速删除", "已改用SVG圖形，快速刪除"),
+            label: uls("已改用SVG图形，快速删除", "已改用SVG圖形，快速刪除"),
             action: "del"
           },
           drep: {
-            label: window.wgULS("多次被删除，条目锁定", "多次被刪除，條目鎖定"),
+            label: uls("多次被删除，条目锁定", "多次被刪除，條目鎖定"),
             action: "del",
             adminonly: true
           }
         }
       }, {
-        key: window.wgULS("其他处理方法", "其他處理方法"),
+        key: uls("其他处理方法", "其他處理方法"),
         value: {
           c: {
-            label: window.wgULS("转交侵权", "轉交侵權"),
+            label: uls("转交侵权", "轉交侵權"),
             action: "noop"
           },
           r: {
@@ -20298,28 +19841,28 @@ var init_twinkleclose = __esm({
             adminonly: true
           },
           cr: {
-            label: window.wgULS("分类重定向", "分類重定向"),
+            label: uls("分类重定向", "分類重定向"),
             action: "keep",
             adminonly: true
           },
           m: {
-            label: window.wgULS("移动", "移動"),
+            label: uls("移动", "移動"),
             action: "keep",
             adminonly: true
           },
           merge: {
-            label: window.wgULS("并入", "併入"),
+            label: uls("并入", "併入"),
             action: "keep",
             adminonly: true
           },
           mergeapproved: {
-            label: window.wgULS("允许并入", "允許併入"),
+            label: uls("允许并入", "允許併入"),
             action: "keep",
             adminonly: true
           },
           nc: {
-            label: window.wgULS("无共识暂时保留", "無共識暫時保留"),
-            value: window.wgULS("无共识", "無共識"),
+            label: uls("无共识暂时保留", "無共識暫時保留"),
+            value: uls("无共识", "無共識"),
             action: "keep"
           }
         }
@@ -20334,7 +19877,7 @@ var init_twinkleclose = __esm({
             items: Object.entries(group.value).map(([key, itemProperties]) => {
               return {
                 value: key,
-                label: "".concat(key, "：").concat(itemProperties.label),
+                label: `${key}：${itemProperties.label}`,
                 action: itemProperties.action,
                 disabled: Twinkle.getPref("XfdClose") !== "all" && itemProperties.adminonly || itemProperties.disabled,
                 selected: itemProperties.selected
@@ -20367,7 +19910,7 @@ var init_twinkleclose = __esm({
                 text: "Twinkle帮助",
                 href: mw.util.getUrl("H:TW/DOC#close")
               }, {
-                text: window.wgULS("反馈意见", "回報意見"),
+                text: uls("反馈意见", "回報意見"),
                 href: mw.util.getUrl("HT:TW")
               }],
               onSubmit: (params, statusContainer) => {
@@ -20404,7 +19947,7 @@ var init_twinkleclose = __esm({
               break;
             }
             default:
-              void mw.notify("关闭存废讨论：未定义 ".concat(code), {
+              void mw.notify(`关闭存废讨论：未定义 ${code}`, {
                 type: "warn",
                 tag: "twinkleclose"
               });
@@ -20418,7 +19961,7 @@ var init_twinkleclose = __esm({
           Morebits.wiki.addCheckpoint();
           const page = new Morebits.wiki.page(params.title, "删除页面");
           if (params.code === "sd") {
-            Twinkle.speedy.callbacks.parseWikitext(params.title, "{{delete|".concat(params.sdreason, "}}"), (reason) => {
+            Twinkle.speedy.callbacks.parseWikitext(params.title, `{{delete|${params.sdreason}}}`, (reason) => {
               reason = prompt("输入删除理由，或点击确定以接受自动生成的：", reason);
               if (reason === null) {
                 page.getStatusElement().warn("没有执行删除");
@@ -20433,7 +19976,7 @@ var init_twinkleclose = __esm({
               }
             });
           } else {
-            page.setEditSummary("存废讨论通过：[[".concat(mw.config.get("wgPageName"), "#").concat(params.title, "]]"));
+            page.setEditSummary(`存废讨论通过：[[${mw.config.get("wgPageName")}#${params.title}]]`);
             page.setChangeTags(Twinkle.changeTags);
             page.deletePage(() => {
               page.getStatusElement().info("完成");
@@ -20476,12 +20019,12 @@ var init_twinkleclose = __esm({
           if (pages.length === 0) {
             return;
           }
-          const redirectDeleter = new Morebits.batchOperation(window.wgULS("正在删除到 ", "正在刪除到 ") + apiobj.params.title + window.wgULS(" 的重定向", " 的重新導向"));
+          const redirectDeleter = new Morebits.batchOperation(uls("正在删除到 ", "正在刪除到 ") + apiobj.params.title + uls(" 的重定向", " 的重新導向"));
           redirectDeleter.setOption("chunkSize", Twinkle.getPref("batchdeleteChunks"));
           redirectDeleter.setPageList(pages);
           redirectDeleter.run((pageName) => {
-            const wikiPage = new Morebits.wiki.page(pageName, window.wgULS("正在删除 ", "正在刪除 ") + pageName);
-            wikiPage.setEditSummary("[[FWIKI:CSD#G5|G5]]：".concat(window.wgULS("指向已删页面“", "指向已刪頁面「")).concat(apiobj.params.title).concat(window.wgULS("”的重定向", "」的重新導向")));
+            const wikiPage = new Morebits.wiki.page(pageName, uls("正在删除 ", "正在刪除 ") + pageName);
+            wikiPage.setEditSummary(`[[FWIKI:CSD#G5|G5]]：${uls("指向已删页面“", "指向已刪頁面「")}${apiobj.params.title}${uls("”的重定向", "」的重新導向")}`);
             wikiPage.setChangeTags(Twinkle.changeTags);
             wikiPage.deletePage(redirectDeleter.workerSuccess, redirectDeleter.workerFailure);
           });
@@ -20492,8 +20035,8 @@ var init_twinkleclose = __esm({
           if (!exists) {
             return;
           }
-          const page = new Morebits.wiki.page(apiobj.params.talkPage, window.wgULS("正在删除页面 ", "正在刪除頁面 ") + apiobj.params.title + window.wgULS(" 的讨论页", " 的討論頁"));
-          page.setEditSummary("[[FWIKI:CSD#G5|G5]]：".concat(window.wgULS("已删页面“", "已刪頁面「")).concat(apiobj.params.title).concat(window.wgULS("”的[[Help:讨论页|讨论页]]", "」的[[Help:討論頁|討論頁]]")));
+          const page = new Morebits.wiki.page(apiobj.params.talkPage, uls("正在删除页面 ", "正在刪除頁面 ") + apiobj.params.title + uls(" 的讨论页", " 的討論頁"));
+          page.setEditSummary(`[[FWIKI:CSD#G5|G5]]：${uls("已删页面“", "已刪頁面「")}${apiobj.params.title}${uls("”的[[Help:讨论页|讨论页]]", "」的[[Help:討論頁|討論頁]]")}`);
           page.setChangeTags(Twinkle.changeTags);
           page.deletePage();
         },
@@ -20508,11 +20051,12 @@ var init_twinkleclose = __esm({
           const pagetitle = mw.Title.newFromText(params.title);
           if (pagetitle.getNamespaceId() % 2 === 0) {
             const talkpagetitle = new mw.Title(pagetitle.getMainText(), pagetitle.getNamespaceId() + 1);
-            const talkpage = new Morebits.wiki.page(talkpagetitle.toString(), window.wgULS("标记讨论页", "標記討論頁"));
+            const talkpage = new Morebits.wiki.page(talkpagetitle.toString(), uls("标记讨论页", "標記討論頁"));
             const reason = params.messageData.value || params.messageData.label;
-            const vfdkept = "{{Old vfd multi|".concat(mw.config.get("wgPageName").split("/").slice(2).join("/"), "|").concat(reason, "}}\n");
+            const vfdkept = `{{Old vfd multi|${mw.config.get("wgPageName").split("/").slice(2).join("/")}|${reason}}}
+`;
             talkpage.setPrependText(vfdkept);
-            talkpage.setEditSummary("[[".concat(mw.config.get("wgPageName"), "#").concat(params.title, "]]：").concat(reason));
+            talkpage.setEditSummary(`[[${mw.config.get("wgPageName")}#${params.title}]]：${reason}`);
             talkpage.setChangeTags(Twinkle.changeTags);
             talkpage.setCreateOption("recreate");
             talkpage.prepend();
@@ -20524,7 +20068,8 @@ var init_twinkleclose = __esm({
             newtext = newtext.replace(/{{(substub|小小作品|cod|小小條目|小小条目)(\|(?:{{[^{}]*}}|[^{}])*)?}}\n*/gi, "");
           }
           if (params.code === "mergeapproved") {
-            const tag = "{{".concat("subst:").concat("Merge approved/auto|discuss=".concat(mw.config.get("wgPageName"), "#").concat(params.title, "}}\n"));
+            const tag = "{{".concat("subst:").concat(`Merge approved/auto|discuss=${mw.config.get("wgPageName")}#${params.title}}}
+`);
             const wikiPage = new Morebits.wikitext.page(newtext);
             newtext = wikiPage.insertAfterTemplates(tag, Twinkle.hatnoteRegex).getText();
           }
@@ -20533,7 +20078,7 @@ var init_twinkleclose = __esm({
             Twinkle.close.callbacks.talkend(params);
             return;
           }
-          const editsummary = "存废讨论关闭：[[".concat(mw.config.get("wgPageName"), "#").concat(params.title, "]]");
+          const editsummary = `存废讨论关闭：[[${mw.config.get("wgPageName")}#${params.title}]]`;
           pageobj.setPageText(newtext);
           pageobj.setEditSummary(editsummary);
           pageobj.setChangeTags(Twinkle.changeTags);
@@ -20564,12 +20109,16 @@ var init_twinkleclose = __esm({
           text = text.replace("\n<section end=backlog />", "");
           const bar = text.split("\n----\n");
           const split = bar[0].split("\n");
-          text = "".concat(split[0], "\n{{delh|").concat(params.code, "}}\n");
+          text = `${split[0]}
+{{delh|${params.code}}}
+`;
           text += split.slice(1).join("\n");
           const reason = params.messageData.value || params.messageData.label;
-          text += "\n<hr>\n: ".concat(reason);
+          text += `
+<hr>
+: ${reason}`;
           if (params.remark) {
-            text += "：".concat(Morebits.string.appendPunctuation(params.remark));
+            text += `：${Morebits.string.appendPunctuation(params.remark)}`;
           } else {
             text += "。";
           }
@@ -20578,7 +20127,9 @@ var init_twinkleclose = __esm({
           }
           text += "--~~".concat("~~", "\n{{delf}}");
           if (bar[1]) {
-            text += "\n----\n".concat(bar.slice(1).join("\n----\n"));
+            text += `
+----
+${bar.slice(1).join("\n----\n")}`;
           }
           if (send) {
             text += "\n<section end=backlog />";
@@ -20587,14 +20138,14 @@ var init_twinkleclose = __esm({
             text += "\n<section begin=backlog />";
           }
           pageobj.setPageText(text);
-          pageobj.setEditSummary("/* ".concat(params.title, " */ ").concat(reason));
+          pageobj.setEditSummary(`/* ${params.title} */ ${reason}`);
           pageobj.setChangeTags(Twinkle.changeTags);
           pageobj.setCreateOption("nocreate");
           pageobj.save(Twinkle.close.callbacks.disableLink);
         },
         disableLink: (pageobj) => {
           const params = pageobj.getCallbackParameters();
-          $("strong a[href=#".concat(params.section, "] span")).css("color", "#808080");
+          $(`strong a[href=#${params.section}] span`).css("color", "#808080");
         }
       };
       Twinkle.addInitCallback(Twinkle.close, "close");
@@ -20861,8 +20412,7 @@ var init_TwConfigPanel = __esm({
         const props = __props;
         const emit = __emit;
         const values = (0, import_vue75.reactive)({});
-        for (var _i0 = 0, _Object$entries5 = Object.entries(props.initialValues); _i0 < _Object$entries5.length; _i0++) {
-          const [key, value] = _Object$entries5[_i0];
+        for (const [key, value] of Object.entries(props.initialValues)) {
           values[key] = value;
         }
         const submitting = (0, import_vue75.ref)(false);
@@ -20923,7 +20473,7 @@ var init_TwConfigPanel = __esm({
           }
           return items;
         };
-        const helptipHtml = (tip) => tip.replace(/{{(.+?)}}/g, '<a href="'.concat(mw.util.getUrl("Template:"), '$1" rel="noopener" target="_blank">$1</a>')).replace(/\[\[(.+?)]]/g, '<a href="'.concat(mw.util.getUrl(""), '$1" rel="noopener" target="_blank">$1</a>'));
+        const helptipHtml = (tip) => tip.replace(/{{(.+?)}}/g, `<a href="${mw.util.getUrl("Template:")}$1" rel="noopener" target="_blank">$1</a>`).replace(/\[\[(.+?)]]/g, `<a href="${mw.util.getUrl("")}$1" rel="noopener" target="_blank">$1</a>`);
         const resetPref = (pref) => {
           const defaultValue = props.defaults[pref.name];
           switch (pref.type) {
@@ -20948,26 +20498,10 @@ var init_TwConfigPanel = __esm({
           }
         };
         const resetAll = () => {
-          var _iterator63 = _createForOfIteratorHelper(props.sections), _step63;
-          try {
-            for (_iterator63.s(); !(_step63 = _iterator63.n()).done; ) {
-              const section = _step63.value;
-              var _iterator64 = _createForOfIteratorHelper(section.preferences), _step64;
-              try {
-                for (_iterator64.s(); !(_step64 = _iterator64.n()).done; ) {
-                  const pref = _step64.value;
-                  resetPref(pref);
-                }
-              } catch (err) {
-                _iterator64.e(err);
-              } finally {
-                _iterator64.f();
-              }
+          for (const section of props.sections) {
+            for (const pref of section.preferences) {
+              resetPref(pref);
             }
-          } catch (err) {
-            _iterator63.e(err);
-          } finally {
-            _iterator63.f();
           }
         };
         const openListDialog = (pref) => {
@@ -21089,7 +20623,7 @@ function render20(_ctx, _cache, $props, $setup, $data, $options) {
           key: section.module,
           class: "toclevel-1"
         }, [(0, import_vue76.createElementVNode)("a", {
-          href: "#".concat(section.module)
+          href: `#${section.module}`
         }, (0, import_vue76.toDisplayString)(section.title), 9, _hoisted_56)]);
       }),
       128
@@ -21130,9 +20664,9 @@ function render20(_ctx, _cache, $props, $setup, $data, $options) {
               },
               [(0, import_vue76.createElementVNode)("label", {
                 class: "tw-config-label",
-                for: "tw-config-".concat(pref.name)
+                for: `tw-config-${pref.name}`
               }, (0, import_vue76.toDisplayString)(pref.label) + "：", 9, _hoisted_84), (0, import_vue76.createVNode)($setup["CdxTextInput"], {
-                id: "tw-config-".concat(pref.name),
+                id: `tw-config-${pref.name}`,
                 class: "tw-config-control",
                 "model-value": $setup.getString(pref.name),
                 "input-type": pref.type === "integer" ? "number" : "text",
@@ -21147,9 +20681,9 @@ function render20(_ctx, _cache, $props, $setup, $data, $options) {
               },
               [(0, import_vue76.createElementVNode)("label", {
                 class: "tw-config-label",
-                for: "tw-config-".concat(pref.name)
+                for: `tw-config-${pref.name}`
               }, (0, import_vue76.toDisplayString)(pref.label) + "：", 9, _hoisted_93), (0, import_vue76.createVNode)($setup["CdxSelect"], {
-                id: "tw-config-".concat(pref.name),
+                id: `tw-config-${pref.name}`,
                 class: "tw-config-control",
                 selected: $setup.getString(pref.name),
                 "menu-items": $setup.enumItems(pref),
@@ -21176,7 +20710,7 @@ function render20(_ctx, _cache, $props, $setup, $data, $options) {
                     key: item,
                     "model-value": $setup.getSet(pref.name),
                     "input-value": item,
-                    name: "twinkle-config-".concat(pref.name),
+                    name: `twinkle-config-${pref.name}`,
                     "onUpdate:modelValue": ($event) => $setup.updateSet(pref.name, item, $event)
                   }, {
                     default: (0, import_vue76.withCtx)(() => {
@@ -21203,9 +20737,9 @@ function render20(_ctx, _cache, $props, $setup, $data, $options) {
               },
               [(0, import_vue76.createElementVNode)("label", {
                 class: "tw-config-label",
-                for: "tw-config-".concat(pref.name)
+                for: `tw-config-${pref.name}`
               }, (0, import_vue76.toDisplayString)(pref.label) + "：", 9, _hoisted_124), (0, import_vue76.createVNode)($setup["CdxButton"], {
-                id: "tw-config-".concat(pref.name),
+                id: `tw-config-${pref.name}`,
                 class: "tw-config-control",
                 onClick: ($event) => $setup.openListDialog(pref)
               }, {
@@ -21364,22 +20898,23 @@ var init_twinkleconfig = __esm({
     "use strict";
     import_vue77 = require("vue");
     init_TwConfigPanel4();
+    init_useUls();
     /*! Twinkle.js - twinkleconfig.js */
     (function twinkleconfig() {
       const $body = $("body");
       Twinkle.config = {};
       Twinkle.config.watchlistEnums = {
-        yes: window.wgULS("永久加入到监视列表", "永久加入到監視清單"),
-        no: window.wgULS("不加入到监视列表", "不加入到監視清單"),
-        default: window.wgULS("遵守站点设置", "遵守站點設定"),
-        "1 week": window.wgULS("加入到监视列表1周", "加入到監視清單1週"),
-        "1 month": window.wgULS("加入到监视列表1个月", "加入到監視清單1個月"),
-        "3 months": window.wgULS("加入到监视列表3个月", "加入到監視清單3個月"),
-        "6 months": window.wgULS("加入到监视列表6个月", "加入到監視清單6個月")
+        yes: uls("永久加入到监视列表", "永久加入到監視清單"),
+        no: uls("不加入到监视列表", "不加入到監視清單"),
+        default: uls("遵守站点设置", "遵守站點設定"),
+        "1 week": uls("加入到监视列表1周", "加入到監視清單1週"),
+        "1 month": uls("加入到监视列表1个月", "加入到監視清單1個月"),
+        "3 months": uls("加入到监视列表3个月", "加入到監視清單3個月"),
+        "6 months": uls("加入到监视列表6个月", "加入到監視清單6個月")
       };
       Twinkle.config.commonSets = {
         csdCriteria: {
-          db: window.wgULS("自定义理由", "自訂理由"),
+          db: uls("自定义理由", "自訂理由"),
           g1: "G1",
           g2: "G2",
           g3: "G3",
@@ -21405,7 +20940,7 @@ var init_twinkleconfig = __esm({
         },
         csdCriteriaDisplayOrder: ["db", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "a1", "a2", "a3", "o1", "o2", "o3", "f1", "f2", "f3", "f4", "f5", "r1", "r2"],
         csdCriteriaNotification: {
-          db: window.wgULS("自定义理由", "自訂理由"),
+          db: uls("自定义理由", "自訂理由"),
           g1: "G1",
           g2: "G2",
           g3: "G3",
@@ -21431,7 +20966,7 @@ var init_twinkleconfig = __esm({
         },
         csdCriteriaNotificationDisplayOrder: ["db", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "a1", "a2", "a3", "o1", "o2", "o3", "f1", "f2", "f3", "f4", "f5", "r1", "r2"],
         csdAndDICriteria: {
-          db: window.wgULS("自定义理由", "自訂理由"),
+          db: uls("自定义理由", "自訂理由"),
           g1: "G1",
           g2: "G2",
           g3: "G3",
@@ -21457,16 +20992,16 @@ var init_twinkleconfig = __esm({
         },
         csdAndDICriteriaDisplayOrder: ["db", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "a1", "a2", "a3", "o1", "o2", "o3", "f1", "f2", "f3", "f4", "f5", "r1", "r2"],
         xfdCriteria: {
-          delete: window.wgULS("删除", "刪除"),
-          merge: window.wgULS("合并", "合併"),
-          fwdcsd: window.wgULS("转交自快速删除候选", "轉交自快速刪除候選"),
-          fame: window.wgULS("批量收录标准提删", "批次收錄標準提刪"),
-          substub: window.wgULS("批量小小作品提删", "批次小小作品提刪"),
-          batch: window.wgULS("批量其他提删", "批次其他提刪")
+          delete: uls("删除", "刪除"),
+          merge: uls("合并", "合併"),
+          fwdcsd: uls("转交自快速删除候选", "轉交自快速刪除候選"),
+          fame: uls("批量收录标准提删", "批次收錄標準提刪"),
+          substub: uls("批量小小作品提删", "批次小小作品提刪"),
+          batch: uls("批量其他提删", "批次其他提刪")
         },
         xfdCriteriaDisplayOrder: ["delete", "merge", "fwdcsd", "fame", "substub", "batch"],
         namespacesNoSpecial: {
-          0: window.wgULS("（条目）", "（條目）"),
+          0: uls("（条目）", "（條目）"),
           1: "Talk",
           2: "User",
           3: "User talk",
@@ -21493,7 +21028,7 @@ var init_twinkleconfig = __esm({
         }
       };
       Twinkle.config.sections = [{
-        title: window.wgULS("常规", "常規"),
+        title: uls("常规", "常規"),
         module: "general",
         preferences: [
           // TwinkleConfig.userTalkPageMode may take arguments:
@@ -21502,67 +21037,67 @@ var init_twinkleconfig = __esm({
           // 'blank': force open in a new window, even if such a window exists
           {
             name: "userTalkPageMode",
-            label: window.wgULS("当要打开用户讨论页时", "當要打開使用者討論頁時"),
+            label: uls("当要打开用户讨论页时", "當要打開使用者討論頁時"),
             type: "enum",
             enumValues: {
-              window: window.wgULS("在窗口中，替换成其它用户对话页", "在當前分頁，替換成其它用戶討論頁"),
-              tab: window.wgULS("在新标签页中", "在新分頁中"),
-              blank: window.wgULS("在全新的窗口中", "在新視窗中")
+              window: uls("在窗口中，替换成其它用户对话页", "在當前分頁，替換成其它用戶討論頁"),
+              tab: uls("在新标签页中", "在新分頁中"),
+              blank: uls("在全新的窗口中", "在新視窗中")
             }
           },
           // TwinkleConfig.dialogLargeFont (boolean)
           {
             name: "dialogLargeFont",
-            label: window.wgULS("在Twinkle对话框中使用大号字体", "在Twinkle對話方塊中使用大號字型"),
+            label: uls("在Twinkle对话框中使用大号字体", "在Twinkle對話方塊中使用大號字型"),
             type: "boolean"
           },
           // Twinkle.config.disabledModules (array)
           {
             name: "disabledModules",
-            label: window.wgULS("关闭指定的Twinkle模块", "關閉指定的Twinkle模組"),
-            helptip: window.wgULS("您在此选择的功能将无法使用，取消选择以重新启用功能。", "您在此選擇的功能將無法使用，取消選擇以重新啟用功能。"),
+            label: uls("关闭指定的Twinkle模块", "關閉指定的Twinkle模組"),
+            helptip: uls("您在此选择的功能将无法使用，取消选择以重新启用功能。", "您在此選擇的功能將無法使用，取消選擇以重新啟用功能。"),
             type: "set",
             setValues: {
-              arv: window.wgULS("告状", "告狀"),
+              arv: uls("告状", "告狀"),
               warn: "警告",
-              block: window.wgULS("封禁", "封鎖"),
+              block: uls("封禁", "封鎖"),
               talkback: "通告",
-              speedy: window.wgULS("速删", "速刪"),
-              copyvio: window.wgULS("侵权", "侵權"),
-              xfd: window.wgULS("提删", "提刪"),
-              image: window.wgULS("图权", "圖權"),
-              protect: window.wgULS("保护", "保護"),
-              tag: window.wgULS("标记", "標記"),
+              speedy: uls("速删", "速刪"),
+              copyvio: uls("侵权", "侵權"),
+              xfd: uls("提删", "提刪"),
+              image: uls("图权", "圖權"),
+              protect: uls("保护", "保護"),
+              tag: uls("标记", "標記"),
               stub: "小作品",
-              diff: window.wgULS("差异", "差異"),
-              unlink: window.wgULS("链入", "連入"),
+              diff: uls("差异", "差異"),
+              unlink: uls("链入", "連入"),
               fluff: "回退"
             }
           },
           // Twinkle.config.disabledSysopModules (array)
           {
             name: "disabledSysopModules",
-            label: window.wgULS("关闭指定的Twinkle管理员模块", "關閉指定的Twinkle管理員模組"),
-            helptip: window.wgULS("您在此选择的功能将无法使用，取消选择以重新启用功能。", "您在此選擇的功能將無法使用，取消選擇以重新啟用功能。"),
+            label: uls("关闭指定的Twinkle管理员模块", "關閉指定的Twinkle管理員模組"),
+            helptip: uls("您在此选择的功能将无法使用，取消选择以重新启用功能。", "您在此選擇的功能將無法使用，取消選擇以重新啟用功能。"),
             adminOnly: true,
             type: "set",
             setValues: {
-              batchdelete: window.wgULS("批删", "批刪"),
-              batchundelete: window.wgULS("批复", "批復")
+              batchdelete: uls("批删", "批刪"),
+              batchundelete: uls("批复", "批復")
             }
           }
         ]
       }, {
-        title: window.wgULS("告状", "告狀"),
+        title: uls("告状", "告狀"),
         module: "arv",
         preferences: [{
           name: "spiWatchReport",
-          label: window.wgULS("发起傀儡调查时加入到监视列表", "發起傀儡調查時加入到監視清單"),
+          label: uls("发起傀儡调查时加入到监视列表", "發起傀儡調查時加入到監視清單"),
           type: "enum",
           enumValues: Twinkle.config.watchlistEnums
         }]
       }, {
-        title: window.wgULS("封禁用户", "封鎖使用者"),
+        title: uls("封禁用户", "封鎖使用者"),
         module: "block",
         adminOnly: true,
         preferences: [
@@ -21570,49 +21105,49 @@ var init_twinkleconfig = __esm({
           // Whether to default to just blocking the /64 on or off
           {
             name: "defaultToBlock64",
-            label: window.wgULS("对于IPv6地址，默认选择封禁/64段", "對於IPv6地址，預設選擇封鎖/64段"),
+            label: uls("对于IPv6地址，默认选择封禁/64段", "對於IPv6地址，預設選擇封鎖/64段"),
             type: "boolean"
           },
           // TwinkleConfig.defaultToPartialBlocks (boolean)
           // Whether to default partial blocks on or off
           {
             name: "defaultToPartialBlocks",
-            label: window.wgULS("打开封禁菜单时默认选择部分封禁", "打開封鎖選單時預設選擇部分封鎖"),
+            label: uls("打开封禁菜单时默认选择部分封禁", "打開封鎖選單時預設選擇部分封鎖"),
             type: "boolean"
           },
           // TwinkleConfig.watchBlockNotices (string)
           // Watchlist setting for the page which has been dispatched an warning or notice
           {
             name: "watchBlockNotices",
-            label: window.wgULS("发送封禁模板时加入用户讨论页到监视列表", "發送封鎖模板時加入使用者討論頁到監視清單"),
+            label: uls("发送封禁模板时加入用户讨论页到监视列表", "發送封鎖模板時加入使用者討論頁到監視清單"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
           {
             name: "customBlockReasonList",
-            label: window.wgULS("自定义封禁理由", "自訂封鎖理由"),
-            helptip: window.wgULS("您可以加入常用的封禁理由。自定义的封禁理由会出现在一般的封禁理由下方。", "您可以加入常用的封鎖理由。自訂的封鎖理由會出現在一般的封鎖理由下方。"),
+            label: uls("自定义封禁理由", "自訂封鎖理由"),
+            helptip: uls("您可以加入常用的封禁理由。自定义的封禁理由会出现在一般的封禁理由下方。", "您可以加入常用的封鎖理由。自訂的封鎖理由會出現在一般的封鎖理由下方。"),
             type: "customList",
-            customListValueTitle: window.wgULS("使用封禁模板（默认为 uw-block1）", "使用封鎖模板（預設為 uw-block1）"),
-            customListLabelTitle: window.wgULS("“由于…您已被封禁”及封禁日志理由", "「由於…您已被封鎖」及封鎖日誌理由")
+            customListValueTitle: uls("使用封禁模板（默认为 uw-block1）", "使用封鎖模板（預設為 uw-block1）"),
+            customListLabelTitle: uls("“由于…您已被封禁”及封禁日志理由", "「由於…您已被封鎖」及封鎖日誌理由")
           }
         ]
       }, {
-        title: window.wgULS("图片删除", "圖片刪除"),
+        title: uls("图片删除", "圖片刪除"),
         module: "image",
         preferences: [
           // TwinkleConfig.notifyUserOnDeli (boolean)
           // If the user should be notified after placing a file deletion tag
           {
             name: "notifyUserOnDeli",
-            label: window.wgULS("默认勾选“通知创建者”", "預設勾選「通知建立者」"),
+            label: uls("默认勾选“通知创建者”", "預設勾選「通知建立者」"),
             type: "boolean"
           },
           // TwinkleConfig.deliWatchPage (string)
           // The watchlist setting of the page tagged for deletion.
           {
             name: "deliWatchPage",
-            label: window.wgULS("标记图片时加入到监视列表", "標記圖片時加入到監視清單"),
+            label: uls("标记图片时加入到监视列表", "標記圖片時加入到監視清單"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
@@ -21620,28 +21155,28 @@ var init_twinkleconfig = __esm({
           // The watchlist setting of the user talk page if a notification is placed.
           {
             name: "deliWatchUser",
-            label: window.wgULS("标记图片时加入创建者讨论页到监视列表", "標記圖片時加入建立者討論頁到監視清單"),
+            label: uls("标记图片时加入创建者讨论页到监视列表", "標記圖片時加入建立者討論頁到監視清單"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           }
         ]
       }, {
-        title: window.wgULS("保护", "保護"),
+        title: uls("保护", "保護"),
         module: "protect",
         preferences: [{
           name: "watchRequestedPages",
-          label: window.wgULS("请求保护页面时加入到监视列表", "請求保護頁面時加入到監視清單"),
+          label: uls("请求保护页面时加入到监视列表", "請求保護頁面時加入到監視清單"),
           type: "enum",
           enumValues: Twinkle.config.watchlistEnums
         }, {
           name: "watchPPTaggedPages",
-          label: window.wgULS("标记保护模板时加入到监视列表", "標記保護模板時加入到監視清單"),
+          label: uls("标记保护模板时加入到监视列表", "標記保護模板時加入到監視清單"),
           type: "enum",
           enumValues: Twinkle.config.watchlistEnums
         }, {
           name: "watchProtectedPages",
-          label: window.wgULS("保护时加入到监视列表", "保護時加入到監視清單"),
-          helptip: window.wgULS("若在保护后也标记页面，则使用标记页面的参数设置。", "若在保護後也標記頁面，則使用標記頁面的偏好設定。"),
+          label: uls("保护时加入到监视列表", "保護時加入到監視清單"),
+          helptip: uls("若在保护后也标记页面，则使用标记页面的参数设置。", "若在保護後也標記頁面，則使用標記頁面的偏好設定。"),
           adminOnly: true,
           type: "enum",
           enumValues: Twinkle.config.watchlistEnums
@@ -21655,66 +21190,66 @@ var init_twinkleconfig = __esm({
           // Option to automatically open the warning menu if the user talk page is opened post-reversion
           {
             name: "autoMenuAfterRollback",
-            label: window.wgULS("在Twinkle回退后自动打开用户讨论页上的Twinkle警告菜单", "在Twinkle回退後自動打開使用者討論頁上的Twinkle警告選單"),
-            helptip: window.wgULS("仅在选取下方对应框时才执行", "僅在選取下方對應框時才執行"),
+            label: uls("在Twinkle回退后自动打开用户讨论页上的Twinkle警告菜单", "在Twinkle回退後自動打開使用者討論頁上的Twinkle警告選單"),
+            helptip: uls("仅在选取下方对应框时才执行", "僅在選取下方對應框時才執行"),
             type: "boolean"
           },
           // TwinkleConfig.openTalkPage (array)
           // What types of actions that should result in opening of talk page
           {
             name: "openTalkPage",
-            label: window.wgULS("在这些类型的回退后打开用户讨论页", "在這些類別的回退後打開使用者討論頁"),
+            label: uls("在这些类型的回退后打开用户讨论页", "在這些類別的回退後打開使用者討論頁"),
             type: "set",
             setValues: {
-              norm: window.wgULS("常规回退", "常規回退"),
-              vand: window.wgULS("破坏回退", "破壞回退")
+              norm: uls("常规回退", "常規回退"),
+              vand: uls("破坏回退", "破壞回退")
             }
           },
           // TwinkleConfig.openTalkPageOnAutoRevert (bool)
           // Defines if talk page should be opened when calling revert from contribs or recent changes pages. If set to true, openTalkPage defines then if talk page will be opened.
           {
             name: "openTalkPageOnAutoRevert",
-            label: window.wgULS("在从用户贡献及最近更改中发起回退时打开用户讨论页", "在從使用者貢獻及近期變更中發起回退時打開使用者討論頁"),
-            helptip: window.wgULS("当它打开时，依赖上一个设置。", "當它打開時，依賴上一個設定。"),
+            label: uls("在从用户贡献及最近更改中发起回退时打开用户讨论页", "在從使用者貢獻及近期變更中發起回退時打開使用者討論頁"),
+            helptip: uls("当它打开时，依赖上一个设置。", "當它打開時，依賴上一個設定。"),
             type: "boolean"
           },
           // TwinkleConfig.rollbackInPlace (bool)
           //
           {
             name: "rollbackInPlace",
-            label: window.wgULS("在从用户贡献及最近更改中发起回退时不刷新页面", "在從使用者貢獻及近期變更中發起回退時不重新整理頁面"),
-            helptip: window.wgULS("当它打开时，Twinkle将不会在从用户贡献及最近更改中发起回退时刷新页面，允许您一次性回退多个编辑。", "當它打開時，Twinkle將不會在從使用者貢獻及近期變更中發起回退時重新整理頁面，允許您一次性回退多個編輯。"),
+            label: uls("在从用户贡献及最近更改中发起回退时不刷新页面", "在從使用者貢獻及近期變更中發起回退時不重新整理頁面"),
+            helptip: uls("当它打开时，Twinkle将不会在从用户贡献及最近更改中发起回退时刷新页面，允许您一次性回退多个编辑。", "當它打開時，Twinkle將不會在從使用者貢獻及近期變更中發起回退時重新整理頁面，允許您一次性回退多個編輯。"),
             type: "boolean"
           },
           // TwinkleConfig.markRevertedPagesAsMinor (array)
           // What types of actions that should result in marking edit as minor
           {
             name: "markRevertedPagesAsMinor",
-            label: window.wgULS("将这些类型的回退标记为小修改", "將這些類別的回退標記為小修改"),
+            label: uls("将这些类型的回退标记为小修改", "將這些類別的回退標記為小修改"),
             type: "set",
             setValues: {
-              norm: window.wgULS("常规回退", "常規回退"),
-              vand: window.wgULS("破坏回退", "破壞回退"),
-              torev: window.wgULS("“恢复此版本”", "「恢復此版本」")
+              norm: uls("常规回退", "常規回退"),
+              vand: uls("破坏回退", "破壞回退"),
+              torev: uls("“恢复此版本”", "「恢復此版本」")
             }
           },
           // TwinkleConfig.watchRevertedPages (array)
           // What types of actions that should result in forced addition to watchlist
           {
             name: "watchRevertedPages",
-            label: window.wgULS("把这些类型的回退加入到监视列表", "把這些類別的回退加入到監視清單"),
+            label: uls("把这些类型的回退加入到监视列表", "把這些類別的回退加入到監視清單"),
             type: "set",
             setValues: {
-              norm: window.wgULS("常规回退", "常規回退"),
-              vand: window.wgULS("破坏回退", "破壞回退"),
-              torev: window.wgULS("“恢复此版本”", "「恢復此版本」")
+              norm: uls("常规回退", "常規回退"),
+              vand: uls("破坏回退", "破壞回退"),
+              torev: uls("“恢复此版本”", "「恢復此版本」")
             }
           },
           // TwinkleConfig.watchRevertedExpiry
           // If any of the above items are selected, whether to expire the watch
           {
             name: "watchRevertedExpiry",
-            label: window.wgULS("当回退页面时，加入到监视列表的期限", "當回退頁面時，加入到監視清單的期限"),
+            label: uls("当回退页面时，加入到监视列表的期限", "當回退頁面時，加入到監視清單的期限"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
@@ -21722,14 +21257,14 @@ var init_twinkleconfig = __esm({
           // If to offer a prompt for extra summary reason for normal reverts, default to true
           {
             name: "offerReasonOnNormalRevert",
-            label: window.wgULS("常规回退时询问理由", "常規回退時詢問理由"),
-            helptip: window.wgULS("“常规”回退是中间的那个[回退]链接。", "「常規」回退是中間的那個[回退]連結。"),
+            label: uls("常规回退时询问理由", "常規回退時詢問理由"),
+            helptip: uls("“常规”回退是中间的那个[回退]链接。", "「常規」回退是中間的那個[回退]連結。"),
             type: "boolean"
           },
           {
             name: "confirmOnFluff",
-            label: window.wgULS("回退前要求确认（所有设备）", "回退前要求確認（所有裝置）"),
-            helptip: window.wgULS("对于使用移动设备的用户，或者意志不坚定的。", "對於使用行動裝置的使用者，或者意志不堅定的。"),
+            label: uls("回退前要求确认（所有设备）", "回退前要求確認（所有裝置）"),
+            helptip: uls("对于使用移动设备的用户，或者意志不坚定的。", "對於使用行動裝置的使用者，或者意志不堅定的。"),
             type: "boolean"
           },
           // TwinkleConfig.showRollbackLinks (array)
@@ -21738,44 +21273,44 @@ var init_twinkleconfig = __esm({
           // Note from TTO: |contribs| seems to be equal to |others| + |mine|, i.e. redundant, so I left it out heres
           {
             name: "showRollbackLinks",
-            label: window.wgULS("在这些页面上显示回退链接", "在這些頁面上顯示回退連結"),
+            label: uls("在这些页面上显示回退链接", "在這些頁面上顯示回退連結"),
             type: "set",
             setValues: {
-              diff: window.wgULS("差异", "差異"),
-              history: window.wgULS("历史记录", "歷史記錄"),
-              others: window.wgULS("其它用户的贡献", "其它使用者的貢獻"),
-              mine: window.wgULS("我的贡献", "我的貢獻"),
-              recentchanges: window.wgULS("最近更改", "近期變更"),
-              recentchangeslinked: window.wgULS("相关更改", "相關變更")
+              diff: uls("差异", "差異"),
+              history: uls("历史记录", "歷史記錄"),
+              others: uls("其它用户的贡献", "其它使用者的貢獻"),
+              mine: uls("我的贡献", "我的貢獻"),
+              recentchanges: uls("最近更改", "近期變更"),
+              recentchangeslinked: uls("相关更改", "相關變更")
             }
           },
           {
             name: "customRevertSummary",
             label: "回退理由",
-            helptip: window.wgULS("在查看差异时可选，仅善意回退、常规回退、恢复此版本", "在檢視差異時可選，僅善意回退、常規回退、恢復此版本"),
+            helptip: uls("在查看差异时可选，仅善意回退、常规回退、恢复此版本", "在檢視差異時可選，僅善意回退、常規回退、恢復此版本"),
             type: "customList",
             customListValueTitle: "理由",
-            customListLabelTitle: window.wgULS("显示的文字", "顯示的文字")
+            customListLabelTitle: uls("显示的文字", "顯示的文字")
           }
         ]
       }, {
-        title: window.wgULS("快速删除", "快速刪除"),
+        title: uls("快速删除", "快速刪除"),
         module: "speedy",
         preferences: [
           {
             name: "speedySelectionStyle",
-            label: window.wgULS("什么时候执行标记或删除", "什麼時候執行標記或刪除"),
+            label: uls("什么时候执行标记或删除", "什麼時候執行標記或刪除"),
             type: "enum",
             enumValues: {
-              buttonClick: window.wgULS("当我点“提交”时", "當我點「提交」時"),
-              radioClick: window.wgULS("当我点一个选项时", "當我點一個選項時")
+              buttonClick: uls("当我点“提交”时", "當我點「提交」時"),
+              radioClick: uls("当我点一个选项时", "當我點一個選項時")
             }
           },
           // TwinkleConfig.watchSpeedyPages (array)
           // Whether to add speedy tagged pages to watchlist
           {
             name: "watchSpeedyPages",
-            label: window.wgULS("将以下理由加入到监视列表", "將以下理由加入到監視清單"),
+            label: uls("将以下理由加入到监视列表", "將以下理由加入到監視清單"),
             type: "set",
             setValues: Twinkle.config.commonSets.csdCriteria,
             setDisplayOrder: Twinkle.config.commonSets.csdCriteriaDisplayOrder
@@ -21784,7 +21319,7 @@ var init_twinkleconfig = __esm({
           // If any of the above items are selected, whether to expire the watch
           {
             name: "watchSpeedyExpiry",
-            label: window.wgULS("当标记页面时，加入到监视列表的期限", "當標記頁面時，加入到監視清單的期限"),
+            label: uls("当标记页面时，加入到监视列表的期限", "當標記頁面時，加入到監視清單的期限"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
@@ -21792,15 +21327,15 @@ var init_twinkleconfig = __esm({
           // If, when applying speedy template to page, to mark the page as patrolled (if the page was reached from NewPages)
           {
             name: "markSpeedyPagesAsPatrolled",
-            label: window.wgULS("标记时标记页面为已巡查（如可能）", "標記時標記頁面為已巡查（如可能）"),
+            label: uls("标记时标记页面为已巡查（如可能）", "標記時標記頁面為已巡查（如可能）"),
             type: "boolean"
           },
           // TwinkleConfig.notifyUserOnSpeedyDeletionNomination (array)
           // What types of actions should result that the author of the page being notified of nomination
           {
             name: "notifyUserOnSpeedyDeletionNomination",
-            label: window.wgULS("仅在使用以下理由时通知页面创建者", "僅在使用以下理由時通知頁面建立者"),
-            helptip: window.wgULS("尽管您在对话框中选择通知，通知仍只会在使用这些理由时发出。", "儘管您在對話方塊中選擇通知，通知仍只會在使用這些理由時發出。"),
+            label: uls("仅在使用以下理由时通知页面创建者", "僅在使用以下理由時通知頁面建立者"),
+            helptip: uls("尽管您在对话框中选择通知，通知仍只会在使用这些理由时发出。", "儘管您在對話方塊中選擇通知，通知仍只會在使用這些理由時發出。"),
             type: "set",
             setValues: Twinkle.config.commonSets.csdCriteriaNotification,
             setDisplayOrder: Twinkle.config.commonSets.csdCriteriaNotificationDisplayOrder
@@ -21808,7 +21343,7 @@ var init_twinkleconfig = __esm({
           // TwinkleConfig.promptForSpeedyDeletionSummary (array of strings)
           {
             name: "promptForSpeedyDeletionSummary",
-            label: window.wgULS("使用以下理由删除时允许编辑删除理由", "使用以下理由刪除時允許編輯刪除理由"),
+            label: uls("使用以下理由删除时允许编辑删除理由", "使用以下理由刪除時允許編輯刪除理由"),
             adminOnly: true,
             type: "set",
             setValues: Twinkle.config.commonSets.csdAndDICriteria,
@@ -21818,7 +21353,7 @@ var init_twinkleconfig = __esm({
           // What types of actions that should result user talk page to be opened when speedily deleting (admin only)
           {
             name: "openUserTalkPageOnSpeedyDelete",
-            label: window.wgULS("使用以下理由时打开用户讨论页", "使用以下理由時打開使用者討論頁"),
+            label: uls("使用以下理由时打开用户讨论页", "使用以下理由時打開使用者討論頁"),
             adminOnly: true,
             type: "set",
             setValues: Twinkle.config.commonSets.csdAndDICriteria,
@@ -21828,13 +21363,13 @@ var init_twinkleconfig = __esm({
           // If talk page if exists should also be deleted (CSD G8) when spedying a page (admin only)
           {
             name: "deleteTalkPageOnDelete",
-            label: window.wgULS("默认勾选“删除讨论页”", "預設勾選「刪除討論頁」"),
+            label: uls("默认勾选“删除讨论页”", "預設勾選「刪除討論頁」"),
             adminOnly: true,
             type: "boolean"
           },
           {
             name: "deleteRedirectsOnDelete",
-            label: window.wgULS("默认勾选“删除重定向”", "預設勾選「刪除重新導向」"),
+            label: uls("默认勾选“删除重定向”", "預設勾選「刪除重新導向」"),
             adminOnly: true,
             type: "boolean"
           },
@@ -21842,8 +21377,8 @@ var init_twinkleconfig = __esm({
           // Make the CSD screen default to "delete" instead of "tag" (admin only)
           {
             name: "deleteSysopDefaultToDelete",
-            label: window.wgULS("默认为直接删除而不是标记", "預設為直接刪除而不是標記"),
-            helptip: window.wgULS("若已放置快速删除标记，则永远默认为删除模式。", "若已放置快速刪除標記，則永遠預設為刪除模式。"),
+            label: uls("默认为直接删除而不是标记", "預設為直接刪除而不是標記"),
+            helptip: uls("若已放置快速删除标记，则永远默认为删除模式。", "若已放置快速刪除標記，則永遠預設為刪除模式。"),
             adminOnly: true,
             type: "boolean"
           },
@@ -21851,181 +21386,181 @@ var init_twinkleconfig = __esm({
           // Defines the width of the Twinkle SD window in pixels
           {
             name: "speedyWindowWidth",
-            label: window.wgULS("快速删除对话框宽度（像素）", "快速刪除對話方塊寬度（像素）"),
+            label: uls("快速删除对话框宽度（像素）", "快速刪除對話方塊寬度（像素）"),
             type: "integer"
           },
           // TwinkleConfig.speedyWindowWidth (integer)
           // Defines the width of the Twinkle SD window in pixels
           {
             name: "speedyWindowHeight",
-            label: window.wgULS("快速删除对话框高度（像素）", "快速刪除對話方塊高度（像素）"),
-            helptip: window.wgULS("若您有一台很大的显示器，您可以将此调高。", "若您有一台很大的顯示器，您可以將此調高。"),
+            label: uls("快速删除对话框高度（像素）", "快速刪除對話方塊高度（像素）"),
+            helptip: uls("若您有一台很大的显示器，您可以将此调高。", "若您有一台很大的顯示器，您可以將此調高。"),
             type: "integer"
           },
           {
             name: "logSpeedyNominations",
-            label: window.wgULS("在用户空间中记录所有快速删除提名", "在使用者空間中記錄所有快速刪除提名"),
-            helptip: window.wgULS("非管理员无法访问到已删除的贡献，用户空间日志提供了一个很好的方法来记录这些历史。", "非管理員無法存取到已刪除的貢獻，使用者空間日誌提供了一個很好的方法來記錄這些歷史。"),
+            label: uls("在用户空间中记录所有快速删除提名", "在使用者空間中記錄所有快速刪除提名"),
+            helptip: uls("非管理员无法访问到已删除的贡献，用户空间日志提供了一个很好的方法来记录这些历史。", "非管理員無法存取到已刪除的貢獻，使用者空間日誌提供了一個很好的方法來記錄這些歷史。"),
             type: "boolean"
           },
           {
             name: "speedyLogPageName",
-            label: window.wgULS("在此页保留日志", "在此頁保留日誌"),
-            helptip: window.wgULS("在此框中输入子页面名称，您将在User:<i>用户名</i>/<i>子页面</i>找到CSD日志。仅在启用日志时工作。", "在此框中輸入子頁面名稱，您將在User:<i>使用者名稱</i>/<i>子頁面</i>找到CSD日誌。僅在啟用日誌時工作。"),
+            label: uls("在此页保留日志", "在此頁保留日誌"),
+            helptip: uls("在此框中输入子页面名称，您将在User:<i>用户名</i>/<i>子页面</i>找到CSD日志。仅在启用日志时工作。", "在此框中輸入子頁面名稱，您將在User:<i>使用者名稱</i>/<i>子頁面</i>找到CSD日誌。僅在啟用日誌時工作。"),
             type: "string"
           },
           {
             name: "noLogOnSpeedyNomination",
-            label: window.wgULS("在使用以下理由时不做记录", "在使用以下理由時不做記錄"),
+            label: uls("在使用以下理由时不做记录", "在使用以下理由時不做記錄"),
             type: "set",
             setValues: Twinkle.config.commonSets.csdAndDICriteria,
             setDisplayOrder: Twinkle.config.commonSets.csdAndDICriteriaDisplayOrder
           },
           {
             name: "enlargeG7Input",
-            label: window.wgULS("扩大CSD G7的按钮", "擴大CSD G7的按鈕"),
-            helptip: window.wgULS("扩为默认的两倍大。", "擴為預設的兩倍大。"),
+            label: uls("扩大CSD G7的按钮", "擴大CSD G7的按鈕"),
+            helptip: uls("扩为默认的两倍大。", "擴為預設的兩倍大。"),
             type: "boolean"
           }
         ]
       }, {
-        title: window.wgULS("标记", "標記"),
+        title: uls("标记", "標記"),
         module: "tag",
         preferences: [{
           name: "watchTaggedPages",
-          label: window.wgULS("标记时加入到监视列表", "標記時加入到監視清單"),
+          label: uls("标记时加入到监视列表", "標記時加入到監視清單"),
           type: "enum",
           enumValues: Twinkle.config.watchlistEnums
         }, {
           name: "watchMergeDiscussions",
-          label: window.wgULS("加入合并讨论时监视讨论页", "加入合併討論時監視討論頁"),
+          label: uls("加入合并讨论时监视讨论页", "加入合併討論時監視討論頁"),
           type: "enum",
           enumValues: Twinkle.config.watchlistEnums
         }, {
           name: "markTaggedPagesAsMinor",
-          label: window.wgULS("将标记标记为小修改", "將標記標記為小修改"),
+          label: uls("将标记标记为小修改", "將標記標記為小修改"),
           type: "boolean"
         }, {
           name: "markTaggedPagesAsPatrolled",
-          label: window.wgULS("默认勾选“标记页面为已巡查”框", "預設勾選「標記頁面為已巡查」框"),
+          label: uls("默认勾选“标记页面为已巡查”框", "預設勾選「標記頁面為已巡查」框"),
           type: "boolean"
         }, {
           name: "groupByDefault",
-          label: window.wgULS("默认勾选“合并到{{multiple issues}}”复选框", "預設勾選「合併到{{multiple issues}}」核取方塊"),
+          label: uls("默认勾选“合并到{{multiple issues}}”复选框", "預設勾選「合併到{{multiple issues}}」核取方塊"),
           type: "boolean"
         }, {
           name: "tagArticleSortOrder",
-          label: window.wgULS("条目标记的默认查看方式", "條目標記的預設檢視方式"),
+          label: uls("条目标记的默认查看方式", "條目標記的預設檢視方式"),
           type: "enum",
           enumValues: {
-            cat: window.wgULS("按类型", "按類別"),
+            cat: uls("按类型", "按類別"),
             alpha: "按字母"
           }
         }, {
           name: "customTagList",
-          label: window.wgULS("自定义条目维护标记", "自訂條目維護標記"),
-          helptip: window.wgULS("这些会出现在列表的末尾。", "這些會出現在列表的末尾。"),
+          label: uls("自定义条目维护标记", "自訂條目維護標記"),
+          helptip: uls("这些会出现在列表的末尾。", "這些會出現在列表的末尾。"),
           type: "customList",
-          customListValueTitle: window.wgULS("模板名（不含大括号）", "模板名（不含大括號）"),
-          customListLabelTitle: window.wgULS("显示的文字", "顯示的文字")
+          customListValueTitle: uls("模板名（不含大括号）", "模板名（不含大括號）"),
+          customListLabelTitle: uls("显示的文字", "顯示的文字")
         }, {
           name: "customFileTagList",
-          label: window.wgULS("自定义文件维护标记", "自訂檔案維護標記"),
-          helptip: window.wgULS("这些会出现在列表的末尾。", "這些會出現在列表的末尾。"),
+          label: uls("自定义文件维护标记", "自訂檔案維護標記"),
+          helptip: uls("这些会出现在列表的末尾。", "這些會出現在列表的末尾。"),
           type: "customList",
-          customListValueTitle: window.wgULS("模板名（不含大括号）", "模板名（不含大括號）"),
-          customListLabelTitle: window.wgULS("显示的文字", "顯示的文字")
+          customListValueTitle: uls("模板名（不含大括号）", "模板名（不含大括號）"),
+          customListLabelTitle: uls("显示的文字", "顯示的文字")
         }, {
           name: "customRedirectTagList",
-          label: window.wgULS("自定义重定向维护标记", "自訂重新導向維護標記"),
-          helptip: window.wgULS("这些会出现在列表的末尾。", "這些會出現在列表的末尾。"),
+          label: uls("自定义重定向维护标记", "自訂重新導向維護標記"),
+          helptip: uls("这些会出现在列表的末尾。", "這些會出現在列表的末尾。"),
           type: "customList",
-          customListValueTitle: window.wgULS("模板名（不含大括号）", "模板名（不含大括號）"),
-          customListLabelTitle: window.wgULS("显示的文字", "顯示的文字")
+          customListValueTitle: uls("模板名（不含大括号）", "模板名（不含大括號）"),
+          customListLabelTitle: uls("显示的文字", "顯示的文字")
         }]
       }, {
         title: "小作品",
         module: "stub",
         preferences: [{
           name: "watchStubbedPages",
-          label: window.wgULS("标记时加入到监视列表", "標記時加入到監視清單"),
+          label: uls("标记时加入到监视列表", "標記時加入到監視清單"),
           type: "boolean"
         }, {
           name: "markStubbedPagesAsMinor",
-          label: window.wgULS("将小作品标记为小修改", "將小作品標記為小修改"),
+          label: uls("将小作品标记为小修改", "將小作品標記為小修改"),
           type: "boolean"
         }, {
           name: "markStubbedPagesAsPatrolled",
-          label: window.wgULS("默认勾选“标记页面为已巡查”框", "預設勾選「標記頁面為已巡查」框"),
+          label: uls("默认勾选“标记页面为已巡查”框", "預設勾選「標記頁面為已巡查」框"),
           type: "boolean"
         }, {
           name: "stubArticleSortOrder",
-          label: window.wgULS("条目小作品的默认查看方式", "條目小作品的預設檢視方式"),
+          label: uls("条目小作品的默认查看方式", "條目小作品的預設檢視方式"),
           type: "enum",
           enumValues: {
-            cat: window.wgULS("按类型", "按類別"),
+            cat: uls("按类型", "按類別"),
             alpha: "按字母"
           }
         }, {
           name: "customStubList",
-          label: window.wgULS("自定义条目小作品标记", "自訂條目小作品標記"),
-          helptip: window.wgULS("这些会出现在列表的末尾。", "這些會出現在列表的末尾。"),
+          label: uls("自定义条目小作品标记", "自訂條目小作品標記"),
+          helptip: uls("这些会出现在列表的末尾。", "這些會出現在列表的末尾。"),
           type: "customList",
-          customListValueTitle: window.wgULS("模板名（不含大括号）", "模板名（不含大括號）"),
-          customListLabelTitle: window.wgULS("显示的文字", "顯示的文字")
+          customListValueTitle: uls("模板名（不含大括号）", "模板名（不含大括號）"),
+          customListLabelTitle: uls("显示的文字", "顯示的文字")
         }]
       }, {
         title: "通告",
         module: "talkback",
         preferences: [{
           name: "markTalkbackAsMinor",
-          label: window.wgULS("将通告标记为小修改", "將通告標記為小修改"),
+          label: uls("将通告标记为小修改", "將通告標記為小修改"),
           type: "boolean"
         }, {
           name: "insertTalkbackSignature",
-          label: window.wgULS("通告时加入签名", "通告時加入簽名"),
+          label: uls("通告时加入签名", "通告時加入簽名"),
           type: "boolean"
         }, {
           name: "talkbackHeading",
-          label: window.wgULS("通告所用的小节标题", "通告所用的小節標題"),
+          label: uls("通告所用的小节标题", "通告所用的小節標題"),
           type: "string"
         }, {
           name: "mailHeading",
-          label: window.wgULS("“有新邮件”所用的小节标题", "「有新郵件」所用的小節標題"),
+          label: uls("“有新邮件”所用的小节标题", "「有新郵件」所用的小節標題"),
           type: "string"
         }]
       }, {
-        title: window.wgULS("取消链入", "取消連入"),
+        title: uls("取消链入", "取消連入"),
         module: "unlink",
         preferences: [
           // TwinkleConfig.unlinkNamespaces (array)
           // In what namespaces unlink should happen, default in 0 (article) and 100 (portal)
           {
             name: "unlinkNamespaces",
-            label: window.wgULS("取消以下命名空间中的反向链接", "取消以下命名空間中的反向連結"),
-            helptip: window.wgULS("请避免选择讨论页，因这样会导致Twinkle试图修改讨论存档。", "請避免選擇討論頁，因這樣會導致Twinkle試圖修改討論存檔。"),
+            label: uls("取消以下命名空间中的反向链接", "取消以下命名空間中的反向連結"),
+            helptip: uls("请避免选择讨论页，因这样会导致Twinkle试图修改讨论存档。", "請避免選擇討論頁，因這樣會導致Twinkle試圖修改討論存檔。"),
             type: "set",
             setValues: Twinkle.config.commonSets.namespacesNoSpecial
           }
         ]
       }, {
-        title: window.wgULS("警告用户", "警告使用者"),
+        title: uls("警告用户", "警告使用者"),
         module: "warn",
         preferences: [
           // TwinkleConfig.defaultWarningGroup (int)
           // if true, watch the page which has been dispatched an warning or notice, if false, default applies
           {
             name: "defaultWarningGroup",
-            label: window.wgULS("默认警告级别", "預設警告級別"),
+            label: uls("默认警告级别", "預設警告級別"),
             type: "enum",
             enumValues: {
               1: "1：注意",
               2: "2：警告",
-              3: window.wgULS("单层级提醒", "單層級提醒"),
-              4: window.wgULS("单层级警告", "單層級警告"),
-              5: window.wgULS("自定义提醒或警告", "自訂提醒或警告"),
+              3: uls("单层级提醒", "單層級提醒"),
+              4: uls("单层级警告", "單層級警告"),
+              5: uls("自定义提醒或警告", "自訂提醒或警告"),
               6: "所有警告模板",
-              7: window.wgULS("自动选择层级", "自動選擇層級")
+              7: uls("自动选择层级", "自動選擇層級")
               // 8 was used for block templates before #260
               // 9 was deprecated
               // 10 was deprecated
@@ -22036,15 +21571,15 @@ var init_twinkleconfig = __esm({
           // if true, show one menu with both single-issue notices and warnings instead of two separately
           {
             name: "combinedSingletMenus",
-            label: window.wgULS("将两个单层级菜单合并成一个", "將兩個單層級選單合併成一個"),
-            helptip: window.wgULS("当启用此选项时，无论默认警告级别选择单层级通知或单层级警告皆属于此项。", "當啟用此選項時，無論預設警告級別選擇單層級通知或單層級警告皆屬於此項。"),
+            label: uls("将两个单层级菜单合并成一个", "將兩個單層級選單合併成一個"),
+            helptip: uls("当启用此选项时，无论默认警告级别选择单层级通知或单层级警告皆属于此项。", "當啟用此選項時，無論預設警告級別選擇單層級通知或單層級警告皆屬於此項。"),
             type: "boolean"
           },
           // TwinkleConfig.watchWarnings (string)
           // Watchlist setting for the page which has been dispatched an warning or notice
           {
             name: "watchWarnings",
-            label: window.wgULS("警告时加入用户讨论页到监视列表", "警告時加入使用者討論頁到監視清單"),
+            label: uls("警告时加入用户讨论页到监视列表", "警告時加入使用者討論頁到監視清單"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
@@ -22052,37 +21587,37 @@ var init_twinkleconfig = __esm({
           // if true, use the native select menu rather the jquery chosen-based one
           {
             name: "oldSelect",
-            label: window.wgULS("使用不可搜索的经典菜单", "使用不可搜尋的經典選單"),
+            label: uls("使用不可搜索的经典菜单", "使用不可搜尋的經典選單"),
             type: "boolean"
           },
           {
             name: "customWarningList",
-            label: window.wgULS("自定义警告模板", "自訂警告模板"),
-            helptip: window.wgULS("您可以加入模板或用户子页面。自定义警告会出现在警告对话框中“自定义警告”一节。", "您可以加入模板或使用者子頁面。自訂警告會出現在警告對話方塊中「自訂警告」一節。"),
+            label: uls("自定义警告模板", "自訂警告模板"),
+            helptip: uls("您可以加入模板或用户子页面。自定义警告会出现在警告对话框中“自定义警告”一节。", "您可以加入模板或使用者子頁面。自訂警告會出現在警告對話方塊中「自訂警告」一節。"),
             type: "customList",
-            customListValueTitle: window.wgULS("模板名（不含大括号）", "模板名（不含大括號）"),
-            customListLabelTitle: window.wgULS("显示的文字（和编辑摘要）", "顯示的文字（和編輯摘要）")
+            customListValueTitle: uls("模板名（不含大括号）", "模板名（不含大括號）"),
+            customListLabelTitle: uls("显示的文字（和编辑摘要）", "顯示的文字（和編輯摘要）")
           }
         ]
       }, {
-        title: window.wgULS("存废讨论", "存廢討論"),
+        title: uls("存废讨论", "存廢討論"),
         module: "xfd",
         preferences: [
           {
             name: "logXfdNominations",
-            label: window.wgULS("在用户空间中记录所有存废讨论提名", "在使用者空間中記錄所有存廢討論提名"),
-            helptip: window.wgULS("该日志供您追踪所有通过Twinkle提交的存废讨论", "該日誌供您追蹤所有透過Twinkle提交的存廢討論"),
+            label: uls("在用户空间中记录所有存废讨论提名", "在使用者空間中記錄所有存廢討論提名"),
+            helptip: uls("该日志供您追踪所有通过Twinkle提交的存废讨论", "該日誌供您追蹤所有透過Twinkle提交的存廢討論"),
             type: "boolean"
           },
           {
             name: "xfdLogPageName",
-            label: window.wgULS("在此页保留日志", "在此頁保留日誌"),
-            helptip: window.wgULS("在此框中输入子页面名称，您将在User:<i>用户名</i>/<i>子页面</i>找到XFD日志。仅在启用日志时工作。", "在此框中輸入子頁面名稱，您將在User:<i>使用者名稱</i>/<i>子頁面</i>找到XFD日誌。僅在啟用日誌時工作。"),
+            label: uls("在此页保留日志", "在此頁保留日誌"),
+            helptip: uls("在此框中输入子页面名称，您将在User:<i>用户名</i>/<i>子页面</i>找到XFD日志。仅在启用日志时工作。", "在此框中輸入子頁面名稱，您將在User:<i>使用者名稱</i>/<i>子頁面</i>找到XFD日誌。僅在啟用日誌時工作。"),
             type: "string"
           },
           {
             name: "noLogOnXfdNomination",
-            label: window.wgULS("在使用以下理由时不做记录", "在使用以下理由時不做記錄"),
+            label: uls("在使用以下理由时不做记录", "在使用以下理由時不做記錄"),
             type: "set",
             setValues: Twinkle.config.commonSets.xfdCriteria,
             setDisplayOrder: Twinkle.config.commonSets.xfdCriteriaDisplayOrder
@@ -22091,7 +21626,7 @@ var init_twinkleconfig = __esm({
           // The watchlist setting of the page being nominated for XfD.
           {
             name: "xfdWatchPage",
-            label: window.wgULS("加入提名的页面到监视列表", "加入提名的頁面到監視清單"),
+            label: uls("加入提名的页面到监视列表", "加入提名的頁面到監視清單"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
@@ -22100,8 +21635,8 @@ var init_twinkleconfig = __esm({
           // or the list page for the other processes.
           {
             name: "xfdWatchDiscussion",
-            label: window.wgULS("加入存废讨论页到监视列表", "加入存廢討論頁到監視清單"),
-            helptip: window.wgULS("当日的页面。", "當日的頁面。"),
+            label: uls("加入存废讨论页到监视列表", "加入存廢討論頁到監視清單"),
+            helptip: uls("当日的页面。", "當日的頁面。"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
@@ -22109,68 +21644,68 @@ var init_twinkleconfig = __esm({
           // The watchlist setting of the user talk page if they receive a notification.
           {
             name: "xfdWatchUser",
-            label: window.wgULS("加入创建者讨论页到监视列表（在通知时）", "加入建立者討論頁到監視清單（在通知時）"),
+            label: uls("加入创建者讨论页到监视列表（在通知时）", "加入建立者討論頁到監視清單（在通知時）"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
           {
             name: "markXfdPagesAsPatrolled",
-            label: window.wgULS("标记时标记页面为已巡查（如可能）", "標記時標記頁面為已巡查（如可能）"),
-            helptip: window.wgULS("基于技术原因，页面仅会在由Special:NewPages到达时被标记为已巡查。", "基於技術原因，頁面僅會在由Special:NewPages到達時被標記為已巡查。"),
+            label: uls("标记时标记页面为已巡查（如可能）", "標記時標記頁面為已巡查（如可能）"),
+            helptip: uls("基于技术原因，页面仅会在由Special:NewPages到达时被标记为已巡查。", "基於技術原因，頁面僅會在由Special:NewPages到達時被標記為已巡查。"),
             type: "boolean"
           },
           {
             name: "FwdCsdToXfd",
-            label: window.wgULS("提删类型增加转交自快速删除候选", "提刪類別增加轉交自快速刪除候選"),
-            helptip: window.wgULS("请确保您充分了解[[福瑞百科:快速删除条例]]才开启此功能。", "請確保您充分了解[[福瑞百科:快速刪除方針]]才開啟此功能。"),
+            label: uls("提删类型增加转交自快速删除候选", "提刪類別增加轉交自快速刪除候選"),
+            helptip: uls("请确保您充分了解[[福瑞百科:快速删除条例]]才开启此功能。", "請確保您充分了解[[福瑞百科:快速刪除方針]]才開啟此功能。"),
             type: "boolean"
           },
           {
             name: "afdDefaultCategory",
-            label: window.wgULS("默认提删类型", "預設提刪類別"),
-            helptip: window.wgULS("若选择“相同于上次选择”将使用localStorage来记忆。", "若選擇「相同於上次選擇」將使用localStorage來記憶。"),
+            label: uls("默认提删类型", "預設提刪類別"),
+            helptip: uls("若选择“相同于上次选择”将使用localStorage来记忆。", "若選擇「相同於上次選擇」將使用localStorage來記憶。"),
             type: "enum",
             enumValues: {
-              delete: window.wgULS("删除", "刪除"),
-              same: window.wgULS("相同于上次选择", "相同於上次選擇")
+              delete: uls("删除", "刪除"),
+              same: uls("相同于上次选择", "相同於上次選擇")
             }
           },
           {
             name: "afdFameDefaultReason",
-            label: window.wgULS("默认收录标准提删理由", "預設收錄標準提刪理由"),
-            helptip: window.wgULS("用于批量提删。", "用於批次提刪。"),
+            label: uls("默认收录标准提删理由", "預設收錄標準提刪理由"),
+            helptip: uls("用于批量提删。", "用於批次提刪。"),
             type: "string"
           },
           {
             name: "afdSubstubDefaultReason",
-            label: window.wgULS("默认小小作品提删理由", "預設小小作品提刪理由"),
-            helptip: window.wgULS("用于批量提删。", "用於批次提刪。"),
+            label: uls("默认小小作品提删理由", "預設小小作品提刪理由"),
+            helptip: uls("用于批量提删。", "用於批次提刪。"),
             type: "string"
           }
         ]
       }, {
-        title: window.wgULS("关闭存废讨论", "關閉存廢討論"),
+        title: uls("关闭存废讨论", "關閉存廢討論"),
         module: "close",
         preferences: [{
           name: "XfdClose",
-          label: window.wgULS("在存废讨论显示关闭讨论按钮", "在存廢討論顯示關閉討論按鈕"),
-          helptip: window.wgULS("请确保您充分了解[[福瑞百科:删除条例]]才开启此功能。", "請確保您充分了解[[福瑞百科:刪除方針]]才開啟此功能。"),
+          label: uls("在存废讨论显示关闭讨论按钮", "在存廢討論顯示關閉討論按鈕"),
+          helptip: uls("请确保您充分了解[[福瑞百科:删除条例]]才开启此功能。", "請確保您充分了解[[福瑞百科:刪除方針]]才開啟此功能。"),
           type: "enum",
           enumValues: {
-            hide: window.wgULS("不显示", "不顯示"),
-            nonadminonly: window.wgULS("只包含非管理员可使用选项", "只包含非管理員可使用選項"),
-            all: window.wgULS("显示所有选项", "顯示所有選項")
+            hide: uls("不显示", "不顯示"),
+            nonadminonly: uls("只包含非管理员可使用选项", "只包含非管理員可使用選項"),
+            all: uls("显示所有选项", "顯示所有選項")
           }
         }]
       }, {
-        title: window.wgULS("侵犯著作权", "侵犯著作權"),
+        title: uls("侵犯著作权", "侵犯著作權"),
         module: "copyvio",
         preferences: [
           // TwinkleConfig.copyvioWatchPage (string)
           // The watchlist setting of the page being nominated for XfD.
           {
             name: "copyvioWatchPage",
-            label: window.wgULS("加入提报的页面到监视列表", "加入提報的頁面到監視清單"),
+            label: uls("加入提报的页面到监视列表", "加入提報的頁面到監視清單"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
@@ -22178,7 +21713,7 @@ var init_twinkleconfig = __esm({
           // The watchlist setting of the user if he receives a notification.
           {
             name: "copyvioWatchUser",
-            label: window.wgULS("加入创建者讨论页到监视列表（在通知时）", "加入建立者討論頁到監視清單（在通知時）"),
+            label: uls("加入创建者讨论页到监视列表（在通知时）", "加入建立者討論頁到監視清單（在通知時）"),
             type: "enum",
             enumValues: Twinkle.config.watchlistEnums
           },
@@ -22186,13 +21721,13 @@ var init_twinkleconfig = __esm({
           // If, when applying copyvio template to page, to mark the page as patrolled (if the page was reached from NewPages)
           {
             name: "markCopyvioPagesAsPatrolled",
-            label: window.wgULS("标记时标记页面为已巡查（如可能）", "標記時標記頁面為已巡查（如可能）"),
-            helptip: window.wgULS("基于技术原因，页面仅会在由Special:NewPages到达时被标记为已巡查。", "基於技術原因，頁面僅會在由Special:NewPages到達時被標記為已巡查。"),
+            label: uls("标记时标记页面为已巡查（如可能）", "標記時標記頁面為已巡查（如可能）"),
+            helptip: uls("基于技术原因，页面仅会在由Special:NewPages到达时被标记为已巡查。", "基於技術原因，頁面僅會在由Special:NewPages到達時被標記為已巡查。"),
             type: "boolean"
           }
         ]
       }, {
-        title: window.wgULS("隐藏", "隱藏"),
+        title: uls("隐藏", "隱藏"),
         hidden: true,
         preferences: [
           // twinkle.js: portlet setup
@@ -22243,44 +21778,27 @@ var init_twinkleconfig = __esm({
           const contentdiv = document.querySelector("#twinkle-config-content");
           contentdiv.textContent = "";
           const visibleSections = [];
-          var _iterator65 = _createForOfIteratorHelper(Twinkle.config.sections), _step65;
-          try {
-            for (_iterator65.s(); !(_step65 = _iterator65.n()).done; ) {
-              const section = _step65.value;
-              if (section.hidden || section.adminOnly && !Morebits.userIsSysop) {
-                continue;
-              }
-              visibleSections.push({
-                title: section.title,
-                module: section.module,
-                preferences: section.preferences.filter((pref) => {
-                  return !pref.adminOnly || Morebits.userIsSysop;
-                })
-              });
+          for (const section of Twinkle.config.sections) {
+            if (section.hidden || section.adminOnly && !Morebits.userIsSysop) {
+              continue;
             }
-          } catch (err) {
-            _iterator65.e(err);
-          } finally {
-            _iterator65.f();
+            visibleSections.push({
+              title: section.title,
+              module: section.module,
+              preferences: section.preferences.filter((pref) => {
+                return !pref.adminOnly || Morebits.userIsSysop;
+              })
+            });
           }
           const initialValues = {};
-          for (var _i1 = 0, _visibleSections = visibleSections; _i1 < _visibleSections.length; _i1++) {
-            const section = _visibleSections[_i1];
-            var _iterator66 = _createForOfIteratorHelper(section.preferences), _step66;
-            try {
-              for (_iterator66.s(); !(_step66 = _iterator66.n()).done; ) {
-                const pref = _step66.value;
-                const gotPref = Twinkle.getPref(pref.name);
-                if (pref.type === "enum" && typeof gotPref === "boolean") {
-                  initialValues[pref.name] = gotPref ? "yes" : "no";
-                } else {
-                  initialValues[pref.name] = gotPref;
-                }
+          for (const section of visibleSections) {
+            for (const pref of section.preferences) {
+              const gotPref = Twinkle.getPref(pref.name);
+              if (pref.type === "enum" && typeof gotPref === "boolean") {
+                initialValues[pref.name] = gotPref ? "yes" : "no";
+              } else {
+                initialValues[pref.name] = gotPref;
               }
-            } catch (err) {
-              _iterator66.e(err);
-            } finally {
-              _iterator66.f();
             }
           }
           const root = document.createElement("div");
@@ -22311,22 +21829,22 @@ var init_twinkleconfig = __esm({
           if (scriptPageName === "twinkleoptions") {
             box.setAttribute("class", "config-twopt-box");
             if (mw.config.get("wgArticleId") > 0) {
-              box.appendChild(document.createTextNode(window.wgULS("这页包含您的Twinkle参数设置，您可使用", "這頁包含您的Twinkle偏好設定，您可使用")));
+              box.appendChild(document.createTextNode(uls("这页包含您的Twinkle参数设置，您可使用", "這頁包含您的Twinkle偏好設定，您可使用")));
             } else {
-              box.appendChild(document.createTextNode(window.wgULS("您可配置您的Twinkle，通过使用", "您可配置您的Twinkle，通過使用")));
+              box.appendChild(document.createTextNode(uls("您可配置您的Twinkle，通过使用", "您可配置您的Twinkle，通過使用")));
             }
             link = document.createElement("a");
             link.setAttribute("href", mw.util.getUrl(Twinkle.getPref("configPage")));
-            link.appendChild(document.createTextNode(window.wgULS("Twinkle参数设置面板", "Twinkle偏好設定面板")));
+            link.appendChild(document.createTextNode(uls("Twinkle参数设置面板", "Twinkle偏好設定面板")));
             box.appendChild(link);
-            box.appendChild(document.createTextNode(window.wgULS("，或直接编辑本页。", "，或直接編輯本頁。")));
+            box.appendChild(document.createTextNode(uls("，或直接编辑本页。", "，或直接編輯本頁。")));
             $(box).insertAfter($body.find("#contentSub"));
           } else if (["vector", "vector-2022", "gongbi", "citizen", "common"].includes(scriptPageName)) {
             box.setAttribute("class", "config-userskin-box");
-            box.appendChild(document.createTextNode(window.wgULS("若您想配置您的Twinkle，请使用", "若您想配置您的Twinkle，請使用")));
+            box.appendChild(document.createTextNode(uls("若您想配置您的Twinkle，请使用", "若您想配置您的Twinkle，請使用")));
             link = document.createElement("a");
             link.setAttribute("href", mw.util.getUrl(Twinkle.getPref("configPage")));
-            link.appendChild(document.createTextNode(window.wgULS("Twinkle参数设置面板", "Twinkle偏好設定面板")));
+            link.appendChild(document.createTextNode(uls("Twinkle参数设置面板", "Twinkle偏好設定面板")));
             box.appendChild(link);
             box.appendChild(document.createTextNode("。"));
             $(box).insertAfter($body.find("#contentSub"));
@@ -22335,8 +21853,8 @@ var init_twinkleconfig = __esm({
       };
       Twinkle.config.save = (values, statusContainer, restore) => {
         Morebits.status.init(statusContainer);
-        const userjs = "".concat(mw.config.get("wgFormattedNamespaces")[mw.config.get("wgNamespaceIds").user], ":").concat(mw.config.get("wgUserName"), "/twinkleoptions.js");
-        const wikiPage = new Morebits.wiki.page(userjs, window.wgULS("保存参数设置到 ", "儲存偏好設定到 ") + userjs);
+        const userjs = `${mw.config.get("wgFormattedNamespaces")[mw.config.get("wgNamespaceIds").user]}:${mw.config.get("wgUserName")}/twinkleoptions.js`;
+        const wikiPage = new Morebits.wiki.page(userjs, uls("保存参数设置到 ", "儲存偏好設定到 ") + userjs);
         wikiPage.setCallbackParameters({
           values,
           restore
@@ -22358,20 +21876,12 @@ var init_twinkleconfig = __esm({
             }
             a.sort();
             b.sort();
-            var _iterator67 = _createForOfIteratorHelper(a.entries()), _step67;
-            try {
-              for (_iterator67.s(); !(_step67 = _iterator67.n()).done; ) {
-                const [i, element] = _step67.value;
-                if (typeof element === "object" && (element.label !== b[i].label || element.value !== b[i].value)) {
-                  return false;
-                } else if (element.toString() !== b[i].toString()) {
-                  return false;
-                }
+            for (const [i, element] of a.entries()) {
+              if (typeof element === "object" && (element.label !== b[i].label || element.value !== b[i].value)) {
+                return false;
+              } else if (element.toString() !== b[i].toString()) {
+                return false;
               }
-            } catch (err) {
-              _iterator67.e(err);
-            } finally {
-              _iterator67.f();
             }
             return true;
           }
@@ -22399,7 +21909,7 @@ var init_twinkleconfig = __esm({
                     userValue = Number.parseInt(values[pref.name], 10);
                     if (Number.isNaN(userValue)) {
                       var _values$pref$name2;
-                      Morebits.status.warn(window.wgULS("保存", "儲存"), "".concat(window.wgULS("您为 ", "您為 ") + pref.name, " 指定的值（").concat(String((_values$pref$name2 = values[pref.name]) !== null && _values$pref$name2 !== void 0 ? _values$pref$name2 : "")).concat(window.wgULS("）不合法，会继续保存操作，但此值将会跳过。", "）不合法，會繼續儲存操作，但此值將會跳過。")));
+                      Morebits.status.warn(uls("保存", "儲存"), `${uls("您为 ", "您為 ") + pref.name} 指定的值（${String((_values$pref$name2 = values[pref.name]) !== null && _values$pref$name2 !== void 0 ? _values$pref$name2 : "")}${uls("）不合法，会继续保存操作，但此值将会跳过。", "）不合法，會繼續儲存操作，但此值將會跳過。")}`);
                       userValue = null;
                     }
                     break;
@@ -22410,7 +21920,7 @@ var init_twinkleconfig = __esm({
                     userValue = values[pref.name];
                     break;
                   default:
-                    void mw.notify("twinkleconfig: 未知数据类型，属性 ".concat(pref.name), {
+                    void mw.notify(`twinkleconfig: 未知数据类型，属性 ${pref.name}`, {
                       type: "warn",
                       tag: "twinkleconfig"
                     });
@@ -22426,12 +21936,33 @@ var init_twinkleconfig = __esm({
           });
         });
         const nowiki = "nowiki";
-        let text = "// <".concat(nowiki, ">\n").concat(window.wgULS("// twinkleoptions.js：用户Twinkle参数设置文件\n//\n// 注：修改您的参数设置最简单的办法是使用\n// Twinkle参数设置面板，在[[".concat(Morebits.pageNameNorm, "]]。\n//\n// 这个文件是自动生成的，您所做的任何修改（除了\n// 以一种合法的JavaScript的方式来修改这些属性值）会\n// 在下一次您点击“保存”时被覆盖。\n// 修改此文件时，请记得使用合法的JavaScript。\n"), "// twinkleoptions.js：使用者Twinkle參數設定檔案\n//\n// 註：修改您的參數設定最簡單的辦法是使用\n// Twinkle參數設定面板，在[[".concat(Morebits.pageNameNorm, "]]。\n//\n// 這個檔案是自動產生的，您所做的任何修改（除了\n// 以一種合法的JavaScript的方式來修改這些屬性值）會\n// 在下一次您點擊「儲存」時被覆蓋。\n// 修改此檔案時，請記得使用合法的JavaScript。\n")));
+        let text = `// <${nowiki}>
+${uls(`// twinkleoptions.js：用户Twinkle参数设置文件
+//
+// 注：修改您的参数设置最简单的办法是使用
+// Twinkle参数设置面板，在[[${Morebits.pageNameNorm}]]。
+//
+// 这个文件是自动生成的，您所做的任何修改（除了
+// 以一种合法的JavaScript的方式来修改这些属性值）会
+// 在下一次您点击“保存”时被覆盖。
+// 修改此文件时，请记得使用合法的JavaScript。
+`, `// twinkleoptions.js：使用者Twinkle參數設定檔案
+//
+// 註：修改您的參數設定最簡單的辦法是使用
+// Twinkle參數設定面板，在[[${Morebits.pageNameNorm}]]。
+//
+// 這個檔案是自動產生的，您所做的任何修改（除了
+// 以一種合法的JavaScript的方式來修改這些屬性值）會
+// 在下一次您點擊「儲存」時被覆蓋。
+// 修改此檔案時，請記得使用合法的JavaScript。
+`)}`;
         text += "\nwindow.Twinkle = window.Twinkle || {};\nwindow.Twinkle.prefs = window.Twinkle.prefs || {};\nwindow.Twinkle.prefs = ";
         text += JSON.stringify(newConfig, null, 2);
-        text += ";\n\n".concat(window.wgULS("// twinkleoptions.js到此为止\n", "// twinkleoptions.js到此為止\n"), "// </").concat(nowiki, ">");
+        text += `;
+
+${uls("// twinkleoptions.js到此为止\n", "// twinkleoptions.js到此為止\n")}// </${nowiki}>`;
         pageobj.setPageText(text);
-        pageobj.setEditSummary(window.wgULS("保存Twinkle参数设置：来自[[", "儲存Twinkle偏好設定：來自[[") + Morebits.pageNameNorm + window.wgULS("]]的自动编辑", "]]的自動編輯"));
+        pageobj.setEditSummary(uls("保存Twinkle参数设置：来自[[", "儲存Twinkle偏好設定：來自[[") + Morebits.pageNameNorm + uls("]]的自动编辑", "]]的自動編輯"));
         pageobj.setChangeTags(Twinkle.changeTags);
         pageobj.setCreateOption("recreate");
         pageobj.save(() => {
@@ -22451,7 +21982,7 @@ var init_twinkleconfig = __esm({
         noticebox.className = "mw-message-box mw-message-box-success";
         noticebox.style.fontSize = "100%";
         noticebox.style.marginTop = "2em";
-        noticebox.innerHTML = "<p><b>".concat(window.wgULS("您的Twinkle参数设置已被保存。", "您的Twinkle偏好設定已被儲存。"), "</b></p><p>").concat(window.wgULS("要看到这些更改，您可能需要", "要看到這些更改，您可能需要"), '<a href="').concat(mw.util.getUrl("FWIKI:BYPASS"), '" title="FWIKI:BYPASS"><b>').concat(window.wgULS("绕过浏览器缓存", "繞過瀏覽器快取"), "</b></a>。</p>");
+        noticebox.innerHTML = `<p><b>${uls("您的Twinkle参数设置已被保存。", "您的Twinkle偏好設定已被儲存。")}</b></p><p>${uls("要看到这些更改，您可能需要", "要看到這些更改，您可能需要")}<a href="${mw.util.getUrl("FWIKI:BYPASS")}" title="FWIKI:BYPASS"><b>${uls("绕过浏览器缓存", "繞過瀏覽器快取")}</b></a>。</p>`;
         Morebits.status.root.appendChild(noticebox);
         const noticeclear = document.createElement("br");
         noticeclear.style.clear = "both";
@@ -22462,34 +21993,28 @@ var init_twinkleconfig = __esm({
   }
 });
 //! src/Twinkle/Twinkle.js
-(function() {
-  var _twinkleLoad = _asyncToGenerator(function* () {
-    yield Promise.resolve().then(() => (init_twinkle(), twinkle_exports));
-    yield Promise.resolve().then(() => (init_twinklearv(), twinklearv_exports));
-    yield Promise.resolve().then(() => (init_twinklewarn(), twinklewarn_exports));
-    yield Promise.resolve().then(() => (init_twinkleblock(), twinkleblock_exports));
-    yield Promise.resolve().then(() => (init_friendlytalkback(), friendlytalkback_exports));
-    yield Promise.resolve().then(() => (init_twinklespeedy(), twinklespeedy_exports));
-    yield Promise.resolve().then(() => (init_twinklecopyvio(), twinklecopyvio_exports));
-    yield Promise.resolve().then(() => (init_twinklexfd(), twinklexfd_exports));
-    yield Promise.resolve().then(() => (init_twinkleimage(), twinkleimage_exports));
-    yield Promise.resolve().then(() => (init_twinkleprotect(), twinkleprotect_exports));
-    yield Promise.resolve().then(() => (init_friendlytag(), friendlytag_exports));
-    yield Promise.resolve().then(() => (init_twinklestub(), twinklestub_exports));
-    yield Promise.resolve().then(() => (init_twinklediff(), twinklediff_exports));
-    yield Promise.resolve().then(() => (init_twinkleunlink(), twinkleunlink_exports));
-    yield Promise.resolve().then(() => (init_twinklefluff(), twinklefluff_exports));
-    yield Promise.resolve().then(() => (init_twinklebatchdelete(), twinklebatchdelete_exports));
-    yield Promise.resolve().then(() => (init_twinklebatchundelete(), twinklebatchundelete_exports));
-    yield Promise.resolve().then(() => (init_twinklebatchprotect(), twinklebatchprotect_exports));
-    yield Promise.resolve().then(() => (init_twinkleclose(), twinkleclose_exports));
-    yield Promise.resolve().then(() => (init_twinkleconfig(), twinkleconfig_exports));
-  });
-  function twinkleLoad() {
-    return _twinkleLoad.apply(this, arguments);
-  }
-  return twinkleLoad;
-})()();
+(async function twinkleLoad() {
+  await Promise.resolve().then(() => (init_twinkle(), twinkle_exports));
+  await Promise.resolve().then(() => (init_twinklearv(), twinklearv_exports));
+  await Promise.resolve().then(() => (init_twinklewarn(), twinklewarn_exports));
+  await Promise.resolve().then(() => (init_twinkleblock(), twinkleblock_exports));
+  await Promise.resolve().then(() => (init_friendlytalkback(), friendlytalkback_exports));
+  await Promise.resolve().then(() => (init_twinklespeedy(), twinklespeedy_exports));
+  await Promise.resolve().then(() => (init_twinklecopyvio(), twinklecopyvio_exports));
+  await Promise.resolve().then(() => (init_twinklexfd(), twinklexfd_exports));
+  await Promise.resolve().then(() => (init_twinkleimage(), twinkleimage_exports));
+  await Promise.resolve().then(() => (init_twinkleprotect(), twinkleprotect_exports));
+  await Promise.resolve().then(() => (init_friendlytag(), friendlytag_exports));
+  await Promise.resolve().then(() => (init_twinklestub(), twinklestub_exports));
+  await Promise.resolve().then(() => (init_twinklediff(), twinklediff_exports));
+  await Promise.resolve().then(() => (init_twinkleunlink(), twinkleunlink_exports));
+  await Promise.resolve().then(() => (init_twinklefluff(), twinklefluff_exports));
+  await Promise.resolve().then(() => (init_twinklebatchdelete(), twinklebatchdelete_exports));
+  await Promise.resolve().then(() => (init_twinklebatchundelete(), twinklebatchundelete_exports));
+  await Promise.resolve().then(() => (init_twinklebatchprotect(), twinklebatchprotect_exports));
+  await Promise.resolve().then(() => (init_twinkleclose(), twinkleclose_exports));
+  await Promise.resolve().then(() => (init_twinkleconfig(), twinkleconfig_exports));
+})();
 
 })();
 

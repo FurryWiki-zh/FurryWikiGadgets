@@ -204,54 +204,6 @@
 
 // dist/Edittools-refToolbar/Edittools-refToolbar.js
 //! src/Edittools-refToolbar/Edittools-refToolbar.ts
-var _templateObject;
-var _templateObject2;
-function _taggedTemplateLiteral(e, t) {
-  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/Edittools-refToolbar/images/Ajax-loader.gif
 var Ajax_loader_default = "data:image/gif;base64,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";
@@ -960,14 +912,14 @@ var refToolbar2 = ($body) => {
         const sform = CiteTB.escStr(tem.shortform);
         const actionobj = {
           type: "dialog",
-          module: "cite-dialog-".concat(sform)
+          module: `cite-dialog-${sform}`
         };
         const dialogobj = {};
-        dialogobj["cite-dialog-".concat(sform)] = {
+        dialogobj[`cite-dialog-${sform}`] = {
           resizeme: false,
           // eslint-disable-next-line mediawiki/msg-doc
-          title: mw.message("cite-dialog-".concat(sform)).parse(),
-          id: "citetoolbar-".concat(sform),
+          title: mw.message(`cite-dialog-${sform}`).parse(),
+          id: `citetoolbar-${sform}`,
           init: () => {
           },
           html: tem.getInitial(),
@@ -995,7 +947,7 @@ var refToolbar2 = ($body) => {
               "cite-refpreview"() {
                 const ref = CiteTB.getRef(false, false);
                 const template = CiteTB.getOpenTemplate();
-                const div = $("#citetoolbar-".concat(CiteTB.escStr(template.shortform)));
+                const div = $(`#citetoolbar-${CiteTB.escStr(template.shortform)}`);
                 div.find(".cite-preview-label").show();
                 div.find(".cite-ref-preview").text(ref).show();
                 if (CiteTB.getOption("autoparse")) {
@@ -1049,7 +1001,7 @@ var refToolbar2 = ($body) => {
                     type: "dialog",
                     module: "cite-toolbar-namedrefs"
                   },
-                  icon: "data:image/svg+xml,".concat(encodeURIComponent(citeArticle_default)),
+                  icon: `data:image/svg+xml,${encodeURIComponent(citeArticle_default)}`,
                   section: "cites",
                   group: "namedrefs",
                   label: getMessage("cite-named-refs-button")
@@ -1065,7 +1017,7 @@ var refToolbar2 = ($body) => {
         title: mw.message("cite-named-refs-title").parse(),
         resizeme: false,
         id: "citetoolbar-namedrefs",
-        html: '<div id="cite-namedref-loading"> <img src="'.concat(Ajax_loader_default, '" /> &nbsp;').concat(getMessage("cite-loading"), "</div>"),
+        html: `<div id="cite-namedref-loading"> <img src="${Ajax_loader_default}" /> &nbsp;${getMessage("cite-loading")}</div>`,
         init: () => {
         },
         dialog: {
@@ -1120,57 +1072,41 @@ var refToolbar2 = ($body) => {
       shorttag: false
     };
     if (!inneronly) {
-      group = $("#cite-".concat(CiteTB.escStr(template.shortform), "-group")).val();
-      let refname = $("#cite-".concat(CiteTB.escStr(template.shortform), "-name")).val();
+      group = $(`#cite-${CiteTB.escStr(template.shortform)}-group`).val();
+      let refname = $(`#cite-${CiteTB.escStr(template.shortform)}-name`).val();
       res += "<ref";
       if (refname) {
         refname = String(refname).trim();
-        res += " name=".concat(CiteTB.getQuotedString(refname));
+        res += ` name=${CiteTB.getQuotedString(refname)}`;
         refobj.refname = refname;
       }
       if (group) {
         group = String(group).trim();
-        res += " group=".concat(CiteTB.getQuotedString(group));
+        res += ` group=${CiteTB.getQuotedString(group)}`;
         refobj.refgroup = group;
       }
       res += ">";
     }
-    let content = "{{".concat(templatename);
+    let content = `{{${templatename}`;
     const appendField = (fieldobj) => {
       const fieldname = fieldobj.field;
       const incrementable = fieldobj.increment_group ? template.incrementables[fieldobj.increment_group] : void 0;
       const count = incrementable ? incrementable.val : 1;
       for (let i = 1; i <= count; i++) {
         const fieldid = fieldname.replace("<N>", i.toString());
-        const field = $("#cite-".concat(CiteTB.escStr(template.shortform), "-").concat(fieldid)).val();
+        const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldid}`).val();
         if (field) {
-          content += " |".concat(fieldid, "=");
+          content += ` |${fieldid}=`;
           content += String(field).trim();
         }
       }
     };
-    var _iterator = _createForOfIteratorHelper(template.basic), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        const fieldobj = _step.value;
-        appendField(fieldobj);
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
+    for (const fieldobj of template.basic) {
+      appendField(fieldobj);
     }
     if ($body.find("#cite-form-status").val() !== "closed") {
-      var _iterator2 = _createForOfIteratorHelper(template.extra), _step2;
-      try {
-        for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-          const fieldobj = _step2.value;
-          appendField(fieldobj);
-        }
-      } catch (err) {
-        _iterator2.e(err);
-      } finally {
-        _iterator2.f();
+      for (const fieldobj of template.extra) {
+        appendField(fieldobj);
       }
     }
     content += "}}";
@@ -1191,7 +1127,7 @@ var refToolbar2 = ($body) => {
         refname
       });
     }
-    return "<ref name=".concat(CiteTB.getQuotedString(refname), " />");
+    return `<ref name=${CiteTB.getQuotedString(refname)} />`;
   };
   CiteTB.loadRefs = () => {
     if (CiteTB.refsLoaded) {
@@ -1215,20 +1151,20 @@ var refToolbar2 = ($body) => {
       }
       if (ref[1] !== "") {
         if (ref[2]) {
-          [, , refobj["ref".concat(ref[1])]] = ref;
+          [, , refobj[`ref${ref[1]}`]] = ref;
         } else if (ref[3]) {
-          [, , , refobj["ref".concat(ref[1])]] = ref;
+          [, , , refobj[`ref${ref[1]}`]] = ref;
         } else {
-          [, , , , refobj["ref".concat(ref[1])]] = ref;
+          [, , , , refobj[`ref${ref[1]}`]] = ref;
         }
       }
       if (ref[5] !== "") {
         if (ref[6]) {
-          [, , , , , , refobj["ref".concat(ref[5])]] = ref;
+          [, , , , , , refobj[`ref${ref[5]}`]] = ref;
         } else if (ref[7]) {
-          [, , , , , , , refobj["ref".concat(ref[5])]] = ref;
+          [, , , , , , , refobj[`ref${ref[5]}`]] = ref;
         } else {
-          [, , , , , , , , refobj["ref".concat(ref[5])]] = ref;
+          [, , , , , , , , refobj[`ref${ref[5]}`]] = ref;
         }
       }
       CiteTB.mainRefList.push(refobj);
@@ -1249,16 +1185,8 @@ var refToolbar2 = ($body) => {
       parse
     }) => {
       const $container = $("<div>").html(parse.text);
-      var _iterator3 = _createForOfIteratorHelper($container[0].querySelectorAll("section")), _step3;
-      try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-          const section = _step3.value;
-          section.replaceWith(...section.childNodes);
-        }
-      } catch (err) {
-        _iterator3.e(err);
-      } finally {
-        _iterator3.f();
+      for (const section of $container[0].querySelectorAll("section")) {
+        section.replaceWith(...section.childNodes);
       }
       callback($container.html());
     });
@@ -1325,14 +1253,14 @@ var refToolbar2 = ($body) => {
       return false;
     }
     const [, tem, field, autotype] = res;
-    let id = $("#cite-".concat(tem, "-").concat(field)).val();
+    let id = $(`#cite-${tem}-${field}`).val();
     if (!id) {
       return false;
     }
     let url = "https://citoid.qiuwen.net.cn/lookup.php?";
     id = CiteTB.safeDecodeURIComponent(id);
-    url += "".concat(autotype, "=").concat(encodeURIComponent(id));
-    url += "&template=".concat(encodeURIComponent(tem));
+    url += `${autotype}=${encodeURIComponent(id)}`;
+    url += `&template=${encodeURIComponent(tem)}`;
     const s = document.createElement("script");
     s.setAttribute("src", url);
     s.setAttribute("type", "text/javascript");
@@ -1340,99 +1268,83 @@ var refToolbar2 = ($body) => {
     return false;
   };
   CiteTB.autoFill = (data, template, type) => {
-    const cl = "cite-".concat(template, "-");
+    const cl = `cite-${template}-`;
     let i, j;
     let coauthors;
-    $(".".concat(cl, "title")).val(data.title);
+    $(`.${cl}title`).val(data.title);
     if (data.authors && data.authors.length > 0) {
-      if ($(".".concat(cl, "last-incr-1")).length > 0) {
+      if ($(`.${cl}last-incr-1`).length > 0) {
         var _$$eq$attr;
-        const classes = (_$$eq$attr = $(".".concat(cl, "last-incr-1")).eq(0).attr("class")) === null || _$$eq$attr === void 0 ? void 0 : _$$eq$attr.split(/\s+/);
+        const classes = (_$$eq$attr = $(`.${cl}last-incr-1`).eq(0).attr("class")) === null || _$$eq$attr === void 0 ? void 0 : _$$eq$attr.split(/\s+/);
         if (!classes) {
           return;
         }
         let group = false;
         const patt = /cite-[^-]*?-incr-(.*)/;
-        var _iterator4 = _createForOfIteratorHelper(classes), _step4;
-        try {
-          for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-            const class_ = _step4.value;
-            if (patt.exec(class_)) {
-              [, group] = patt.exec(class_);
-              break;
-            }
+        for (const class_ of classes) {
+          if (patt.exec(class_)) {
+            [, group] = patt.exec(class_);
+            break;
           }
-        } catch (err) {
-          _iterator4.e(err);
-        } finally {
-          _iterator4.f();
         }
-        $(".".concat(cl, "last-incr-1")).val(data.authors[0][0]);
-        $(".".concat(cl, "first-incr-1")).val(data.authors[0][1]);
-        const elemid = "#cite-incr-".concat(template, "-").concat(group);
+        $(`.${cl}last-incr-1`).val(data.authors[0][0]);
+        $(`.${cl}first-incr-1`).val(data.authors[0][1]);
+        const elemid = `#cite-incr-${template}-${group}`;
         for (i = 2; i < data.authors.length + 1; i++) {
           $(elemid).trigger("click");
-          $(".".concat(cl, "last-incr-").concat(i.toString())).val(data.authors[i - 1][0]);
-          $(".".concat(cl, "first-incr-").concat(i.toString())).val(data.authors[i - 1][1]);
+          $(`.${cl}last-incr-${i.toString()}`).val(data.authors[i - 1][0]);
+          $(`.${cl}first-incr-${i.toString()}`).val(data.authors[i - 1][1]);
         }
-      } else if ($(".".concat(cl, "author-incr-1")).length > 0) {
+      } else if ($(`.${cl}author-incr-1`).length > 0) {
         var _$$eq$attr2;
-        const classes = (_$$eq$attr2 = $(".".concat(cl, "author-incr-1")).eq(0).attr("class")) === null || _$$eq$attr2 === void 0 ? void 0 : _$$eq$attr2.split(/\s+/);
+        const classes = (_$$eq$attr2 = $(`.${cl}author-incr-1`).eq(0).attr("class")) === null || _$$eq$attr2 === void 0 ? void 0 : _$$eq$attr2.split(/\s+/);
         if (!classes) {
           return;
         }
         let group = false;
         const patt = /cite-[^-]*?-incr-(.*)/;
-        var _iterator5 = _createForOfIteratorHelper(classes), _step5;
-        try {
-          for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-            const class_ = _step5.value;
-            if (patt.exec(class_)) {
-              [, group] = patt.exec(class_);
-              break;
-            }
+        for (const class_ of classes) {
+          if (patt.exec(class_)) {
+            [, group] = patt.exec(class_);
+            break;
           }
-        } catch (err) {
-          _iterator5.e(err);
-        } finally {
-          _iterator5.f();
         }
-        $(".".concat(cl, "author-incr-1")).val(data.authors[0].join(", "));
-        const elemid = "#cite-incr-".concat(template, "-").concat(group);
+        $(`.${cl}author-incr-1`).val(data.authors[0].join(", "));
+        const elemid = `#cite-incr-${template}-${group}`;
         for (i = 2; i < data.authors.length + 1; i++) {
           $(elemid).trigger("click");
-          $(".".concat(cl, "author-incr-").concat(i.toString())).val(data.authors[i - 1].join(", "));
+          $(`.${cl}author-incr-${i.toString()}`).val(data.authors[i - 1].join(", "));
         }
-      } else if ($(".".concat(cl, "last1")).length > 0) {
+      } else if ($(`.${cl}last1`).length > 0) {
         for (i = 0; data.authors && i < data.authors.length; i++) {
-          if ($(".".concat(cl, "last").concat(i + 1)).length) {
-            $(".".concat(cl, "last").concat(i + 1)).val(data.authors[i][0]);
-            $(".".concat(cl, "first").concat(i + 1)).val(data.authors[i][1]);
+          if ($(`.${cl}last${i + 1}`).length) {
+            $(`.${cl}last${i + 1}`).val(data.authors[i][0]);
+            $(`.${cl}first${i + 1}`).val(data.authors[i][1]);
           } else {
             coauthors = [];
             for (j = i; j < data.authors.length; j++) {
               coauthors.push(data.authors[j].join(", "));
             }
-            $(".".concat(cl, "coauthors")).val(coauthors.join("; "));
+            $(`.${cl}coauthors`).val(coauthors.join("; "));
             break;
           }
         }
-      } else if ($(".".concat(cl, "author1")).length === 0) {
+      } else if ($(`.${cl}author1`).length === 0) {
         const authors = [];
         for (i = 0; data.authors && i < data.authors.length; i++) {
           authors.push(data.authors[i].join(", "));
         }
-        $(".".concat(cl, "authors")).val(authors.join("; "));
+        $(`.${cl}authors`).val(authors.join("; "));
       } else {
         for (i = 0; data.authors && i < data.authors.length; i++) {
-          if ($(".".concat(cl, "author").concat(i + 1)).length) {
-            $(".".concat(cl, "author").concat(i + 1)).val(data.authors[i].join(", "));
+          if ($(`.${cl}author${i + 1}`).length) {
+            $(`.${cl}author${i + 1}`).val(data.authors[i].join(", "));
           } else {
             coauthors = [];
             for (j = i; j < data.authors.length; j++) {
               coauthors.push(data.authors[j].join(", "));
             }
-            $(".".concat(cl, "coauthors")).val(coauthors.join("; "));
+            $(`.${cl}coauthors`).val(coauthors.join("; "));
             break;
           }
         }
@@ -1443,47 +1355,47 @@ var refToolbar2 = ($body) => {
         const DT = new Date(data.date);
         if (/^\d{4}-\d{2}(-XX)?$/i.test(data.date)) {
           data.date = data.date.replace("-XX", "");
-          $(".".concat(cl, "date")).val(CiteTB.formatDate(DT, false, true));
+          $(`.${cl}date`).val(CiteTB.formatDate(DT, false, true));
         } else if (/^\d{4}-\d{2}-\d{2}?/i.test(data.date)) {
-          $(".".concat(cl, "date")).val(CiteTB.formatDate(DT, true, true));
+          $(`.${cl}date`).val(CiteTB.formatDate(DT, true, true));
         } else {
-          $(".".concat(cl, "date")).val(data.date);
+          $(`.${cl}date`).val(data.date);
         }
       } catch {
       }
     } else {
-      $(".".concat(cl, "date")).val(data.date);
+      $(`.${cl}date`).val(data.date);
     }
     switch (type) {
       case "pmid":
       case "doi":
-        $(".".concat(cl, "journal")).val(data.journal);
-        $(".".concat(cl, "volume")).val(data.volume);
-        $(".".concat(cl, "issue")).val(data.issue);
-        $(".".concat(cl, "pages")).val(data.pages);
+        $(`.${cl}journal`).val(data.journal);
+        $(`.${cl}volume`).val(data.volume);
+        $(`.${cl}issue`).val(data.issue);
+        $(`.${cl}pages`).val(data.pages);
         if (type === "pmid" && data.doi) {
-          $(".".concat(cl, "doi")).val(data.doi);
+          $(`.${cl}doi`).val(data.doi);
         }
         break;
       case "isbn":
-        $(".".concat(cl, "publisher")).val(data.publisher);
-        $(".".concat(cl, "location")).val(data.location);
-        $(".".concat(cl, "edition")).val(data.edition);
+        $(`.${cl}publisher`).val(data.publisher);
+        $(`.${cl}location`).val(data.location);
+        $(`.${cl}edition`).val(data.edition);
         break;
       case "url":
-        $(".".concat(cl, "journal")).val(data.journal);
-        $(".".concat(cl, "volume")).val(data.volume);
-        $(".".concat(cl, "issue")).val(data.issue);
-        $(".".concat(cl, "pages")).val(data.pages);
-        $(".".concat(cl, "publisher")).val(data.publisher);
-        $(".".concat(cl, "edition")).val(data.edition);
-        $(".".concat(cl, "isbn")).val(data.isbn);
-        $(".".concat(cl, "issn")).val(data.issn);
-        $(".".concat(cl, "doi")).val(data.doi);
+        $(`.${cl}journal`).val(data.journal);
+        $(`.${cl}volume`).val(data.volume);
+        $(`.${cl}issue`).val(data.issue);
+        $(`.${cl}pages`).val(data.pages);
+        $(`.${cl}publisher`).val(data.publisher);
+        $(`.${cl}edition`).val(data.edition);
+        $(`.${cl}isbn`).val(data.isbn);
+        $(`.${cl}issn`).val(data.issn);
+        $(`.${cl}doi`).val(data.doi);
         if (data.language && data.language !== "en-US" && data.language !== "en-GB") {
-          $(".".concat(cl, "language")).val(data.language);
+          $(`.${cl}language`).val(data.language);
         }
-        $(".".concat(cl, "chapter")).val(data.chapter);
+        $(`.${cl}chapter`).val(data.chapter);
         break;
     }
   };
@@ -1506,16 +1418,8 @@ var refToolbar2 = ($body) => {
     template.incrementables[group].val += 1;
     const trs = template.makeFormInner(fields, false);
     trs.reverse();
-    var _iterator6 = _createForOfIteratorHelper(trs), _step6;
-    try {
-      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-        const tr = _step6.value;
-        $(currentrow).after(tr);
-      }
-    } catch (err) {
-      _iterator6.e(err);
-    } finally {
-      _iterator6.f();
+    for (const tr of trs) {
+      $(currentrow).after(tr);
     }
   };
   CiteTB.fillAccessdate = function() {
@@ -1529,7 +1433,7 @@ var refToolbar2 = ($body) => {
     const [, , field] = res;
     const DT = /* @__PURE__ */ new Date();
     const datestr = CiteTB.formatDate(DT);
-    $("#cite-".concat(id, "-").concat(field)).val(datestr);
+    $(`#cite-${id}-${field}`).val(datestr);
     return false;
   };
   CiteTB.formatDate = (DT, useday, usemonth) => {
@@ -1543,7 +1447,7 @@ var refToolbar2 = ($body) => {
     let zmonth = "";
     let month = DT.getUTCMonth() + 1;
     if (month < 10) {
-      zmonth = "0".concat(month.toString());
+      zmonth = `0${month.toString()}`;
     } else {
       zmonth = month.toString();
     }
@@ -1551,7 +1455,7 @@ var refToolbar2 = ($body) => {
     let zdate = "";
     let date = DT.getUTCDate();
     if (date < 10) {
-      zdate = "0".concat(date.toString());
+      zdate = `0${date.toString()}`;
     } else {
       zdate = date.toString();
     }
@@ -1629,19 +1533,11 @@ var refToolbar2 = ($body) => {
       return false;
     }
     $body.find("#cite-nref-parse").hide();
-    var _iterator7 = _createForOfIteratorHelper(CiteTB.mainRefList), _step7;
-    try {
-      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-        const ref = _step7.value;
-        if (!ref.shorttag && ref.refname === choice) {
-          CiteTB.parse(ref.content, CiteTB.fillNrefPreview);
-          return false;
-        }
+    for (const ref of CiteTB.mainRefList) {
+      if (!ref.shorttag && ref.refname === choice) {
+        CiteTB.parse(ref.content, CiteTB.fillNrefPreview);
+        return false;
       }
-    } catch (err) {
-      _iterator7.e(err);
-    } finally {
-      _iterator7.f();
     }
   };
   CiteTB.lastnamedrefchoice = "";
@@ -1659,42 +1555,34 @@ var refToolbar2 = ($body) => {
       $body.find("#cite-nref-parse").hide();
       return;
     }
-    var _iterator8 = _createForOfIteratorHelper(CiteTB.mainRefList), _step8;
-    try {
-      for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-        const ref = _step8.value;
-        if (!ref.shorttag && ref.refname === choice) {
-          $body.find("#cite-nref-preview-label").show();
-          $body.find("#cite-namedref-preview").text(ref.content);
-          if (CiteTB.getOption("autoparse")) {
-            CiteTB.nrefParseClick();
-          } else {
-            $body.find("#cite-nref-parse").show();
-          }
+    for (const ref of CiteTB.mainRefList) {
+      if (!ref.shorttag && ref.refname === choice) {
+        $body.find("#cite-nref-preview-label").show();
+        $body.find("#cite-namedref-preview").text(ref.content);
+        if (CiteTB.getOption("autoparse")) {
+          CiteTB.nrefParseClick();
+        } else {
+          $body.find("#cite-nref-parse").show();
         }
       }
-    } catch (err) {
-      _iterator8.e(err);
-    } finally {
-      _iterator8.f();
     }
   };
   CiteTB.fillTemplatePreview = (text) => {
     const template = CiteTB.getOpenTemplate();
-    const div = $("#citetoolbar-".concat(CiteTB.escStr(template.shortform)));
+    const div = $(`#citetoolbar-${CiteTB.escStr(template.shortform)}`);
     div.find(".cite-prev-parsed-label").show();
     div.find(".cite-preview-parsed").html(text);
   };
   CiteTB.prevParseClick = () => {
     const ref = CiteTB.getRef(true, false);
     const template = CiteTB.getOpenTemplate();
-    const div = $("#citetoolbar-".concat(CiteTB.escStr(template.shortform)));
+    const div = $(`#citetoolbar-${CiteTB.escStr(template.shortform)}`);
     div.find(".cite-prev-parse").hide();
     CiteTB.parse(ref, CiteTB.fillTemplatePreview);
   };
   CiteTB.showHideExtra = () => {
     const template = CiteTB.getOpenTemplate();
-    const div = $("#citetoolbar-".concat(CiteTB.escStr(template.shortform)));
+    const div = $(`#citetoolbar-${CiteTB.escStr(template.shortform)}`);
     const setting = div.find(".cite-form-status").val();
     if (setting === "closed") {
       div.find(".cite-form-status").val("open");
@@ -1711,21 +1599,21 @@ var refToolbar2 = ($body) => {
   };
   CiteTB.resetForm = () => {
     const template = CiteTB.getOpenTemplate();
-    const div = $("#citetoolbar-".concat(CiteTB.escStr(template.shortform)));
+    const div = $(`#citetoolbar-${CiteTB.escStr(template.shortform)}`);
     div.html(template.getForm());
   };
   CiteTB.getQuotedString = (s) => {
     const sq = /'/.test(s);
     const dq = /"/.test(s);
     if (!sq && !dq) {
-      return '"'.concat(s, '"');
+      return `"${s}"`;
     } else if (!dq) {
-      return '"'.concat(s, '"');
+      return `"${s}"`;
     } else if (!sq) {
-      return "'".concat(s, "'");
+      return `'${s}'`;
     }
     s = s.replace(/"/g, "'");
-    return '"'.concat(s, '"');
+    return `"${s}"`;
   };
   CiteTB.fixStr = (s) => {
     s = s.slice(0, 1).toUpperCase() + s.slice(1);
@@ -1733,7 +1621,7 @@ var refToolbar2 = ($body) => {
     return s;
   };
   CiteTB.escStr = (s) => {
-    return s.replace(/\s/g, "-").replace(/'/g, String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["'"], ["\\'"])))).replace(/"/g, String.raw(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(['"'], ['\\"']))));
+    return s.replace(/\s/g, "-").replace(/'/g, String.raw`\'`).replace(/"/g, String.raw`\"`);
   };
   CiteTB.getOpenTemplate = () => {
     const dialogs = $body.find(".ui-dialog-content.ui-widget-content:visible");
@@ -1776,131 +1664,115 @@ var refToolbarBase = () => {
       const trs = [];
       const autofills = [];
       let tr;
-      var _iterator9 = _createForOfIteratorHelper(fields.entries()), _step9;
-      try {
-        for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
-          const [i, fieldobj] = _step9.value;
-          let {
-            field
-          } = fieldobj;
-          let labelfield = fieldobj.field;
-          let ad = false;
-          let im;
-          if (incrsetup && fieldobj.increment_group) {
-            field = fieldobj.field.replace("<N>", "1");
-            labelfield = fieldobj.field.replace("<N>", "");
-            if (this.incrementables[fieldobj.increment_group] && !this.incrementables[fieldobj.increment_group].setup) {
-              this.incrementables[fieldobj.increment_group].fields.push(fieldobj);
-            } else if (!this.incrementables[fieldobj.increment_group]) {
-              this.incrementables[fieldobj.increment_group] = {
-                fields: [fieldobj],
-                val: 1,
-                setup: false
-              };
-            } else if (this.incrementables[fieldobj.increment_group] && this.incrementables[fieldobj.increment_group].setup) {
-              this.incrementables[fieldobj.increment_group].val = 1;
-            }
-          } else if (fieldobj.increment_group) {
-            const incrval = this.incrementables[fieldobj.increment_group].val;
-            field = fieldobj.field.replace("<N>", incrval.toString());
-            labelfield = fieldobj.field.replace("<N>", "");
+      for (const [i, fieldobj] of fields.entries()) {
+        let {
+          field
+        } = fieldobj;
+        let labelfield = fieldobj.field;
+        let ad = false;
+        let im;
+        if (incrsetup && fieldobj.increment_group) {
+          field = fieldobj.field.replace("<N>", "1");
+          labelfield = fieldobj.field.replace("<N>", "");
+          if (this.incrementables[fieldobj.increment_group] && !this.incrementables[fieldobj.increment_group].setup) {
+            this.incrementables[fieldobj.increment_group].fields.push(fieldobj);
+          } else if (!this.incrementables[fieldobj.increment_group]) {
+            this.incrementables[fieldobj.increment_group] = {
+              fields: [fieldobj],
+              val: 1,
+              setup: false
+            };
+          } else if (this.incrementables[fieldobj.increment_group] && this.incrementables[fieldobj.increment_group].setup) {
+            this.incrementables[fieldobj.increment_group].val = 1;
           }
-          const autodateFields = CiteTB.getOption("autodate fields");
-          if (autodateFields.includes(field)) {
-            im = $("<img>").attr("src", "data:image/svg+xml,".concat(encodeURIComponent(calendar_default)));
-            im.attr("alt", getMessage("cite-insert-date")).attr("title", getMessage("cite-insert-date"));
-            ad = $("<a>").attr("href", "#");
-            ad.append(im);
-            ad.attr("id", "cite-date-".concat(CiteTB.escStr(this.shortform), "-").concat(field));
-            $(document).on("click", "#cite-date-".concat(CiteTB.escStr(this.shortform), "-").concat(field), CiteTB.fillAccessdate);
-          }
-          if (fieldobj.autofillid) {
-            const autotype = fieldobj.autofillid;
-            im = $("<img>").attr("src", "data:image/svg+xml,".concat(encodeURIComponent(search_default)));
-            im.attr("alt", getMessage("cite-autofill-alt")).attr("title", getMessage("cite-autofill-alt"));
-            ad = $("<a>").attr("href", "#");
-            ad.append(im);
-            ad.attr("id", "cite-auto-".concat(CiteTB.escStr(this.shortform), "-").concat(field, "-").concat(autotype));
-            autofills.push("#cite-auto-".concat(CiteTB.escStr(this.shortform), "-").concat(field, "-").concat(autotype));
-          }
-          if (fieldobj.increment_button) {
-            const incrtype = fieldobj.increment_group;
-            im = $("<img>").attr("src", "data:image/svg+xml,".concat(encodeURIComponent(add_default)));
-            im.attr("alt", getMessage("cite-increment-alt")).attr("title", getMessage("cite-increment-alt"));
-            ad = $("<a>").attr("href", "#");
-            ad.append(im);
-            ad.attr("id", "cite-incr-".concat(CiteTB.escStr(this.shortform), "-").concat(incrtype));
-          }
-          let display = getMessage("cite-".concat(labelfield, "-label"));
-          if (typeof display !== "string") {
-            display = fieldobj.label ? CiteTB.fixStr(fieldobj.label) : CiteTB.fixStr(labelfield);
-          }
-          const tooltip = fieldobj.tooltip ? $("<abbr>").attr("title", getMessage(fieldobj.tooltip)).html($("<sup>").text("?")) : false;
-          let input = "";
-          input = $("<input>").attr({
-            tabindex: "1",
-            style: ad ? "width: 85%" : "width: 100%",
-            type: "text"
-          });
-          input.attr("id", "cite-".concat(CiteTB.escStr(this.shortform), "-").concat(field));
-          if (fieldobj.autofillprop) {
-            let classname = "cite-".concat(CiteTB.escStr(this.shortform), "-").concat(fieldobj.autofillprop);
-            if (fieldobj.increment_group) {
-              input.addClass("cite-".concat(CiteTB.escStr(this.shortform), "-incr-").concat(fieldobj.increment_group));
-              classname += "-".concat(this.incrementables[fieldobj.increment_group].val.toString());
-            }
-            input.addClass(classname);
-          }
-          const label = $("<label>");
-          label.attr("for", "cite-".concat(CiteTB.escStr(this.shortform), "-").concat(field)).text(display);
-          if (tooltip) {
-            label.append(tooltip);
-          }
-          let style = "text-align: right; width: 20%;";
-          if (i % 2 === 1) {
-            style += " padding-left: 1em;";
-          } else {
-            tr = $("<tr>");
-          }
-          const td1 = $("<td>").addClass(citeFormTd).attr({
-            style
-          });
-          td1.append(label);
-          tr.append(td1);
-          const td2 = $("<td>").addClass(citeFormTd).css("width", "30%");
-          td2.append(input);
-          if (ad) {
-            td2.append(ad);
-          }
-          tr.append(td2);
-          if (i % 2 === 0) {
-            trs.push(tr);
-          }
+        } else if (fieldobj.increment_group) {
+          const incrval = this.incrementables[fieldobj.increment_group].val;
+          field = fieldobj.field.replace("<N>", incrval.toString());
+          labelfield = fieldobj.field.replace("<N>", "");
         }
-      } catch (err) {
-        _iterator9.e(err);
-      } finally {
-        _iterator9.f();
+        const autodateFields = CiteTB.getOption("autodate fields");
+        if (autodateFields.includes(field)) {
+          im = $("<img>").attr("src", `data:image/svg+xml,${encodeURIComponent(calendar_default)}`);
+          im.attr("alt", getMessage("cite-insert-date")).attr("title", getMessage("cite-insert-date"));
+          ad = $("<a>").attr("href", "#");
+          ad.append(im);
+          ad.attr("id", `cite-date-${CiteTB.escStr(this.shortform)}-${field}`);
+          $(document).on("click", `#cite-date-${CiteTB.escStr(this.shortform)}-${field}`, CiteTB.fillAccessdate);
+        }
+        if (fieldobj.autofillid) {
+          const autotype = fieldobj.autofillid;
+          im = $("<img>").attr("src", `data:image/svg+xml,${encodeURIComponent(search_default)}`);
+          im.attr("alt", getMessage("cite-autofill-alt")).attr("title", getMessage("cite-autofill-alt"));
+          ad = $("<a>").attr("href", "#");
+          ad.append(im);
+          ad.attr("id", `cite-auto-${CiteTB.escStr(this.shortform)}-${field}-${autotype}`);
+          autofills.push(`#cite-auto-${CiteTB.escStr(this.shortform)}-${field}-${autotype}`);
+        }
+        if (fieldobj.increment_button) {
+          const incrtype = fieldobj.increment_group;
+          im = $("<img>").attr("src", `data:image/svg+xml,${encodeURIComponent(add_default)}`);
+          im.attr("alt", getMessage("cite-increment-alt")).attr("title", getMessage("cite-increment-alt"));
+          ad = $("<a>").attr("href", "#");
+          ad.append(im);
+          ad.attr("id", `cite-incr-${CiteTB.escStr(this.shortform)}-${incrtype}`);
+        }
+        let display = getMessage(`cite-${labelfield}-label`);
+        if (typeof display !== "string") {
+          display = fieldobj.label ? CiteTB.fixStr(fieldobj.label) : CiteTB.fixStr(labelfield);
+        }
+        const tooltip = fieldobj.tooltip ? $("<abbr>").attr("title", getMessage(fieldobj.tooltip)).html($("<sup>").text("?")) : false;
+        let input = "";
+        input = $("<input>").attr({
+          tabindex: "1",
+          style: ad ? "width: 85%" : "width: 100%",
+          type: "text"
+        });
+        input.attr("id", `cite-${CiteTB.escStr(this.shortform)}-${field}`);
+        if (fieldobj.autofillprop) {
+          let classname = `cite-${CiteTB.escStr(this.shortform)}-${fieldobj.autofillprop}`;
+          if (fieldobj.increment_group) {
+            input.addClass(`cite-${CiteTB.escStr(this.shortform)}-incr-${fieldobj.increment_group}`);
+            classname += `-${this.incrementables[fieldobj.increment_group].val.toString()}`;
+          }
+          input.addClass(classname);
+        }
+        const label = $("<label>");
+        label.attr("for", `cite-${CiteTB.escStr(this.shortform)}-${field}`).text(display);
+        if (tooltip) {
+          label.append(tooltip);
+        }
+        let style = "text-align: right; width: 20%;";
+        if (i % 2 === 1) {
+          style += " padding-left: 1em;";
+        } else {
+          tr = $("<tr>");
+        }
+        const td1 = $("<td>").addClass(citeFormTd).attr({
+          style
+        });
+        td1.append(label);
+        tr.append(td1);
+        const td2 = $("<td>").addClass(citeFormTd).css("width", "30%");
+        td2.append(input);
+        if (ad) {
+          td2.append(ad);
+        }
+        tr.append(td2);
+        if (i % 2 === 0) {
+          trs.push(tr);
+        }
       }
       let needsetup = false;
       for (const g in this.incrementables) {
         if (!this.incrementables[g].setup) {
           needsetup = true;
-          $(document).on("click", "#cite-incr-".concat(CiteTB.escStr(this.shortform), "-").concat(g), CiteTB.incrementFields);
+          $(document).on("click", `#cite-incr-${CiteTB.escStr(this.shortform)}-${g}`, CiteTB.incrementFields);
           this.incrementables[g].setup = true;
         }
       }
       if (needsetup || Object.keys(this.incrementables).length === 0) {
-        var _iterator0 = _createForOfIteratorHelper(autofills), _step0;
-        try {
-          for (_iterator0.s(); !(_step0 = _iterator0.n()).done; ) {
-            const autofill = _step0.value;
-            $(document).on("click", autofill, CiteTB.initAutofill);
-          }
-        } catch (err) {
-          _iterator0.e(err);
-        } finally {
-          _iterator0.f();
+        for (const autofill of autofills) {
+          $(document).on("click", autofill, CiteTB.initAutofill);
         }
       }
       return trs;
@@ -1921,16 +1793,8 @@ var refToolbarBase = () => {
         "background-color": "transparent"
       });
       let trs = this.makeFormInner(this.basic, true);
-      var _iterator1 = _createForOfIteratorHelper(trs), _step1;
-      try {
-        for (_iterator1.s(); !(_step1 = _iterator1.n()).done; ) {
-          const tr = _step1.value;
-          form1.append(tr);
-        }
-      } catch (err) {
-        _iterator1.e(err);
-      } finally {
-        _iterator1.f();
+      for (const tr of trs) {
+        form1.append(tr);
       }
       const form2 = $("<table>").addClass("cite-extra-fields").css({
         width: "100%",
@@ -1938,16 +1802,8 @@ var refToolbarBase = () => {
         display: "none"
       });
       trs = this.makeFormInner(this.extra, true);
-      var _iterator10 = _createForOfIteratorHelper(trs), _step10;
-      try {
-        for (_iterator10.s(); !(_step10 = _iterator10.n()).done; ) {
-          const tr = _step10.value;
-          form2.append(tr);
-        }
-      } catch (err) {
-        _iterator10.e(err);
-      } finally {
-        _iterator10.f();
+      for (const tr of trs) {
+        form2.append(tr);
       }
       main.append(form1).append(form2);
       const form3 = $("<table>").addClass("cite-other-fields").css({
@@ -1961,7 +1817,7 @@ var refToolbarBase = () => {
         width: "20%"
       });
       const $label1 = $("<label>");
-      $label1.attr("for", "cite-".concat(CiteTB.escStr(this.shortform), "-name")).text(getMessage("cite-name-label"));
+      $label1.attr("for", `cite-${CiteTB.escStr(this.shortform)}-name`).text(getMessage("cite-name-label"));
       $td1.append($label1);
       const td2 = $("<td>").addClass(citeFormTd).css("width", "30%");
       const input1 = $("<input>").attr({
@@ -1969,7 +1825,7 @@ var refToolbarBase = () => {
         style: "width: 100%",
         type: "text"
       });
-      input1.attr("id", "cite-".concat(CiteTB.escStr(this.shortform), "-name"));
+      input1.attr("id", `cite-${CiteTB.escStr(this.shortform)}-name`);
       td2.append(input1);
       const td3 = $("<td>").addClass(citeFormTd).css({
         "text-align": "right",
@@ -1977,7 +1833,7 @@ var refToolbarBase = () => {
         width: "20%"
       });
       const label2 = $("<label>");
-      label2.attr("for", "cite-".concat(CiteTB.escStr(this.shortform), "-group")).text(getMessage("cite-group-label"));
+      label2.attr("for", `cite-${CiteTB.escStr(this.shortform)}-group`).text(getMessage("cite-group-label"));
       td3.append(label2);
       const td4 = $("<td>").addClass(citeFormTd).css("width", "30%");
       const input2 = $("<input>").attr({
@@ -1985,7 +1841,7 @@ var refToolbarBase = () => {
         style: "width: 100%",
         type: "text"
       });
-      input2.attr("id", "cite-".concat(CiteTB.escStr(this.shortform), "-group"));
+      input2.attr("id", `cite-${CiteTB.escStr(this.shortform)}-group`);
       td4.append(input2);
       $tr.append($td1).append(td2).append(td3).append(td4);
       form3.append($tr);

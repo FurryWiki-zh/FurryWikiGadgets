@@ -3,6 +3,7 @@
 import {createApp, h} from 'vue';
 import TwStubDialog from './ui/TwStubDialog.vue';
 import {generateArray} from 'ext.gadget.Util';
+import {uls} from './ui/useUls';
 
 /*! Twinkle.js - twinklestub.js */
 (function twinklestub() {
@@ -34,13 +35,8 @@ import {generateArray} from 'ext.gadget.Util';
 				mw.config.get('wgCurRevisionId')) ||
 			Morebits.pageNameNorm === Twinkle.getPref('sandboxPage')
 		) {
-			Twinkle.stub.mode = window.wgULS('条目', '條目');
-			Twinkle.addPortletLink(
-				Twinkle.stub.callback,
-				'小作品',
-				'friendly-tag',
-				window.wgULS('标记小作品', '標記小作品')
-			);
+			Twinkle.stub.mode = uls('条目', '條目');
+			Twinkle.addPortletLink(Twinkle.stub.callback, '小作品', 'friendly-tag', uls('标记小作品', '標記小作品'));
 		}
 	};
 	Twinkle.stub.callback = () => {
@@ -82,7 +78,7 @@ import {generateArray} from 'ext.gadget.Util';
 		const app = createApp({
 			render: () => {
 				return h(TwStubDialog, {
-					title: window.wgULS('条目小作品标记', '條目小作品標記'),
+					title: uls('条目小作品标记', '條目小作品標記'),
 					initialSortOrder: Twinkle.getPref('stubArticleSortOrder') === 'alpha' ? 'alpha' : 'cat',
 					showPatrol: !!document.querySelector('.patrollink'),
 					initialPatrol: Twinkle.getPref('markStubbedPagesAsPatrolled'),
@@ -90,10 +86,10 @@ import {generateArray} from 'ext.gadget.Util';
 					catGroups,
 					alphaTags,
 					footerLinks: [
-						{text: window.wgULS('小作品说明', '小作品說明'), href: mw.util.getUrl('FWIKI:小作品')},
-						{text: window.wgULS('小作品设置', '小作品設定'), href: mw.util.getUrl('H:TW/PREF#stub')},
-						{text: window.wgULS('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#stub')},
-						{text: window.wgULS('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
+						{text: uls('小作品说明', '小作品說明'), href: mw.util.getUrl('FWIKI:小作品')},
+						{text: uls('小作品设置', '小作品設定'), href: mw.util.getUrl('H:TW/PREF#stub')},
+						{text: uls('Twinkle帮助', 'Twinkle說明'), href: mw.util.getUrl('H:TW/DOC#stub')},
+						{text: uls('反馈意见', '回報意見'), href: mw.util.getUrl('HT:TW')},
 					],
 					onSubmit: (params, statusContainer) => {
 						Twinkle.stub.callback.evaluate(params, statusContainer);
@@ -196,11 +192,8 @@ import {generateArray} from 'ext.gadget.Util';
 				tagRe = new RegExp(`(\\{\\{${params.tags[i]}(\\||\\}\\}))`, 'im');
 				if (tagRe.exec(pageText)) {
 					Morebits.status.info(
-						window.wgULS('信息', '資訊'),
-						window.wgULS(
-							`在页面上找到{{${params.tags[i]}}}……跳过`,
-							`在頁面上找到{{${params.tags[i]}}}……跳過`
-						)
+						uls('信息', '資訊'),
+						uls(`在页面上找到{{${params.tags[i]}}}……跳过`, `在頁面上找到{{${params.tags[i]}}}……跳過`)
 					);
 				} else {
 					tags = [...tags, ...generateArray(params.tags[i])];
@@ -225,7 +218,7 @@ import {generateArray} from 'ext.gadget.Util';
 			for (const tag of tags) {
 				addTag(tag);
 			}
-			summaryText += window.wgULS('标记到', '標記到') + Twinkle.stub.mode;
+			summaryText += uls('标记到', '標記到') + Twinkle.stub.mode;
 			pageobj.setPageText(pageText);
 			pageobj.setEditSummary(summaryText);
 			pageobj.setChangeTags(Twinkle.changeTags);
@@ -260,16 +253,13 @@ import {generateArray} from 'ext.gadget.Util';
 		}
 		Morebits.status.init(statusContainer);
 		Morebits.wiki.actionCompleted.redirect = mw.config.get('wgPageName');
-		Morebits.wiki.actionCompleted.notice = window.wgULS(
-			'标记完成，将在几秒内刷新页面',
-			'標記完成，將在幾秒內重新整理頁面'
-		);
+		Morebits.wiki.actionCompleted.notice = uls('标记完成，将在几秒内刷新页面', '標記完成，將在幾秒內重新整理頁面');
 		if (Twinkle.stub.mode === '重定向') {
 			Morebits.wiki.actionCompleted.followRedirect = false;
 		}
 		const wikiPage = new Morebits.wiki.page(
 			mw.config.get('wgPageName'),
-			window.wgULS('正在标记', '正在標記') + Twinkle.stub.mode
+			uls('正在标记', '正在標記') + Twinkle.stub.mode
 		);
 		wikiPage.setCallbackParameters(params);
 		switch (Twinkle.stub.mode) {

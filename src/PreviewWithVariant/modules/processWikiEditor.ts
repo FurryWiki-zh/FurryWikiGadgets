@@ -4,6 +4,9 @@ import {MwUri} from 'ext.gadget.Util';
 import {VARIANTS} from './constant';
 import VariantControls from './VariantControls.vue';
 import {createApp} from 'vue';
+import {localize} from 'ext.gadget.i18n';
+
+const uls = (hans: string, hant: string = hans): string => localize({'zh-hans': hans, 'zh-hant': hant, en: hans});
 
 interface VariantControlsInstance {
 	getSelectedVariant: () => string | undefined;
@@ -45,8 +48,8 @@ const processWikiEditor = ($editForm: JQuery<HTMLElement>): void => {
 		initialEnabled: Boolean(uriVariant),
 		initialVariant,
 		variants: VARIANTS.map(({data, label}) => ({value: data, label})),
-		checkboxLabel: window.wgULS('预览字词转换', '預覽字詞轉換'),
-		selectLabel: window.wgULS('使用该语言变体显示预览：', '使用該語言變體顯示預覽：'),
+		checkboxLabel: uls('预览字词转换', '預覽字詞轉換'),
+		selectLabel: uls('使用该语言变体显示预览：', '使用該語言變體顯示預覽：'),
 		onVariantChange: (selectedVariant: string): void => {
 			mw.config.set('wgUserVariant', selectedVariant);
 		},

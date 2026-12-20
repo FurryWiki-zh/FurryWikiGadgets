@@ -52,11 +52,17 @@
 //! src/PreviewWithVariant/options.json
 var configKey = "gadget-PreviewWithVariant__Initialized";
 //! src/PreviewWithVariant/modules/processWikiEditor.ts
-var import_ext_gadget = require("ext.gadget.Util");
+var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/PreviewWithVariant/modules/constant.ts
+var import_ext_gadget = require("ext.gadget.i18n");
+var uls = (hans, hant = hans) => (0, import_ext_gadget.localize)({
+  "zh-hans": hans,
+  "zh-hant": hant,
+  en: hans
+});
 var VARIANTS = [{
   data: "zh",
-  label: window.wgULS("不转换", "不轉換")
+  label: uls("不转换", "不轉換")
 }, {
   data: "zh-hans",
   label: "简体"
@@ -197,6 +203,12 @@ VariantControls_default.__scopeId = "data-v-f153747f";
 var VariantControls_default2 = VariantControls_default;
 //! src/PreviewWithVariant/modules/processWikiEditor.ts
 var import_vue4 = require("vue");
+var import_ext_gadget3 = require("ext.gadget.i18n");
+var uls2 = (hans, hant = hans) => (0, import_ext_gadget3.localize)({
+  "zh-hans": hans,
+  "zh-hant": hant,
+  en: hans
+});
 var processWikiEditor = ($editForm) => {
   if (mw.config.get(configKey)) {
     return;
@@ -229,8 +241,8 @@ var processWikiEditor = ($editForm) => {
       value: data,
       label
     })),
-    checkboxLabel: window.wgULS("预览字词转换", "預覽字詞轉換"),
-    selectLabel: window.wgULS("使用该语言变体显示预览：", "使用該語言變體顯示預覽："),
+    checkboxLabel: uls2("预览字词转换", "預覽字詞轉換"),
+    selectLabel: uls2("使用该语言变体显示预览：", "使用該語言變體顯示預覽："),
     onVariantChange: (selectedVariant) => {
       mw.config.set("wgUserVariant", selectedVariant);
     }
@@ -240,7 +252,7 @@ var processWikiEditor = ($editForm) => {
     const selectedVariant = controls.getSelectedVariant();
     const originalAction = $editForm.attr("action");
     if (selectedVariant && originalAction) {
-      $editForm.attr("action", new import_ext_gadget.MwUri(originalAction).extend({
+      $editForm.attr("action", new import_ext_gadget2.MwUri(originalAction).extend({
         variant: selectedVariant
       }).getRelativePath());
     }
