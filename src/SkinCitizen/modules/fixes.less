@@ -14,6 +14,18 @@
 	display: inline-block;
 }
 
+/* 页面底部信息（最后编辑、渲染器等）使用更小、更淡的字体 */
+.skin-citizen .page-info {
+	font-size: var(--font-size-x-small, 0.75rem);
+	line-height: var(--line-height-x-small, 1.25rem);
+	color: var(--color-subtle, #54595d);
+
+	.page-info__label {
+		font-size: inherit;
+		line-height: inherit;
+	}
+}
+
 /* 修复图片显示 */
 figure[typeof~='mw:File'] > a:first-child img,
 figure[typeof~='mw:File/Frameless'] > a:first-child img,

@@ -35,6 +35,14 @@
 /* <nowiki> */
 
 /* src/EasyArchive/modules/loadEasyArchive.less */
+.easy-archive-footer-notice {
+  font-size: 0.75rem;
+  font-size: var(--font-size-x-small, 0.75rem);
+  line-height: 1.25rem;
+  line-height: var(--line-height-x-small, 1.25rem);
+  color: #54595d;
+  color: var(--color-subtle, #54595d);
+}
 .ve-activated .easy-archive-footer-notice {
   display: none;
 }

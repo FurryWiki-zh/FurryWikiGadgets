@@ -105,6 +105,27 @@
 .wikiEditor-ui-toolbar .group .tool-select .label {
   white-space: nowrap;
 }
+@media only screen and (max-width: 768px) {
+  .skin-citizen .wikiEditor-ui .wikiEditor-ui-top {
+    position: static;
+    top: auto !important;
+    z-index: auto;
+    box-shadow: none;
+  }
+  .skin-citizen .wikiEditor-ui .wikiEditor-ui-top::before {
+    display: none;
+  }
+  .wikiEditor-ui-toolbar .sections .section-advanced:not(.section-hidden) {
+    align-items: flex-start;
+  }
+  .wikiEditor-ui-toolbar .group {
+    flex-shrink: 0;
+    align-content: flex-start;
+  }
+  .wikiEditor-ui-toolbar .group > .label {
+    white-space: nowrap;
+  }
+}
 
 /* </nowiki> */
 

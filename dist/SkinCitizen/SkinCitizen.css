@@ -279,6 +279,18 @@ blockquote cite {
 .page-info__item {
   display: inline-block;
 }
+.skin-citizen .page-info {
+  font-size: 0.75rem;
+  font-size: var(--font-size-x-small, 0.75rem);
+  line-height: 1.25rem;
+  line-height: var(--line-height-x-small, 1.25rem);
+  color: #54595d;
+  color: var(--color-subtle, #54595d);
+}
+.skin-citizen .page-info .page-info__label {
+  font-size: inherit;
+  line-height: inherit;
+}
 figure[typeof~="mw:File"] > a:first-child img,
 figure[typeof~="mw:File/Frameless"] > a:first-child img,
 figure[typeof~="mw:File/Thumb"] > a:first-child img,

@@ -115,3 +115,33 @@
 		}
 	}
 }
+
+@media only screen and (max-width: 768px) {
+	/* 移动端下编辑工具栏应随页面滚动，不再吸顶固定 */
+	.skin-citizen .wikiEditor-ui .wikiEditor-ui-top {
+		position: static;
+		top: auto !important;
+		z-index: auto;
+		box-shadow: none;
+
+		&::before {
+			display: none;
+		}
+	}
+
+	/* 移动端下保持各组按钮紧凑排布，避免被压缩后折行撑高并产生稀疏间隙 */
+	.wikiEditor-ui-toolbar {
+		.sections .section-advanced:not(.section-hidden) {
+			align-items: flex-start;
+		}
+
+		.group {
+			flex-shrink: 0;
+			align-content: flex-start;
+
+			> .label {
+				white-space: nowrap;
+			}
+		}
+	}
+}
