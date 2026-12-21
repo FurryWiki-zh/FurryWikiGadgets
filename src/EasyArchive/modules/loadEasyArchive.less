@@ -2,7 +2,8 @@
 
 .easy-archive-footer-notice {
 	.ve-activated-disabled();
-	font-size: var(--font-size-x-small, 0.75rem);
-	line-height: var(--line-height-x-small, 1.25rem);
+	/* 取 x-small 与 small 之间的中间字号 */
+	font-size: calc(var(--font-size-x-small, 0.75rem) + 0.0625rem);
+	line-height: calc(var(--line-height-x-small, 1.25rem) + 0.0625rem);
 	color: var(--color-subtle, #54595d);
 }
