@@ -5,9 +5,9 @@
  * Wikiplus-highlight
  *
  * @base {@link https://github.com/bhsd-harry/Wikiplus-highlight/}
- * @source {@link https://github.com/FurryWiki-zh/FurryWikiGadgets/tree/master/src/Wikiplus-highlight}
+ * @source {@link https://git.qiuwen.net.cn/InterfaceAdmin/QiuwenGadgets/src/branch/master/src/Wikiplus-highlight}
  * @author Bhsd <https://github.com/bhsd-harry>, 机智的小鱼君 <https://github.com/Dragon-Fish>
- * @license GPL-3.0-or-later {@link https://furrywiki.org.cn/wiki/H:GPL-3.0}
+ * @license GPL-3.0-or-later {@link https://www.qiuwenbaike.cn/wiki/H:GPL-3.0}
  */
 
 /**
@@ -39,147 +39,13 @@
  */
 /* <nowiki> */
 
-/* src/Wikiplus-highlight/modules/style.less */
+/* src/Wikiplus-highlight/styles.less */
 #Wikiplus-CodeMirror {
   border: 1px solid #c8ccd1;
   clear: both;
 }
 div.Wikiplus-InterBox {
   z-index: 100;
-}
-.client-darkmode #Wikiplus-CodeMirror,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror {
-  border-color: #a2a9b1;
-  border-color: var(--border-color-base, #a2a9b1);
-  background-color: #202122;
-  background-color: var(--background-color-base, #202122);
-}
-.client-darkmode #Wikiplus-CodeMirror .cm-editor,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-editor,
-.client-darkmode #Wikiplus-CodeMirror .cm-scroller,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-scroller,
-.client-darkmode #Wikiplus-CodeMirror .cm-gutters,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-gutters,
-.client-darkmode #Wikiplus-CodeMirror .cm-panels,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-panels {
-  background-color: #202122;
-  background-color: var(--background-color-base, #202122);
-}
-.client-darkmode #Wikiplus-CodeMirror .cm-gutters,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-gutters,
-.client-darkmode #Wikiplus-CodeMirror .cm-panels,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-panels {
-  border-color: #a2a9b1;
-  border-color: var(--border-color-base, #a2a9b1);
-}
-.client-darkmode #Wikiplus-CodeMirror .cm-gutters,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-gutters {
-  color: #a2a9b1;
-  color: var(--color-subtle, #a2a9b1);
-}
-.client-darkmode #Wikiplus-CodeMirror .cm-activeLine,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-activeLine,
-.client-darkmode #Wikiplus-CodeMirror .cm-activeLineGutter,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-activeLineGutter {
-  background-color: rgba(255, 255, 255, 0.08);
-  background-color: var(--background-color-interactive-subtle, rgba(255, 255, 255, 0.08));
-}
-.client-darkmode #Wikiplus-CodeMirror .cm-cursor,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-cursor,
-.client-darkmode #Wikiplus-CodeMirror .cm-dropCursor,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .cm-dropCursor {
-  border-left-color: #eaecf0;
-  border-left-color: var(--color-base, #eaecf0);
-}
-.client-darkmode #Wikiplus-CodeMirror .monaco-container,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .monaco-container,
-.client-darkmode #Wikiplus-CodeMirror .monaco-editor,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .monaco-editor,
-.client-darkmode #Wikiplus-CodeMirror .monaco-editor-background,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .monaco-editor-background,
-.client-darkmode #Wikiplus-CodeMirror .monaco-editor .margin,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .monaco-editor .margin {
-  background-color: #202122 !important;
-  background-color: var(--background-color-base, #202122) !important;
-}
-.client-darkmode #Wikiplus-CodeMirror .monaco-editor .line-numbers,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .monaco-editor .line-numbers {
-  color: #a2a9b1 !important;
-  color: var(--color-subtle, #a2a9b1) !important;
-}
-.client-darkmode #Wikiplus-CodeMirror .monaco-editor .current-line,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .monaco-editor .current-line,
-.client-darkmode #Wikiplus-CodeMirror .monaco-editor .margin-view-overlays .current-line-margin,
-html.skin-theme-clientpref-night #Wikiplus-CodeMirror .monaco-editor .margin-view-overlays .current-line-margin {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  background-color: var(--background-color-interactive-subtle, rgba(255, 255, 255, 0.08)) !important;
-  border-color: #a2a9b1 !important;
-  border-color: var(--border-color-base, #a2a9b1) !important;
-}
-@media screen and (prefers-color-scheme: dark) {
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror {
-    border-color: #a2a9b1;
-    border-color: var(--border-color-base, #a2a9b1);
-    background-color: #202122;
-    background-color: var(--background-color-base, #202122);
-  }
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-editor,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-scroller,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-gutters,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-panels {
-    background-color: #202122;
-    background-color: var(--background-color-base, #202122);
-  }
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-gutters,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-panels {
-    border-color: #a2a9b1;
-    border-color: var(--border-color-base, #a2a9b1);
-  }
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-gutters {
-    color: #a2a9b1;
-    color: var(--color-subtle, #a2a9b1);
-  }
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-activeLine,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-activeLineGutter {
-    background-color: rgba(255, 255, 255, 0.08);
-    background-color: var(--background-color-interactive-subtle, rgba(255, 255, 255, 0.08));
-  }
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-cursor,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .cm-dropCursor {
-    border-left-color: #eaecf0;
-    border-left-color: var(--color-base, #eaecf0);
-  }
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .monaco-container,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .monaco-editor,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .monaco-editor-background,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .monaco-editor .margin {
-    background-color: #202122 !important;
-    background-color: var(--background-color-base, #202122) !important;
-  }
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .monaco-editor .line-numbers {
-    color: #a2a9b1 !important;
-    color: var(--color-subtle, #a2a9b1) !important;
-  }
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .monaco-editor .current-line,
-  html.skin-theme-clientpref-os #Wikiplus-CodeMirror .monaco-editor .margin-view-overlays .current-line-margin {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    background-color: var(--background-color-interactive-subtle, rgba(255, 255, 255, 0.08)) !important;
-    border-color: #a2a9b1 !important;
-    border-color: var(--border-color-base, #a2a9b1) !important;
-  }
-}
-
-/* sfc-style:~/src/Wikiplus-highlight/modules/ContentModelConfirm.vue?type=style&index=0 */
-.cdx-dialog[data-v-bd0d3f9f] .cdx-dialog__footer {
-  border-top: 0.1rem solid #0645ad;
-  display: flex;
-  justify-content: space-evenly;
-}
-.cdx-dialog[data-v-bd0d3f9f] .cdx-dialog__title {
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.8;
-  padding: 0.4em 0;
 }
 
 /* </nowiki> */

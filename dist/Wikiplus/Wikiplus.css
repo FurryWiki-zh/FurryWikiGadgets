@@ -44,27 +44,44 @@
   display: none;
 }
 
-/* src/Wikiplus/modules/wikiplus.less */
-/*! Wikiplus - 4.0.11 | Eridanus Sora (妹空酱) | CC-BY-SA-4.0 <https://qwbk.cc/H:CC-BY-SA-4.0> */
-#Wikiplus-Quickedit {
-  width: 100%;
-  min-height: 500px;
-  word-break: break-all;
+/* src/Wikiplus/src/wikiplus.css */
+.clear {
+  clear: both;
 }
 #Wikiplus-Quickedit-Summary-Input {
   width: 50%;
-}
-.skin-vector #Wikiplus-Quickedit-Summary-Input {
-  margin-top: 5px;
 }
 #Wikiplus-Quickedit-Preview-Submit,
 #Wikiplus-Quickedit-Submit {
   margin-top: 5px;
   padding: revert;
 }
-#Wikiplus-Quickedit-Preview-Output {
-  clear: both;
-  margin: 5px 0;
+@media screen {
+  html.skin-theme-clientpref-night .Wikiplus-InterBox,
+  html.client-darkmode .Wikiplus-InterBox {
+    --wikiplus-color-scheme: dark;
+    --wikiplus-text: var(--color-base, #eaecf0);
+    --wikiplus-surface: var(--background-color-neutral-subtle, #202122);
+    --wikiplus-field: var(--background-color-base, #101418);
+    --wikiplus-button: var(--background-color-interactive, #27292d);
+    --wikiplus-hover: var(--background-color-interactive--hover, #404244);
+    --wikiplus-border: var(--border-color-base, #72777d);
+    --wikiplus-success: var(--background-color-success-subtle, #173d2d);
+    --wikiplus-error: var(--background-color-error-subtle, #442325);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  html.skin-theme-clientpref-os .Wikiplus-InterBox {
+    --wikiplus-color-scheme: dark;
+    --wikiplus-text: var(--color-base, #eaecf0);
+    --wikiplus-surface: var(--background-color-neutral-subtle, #202122);
+    --wikiplus-field: var(--background-color-base, #101418);
+    --wikiplus-button: var(--background-color-interactive, #27292d);
+    --wikiplus-hover: var(--background-color-interactive--hover, #404244);
+    --wikiplus-border: var(--border-color-base, #72777d);
+    --wikiplus-success: var(--background-color-success-subtle, #173d2d);
+    --wikiplus-error: var(--background-color-error-subtle, #442325);
+  }
 }
 .Wikiplus-Btn {
   position: relative;
@@ -73,7 +90,9 @@
   padding: 3px 1em;
   width: auto;
   background-color: #fff;
+  background-color: var(--wikiplus-button, #fff);
   box-shadow: 0 1px 2px #aaa;
+  box-shadow: 0 1px 2px var(--wikiplus-border, #aaa);
   text-align: center;
   cursor: pointer;
 }
@@ -82,6 +101,7 @@
   display: block;
   margin: 0;
   color: #000;
+  color: var(--wikiplus-text, #000);
   -webkit-text-decoration: none;
   text-decoration: none;
 }
@@ -93,10 +113,16 @@
   width: 600px;
   min-height: 100px;
   border: 1px solid rgba(161, 154, 220, 0.41);
+  border: 1px solid var(--wikiplus-border, rgba(161, 154, 220, 0.41));
   background-color: #edf9f7;
+  background-color: var(--wikiplus-surface, #edf9f7);
+  color: inherit;
+  color: var(--wikiplus-text, inherit);
+  color-scheme: inherit;
+  color-scheme: var(--wikiplus-color-scheme, inherit);
+  user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
-  user-select: none;
 }
 .Wikiplus-InterBox-Header {
   position: relative;
@@ -105,6 +131,7 @@
   margin: 0;
   width: 100%;
   border-bottom: 1px solid #6cf;
+  border-bottom: 1px solid var(--wikiplus-border, #6cf);
   text-align: left;
   font-size: 1.1rem;
   line-height: 2rem;
@@ -120,13 +147,16 @@
   margin: auto 3px;
   padding: 6px 12px;
   border: 1px solid #dedede;
+  border: 1px solid var(--wikiplus-border, #dedede);
   background-color: #fff;
+  background-color: var(--wikiplus-button, #fff);
   vertical-align: middle;
   text-align: center;
   cursor: pointer;
 }
 .Wikiplus-InterBox-Btn:hover {
   background-color: #e8e8e8;
+  background-color: var(--wikiplus-hover, #e8e8e8);
 }
 .Wikiplus-InterBox-Close {
   position: absolute;
@@ -150,15 +180,38 @@
 .Wikiplus-InterBox table.diff .diff-marker {
   text-align: left;
 }
+#Wikiplus-Quickedit-Preview-Output {
+  clear: both;
+  margin: 5px 0;
+}
+#Wikiplus-Quickedit {
+  width: 100%;
+  min-height: 500px;
+  word-break: break-all;
+}
 .Wikiplus-Banner {
   margin: 0;
   padding: 10px 5px;
   min-height: 50px;
-  background: rgba(193, 222, 214, 0.51);
+  background-color: rgba(193, 222, 214, 0.51);
+  background-color: var(--wikiplus-button, rgba(193, 222, 214, 0.51));
   text-align: center;
   font-size: 2rem;
-  font-family: sans-serif;
-  font-family: var(--fonts-sans, sans-serif);
+  font-family:
+    "Arial",
+    "Tahoma",
+    "Microsoft YaHei",
+    "Hiragino Sans GB",
+    "Microsoft JhengHei",
+    sans-serif;
+}
+.Wikiplus-Banner-success {
+  background-color: rgba(6, 239, 92, 0.44);
+  background-color: var(--wikiplus-success, rgba(6, 239, 92, 0.44));
+}
+.Wikiplus-Banner-error {
+  background-color: rgba(218, 142, 167, 0.65);
+  background-color: var(--wikiplus-error, rgba(218, 142, 167, 0.65));
 }
 .MoeNotification-notice {
   position: relative;
@@ -176,8 +229,13 @@
   color: #fff;
   text-align: left;
   font-size: 1rem;
-  font-family: sans-serif;
-  font-family: var(--fonts-sans, sans-serif);
+  font-family:
+    "Arial",
+    "Tahoma",
+    "Microsoft YaHei",
+    "Hiragino Sans GB",
+    "Microsoft JhengHei",
+    sans-serif;
   line-height: 1.5;
 }
 .MoeNotification-notice-success {
@@ -208,194 +266,11 @@
   z-index: 713;
   min-width: 20%;
 }
-.client-darkmode #Wikiplus-Quickedit-Summary-Input,
-html.skin-theme-clientpref-night #Wikiplus-Quickedit-Summary-Input {
-  background-color: #202122;
-  background-color: var(--background-color-base, #202122);
-  color: #eaecf0;
-  color: var(--color-base, #eaecf0);
-  border: 1px solid #a2a9b1;
-  border: 1px solid var(--border-color-base, #a2a9b1);
+.mw-editsection-divider {
+  display: inline !important;
 }
-.client-darkmode .Wikiplus-InterBox,
-html.skin-theme-clientpref-night .Wikiplus-InterBox {
-  background-color: #202122;
-  background-color: var(--background-color-interactive-subtle, #202122);
-  border-color: #a2a9b1;
-  border-color: var(--border-color-base, #a2a9b1);
-  color: #eaecf0;
-  color: var(--color-base, #eaecf0);
-}
-.client-darkmode .Wikiplus-InterBox-Header,
-html.skin-theme-clientpref-night .Wikiplus-InterBox-Header {
-  border-bottom-color: #36c;
-  border-bottom-color: var(--color-progressive, #36c);
-}
-.client-darkmode .Wikiplus-InterBox-Btn,
-html.skin-theme-clientpref-night .Wikiplus-InterBox-Btn {
-  background-color: #202122;
-  background-color: var(--background-color-interactive, #202122);
-  border-color: #a2a9b1;
-  border-color: var(--border-color-base, #a2a9b1);
-  color: #eaecf0;
-  color: var(--color-base, #eaecf0);
-}
-.client-darkmode .Wikiplus-InterBox-Btn:hover,
-html.skin-theme-clientpref-night .Wikiplus-InterBox-Btn:hover {
-  background-color: #4d4d4d;
-  background-color: var(--background-color-interactive--hover, #4d4d4d);
-}
-.client-darkmode .Wikiplus-InterBox textarea,
-html.skin-theme-clientpref-night .Wikiplus-InterBox textarea {
-  background-color: #202122;
-  background-color: var(--background-color-base, #202122);
-  color: #eaecf0;
-  color: var(--color-base, #eaecf0);
-  border-color: #a2a9b1;
-  border-color: var(--border-color-base, #a2a9b1);
-}
-.client-darkmode .Wikiplus-InterBox a,
-html.skin-theme-clientpref-night .Wikiplus-InterBox a {
-  color: #36c;
-  color: var(--color-progressive, #36c);
-}
-.client-darkmode .Wikiplus-Btn,
-html.skin-theme-clientpref-night .Wikiplus-Btn {
-  background-color: #202122;
-  background-color: var(--background-color-interactive, #202122);
-  box-shadow: none;
-  border: 1px solid #a2a9b1;
-  border: 1px solid var(--border-color-base, #a2a9b1);
-}
-.client-darkmode .Wikiplus-Btn a,
-html.skin-theme-clientpref-night .Wikiplus-Btn a {
-  color: #eaecf0;
-  color: var(--color-base, #eaecf0);
-}
-.client-darkmode .MoeNotification-notice,
-html.skin-theme-clientpref-night .MoeNotification-notice {
-  background-color: #202122;
-  background-color: var(--background-color-interactive-subtle, #202122);
-  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.5);
-}
-.client-darkmode .MoeNotification-notice span,
-html.skin-theme-clientpref-night .MoeNotification-notice span {
-  color: #eaecf0;
-  color: var(--color-base, #eaecf0);
-}
-.client-darkmode .MoeNotification-notice-success,
-html.skin-theme-clientpref-night .MoeNotification-notice-success {
-  background-color: #0a3311;
-  background-color: var(--background-color-success-subtle, #0a3311);
-  border-left-color: #008a00;
-  border-left-color: var(--color-success, #008a00);
-}
-.client-darkmode .MoeNotification-notice-warning,
-html.skin-theme-clientpref-night .MoeNotification-notice-warning {
-  background-color: #332700;
-  background-color: var(--background-color-warning-subtle, #332700);
-  border-left-color: #f4bd00;
-  border-left-color: var(--color-warning, #f4bd00);
-}
-.client-darkmode .MoeNotification-notice-warning span,
-html.skin-theme-clientpref-night .MoeNotification-notice-warning span {
-  color: #eaecf0;
-  color: var(--color-base, #eaecf0);
-}
-.client-darkmode .MoeNotification-notice-error,
-html.skin-theme-clientpref-night .MoeNotification-notice-error {
-  background-color: #330502;
-  background-color: var(--background-color-error-subtle, #330502);
-  border-left-color: #b00e06;
-  border-left-color: var(--color-error, #b00e06);
-}
-@media screen and (prefers-color-scheme: dark) {
-  html.skin-theme-clientpref-os #Wikiplus-Quickedit-Summary-Input {
-    background-color: #202122;
-    background-color: var(--background-color-base, #202122);
-    color: #eaecf0;
-    color: var(--color-base, #eaecf0);
-    border: 1px solid #a2a9b1;
-    border: 1px solid var(--border-color-base, #a2a9b1);
-  }
-  html.skin-theme-clientpref-os .Wikiplus-InterBox {
-    background-color: #202122;
-    background-color: var(--background-color-interactive-subtle, #202122);
-    border-color: #a2a9b1;
-    border-color: var(--border-color-base, #a2a9b1);
-    color: #eaecf0;
-    color: var(--color-base, #eaecf0);
-  }
-  html.skin-theme-clientpref-os .Wikiplus-InterBox-Header {
-    border-bottom-color: #36c;
-    border-bottom-color: var(--color-progressive, #36c);
-  }
-  html.skin-theme-clientpref-os .Wikiplus-InterBox-Btn {
-    background-color: #202122;
-    background-color: var(--background-color-interactive, #202122);
-    border-color: #a2a9b1;
-    border-color: var(--border-color-base, #a2a9b1);
-    color: #eaecf0;
-    color: var(--color-base, #eaecf0);
-  }
-  html.skin-theme-clientpref-os .Wikiplus-InterBox-Btn:hover {
-    background-color: #4d4d4d;
-    background-color: var(--background-color-interactive--hover, #4d4d4d);
-  }
-  html.skin-theme-clientpref-os .Wikiplus-InterBox textarea {
-    background-color: #202122;
-    background-color: var(--background-color-base, #202122);
-    color: #eaecf0;
-    color: var(--color-base, #eaecf0);
-    border-color: #a2a9b1;
-    border-color: var(--border-color-base, #a2a9b1);
-  }
-  html.skin-theme-clientpref-os .Wikiplus-InterBox a {
-    color: #36c;
-    color: var(--color-progressive, #36c);
-  }
-  html.skin-theme-clientpref-os .Wikiplus-Btn {
-    background-color: #202122;
-    background-color: var(--background-color-interactive, #202122);
-    box-shadow: none;
-    border: 1px solid #a2a9b1;
-    border: 1px solid var(--border-color-base, #a2a9b1);
-  }
-  html.skin-theme-clientpref-os .Wikiplus-Btn a {
-    color: #eaecf0;
-    color: var(--color-base, #eaecf0);
-  }
-  html.skin-theme-clientpref-os .MoeNotification-notice {
-    background-color: #202122;
-    background-color: var(--background-color-interactive-subtle, #202122);
-    box-shadow: 0 3px 3px rgba(0, 0, 0, 0.5);
-  }
-  html.skin-theme-clientpref-os .MoeNotification-notice span {
-    color: #eaecf0;
-    color: var(--color-base, #eaecf0);
-  }
-  html.skin-theme-clientpref-os .MoeNotification-notice-success {
-    background-color: #0a3311;
-    background-color: var(--background-color-success-subtle, #0a3311);
-    border-left-color: #008a00;
-    border-left-color: var(--color-success, #008a00);
-  }
-  html.skin-theme-clientpref-os .MoeNotification-notice-warning {
-    background-color: #332700;
-    background-color: var(--background-color-warning-subtle, #332700);
-    border-left-color: #f4bd00;
-    border-left-color: var(--color-warning, #f4bd00);
-  }
-  html.skin-theme-clientpref-os .MoeNotification-notice-warning span {
-    color: #eaecf0;
-    color: var(--color-base, #eaecf0);
-  }
-  html.skin-theme-clientpref-os .MoeNotification-notice-error {
-    background-color: #330502;
-    background-color: var(--background-color-error-subtle, #330502);
-    border-left-color: #b00e06;
-    border-left-color: var(--color-error, #b00e06);
-  }
+.skin-vector #Wikiplus-Quickedit-Summary-Input {
+  margin-top: 5px;
 }
 
 /* </nowiki> */
