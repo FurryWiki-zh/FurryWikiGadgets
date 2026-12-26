@@ -2,14 +2,15 @@
 	"enable": true,
 	"description": "<sup><abbr title=\"包含外部资源\">E</abbr></sup><span id=\"Gadget-Wikiplus-highlight\"></span> Wikiplus代码高亮 <small>必须启用Wikiplus</small>",
 	"section": "edit",
+	"excludeSites": ["loginwiki"],
 	"actions": ["view"],
 	"dependencies": [
-		"@wikimedia/codex",
 		"ext.gadget.Util",
 		"ext.gadget.Wikiplus",
 		"mediawiki.jqueryMsg",
-		"user.options",
-		"vue"
+		"mediawiki.Title",
+		"oojs-ui",
+		"user.options"
 	],
 	"rights": ["skipcaptcha"]
 }

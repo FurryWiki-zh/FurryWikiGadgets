@@ -1,13 +1,14 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
+/* eslint-disable class-methods-use-this */
+type NotificationCallback = (ele: JQuery<HTMLElement>) => void;
+
 class Notification {
 	constructor() {
 		this.init();
 	}
-	init() {
+	init(): void {
 		$('body').append('<div id="MoeNotification"></div>');
 	}
-	display(text = '喵~', type = 'success', callback = () => {}) {
+	display(text = '喵~', type = 'success', callback: NotificationCallback = () => {}): void {
 		$('#MoeNotification').append(
 			$('<div>')
 				.addClass('MoeNotification-notice')
@@ -17,7 +18,9 @@ class Notification {
 		$('#MoeNotification').find('.MoeNotification-notice').last().fadeIn(300);
 		this.bind();
 		this.clear();
-		callback($('#MoeNotification').find('.MoeNotification-notice').last());
+		if (callback && typeof callback === 'function') {
+			callback($('#MoeNotification').find('.MoeNotification-notice').last());
+		}
 	}
 	bind() {
 		const self = this;
@@ -25,16 +28,16 @@ class Notification {
 			self.slideLeft($(this));
 		});
 	}
-	success(text, callback) {
+	success(text: string, callback?: NotificationCallback): void {
 		this.display(text, 'success', callback);
 	}
-	warning(text, callback) {
+	warning(text: string, callback?: NotificationCallback): void {
 		this.display(text, 'warning', callback);
 	}
-	error(text, callback) {
+	error(text: string, callback?: NotificationCallback): void {
 		this.display(text, 'error', callback);
 	}
-	clear() {
+	clear(): void {
 		if ($('.MoeNotification-notice').length >= 10) {
 			$('#MoeNotification')
 				.children()
@@ -45,11 +48,11 @@ class Notification {
 			setTimeout(this.clear, 300);
 		}
 	}
-	empty(f) {
+	empty(f?: NotificationCallback): void {
 		$('.MoeNotification-notice').each(function (i) {
-			if (typeof f === 'function') {
+			if (f && typeof f === 'function') {
 				const ele = $(this);
-				setTimeout(() => {
+				setTimeout(function () {
 					f(ele);
 				}, 200 * i);
 			} else {
@@ -61,13 +64,13 @@ class Notification {
 			}
 		});
 	}
-	slideLeft(ele, speed) {
+	slideLeft(ele: JQuery<HTMLElement>, speed = 150): void {
 		ele.css('position', 'relative');
 		ele.animate(
 			{
 				left: '-200%',
 			},
-			speed || 150,
+			speed,
 			function () {
 				$(this).fadeOut('fast', function () {
 					$(this).remove();

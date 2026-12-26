@@ -1,3 +1,4 @@
+/* eslint-disable class-methods-use-this */
 class Constants {
 	version = '4.1.0';
 	get isArticle() {
@@ -33,7 +34,7 @@ class Constants {
 	get wikiId() {
 		return window.mw.config.get('wgWikiID');
 	}
-	userAgent = `FurryWiki/1.1 Wikiplus/${this.version} (${this.wikiId})`;
+	userAgent = `Qiuwen/1.1 Wikiplus/${this.version} (${this.wikiId})`;
 }
 
 export default new Constants();

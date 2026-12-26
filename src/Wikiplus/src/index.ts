@@ -2,40 +2,47 @@
  * Wikiplus
  * Eridanus Sora <sora@sound.moe>
  */
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
-import Page from './core/page';
-import UI from './core/ui';
-import Notification from './core/notification';
-import Wiki from './services/wiki';
-import Settings from './utils/settings';
-import Log from './utils/log';
+
+import './wikiplus.css';
+import type {EditPayload, OnClickParams} from './types';
 import Constants from './utils/constants';
+import Log from './utils/log';
+import Notification from './core/notification';
+import Page from './core/page';
+import Settings from './utils/settings';
+import UI from './core/ui';
+import Wiki from './services/wiki';
 import i18n from './utils/i18n';
-import './wikiplus.less';
 
 $(async () => {
-	const Pages = {};
+	const Pages: Record<string, Page> = {};
 	const isCurrentPageEmpty = $('.noarticletext').length > 0 && Constants.articleId === 0;
 
 	/**
 	 * Get page instance.
 	 *
-	 * @param {*} params
-	 * @param {number} params.revisionId 页面修订版本号
-	 * @param {string} params.title 页面标题
+	 * @param params
+	 * @param params.revisionId 页面修订版本号
+	 * @param params.title 页面标题
 	 */
-	const getPage = async ({revisionId, title}) => {
-		if (Pages[revisionId]) {
-			return Pages[revisionId];
+	const getPage = async ({revisionId, title}: {revisionId?: number | undefined; title: string}): Promise<Page> => {
+		// Without a revision, each lookup must initialize the requested title independently.
+		const cacheKey = revisionId ? `${revisionId}@${title}` : null;
+		if (cacheKey !== null) {
+			const cachedPage = Pages[cacheKey];
+			if (cachedPage) {
+				return cachedPage;
+			}
 		}
 		const newPage = new Page({
 			revisionId,
 			title,
 		});
 		await newPage.init();
-		Pages[revisionId] = newPage;
-		return Pages[revisionId];
+		if (cacheKey !== null) {
+			Pages[cacheKey] = newPage;
+		}
+		return newPage;
 	};
 
 	Log.info(`Wikiplus now loading. Version: ${Constants.version}`);
@@ -44,7 +51,8 @@ $(async () => {
 		console.log('Mediawiki JavaScript not loaded or not a Mediawiki website.');
 		return;
 	}
-	if (!Constants.userGroups.includes('autoconfirmed') && !Constants.userGroups.includes('confirmed')) {
+	await i18n.loadLanguage();
+	if (!Constants.userGroups?.includes('autoconfirmed') && !Constants.userGroups?.includes('confirmed')) {
 		Notification.error(i18n.translate('not_autoconfirmed_user'));
 		Log.info(i18n.translate('not_autoconfirmed_user'));
 		return;
@@ -64,7 +72,11 @@ $(async () => {
 		title: currentPageName,
 	});
 
-	const handleQuickEditButtonClicked = async ({sectionNumber, sectionName, targetPageName} = {}) => {
+	const handleQuickEditButtonClicked = async ({
+		sectionNumber,
+		sectionName,
+		targetPageName,
+	}: OnClickParams): Promise<void> => {
 		const isOtherPage = targetPageName !== currentPageName;
 		if (isOtherPage && Constants.latestRevisionId !== Constants.revisionId) {
 			// 在历史版本编辑其他页面有问题 暂时不支持
@@ -74,13 +86,13 @@ $(async () => {
 		const revisionId = isOtherPage ? await Wiki.getLatestRevisionIdForPage(targetPageName) : Constants.revisionId;
 
 		const page = await getPage({revisionId, title: targetPageName});
-		const customSummary = Settings.getSetting('defaultSummary', {
+		const customSummary = Settings.getSetting<string>('defaultSummary', {
 			sectionName,
 			sectionNumber,
 			sectionTargetName: targetPageName,
 		});
 		const summary =
-			customSummary ||
+			customSummary ??
 			(sectionName
 				? `/* ${sectionName} */ ${i18n.translate('default_summary_suffix')}`
 				: i18n.translate('default_summary_suffix'));
@@ -96,8 +108,8 @@ $(async () => {
 			Settings.getSetting('esc_to_exit_quickedit') === 'true' ||
 			Settings.getSetting('escToExitQuickEdit') === true ||
 			Settings.getSetting('escToExitQuickEdit') === 'true';
-		const customEditTags = Settings.getSetting('custom_edit_tags');
-		const defaultEditTags = [];
+		const customEditTags = Settings.getSetting<string[]>('custom_edit_tags');
+		const defaultEditTags: string[] = [];
 		const editTags = customEditTags?.length ? customEditTags : defaultEditTags;
 		clearTimeout(timer);
 		Notification.empty();
@@ -114,12 +126,16 @@ $(async () => {
 			}`,
 			content: shouldShowCreatePageTip ? i18n.translate('create_page_tip') : sectionContent,
 			summary,
-			onBack: UI.hideQuickEditPanel,
+			pageInfo: {
+				pageName: targetPageName,
+				contentModel: page.contentmodel,
+				section: sectionNumber === -1 || sectionNumber === '' ? null : sectionNumber,
+			},
 			onParse: (wikiText) => {
 				return page.parseWikiText(wikiText);
 			},
 			onEdit: async ({content, summary, isMinorEdit}) => {
-				const editPayload = {
+				const editPayload: EditPayload = {
 					content,
 					config: {
 						summary,
@@ -132,24 +148,23 @@ $(async () => {
 				} else {
 					editPayload.config.notminor = 'true';
 				}
-				await page.edit(editPayload);
+				await page.edit(editPayload, {useRevisionBase: !isEditHistoryRevision});
 			},
 			escExit: escToExit,
 		});
 	};
 
-	const handleSimpleRedirectButtonClicked = async () => {
+	const handleSimpleRedirectButtonClicked = (): void => {
 		UI.showSimpleRedirectPanel({
 			onEdit: async ({title, summary, forceOverwrite = false}) => {
 				const page = await getPage({title});
-				const template = await getPage({template});
 				const currentPageName = Constants.currentPageName;
 				const contentmodel = page.contentmodel;
-				if (summary == '') {
+				if (summary === '') {
 					summary = i18n.translate('redirect_from_summary', [title, currentPageName]);
 				}
 				const content = (() => {
-					let content;
+					let content: string;
 					switch (contentmodel) {
 						case 'javascript':
 							content = `/* #REDIRECT */mw.loader.load("${location.protocol}//${
@@ -170,13 +185,13 @@ $(async () => {
 							break;
 						case 'wikitext':
 						default:
-							content = `#REDIRECT [[${currentPageName}]]\n{{${template}}}`;
+							content = `#REDIRECT [[${currentPageName}]]`;
 							break;
 					}
 					return content;
 				})();
-				const payload = {
-					content: content,
+				const payload: EditPayload = {
+					content,
 					config: {
 						summary,
 					},
@@ -192,7 +207,7 @@ $(async () => {
 		});
 	};
 
-	const handleSettingsButtonClicked = async () => {
+	const handleSettingsButtonClicked = (): void => {
 		UI.showSettingsPanel({
 			onSubmit: ({settings}) => {
 				JSON.parse(settings);
@@ -201,7 +216,7 @@ $(async () => {
 		});
 	};
 
-	const handlePreload = async ({sectionNumber}) => {
+	const handlePreload = async ({sectionNumber}: {sectionNumber: number}): Promise<void> => {
 		await currentPage.getWikiText({
 			section: sectionNumber,
 		});
@@ -210,9 +225,10 @@ $(async () => {
 	UI.insertTopQuickEditEntry(handleQuickEditButtonClicked);
 	UI.insertSectionQuickEditEntries(handleQuickEditButtonClicked);
 	UI.insertLinkEditEntries(handleQuickEditButtonClicked);
+	UI.bindPreloadEvents(handlePreload);
+
 	UI.insertSimpleRedirectButton(handleSimpleRedirectButtonClicked);
 	UI.insertSettingsPanelButton(handleSettingsButtonClicked);
-	UI.bindPreloadEvents(handlePreload);
 });
 
 export {};

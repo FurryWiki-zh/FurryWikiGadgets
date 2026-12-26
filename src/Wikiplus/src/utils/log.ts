@@ -1,22 +1,21 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
 import i18n from './i18n';
 
 class WikiplusError extends Error {
-	constructor(message, code) {
+	code: string;
+	constructor(message: string, code: string) {
 		super(message);
 		this.code = code;
 	}
 }
 
 const Log = {
-	debug(message = '') {
+	debug(message = ''): void {
 		console.debug(`[Wikiplus-DEBUG] ${message}`);
 	},
-	info(message = '') {
+	info(message = ''): void {
 		console.info(`[Wikiplus-INFO] ${message}`);
 	},
-	error(errorCode, payloads = []) {
+	error(errorCode: string, payloads: string[] = []): never {
 		let template = i18n.translate(errorCode);
 		if (payloads.length > 0) {
 			// Fill
@@ -28,5 +27,7 @@ const Log = {
 		throw new WikiplusError(`${template}`, errorCode);
 	},
 };
+
+export {WikiplusError};
 
 export default Log;

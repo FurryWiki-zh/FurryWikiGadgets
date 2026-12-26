@@ -918,7 +918,7 @@ var refToolbar2 = ($body) => {
         dialogobj[`cite-dialog-${sform}`] = {
           resizeme: false,
           // eslint-disable-next-line mediawiki/msg-doc
-          title: mw.message(`cite-dialog-${sform}`).parse(),
+          title: mw.message(`cite-dialog-${sform}`),
           id: `citetoolbar-${sform}`,
           init: () => {
           },
@@ -1014,7 +1014,7 @@ var refToolbar2 = ($body) => {
     };
     const defaultdialogs = {
       "cite-toolbar-namedrefs": {
-        title: mw.message("cite-named-refs-title").parse(),
+        title: mw.message("cite-named-refs-title"),
         resizeme: false,
         id: "citetoolbar-namedrefs",
         html: `<div id="cite-namedref-loading"> <img src="${Ajax_loader_default}" /> &nbsp;${getMessage("cite-loading")}</div>`,
