@@ -73,7 +73,7 @@ var init_constants = __esm({
     Constants = class Constants {
       constructor() {
         _defineProperty(this, "version", "4.1.0");
-        _defineProperty(this, "userAgent", `Qiuwen/1.1 Wikiplus/${this.version} (${this.wikiId})`);
+        _defineProperty(this, "userAgent", `FurryWiki/1.1 Wikiplus/${this.version} (${this.wikiId})`);
       }
       get isArticle() {
         return window.mw.config.get("wgIsArticle");
