@@ -19,7 +19,6 @@ export default defineConfig([
 		'**/morebits/morebits.js',
 		'**/Twinkle/**/*.js',
 		'**/Wikiplus/**/*.js',
-		'**/Navigation_popups/modules/core.js',
 		'**/Edittools-refToolbar/modules/RefToolbar*.js',
 		'**/PreviewWithVariant2017/modules/processVisualEditor.js',
 	]),
